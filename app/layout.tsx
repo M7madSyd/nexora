@@ -20,7 +20,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} min-h-screen pb-24 md:pb-8`}>
-        <div className="mx-auto max-w-5xl px-4 pt-6">{children}</div>
+        <div className="mx-auto max-w-5xl px-4 pt-6">
+          {children}
+          <footer className="mt-10 mb-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-dim)]">
+            <span>هذاكر معاك 💪</span>
+            <span className="flex gap-4">
+              <a href="/privacy" className="hover:text-white">سياسة الخصوصية</a>
+              <a href="/terms" className="hover:text-white">شروط الاستخدام</a>
+            </span>
+          </footer>
+        </div>
         <Navbar />
       </body>
     </html>

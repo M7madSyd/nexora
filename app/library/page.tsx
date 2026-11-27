@@ -1,28 +1,79 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { supabaseConfigured } from "@/lib/supabase/client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
 
-type Doc = { title: string; subject: string; kind: string; size: string };
-
-const seed: Doc[] = [
-  { title: "مذكرة قوانين الفيزياء — الباب الأول", subject: "الفيزياء", kind: "مذكرة", size: "PDF" },
-  { title: "جداول الاتزان الكيميائي وحسابات Kc", subject: "الكيمياء", kind: "ملخص", size: "PDF" },
-  { title: "قوانين الجبر والهندسة الفراغية", subject: "الرياضيات", kind: "ملخص", size: "PDF" },
-  { title: "أهم كلمات اللغة الإنجليزية Units 1-3", subject: "الإنجليزي", kind: "مذكرة", size: "PDF" },
-];
+type Doc = {
+  id: string;
+  title: string;
+  subject: string;
+  kind: string;
+  storage_path: string;
+  owner: string | null;
+  created_at: string;
+};
 
 const kinds = ["الكل", "مذكرة", "ملخص", "كتاب", "امتحان"];
+const uploadKinds = ["مذكرة", "ملخص", "كتاب", "امتحان"];
+const subjects = ["رياضيات", "فيزياء", "كيمياء", "عربي", "إنجليزي", "إيطالي", "عام"];
+
+const BUCKET = "documents";
 
 export default function LibraryPage() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("الكل");
+  const [docs, setDocs] = useState<Doc[]>([]);
+  const [loading, setLoading] = useState(() => supabaseConfigured());
+  const [msg, setMsg] = useState("");
+  const [userId, setUserId] = useState<string | null>(null);
   const configured = supabaseConfigured();
 
+  async function load() {
+    const sb = getSupabase();
+    if (!sb) return;
+    const { data, error } = await sb
+      .from("documents")
+      .select("id,title,subject,kind,storage_path,owner,created_at")
+      .order("created_at", { ascending: false });
+    if (!error && data) setDocs(data as Doc[]);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    const sb = getSupabase();
+    if (sb) {
+      sb.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
+    }
+    Promise.resolve().then(() => load());
+  }, []);
+
   const results = useMemo(
-    () => seed.filter((d) => (kind === "الكل" || d.kind === kind) && (query.trim() === "" || d.title.includes(query.trim()))),
-    [query, kind]
+    () =>
+      docs.filter(
+        (d) =>
+          (kind === "الكل" || d.kind === kind) &&
+          (query.trim() === "" || d.title.includes(query.trim()) || d.subject.includes(query.trim()))
+      ),
+    [docs, query, kind]
   );
+
+  function publicUrl(path: string) {
+    const sb = getSupabase();
+    if (!sb) return "#";
+    return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+
+  async function removeDoc(doc: Doc) {
+    const sb = getSupabase();
+    if (!sb) return;
+    const { error } = await sb.from("documents").delete().eq("id", doc.id);
+    if (error) {
+      setMsg(`مشكلة في المسح: ${error.message}`);
+      return;
+    }
+    await sb.storage.from(BUCKET).remove([doc.storage_path]);
+    setDocs((prev) => prev.filter((d) => d.id !== doc.id));
+  }
 
   return (
     <div>
@@ -32,7 +83,7 @@ export default function LibraryPage() {
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="🔍 ابحث عن ملف أو درس..."
+        placeholder="🔍 ابحث عن ملف أو مادة..."
         className="w-full card p-3 mb-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm"
       />
       <div className="flex gap-2 mb-5 overflow-x-auto">
@@ -42,29 +93,147 @@ export default function LibraryPage() {
       </div>
 
       <div className="space-y-2 mb-6">
-        {results.map((d, i) => (
-          <div key={i} className="card p-3 flex items-center gap-3">
+        {loading && <p className="text-center text-[var(--text-dim)] text-sm py-6">بنحمّل الملفات...</p>}
+        {!loading && results.map((d) => (
+          <div key={d.id} className="card p-3 flex items-center gap-3">
             <span className="text-2xl">📄</span>
-            <div className="flex-1">
-              <p className="font-bold text-sm">{d.title}</p>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-sm truncate">{d.title}</p>
               <p className="text-xs text-[var(--text-dim)]">{d.subject} • {d.kind}</p>
             </div>
-            <span className="chip">{d.size}</span>
+            <a href={publicUrl(d.storage_path)} target="_blank" rel="noreferrer" className="chip hover:border-[var(--accent)]">
+              تحميل ⬇️
+            </a>
+            {userId && d.owner === userId && (
+              <button onClick={() => removeDoc(d)} className="chip hover:border-red-400" title="امسح الملف">
+                🗑️
+              </button>
+            )}
           </div>
         ))}
-        {results.length === 0 && <p className="text-center text-[var(--text-dim)] text-sm py-6">مفيش نتايج لـ «{query}»</p>}
-      </div>
-
-      <div className="card p-5">
-        <h2 className="font-black mb-1">⬆️ ارفع ملفك</h2>
-        {configured ? (
-          <p className="text-sm text-[var(--text-dim)]">ارفع PDF من جهازك وهيتحفظ في حسابك على المنصة ويتشارك مع أصحابك.</p>
-        ) : (
-          <p className="text-sm text-[var(--text-dim)]">
-            رفع الملفات بيشتغل لما نوصّل قاعدة البيانات (Supabase) — الميزة جاهزة في الكود ومحتاجة بس بيانات المشروع.
+        {!loading && results.length === 0 && (
+          <p className="text-center text-[var(--text-dim)] text-sm py-6">
+            {docs.length === 0 ? "المكتبة لسه فاضية — ارفع أول ملف تحت 👇" : `مفيش نتايج لـ «${query}»`}
           </p>
         )}
-        <button disabled={!configured} className="btn btn-primary w-full mt-3 disabled:opacity-40">اختر ملف PDF</button>
+      </div>
+
+      {configured ? (
+        <Uploader userId={userId} onUploaded={(d) => setDocs((prev) => [d, ...prev])} setMsg={setMsg} />
+      ) : (
+        <div className="card p-5">
+          <h2 className="font-black mb-1">⬆️ ارفع ملفك</h2>
+          <p className="text-sm text-[var(--text-dim)]">
+            رفع الملفات بيشتغل لما توصّل بيانات Supabase بالمشروع.
+          </p>
+        </div>
+      )}
+      {msg && <p className="text-xs text-center text-[var(--text-dim)] mt-3 leading-relaxed">{msg}</p>}
+    </div>
+  );
+}
+
+function Uploader({
+  userId,
+  onUploaded,
+  setMsg,
+}: {
+  userId: string | null;
+  onUploaded: (d: Doc) => void;
+  setMsg: (m: string) => void;
+}) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [title, setTitle] = useState("");
+  const [subject, setSubject] = useState(subjects[0]);
+  const [kind, setKind] = useState(uploadKinds[0]);
+  const [busy, setBusy] = useState(false);
+
+  async function upload() {
+    const sb = getSupabase();
+    const file = fileRef.current?.files?.[0];
+    if (!sb || !file) {
+      setMsg("اختار ملف PDF الأول");
+      return;
+    }
+    if (!title.trim()) {
+      setMsg("اكتب اسم للملف الأول");
+      return;
+    }
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setMsg("المكتبة للـPDF بس دلوقتي");
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      setMsg("الملف أكبر من 25 ميجا");
+      return;
+    }
+    setBusy(true);
+    setMsg("");
+    try {
+      const path = `${userId}/${Date.now()}-${file.name.replace(/[^\w.\-ء-ي]/g, "_")}`;
+      const { error: upErr } = await sb.storage.from(BUCKET).upload(path, file, {
+        contentType: "application/pdf",
+      });
+      if (upErr) {
+        setMsg(`الرفع مكملش: ${upErr.message}`);
+        return;
+      }
+      const { data, error } = await sb
+        .from("documents")
+        .insert({ title: title.trim(), subject, kind, storage_path: path, owner: userId })
+        .select("id,title,subject,kind,storage_path,owner,created_at")
+        .single();
+      if (error || !data) {
+        setMsg(`اترفع بس ماتسجلش في القايمة: ${error?.message ?? "خطأ غير معروف"}`);
+        return;
+      }
+      onUploaded(data as Doc);
+      setTitle("");
+      if (fileRef.current) fileRef.current.value = "";
+      setMsg("اترفع ✅ بقى متاح ليك ولأصحابك");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!userId) {
+    return (
+      <div className="card p-5">
+        <h2 className="font-black mb-1">⬆️ ارفع ملفك</h2>
+        <p className="text-sm text-[var(--text-dim)]">
+          سجّل دخولك الأول من صفحة «دخول» عشان تقدر ترفع ملفات وتشاركها مع أصحابك.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="card p-5">
+      <h2 className="font-black mb-3">⬆️ ارفع ملفك</h2>
+      <div className="space-y-3">
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="اسم الملف (مثال: مذكرة قوانين الفيزياء — الباب الأول)"
+          className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm"
+        />
+        <div className="flex gap-2">
+          <select value={subject} onChange={(e) => setSubject(e.target.value)} className="card p-2 bg-[var(--card)] text-sm flex-1">
+            {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <select value={kind} onChange={(e) => setKind(e.target.value)} className="card p-2 bg-[var(--card)] text-sm flex-1">
+            {uploadKinds.map((k) => <option key={k} value={k}>{k}</option>)}
+          </select>
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/pdf,.pdf"
+          className="w-full text-sm text-[var(--text-dim)] file:btn file:btn-ghost file:ml-3 file:text-xs"
+        />
+        <button onClick={upload} disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
+          {busy ? "بنرفع..." : "ارفع الـPDF ⬆️"}
+        </button>
       </div>
     </div>
   );

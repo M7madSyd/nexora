@@ -11,9 +11,11 @@ export default function FavoritesPage() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setFavs(getFavorites());
-    setScores(getScores());
-    setReady(true);
+    Promise.resolve().then(() => {
+      setFavs(getFavorites());
+      setScores(getScores());
+      setReady(true);
+    });
   }, []);
 
   if (!ready) return null;

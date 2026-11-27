@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { subjects } from "@/lib/content";
 import { QuizQuestion } from "@/lib/content/types";
 import QuizRunner from "@/components/QuizRunner";
