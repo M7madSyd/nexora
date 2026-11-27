@@ -10,6 +10,14 @@ export default function Home() {
         <p className="text-[var(--text-dim)] mt-1">تعلم أذكى، إنجاز أكبر</p>
       </header>
 
+      <form action="/search" className="mb-8">
+        <input
+          name="q"
+          placeholder="🔍 دوّر في المنصة كلها: درس، قانون، سؤال..."
+          className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm text-center"
+        />
+      </form>
+
       <div className="grid grid-cols-3 gap-3 mb-8 text-center">
         <div className="card p-4"><p className="text-2xl font-black grad-text">{subjects.length}</p><p className="text-xs text-[var(--text-dim)]">مواد</p></div>
         <div className="card p-4"><p className="text-2xl font-black grad-text">{subjects.reduce((n, s) => n + s.lessons.length, 0)}</p><p className="text-xs text-[var(--text-dim)]">درس</p></div>
@@ -38,6 +46,11 @@ export default function Home() {
           <div className="text-2xl mb-1">🧪</div>
           <h3 className="font-bold">المعامل التفاعلية</h3>
           <p className="text-xs text-[var(--text-dim)]">تجارب فيزيا وكيميا</p>
+        </Link>
+        <Link href="/search" className="card p-4 block hover:border-[var(--accent)] transition">
+          <div className="text-2xl mb-1">🔍</div>
+          <h3 className="font-bold">البحث الشامل</h3>
+          <p className="text-xs text-[var(--text-dim)]">دوّر في كل المحتوى</p>
         </Link>
         <Link href="/summaries" className="card p-4 block hover:border-[var(--accent)] transition">
           <div className="text-2xl mb-1">🗒️</div>
