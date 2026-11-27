@@ -1,4 +1,4 @@
--- NEXORA database schema (run in Supabase SQL editor)
+-- هذاكر معاك database schema (run in Supabase SQL editor)
 
 create table if not exists profiles (
   id uuid primary key references auth.users on delete cascade,

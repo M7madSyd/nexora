@@ -6,8 +6,8 @@ import Navbar from "@/components/Navbar";
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
-  title: "NEXORA — هذاكر معاك",
-  description: "تعلم أذكى، إنجاز أكبر — منصة تعليمية لتالتة ثانوي شعبة رياضة",
+  title: "هذاكر معاك 💪",
+  description: "هذاكر معاك — منصة تعليمية لتالتة ثانوي شعبة رياضة: دروس وامتحانات بأسلوب الامتحان ومعامل تفاعلية. تعلم أذكى، إنجاز أكبر",
 };
 
 export const viewport: Viewport = {

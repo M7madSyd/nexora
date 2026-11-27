@@ -47,7 +47,7 @@ export default function LoginPage() {
   return (
     <div className="max-w-md mx-auto mt-8">
       <div className="card p-6">
-        <h1 className="text-xl font-black mb-1 text-center">👤 حسابك على NEXORA</h1>
+        <h1 className="text-xl font-black mb-1 text-center">👤 حسابك على هذاكر معاك</h1>
         <p className="text-sm text-[var(--text-dim)] text-center mb-5">سجّل اسمك عشان نحفظ درجاتك ومفضلتك</p>
 
         <form

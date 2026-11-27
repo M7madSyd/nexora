@@ -20,7 +20,7 @@ export default function Navbar() {
       {/* Top bar (desktop) */}
       <nav className="hidden md:block fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] bg-[rgba(11,18,32,.9)] backdrop-blur">
         <div className="mx-auto max-w-5xl px-4 h-14 flex items-center gap-1 overflow-x-auto">
-          <Link href="/" className="font-black text-lg grad-text ml-4 whitespace-nowrap">NEXORA</Link>
+          <Link href="/" className="font-black text-lg grad-text ml-4 whitespace-nowrap">هذاكر معاك</Link>
           {items.map((it) => (
             <Link key={it.href} href={it.href}
               className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${pathname === it.href ? "bg-[var(--card-hover)] text-white" : "text-[var(--text-dim)] hover:text-white"}`}>

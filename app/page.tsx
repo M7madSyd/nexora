@@ -6,8 +6,7 @@ export default function Home() {
   return (
     <div>
       <header className="text-center py-8">
-        <h1 className="text-5xl font-black grad-text mb-2">NEXORA</h1>
-        <p className="text-xl font-bold">هذاكر معاك 😉</p>
+        <h1 className="text-5xl font-black grad-text mb-2">هذاكر معاك 💪</h1>
         <p className="text-[var(--text-dim)] mt-1">تعلم أذكى، إنجاز أكبر</p>
       </header>
 
