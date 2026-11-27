@@ -4,6 +4,7 @@ import { useState } from "react";
 import { subjects } from "@/lib/content";
 import { QuizQuestion } from "@/lib/content/types";
 import QuizRunner from "@/components/QuizRunner";
+import TimedExam from "@/components/TimedExam";
 
 function sample<T>(arr: T[], n: number): T[] {
   const copy = [...arr];
@@ -17,16 +18,18 @@ function sample<T>(arr: T[], n: number): T[] {
 export default function ExamsPage() {
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [quiz, setQuiz] = useState<QuizQuestion[] | null>(null);
+  const [timed, setTimed] = useState(false);
   const [key, setKey] = useState(0);
 
   const subject = subjects.find((s) => s.id === subjectId);
 
-  function start(id: string) {
+  function start(id: string, mode: "train" | "timed") {
     const s = subjects.find((x) => x.id === id);
     if (!s) return;
     const all = s.lessons.flatMap((l) => l.quiz);
     setQuiz(sample(all, 15));
     setSubjectId(id);
+    setTimed(mode === "timed");
     setKey((k) => k + 1);
   }
 
@@ -34,8 +37,14 @@ export default function ExamsPage() {
     return (
       <div>
         <button onClick={() => setQuiz(null)} className="text-sm text-[var(--text-dim)] mb-3">→ ارجع للامتحانات</button>
-        <h1 className="text-xl font-black mb-4">📝 امتحان شامل — {subject.icon} {subject.title}</h1>
-        <QuizRunner key={key} quizId={`exam/${subject.id}`} questions={quiz} />
+        <h1 className="text-xl font-black mb-4">
+          {timed ? "⏱ امتحان مؤقت" : "📝 تدريب شامل"} — {subject.icon} {subject.title}
+        </h1>
+        {timed ? (
+          <TimedExam key={key} quizId={`exam-timed/${subject.id}`} questions={quiz} minutes={20} />
+        ) : (
+          <QuizRunner key={key} quizId={`exam/${subject.id}`} questions={quiz} />
+        )}
       </div>
     );
   }
@@ -43,17 +52,22 @@ export default function ExamsPage() {
   return (
     <div>
       <h1 className="text-2xl font-black mb-1">📝 الامتحانات والأسئلة</h1>
-      <p className="text-[var(--text-dim)] text-sm mb-5">امتحان شامل: 15 سؤالًا عشوائيًا من كل دروس المادة، بتصحيح فوري وشرح مفصل لكل إجابة</p>
+      <p className="text-[var(--text-dim)] text-sm mb-5">
+        15 سؤالًا عشوائيًا من كل دروس المادة — اختار: تدريب بتصحيح فوري وشرح بعد كل سؤال، أو امتحان مؤقت (20 دقيقة) من غير إجابات لحد التسليم
+      </p>
       <div className="space-y-3">
         {subjects.map((s) => (
-          <button key={s.id} onClick={() => start(s.id)} className="card p-4 w-full flex items-center gap-4 hover:border-[var(--accent)] transition text-right">
+          <div key={s.id} className="card p-4 flex items-center gap-4">
             <span className="text-3xl">{s.icon}</span>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <h2 className="font-black">{s.title}</h2>
-              <p className="text-xs text-[var(--text-dim)]">{s.description}</p>
+              <p className="text-xs text-[var(--text-dim)] truncate">{s.description}</p>
             </div>
-            <span className="btn btn-primary text-sm px-4 py-2">ابدأ 🚀</span>
-          </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button onClick={() => start(s.id, "timed")} className="btn btn-primary text-xs px-3 py-2">⏱ امتحان مؤقت</button>
+              <button onClick={() => start(s.id, "train")} className="btn btn-ghost text-xs px-3 py-2">📝 تدريب</button>
+            </div>
+          </div>
         ))}
       </div>
     </div>
