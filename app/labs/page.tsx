@@ -1,19 +1,25 @@
-import OhmLab from "@/components/OhmLab";
-import LeChatelierLab from "@/components/LeChatelierLab";
-import KcLab from "@/components/KcLab";
+import Link from "next/link";
 
 export default function LabsPage() {
   return (
     <div>
       <h1 className="text-2xl font-black mb-1">🧪 المعامل والتجارب التفاعلية</h1>
-      <p className="text-[var(--text-dim)] text-sm mb-5">تجارب فيزيا وكيميا بإيدك — غيّر المتغيرات وشوف النتيجة فورًا</p>
-      <div className="space-y-5">
-        <OhmLab />
-        <LeChatelierLab />
-        <KcLab />
-        <div className="card p-5 text-center text-[var(--text-dim)] text-sm">
-          🚧 تجارب أكتر جاية: التوالي والتوازي، المجال المغناطيسي حول سلك، وتحليل الكاتيونات
-        </div>
+      <p className="text-[var(--text-dim)] text-sm mb-5">اختار المعمل وابدأ جرّب بإيدك — كل المتغيرات بتتحرك والنتايج بتظهر فورًا</p>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        <Link href="/labs/physics" className="card p-6 block hover:bg-[var(--card-hover)] transition">
+          <p className="text-4xl mb-3">🧲</p>
+          <h2 className="font-black text-lg mb-1">معمل الفيزياء</h2>
+          <p className="text-sm text-[var(--text-dim)] mb-3">الدوائر الكهربية والمغناطيسية: قانون أوم والدائرة المغلقة، قوانين كيرشوف، التوالي والتوازي، والمجال المغناطيسي حول سلك</p>
+          <span className="text-[var(--accent)] text-sm font-bold">افتح المعمل ⬅</span>
+        </Link>
+
+        <Link href="/labs/chemistry" className="card p-6 block hover:bg-[var(--card-hover)] transition">
+          <p className="text-4xl mb-3">⚗️</p>
+          <h2 className="font-black text-lg mb-1">معمل الكيمياء</h2>
+          <p className="text-sm text-[var(--text-dim)] mb-3">تجارب بدورق الكيمياء: تحليل الكاتيونات بالكواشف، الاتزان الكيميائي ولوشاتلييه، وحاسبة ثابت الاتزان Kc</p>
+          <span className="text-[var(--accent)] text-sm font-bold">افتح المعمل ⬅</span>
+        </Link>
       </div>
     </div>
   );
