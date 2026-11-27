@@ -8,6 +8,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [displayName, setDisplayName] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const configured = supabaseConfigured();
 
   useEffect(() => {
@@ -16,14 +17,21 @@ export default function LoginPage() {
       Promise.resolve().then(() => setReady(true));
       return;
     }
-    sb.auth.getUser().then(({ data }) => {
+    sb.auth.getUser().then(async ({ data }) => {
       const u = data.user;
       if (u) {
         const name =
           (u.user_metadata?.display_name as string | undefined) ||
           u.email?.split("@")[0] ||
           "صديقنا";
+        // make sure a profile row exists (roles/admin live there)
+        const { data: profile } = await sb
+          .from("profiles")
+          .upsert({ id: u.id, display_name: name }, { onConflict: "id" })
+          .select("role")
+          .single();
         setDisplayName(name);
+        setIsAdmin(profile?.role === "admin");
       }
       setReady(true);
     });
@@ -39,6 +47,9 @@ export default function LoginPage() {
         <p className="text-sm text-[var(--text-dim)] mb-4">
           حسابك متزامن — درجاتك وملفاتك مربوطة بحسابك على أي جهاز
         </p>
+        {isAdmin && (
+          <a href="/admin" className="btn btn-primary w-full mb-2 block">🛡️ لوحة المدير</a>
+        )}
         <button
           onClick={async () => {
             const sb = getSupabase();
