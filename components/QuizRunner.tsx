@@ -9,11 +9,9 @@ type Answer = { picked: number; correct: boolean };
 export default function QuizRunner({
   quizId,
   questions,
-  title,
 }: {
   quizId: string;
   questions: QuizQuestion[];
-  title: string;
 }) {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);

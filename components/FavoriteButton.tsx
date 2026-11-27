@@ -1,14 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { isFavorite, toggleFavorite } from "@/lib/local";
 
+const FAV_EVENT = "nexora:favorites";
+
+function subscribe(cb: () => void) {
+  window.addEventListener("storage", cb);
+  window.addEventListener(FAV_EVENT, cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener(FAV_EVENT, cb);
+  };
+}
+
 export default function FavoriteButton({ id }: { id: string }) {
-  const [fav, setFav] = useState(false);
-  useEffect(() => setFav(isFavorite(id)), [id]);
+  const fav = useSyncExternalStore(
+    subscribe,
+    () => isFavorite(id),
+    () => false
+  );
   return (
     <button
-      onClick={() => setFav(toggleFavorite(id).includes(id))}
+      onClick={() => {
+        toggleFavorite(id);
+        window.dispatchEvent(new Event(FAV_EVENT));
+      }}
       className="btn btn-ghost text-sm"
       aria-label="مفضلة"
     >

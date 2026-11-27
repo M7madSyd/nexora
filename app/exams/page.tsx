@@ -25,7 +25,7 @@ export default function ExamsPage() {
     const s = subjects.find((x) => x.id === id);
     if (!s) return;
     const all = s.lessons.flatMap((l) => l.quiz);
-    setQuiz(sample(all, 10));
+    setQuiz(sample(all, 15));
     setSubjectId(id);
     setKey((k) => k + 1);
   }
@@ -35,7 +35,7 @@ export default function ExamsPage() {
       <div>
         <button onClick={() => setQuiz(null)} className="text-sm text-[var(--text-dim)] mb-3">→ ارجع للامتحانات</button>
         <h1 className="text-xl font-black mb-4">📝 امتحان شامل — {subject.icon} {subject.title}</h1>
-        <QuizRunner key={key} quizId={`exam/${subject.id}`} questions={quiz} title="امتحان شامل" />
+        <QuizRunner key={key} quizId={`exam/${subject.id}`} questions={quiz} />
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default function ExamsPage() {
   return (
     <div>
       <h1 className="text-2xl font-black mb-1">📝 الامتحانات والأسئلة</h1>
-      <p className="text-[var(--text-dim)] text-sm mb-5">امتحان شامل: 10 أسئلة عشوائية من كل دروس المادة، بتصحيح فوري وشرح مفصل لكل إجابة</p>
+      <p className="text-[var(--text-dim)] text-sm mb-5">امتحان شامل: 15 سؤالًا عشوائيًا من كل دروس المادة، بتصحيح فوري وشرح مفصل لكل إجابة</p>
       <div className="space-y-3">
         {subjects.map((s) => (
           <button key={s.id} onClick={() => start(s.id)} className="card p-4 w-full flex items-center gap-4 hover:border-[var(--accent)] transition text-right">
