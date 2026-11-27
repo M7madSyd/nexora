@@ -12,6 +12,29 @@
   --accent-2: #a78bfa;
   --good: #34d399;
   --bad: #f87171;
+  --nav-bg: rgba(11, 18, 32, .9);
+}
+
+[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-soft: #e8eef7;
+  --card: #ffffff;
+  --card-hover: #f0f5fc;
+  --border: #d5e0ef;
+  --text: #16233a;
+  --text-dim: #5b6c85;
+  --accent: #0284c7;
+  --accent-2: #7c5cf0;
+  --good: #0d9e6e;
+  --bad: #dc2626;
+  --nav-bg: rgba(255, 255, 255, .9);
+}
+
+body {
+  transition: background .25s ease, color .25s ease;
+}
+.card, .btn, .chip {
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .12s ease;
 }
 
 html, body {

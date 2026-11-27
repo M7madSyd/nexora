@@ -88,7 +88,7 @@ export default function LibraryPage() {
       />
       <div className="flex gap-2 mb-5 overflow-x-auto">
         {kinds.map((k) => (
-          <button key={k} onClick={() => setKind(k)} className={`chip whitespace-nowrap ${kind === k ? "!border-[var(--accent)] !text-white" : ""}`}>{k}</button>
+          <button key={k} onClick={() => setKind(k)} className={`chip whitespace-nowrap ${kind === k ? "!border-[var(--accent)] !text-[var(--text)]" : ""}`}>{k}</button>
         ))}
       </div>
 

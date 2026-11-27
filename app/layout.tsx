@@ -25,8 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="mt-10 mb-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-dim)]">
             <span>هذاكر معاك 💪</span>
             <span className="flex gap-4">
-              <a href="/privacy" className="hover:text-white">سياسة الخصوصية</a>
-              <a href="/terms" className="hover:text-white">شروط الاستخدام</a>
+              <a href="/privacy" className="hover:text-[var(--text)]">سياسة الخصوصية</a>
+              <a href="/terms" className="hover:text-[var(--text)]">شروط الاستخدام</a>
             </span>
           </footer>
         </div>

@@ -112,7 +112,7 @@ export default function TimedExam({
               <button
                 key={i}
                 onClick={() => setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)))}
-                className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)] text-white" : ""}`}
+                className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)] text-[var(--text)]" : ""}`}
               >
                 <span className="ml-2 text-[var(--text-dim)]">{["أ", "ب", "ج", "د"][i]}.</span>
                 {opt}
