@@ -6,8 +6,17 @@ import Navbar from "@/components/Navbar";
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hazakerm3ak.vercel.app"),
   title: "هذاكر معاك 💪",
   description: "هذاكر معاك — منصة تعليمية لتالتة ثانوي شعبة رياضة: دروس وامتحانات بأسلوب الامتحان ومعامل تفاعلية. تعلم أذكى، إنجاز أكبر",
+  openGraph: {
+    title: "هذاكر معاك 💪",
+    description: "منصة تعليمية لتالتة ثانوي شعبة رياضة: دروس وامتحانات بأسلوب الامتحان، معامل تفاعلية، مكتبة ملفات، وبحث عام.",
+    url: "https://hazakerm3ak.vercel.app",
+    siteName: "هذاكر معاك",
+    locale: "ar_EG",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
