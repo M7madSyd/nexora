@@ -49,6 +49,34 @@ export default function QuantumLab() {
       {mode === "compton" && (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
+            <svg viewBox="0 0 320 140" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+              {(() => {
+                const wave = (y0: number, s: number, x1: number, x2: number) => {
+                  let d = "";
+                  for (let x = x1; x <= x2; x += 3) d += (x === x1 ? "M" : "L") + x + " " + (y0 - 7 * Math.sin((x - x1) / s)).toFixed(1) + " ";
+                  return d;
+                };
+                const rad = (theta * Math.PI) / 180;
+                return (<>
+                  <path d={wave(45, 5, 15, 140)} fill="none" stroke="#f59e0b" strokeWidth={2}>
+                    <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite" />
+                  </path>
+                  <text x={70} y={28} fontSize="9" fill="#f59e0b">فوتون X وارد (λ)</text>
+                  <circle cx={160} cy={45} r={9} fill="#3b82f6" />
+                  <text x={160} y={49} fontSize="9" fill="#fff" textAnchor="middle" fontWeight="bold">e</text>
+                  <g transform={`rotate(${-theta} 160 45)`}>
+                    <path d={wave(45, 5 * (1 + comptonShift / 0.02), 169, 300)} fill="none" stroke="#a855f7" strokeWidth={2} />
+                  </g>
+                  <text x={240} y={theta > 90 ? 120 : 25} fontSize="9" fill="#a855f7">فوتون مبعثر (λ′ أكبر)</text>
+                  <path d={`M 160 45 L 210 45`} stroke="var(--border)" strokeDasharray="3 3" />
+                  <text x={185} y={62} fontSize="10" fill="var(--text-dim)">θ={theta}°</text>
+                  <circle r={3.5} fill="#3b82f6">
+                    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 160 45 l -40 25" />
+                    <animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite" />
+                  </circle>
+                </>);
+              })()}
+            </svg>
             <div>
               <label className="flex justify-between text-sm font-bold mb-1"><span>زاوية التشتت θ</span><span className="text-[var(--accent)]">{theta}°</span></label>
               <input type="range" min={0} max={180} step={5} value={theta} onChange={(e) => setTheta(+e.target.value)} />
@@ -67,6 +95,22 @@ export default function QuantumLab() {
       {mode === "debroglie" && (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
+            <svg viewBox="0 0 320 110" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+              {(() => {
+                const s = Math.max(2, Math.min(28, 4 + Math.log10(dbLambda / 1e-15) * 4));
+                let d = "";
+                for (let x = 15; x <= 305; x += 3) d += (x === 15 ? "M" : "L") + x + " " + (50 - 22 * Math.sin((x - 15) / s)).toFixed(1) + " ";
+                return (<>
+                  <path d={d} fill="none" stroke="#22c55e" strokeWidth={2}>
+                    <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite" />
+                  </path>
+                  <circle r={6} fill="#3b82f6">
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M 25 50 H 295" />
+                  </circle>
+                </>);
+              })()}
+              <text x={160} y={100} fontSize="10" fill="var(--text-dim)" textAnchor="middle">موجة دي برولي المصاحبة — تباعد القمم يتبع λ (تقريب توضيحي بمقياس لوغاريتمي)</text>
+            </svg>
             <div className="flex gap-2 flex-wrap">
               {(["e", "p", "bullet"] as const).map((p) => (
                 <button key={p} onClick={() => setParticle(p)} className={`chip text-sm ${particle === p ? "bg-[var(--accent)] text-white" : ""}`}>{names[p]}</button>
@@ -90,6 +134,28 @@ export default function QuantumLab() {
       {mode === "blackbody" && (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
+            <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+              {(() => {
+                let d = "";
+                for (let k = 0; k <= 60; k++) {
+                  const x = 20 + (k / 60) * 280;
+                  const rel = (k / 60) * 4 + 0.12;
+                  const yv = Math.pow(rel, 3) / (Math.exp(rel) - 1);
+                  const y = 135 - Math.min(115, yv * 700);
+                  d += (k === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+                }
+                const px = 20 + Math.min(1, Math.max(0, (lambdaMax - 100) / 1400)) * 280;
+                return (<>
+                  <path d={d} fill="none" stroke="#ef4444" strokeWidth={2.5} />
+                  <line x1={px} y1={135} x2={px} y2={30} stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 4">
+                    <animate attributeName="opacity" values="1;0.4;1" dur="1.2s" repeatCount="indefinite" />
+                  </line>
+                  <text x={px} y={24} fontSize="9" fill="#f59e0b" textAnchor="middle" fontWeight="bold">λmax={lambdaMax.toFixed(0)}nm</text>
+                  <line x1={20} y1={135} x2={305} y2={135} stroke="var(--border)" strokeWidth={1.5} />
+                  <text x={290} y={147} fontSize="9" fill="var(--text-dim)" textAnchor="end">λ ←</text>
+                </>);
+              })()}
+            </svg>
             <div>
               <label className="flex justify-between text-sm font-bold mb-1"><span>درجة حرارة الجسم T</span><span className="text-[var(--accent)]">{temp} K</span></label>
               <input type="range" min={500} max={10000} step={100} value={temp} onChange={(e) => setTemp(+e.target.value)} />
