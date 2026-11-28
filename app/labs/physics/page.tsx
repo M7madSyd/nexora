@@ -6,6 +6,9 @@ import MagneticLab from "@/components/MagneticLab";
 import ResistivityLab from "@/components/ResistivityLab";
 import BatteriesLab from "@/components/BatteriesLab";
 import MetersCircuitLab from "@/components/MetersCircuitLab";
+import CoilFieldLab from "@/components/CoilFieldLab";
+import MagneticForceLab from "@/components/MagneticForceLab";
+import GalvanometerLab from "@/components/GalvanometerLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -25,6 +28,9 @@ export default function PhysicsLabPage() {
       <h2 className="text-lg font-black mt-6 mb-3">🧲 الباب الثاني: المجال المغناطيسي</h2>
       <div className="space-y-5">
         <MagneticLab />
+        <CoilFieldLab />
+        <MagneticForceLab />
+        <GalvanometerLab />
       </div>
     </div>
   );
