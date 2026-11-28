@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SeriesParallelCircuit } from "./Circuit";
 
 export default function SeriesParallelLab() {
   const [mode, setMode] = useState<"series" | "parallel">("series");
@@ -58,6 +59,11 @@ export default function SeriesParallelLab() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+        <p className="font-bold mb-2 text-sm">🔌 الدائرة حية — شوف التيار ماشي قدامك:</p>
+        <SeriesParallelCircuit series={series} v={v} rs={rs} req={req} per={per} />
       </div>
 
       <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">

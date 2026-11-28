@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { OhmCircuit } from "./Circuit";
 
 export default function OhmLab() {
   const [v, setV] = useState(12);
@@ -49,6 +50,11 @@ export default function OhmLab() {
             <p className="text-2xl font-black grad-text">{p.toFixed(2)} وات</p>
           </div>
         </div>
+      </div>
+
+      <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+        <p className="font-bold mb-2 text-sm">🔌 الدائرة حية — شوف التيار ماشي قدامك:</p>
+        <OhmCircuit e={v} r={r} rInt={internal} i={i} />
       </div>
 
       <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">

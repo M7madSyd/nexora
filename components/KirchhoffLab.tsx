@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { KirchhoffCircuit } from "./Circuit";
 
 export default function KirchhoffLab() {
   const [e1, setE1] = useState(10);
@@ -74,6 +75,11 @@ export default function KirchhoffLab() {
             <p className="text-xs mt-1 text-[var(--accent)] font-bold" dir="ltr">KCL: {fmt(i1)} + {fmt(i2)} = {fmt(i3)} ✓</p>
           </div>
         </div>
+      </div>
+
+      <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+        <p className="font-bold mb-2 text-sm">🔌 الدائرة حية — شوف التيار ماشي قدامك:</p>
+        <KirchhoffCircuit e1={e1} e2={e2} r1={r1} r2={r2} r3={r3} i1={i1} i2={i2} i3={i3} />
       </div>
 
       <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">

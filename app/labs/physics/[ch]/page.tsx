@@ -1,0 +1,71 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
+import OhmLab from "@/components/OhmLab";
+import KirchhoffLab from "@/components/KirchhoffLab";
+import SeriesParallelLab from "@/components/SeriesParallelLab";
+import MagneticLab from "@/components/MagneticLab";
+import ResistivityLab from "@/components/ResistivityLab";
+import BatteriesLab from "@/components/BatteriesLab";
+import MetersCircuitLab from "@/components/MetersCircuitLab";
+import CoilFieldLab from "@/components/CoilFieldLab";
+import MagneticForceLab from "@/components/MagneticForceLab";
+import GalvanometerLab from "@/components/GalvanometerLab";
+import TorqueLab from "@/components/TorqueLab";
+import OhmmeterLab from "@/components/OhmmeterLab";
+import FaradayLab from "@/components/FaradayLab";
+import InductionLab from "@/components/InductionLab";
+import DynamoLab from "@/components/DynamoLab";
+import TransformerLab from "@/components/TransformerLab";
+import ACCircuitsLab from "@/components/ACCircuitsLab";
+import RLCLab from "@/components/RLCLab";
+import PhotoelectricLab from "@/components/PhotoelectricLab";
+import QuantumLab from "@/components/QuantumLab";
+import CRTLab from "@/components/CRTLab";
+
+const LABS: Record<string, () => React.JSX.Element> = {
+  ohm: OhmLab,
+  resistivity: ResistivityLab,
+  batteries: BatteriesLab,
+  "series-parallel": SeriesParallelLab,
+  meters: MetersCircuitLab,
+  kirchhoff: KirchhoffLab,
+  magnetic: MagneticLab,
+  coil: CoilFieldLab,
+  force: MagneticForceLab,
+  galvanometer: GalvanometerLab,
+  torque: TorqueLab,
+  ohmmeter: OhmmeterLab,
+  faraday: FaradayLab,
+  induction: InductionLab,
+  dynamo: DynamoLab,
+  transformer: TransformerLab,
+  ac: ACCircuitsLab,
+  rlc: RLCLab,
+  photoelectric: PhotoelectricLab,
+  quantum: QuantumLab,
+  crt: CRTLab,
+};
+
+export function generateStaticParams() {
+  return PHYSICS_CHAPTERS.map((c) => ({ ch: c.id }));
+}
+
+export default async function PhysicsChapterPage({ params }: { params: Promise<{ ch: string }> }) {
+  const { ch } = await params;
+  const chapter = getPhysicsChapter(ch);
+  if (!chapter) return notFound();
+  return (
+    <div>
+      <Link href="/labs/physics" className="text-sm text-[var(--text-dim)] hover:text-[var(--text)]">→ كل أبواب معمل الفيزياء</Link>
+      <h1 className="text-2xl font-black mt-1 mb-1">{chapter.icon} {chapter.title}</h1>
+      <p className="text-[var(--text-dim)] text-sm mb-5">{chapter.desc}</p>
+      <div className="space-y-5">
+        {chapter.labs.map((id) => {
+          const Lab = LABS[id];
+          return Lab ? <Lab key={id} /> : null;
+        })}
+      </div>
+    </div>
+  );
+}

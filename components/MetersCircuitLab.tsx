@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MetersCircuit } from "./Circuit";
 
 export default function MetersCircuitLab() {
   const [e, setE] = useState(12);
@@ -96,6 +97,11 @@ export default function MetersCircuitLab() {
             </ul>
           </div>
         </div>
+      </div>
+
+      <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+        <p className="font-bold mb-2 text-sm">🔌 الدائرة حية — شوف التيار ماشي قدامك:</p>
+        <MetersCircuit e={e} rint={rint} r1={r1} r2={r2} r3={r3} swOpen={swOpen} iMain={iMain} vParallel={vParallel} />
       </div>
     </div>
   );
