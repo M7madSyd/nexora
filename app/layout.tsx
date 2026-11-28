@@ -3,6 +3,7 @@ import { Cairo } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Canonical from "@/components/Canonical";
+import Announcements from "@/components/Announcements";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} min-h-screen pb-24 md:pb-8`}>
         <div className="mx-auto max-w-5xl px-4 pt-6">
+          <Announcements />
           {children}
           <footer className="mt-10 mb-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-dim)]">
             <span>هذاكر معاك 💪</span>

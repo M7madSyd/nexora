@@ -9,6 +9,7 @@ export default function LoginPage() {
   const [ready, setReady] = useState(false);
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [banned, setBanned] = useState(false);
   const configured = supabaseConfigured();
 
   useEffect(() => {
@@ -24,12 +25,18 @@ export default function LoginPage() {
           (u.user_metadata?.display_name as string | undefined) ||
           u.email?.split("@")[0] ||
           "صديقنا";
-        // make sure a profile row exists (roles/admin live there)
+        // make sure a profile row exists (roles/admin/ban live there)
         const { data: profile } = await sb
           .from("profiles")
-          .upsert({ id: u.id, display_name: name }, { onConflict: "id" })
-          .select("role")
+          .upsert({ id: u.id, display_name: name, email: u.email ?? null }, { onConflict: "id" })
+          .select("role,banned")
           .single();
+        if (profile?.banned) {
+          await sb.auth.signOut();
+          setBanned(true);
+          setReady(true);
+          return;
+        }
         setDisplayName(name);
         setIsAdmin(profile?.role === "admin");
       }
@@ -44,6 +51,18 @@ export default function LoginPage() {
         <p className="text-sm text-[var(--text-dim)]">بنجهّز حسابك...</p>
       </div>
     );
+
+  if (banned) {
+    return (
+      <div className="card p-6 text-center max-w-md mx-auto mt-8">
+        <div className="text-4xl mb-2">🚫</div>
+        <h1 className="text-xl font-black mb-1">حسابك محظور</h1>
+        <p className="text-sm text-[var(--text-dim)]">
+          الحساب ده اتوقف من إدارة المنصة ومش هتقدر تسجّل دخول. لو تعتقد إن ده غلط، كلم إدارة هذاكر معاك.
+        </p>
+      </div>
+    );
+  }
 
   if (displayName) {
     return (
