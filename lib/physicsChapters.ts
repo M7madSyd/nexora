@@ -42,6 +42,13 @@ export const PHYSICS_CHAPTERS: PhysicsChapter[] = [
     desc: "الظاهرة الكهروضوئية، كومتون، دي برولي، الجسم الأسود، أنبوبة الأشعة المهبطية",
     labs: ["photoelectric", "quantum", "crt"],
   },
+  {
+    id: "ch6",
+    title: "الباب السادس: الطيف الذري وأشعة X",
+    icon: "🌈",
+    desc: "نموذج بور، مستويات الطاقة والانتقالات، المتسلسلات الطيفية وطيف الهيدروجين، أشعة X وأنبوبة كولدج",
+    labs: ["bohr", "xray"],
+  },
 ];
 
 export function getPhysicsChapter(id: string) {
