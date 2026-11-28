@@ -17,8 +17,12 @@ import FaradayLab from "@/components/FaradayLab";
 import InductionLab from "@/components/InductionLab";
 import DynamoLab from "@/components/DynamoLab";
 import TransformerLab from "@/components/TransformerLab";
+import EddyCurrentsLab from "@/components/EddyCurrentsLab";
+import MotorLab from "@/components/MotorLab";
 import ACCircuitsLab from "@/components/ACCircuitsLab";
 import RLCLab from "@/components/RLCLab";
+import RLLab from "@/components/RLLab";
+import RCLab from "@/components/RCLab";
 import PhotoelectricLab from "@/components/PhotoelectricLab";
 import QuantumLab from "@/components/QuantumLab";
 import CRTLab from "@/components/CRTLab";
@@ -40,7 +44,11 @@ const LABS: Record<string, () => React.JSX.Element> = {
   induction: InductionLab,
   dynamo: DynamoLab,
   transformer: TransformerLab,
+  eddy: EddyCurrentsLab,
+  motor: MotorLab,
   ac: ACCircuitsLab,
+  rl: RLLab,
+  rc: RCLab,
   rlc: RLCLab,
   photoelectric: PhotoelectricLab,
   quantum: QuantumLab,

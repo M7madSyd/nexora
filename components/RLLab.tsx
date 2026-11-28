@@ -1,0 +1,82 @@
+"use client";
+
+import { useState } from "react";
+
+export default function RLLab() {
+  const [v, setV] = useState(220);
+  const [r, setR] = useState(60);
+  const [l, setL] = useState(0.5);
+  const [f, setF] = useState(50);
+
+  const reset = () => { setV(220); setR(60); setL(0.5); setF(50); };
+
+  const xl = 2 * Math.PI * f * l;
+  const z = Math.sqrt(r * r + xl * xl);
+  const iEff = v / z;
+  const phi = Math.atan2(xl, r) * (180 / Math.PI);
+  const vr = iEff * r;
+  const vl = iEff * xl;
+  const cosPhi = r / z; // معامل القدرة
+
+  return (
+    <div className="card p-5">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-black mb-1">🧲 معمل دائرة RL (مقاومة + ملف حث)</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+      </div>
+      <p className="text-xs text-[var(--text-dim)] mb-4">مقاومة أومية وملف حث على التوالي مع مصدر متردد — شوف التيار بيتأخر عن الجهد بزاوية φ</p>
+
+      <div className="grid md:grid-cols-2 gap-5">
+        <div className="space-y-3">
+          <div>
+            <label className="flex justify-between text-sm font-bold mb-1"><span>الجهد الفعال V</span><span className="text-[var(--accent)]">{v} V</span></label>
+            <input type="range" min={10} max={500} step={10} value={v} onChange={(e) => setV(+e.target.value)} />
+          </div>
+          <div>
+            <label className="flex justify-between text-sm font-bold mb-1"><span>المقاومة R</span><span className="text-[var(--accent)]">{r} Ω</span></label>
+            <input type="range" min={1} max={500} step={1} value={r} onChange={(e) => setR(+e.target.value)} />
+          </div>
+          <div>
+            <label className="flex justify-between text-sm font-bold mb-1"><span>معامل الحث L</span><span className="text-[var(--accent)]">{l.toFixed(2)} H</span></label>
+            <input type="range" min={0.01} max={2} step={0.01} value={l} onChange={(e) => setL(+e.target.value)} />
+          </div>
+          <div>
+            <label className="flex justify-between text-sm font-bold mb-1"><span>التردد f</span><span className="text-[var(--accent)]">{f} Hz</span></label>
+            <input type="range" min={10} max={500} step={5} value={f} onChange={(e) => setF(+e.target.value)} />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]" dir="ltr">
+            <p className="text-xs text-[var(--text-dim)]">المفاعلة الحثية Xʟ = 2πfL</p>
+            <p className="text-lg font-black">{xl.toFixed(1)} Ω</p>
+          </div>
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+            <p className="text-xs text-[var(--text-dim)]">الممانعة Z = √(R² + Xʟ²)</p>
+            <p className="text-2xl font-black grad-text" dir="ltr">{z.toFixed(1)} Ω</p>
+          </div>
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+            <p className="text-xs text-[var(--text-dim)]">التيار الفعال I = V/Z</p>
+            <p className="text-2xl font-black grad-text" dir="ltr">{iEff.toFixed(3)} A</p>
+          </div>
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]" dir="ltr">
+            <p className="text-xs text-[var(--text-dim)]">Vʀ / Vʟ</p>
+            <p className="text-lg font-black">{vr.toFixed(1)} V / {vl.toFixed(1)} V</p>
+            <p className="text-xs text-[var(--text-dim)]">V ≠ Vʀ + Vʟ عدديًا — بل √(Vʀ² + Vʟ²) = {Math.sqrt(vr * vr + vl * vl).toFixed(1)} V</p>
+          </div>
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
+            <p className="text-xs text-[var(--text-dim)]">زاوية الطور φ = tan⁻¹(Xʟ/R) — التيار يتأخر عن الجهد</p>
+            <p className="text-lg font-black" dir="ltr">{phi.toFixed(1)}°</p>
+            <p className="text-xs text-[var(--text-dim)]">معامل القدرة cos φ = R/Z = {cosPhi.toFixed(3)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">
+        <p className="font-bold mb-1">💡 إزاي تفكر؟</p>
+        <p>الملف يولّد ق.د.ك. حثية ذاتية تعارض تغير التيار (قانون لنز) ⇒ المفاعلة الحثية Xʟ تزيد بزيادة التردد أو معامل الحث. جرب رفع f ولاحظ التيار يقل والزاوية تقرب من 90°.</p>
+        <p className="mt-1">⚠️ في دائرة RL التيار يتأخر عن الجهد — عكس دائرة RC اللي بيتقدم فيها.</p>
+      </div>
+    </div>
+  );
+}
