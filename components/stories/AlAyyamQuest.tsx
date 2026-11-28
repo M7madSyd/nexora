@@ -96,8 +96,8 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
             </div>
             <div className="mt-2 flex items-center gap-4 text-xs text-white/80">
               <span>⭐ {progress.points} نقطة</span>
-              <span>🏅 {progress.badges.length} / {BADGES.length} شارة</span>
-              <span>📖 {progress.completed.length} / {story.chapters.length} فصل</span>
+              <span>🏅 {progress.badges.length} من {BADGES.length} شارات</span>
+              <span>📖 {progress.completed.length} من {story.chapters.length} فصلًا</span>
             </div>
           </div>
         </div>
