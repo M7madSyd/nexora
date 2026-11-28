@@ -11,6 +11,10 @@ import MagneticForceLab from "@/components/MagneticForceLab";
 import GalvanometerLab from "@/components/GalvanometerLab";
 import TorqueLab from "@/components/TorqueLab";
 import OhmmeterLab from "@/components/OhmmeterLab";
+import FaradayLab from "@/components/FaradayLab";
+import InductionLab from "@/components/InductionLab";
+import DynamoLab from "@/components/DynamoLab";
+import TransformerLab from "@/components/TransformerLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -35,6 +39,13 @@ export default function PhysicsLabPage() {
         <GalvanometerLab />
         <TorqueLab />
         <OhmmeterLab />
+      </div>
+      <h2 className="text-lg font-black mt-6 mb-3">⚡ الباب الثالث: الحث الكهرومغناطيسي</h2>
+      <div className="space-y-5">
+        <FaradayLab />
+        <InductionLab />
+        <DynamoLab />
+        <TransformerLab />
       </div>
     </div>
   );
