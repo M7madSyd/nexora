@@ -43,12 +43,12 @@ export const CHAPTER_POINTS = 10;
 export type Badge = { id: string; title: string; icon: string; desc: string; needs: string[] };
 
 export const BADGES: Badge[] = [
-  { id: "start", title: "بداية الرحلة", icon: "⚓", desc: "قرأت مدخل الرواية", needs: ["intro"] },
-  { id: "injustice", title: "شاهد على الظلم", icon: "⛓️", desc: "أنهيت فصول الوصول والمؤامرة والاعتقال", needs: ["ch1-3"] },
-  { id: "hope", title: "سر الكنز", icon: "🕯️", desc: "أنهيت فصول السجن والأمل", needs: ["ch4-6"] },
-  { id: "escape", title: "الهروب العبقري", icon: "🌊", desc: "أنهيت فصول الهروب والكنز", needs: ["ch7-8"] },
-  { id: "return", title: "العودة الغامضة", icon: "🎭", desc: "أنهيت فصول العودة ومكافأة الوفيين", needs: ["ch9-10"] },
-  { id: "justice", title: "حكاية العدالة", icon: "⚖️", desc: "أنهيت الرواية كاملة", needs: ["intro", "ch1-3", "ch4-6", "ch7-8", "ch9-10", "ch11-12"] },
+  { id: "start", title: "بداية الرحلة", icon: "⚓", desc: "أنهيت الفصل الأول", needs: ["c1"] },
+  { id: "injustice", title: "شاهد على الظلم", icon: "⛓️", desc: "أنهيت فصول المؤامرة والاعتقال (1-3)", needs: ["c1", "c2", "c3"] },
+  { id: "hope", title: "سر الكنز", icon: "🕯️", desc: "أنهيت فصول السجن والأمل والكنز (4-6)", needs: ["c4", "c5", "c6"] },
+  { id: "escape", title: "الهروب والهوية", icon: "🌊", desc: "أنهيت فصلي الهروب وجزيرة مونتي كريستو (7-8)", needs: ["c7", "c8"] },
+  { id: "return", title: "العودة الغامضة", icon: "🎭", desc: "أنهيت فصلي باريس والعدالة (9-10)", needs: ["c9", "c10"] },
+  { id: "justice", title: "فجر جديد", icon: "⚖️", desc: "أنهيت الرواية كاملة (12 فصلًا)", needs: ["c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12"] },
 ];
 
 export function setLastChapter(id: string) { const p = read(); p.lastChapter = id; write(p); }

@@ -2,11 +2,17 @@ import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { stories, getStory, getChapter } from "@/lib/content/stories";
 import AlAyyamChapter from "@/components/stories/AlAyyamChapter";
+import MonteCristoChapter from "@/components/stories/MonteCristoChapter";
+import { MC_BOOK_CHAPTERS } from "@/lib/content/monte-cristo-book";
 
 export default async function ChapterPage({ params }: { params: Promise<{ story: string; chapter: string }> }) {
   const { story: storyId, chapter: chapterId } = await params;
   const story = getStory(storyId);
   if (!story) return notFound();
+  if (story.id === "monte-cristo") {
+    const bc = MC_BOOK_CHAPTERS.find((c) => c.id === chapterId);
+    if (bc) return <MonteCristoChapter chapter={bc} />;
+  }
   const chapter = getChapter(story, chapterId);
   if (!chapter) return notFound();
   const idx = story.chapters.findIndex((c) => c.id === chapterId);
@@ -70,5 +76,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ story:
 }
 
 export function generateStaticParams() {
-  return stories.flatMap((s) => s.chapters.map((c) => ({ story: s.id, chapter: c.id })));
+  return [
+    ...stories.flatMap((s) => s.chapters.map((c) => ({ story: s.id, chapter: c.id }))),
+    ...MC_BOOK_CHAPTERS.map((c) => ({ story: "monte-cristo", chapter: c.id })),
+  ];
 }
