@@ -1,6 +1,12 @@
 import { Subject } from "./types";
 
-export const english: Subject = {
+import { bookTerm1Units } from "./english-book";
+
+// Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
+// eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
+const HIDDEN_ENGLISH = new Set(["eng-grammar", "eng-reading-1", "eng-unit2", "english-unit4", "english-unit5", "english-unit6"]);
+
+const englishAll: Subject = {
   id: "english",
   title: "الإنجليزي",
   icon: "🇬🇧",
@@ -2752,6 +2758,15 @@ export const english: Subject = {
         { id: "en15-q20", question: "Which pair did the Count REWARD, not punish?", options: ["Morrel and Maximilien", "Danglars and Fernand", "Villefort and Caderousse", "Fernand and Mercédès"], correctIndex: 0, explanation: "موريل وابنه ماكسيميليان (الذي ساعد في سعادته مع فالنتين) — العدل عنده وفاء قبل أن يكون عقابًا. ✓" },
       ],
     },
+  ],
+};
+
+export const english: Subject = {
+  ...englishAll,
+  description: "كتاب الوزارة 2026/2027: Units 1-6 (الترم الأول) + القصة",
+  lessons: [
+    ...bookTerm1Units,
+    ...englishAll.lessons.filter((l) => !HIDDEN_ENGLISH.has(l.id)),
   ],
 };
 
