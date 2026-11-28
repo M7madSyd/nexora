@@ -108,7 +108,8 @@ export default function LoginPage() {
 }
 
 function EmailAuth() {
-  const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
+  const [mode, setMode] = useState<"in" | "up" | "forgot" | "code">("in");
+  const [code, setCode] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -145,14 +146,47 @@ function EmailAuth() {
       setMsg("اكتب اسمك الأول عشان نرحّب بيك صح 🙂");
       return;
     }
+    setBusy(true);
+    setMsg("");
+    try {
+      const { error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: display } },
+      });
+      if (error) {
+        setMsg(`حصلت مشكلة: ${error.message}`);
+      } else {
+        setMode("code");
+        setMsg("بعتنالك كود تأكيد من ٦ أرقام على إيميلك 📬 اكتبه هنا");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function verify() {
+    const sb = getSupabase();
+    if (!sb) return;
+    const token = code.trim();
+    if (token.length < 6) {
+      setMsg("اكتب الكود من ٦ أرقام زي ما جالك على الإيميل");
+      return;
+    }
     await run(
-      () =>
-        sb.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: display } },
-        }),
-      "اتفضل! لو مطلوب تأكيد، بص على إيميلك 📬 وبعدين سجّل دخول"
+      () => sb.auth.verifyOtp({ email: email.trim(), token, type: "signup" }),
+      "تم تأكيد إيميلك ✅ أهلًا بيك في هذاكر معاك!"
+    );
+    const { data } = await sb.auth.getUser();
+    if (data.user) window.location.reload();
+  }
+
+  async function resend() {
+    const sb = getSupabase();
+    if (!sb) return;
+    await run(
+      () => sb.auth.resend({ type: "signup", email: email.trim() }),
+      "اتبعت كود جديد 📬 استنى دقيقة وبص على الإيميل (والسبام)"
     );
   }
 
@@ -190,7 +224,7 @@ function EmailAuth() {
         dir="ltr"
         className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm text-right"
       />
-      {mode !== "forgot" && (
+      {mode !== "forgot" && mode !== "code" && (
         <input
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -224,6 +258,29 @@ function EmailAuth() {
           <button onClick={() => { setMode("in"); setMsg(""); }} className="text-xs text-[var(--accent)] w-full text-center">
             عندك حساب؟ سجّل دخول
           </button>
+        </>
+      )}
+      {mode === "code" && (
+        <>
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
+            inputMode="numeric"
+            placeholder="كود التأكيد (٦ أرقام)"
+            dir="ltr"
+            className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-lg text-center tracking-[0.5em]"
+          />
+          <button onClick={verify} disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
+            تأكيد الإيميل ✅
+          </button>
+          <div className="flex justify-between text-xs">
+            <button onClick={resend} disabled={busy} className="text-[var(--accent)] disabled:opacity-40">
+              ابعت الكود تاني
+            </button>
+            <button onClick={() => { setMode("in"); setMsg(""); }} className="text-[var(--text-dim)]">
+              رجوع لتسجيل الدخول
+            </button>
+          </div>
         </>
       )}
       {mode === "forgot" && (
