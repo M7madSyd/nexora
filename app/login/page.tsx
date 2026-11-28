@@ -108,8 +108,7 @@ export default function LoginPage() {
 }
 
 function EmailAuth() {
-  const [mode, setMode] = useState<"in" | "up" | "forgot" | "code">("in");
-  const [code, setCode] = useState("");
+  const [mode, setMode] = useState<"in" | "up" | "forgot" | "sent">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -157,28 +156,12 @@ function EmailAuth() {
       if (error) {
         setMsg(`حصلت مشكلة: ${error.message}`);
       } else {
-        setMode("code");
-        setMsg("بعتنالك إيميل تأكيد 📬 فيه كود من ٦ أرقام اكتبه هنا — أو دوس على اللينك اللي فيه وهيدخّلك على طول");
+        setMode("sent");
+        setMsg("بعتنالك إيميل تأكيد 📬 افتحه ودوس على اللينك اللي فيه — هيتأكد حسابك وهيدخّلك على طول. لو مش لاقيه بص على السبام");
       }
     } finally {
       setBusy(false);
     }
-  }
-
-  async function verify() {
-    const sb = getSupabase();
-    if (!sb) return;
-    const token = code.trim();
-    if (token.length < 6) {
-      setMsg("اكتب الكود من ٦ أرقام زي ما جالك على الإيميل");
-      return;
-    }
-    await run(
-      () => sb.auth.verifyOtp({ email: email.trim(), token, type: "signup" }),
-      "تم تأكيد إيميلك ✅ أهلًا بيك في هذاكر معاك!"
-    );
-    const { data } = await sb.auth.getUser();
-    if (data.user) window.location.reload();
   }
 
   async function resend() {
@@ -186,7 +169,7 @@ function EmailAuth() {
     if (!sb) return;
     await run(
       () => sb.auth.resend({ type: "signup", email: email.trim() }),
-      "اتبعت كود جديد 📬 استنى دقيقة وبص على الإيميل (والسبام)"
+      "اتبعت إيميل التأكيد تاني 📬 استنى دقيقة وبص على الإيميل (والسبام)"
     );
   }
 
@@ -224,7 +207,7 @@ function EmailAuth() {
         dir="ltr"
         className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm text-right"
       />
-      {mode !== "forgot" && mode !== "code" && (
+      {mode !== "forgot" && mode !== "sent" && (
         <input
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -260,22 +243,16 @@ function EmailAuth() {
           </button>
         </>
       )}
-      {mode === "code" && (
+      {mode === "sent" && (
         <>
-          <input
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
-            inputMode="numeric"
-            placeholder="كود التأكيد (٦ أرقام)"
-            dir="ltr"
-            className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-lg text-center tracking-[0.5em]"
-          />
-          <button onClick={verify} disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
-            تأكيد الإيميل ✅
-          </button>
+          <div className="card p-3 bg-[var(--card)] text-sm text-center leading-relaxed">
+            📬 الإيميل اتبعت على <span dir="ltr">{email}</span>
+            <br />
+            افتحه ودوس على لينك التأكيد اللي فيه — ومفيش كود خالص، اللينك هو اللي بيفعّل الحساب.
+          </div>
           <div className="flex justify-between text-xs">
             <button onClick={resend} disabled={busy} className="text-[var(--accent)] disabled:opacity-40">
-              ابعت الكود تاني
+              ابعت الإيميل تاني
             </button>
             <button onClick={() => { setMode("in"); setMsg(""); }} className="text-[var(--text-dim)]">
               رجوع لتسجيل الدخول
