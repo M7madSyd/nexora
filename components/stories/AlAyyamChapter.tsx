@@ -8,6 +8,9 @@ import Scene from "./scenes";
 import AlAyyamChallenge from "./AlAyyamChallenge";
 import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/progress";
 
+// Chapters that have a narrated cinematic video (trial: ch1 only)
+const VIDEO_CHAPTERS: Record<string, true> = { ch1: true };
+
 const KIND_STYLE: Record<HighlightKind, string> = {
   person: "bg-amber-400/25 text-amber-700 dark:text-amber-300",
   place: "bg-sky-400/25 text-sky-700 dark:text-sky-300",
@@ -122,6 +125,23 @@ export default function AlAyyamChapter({
           {station && <p className="mt-2 inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs">📍 {station.place}</p>}
         </div>
       </header>
+
+      {/* Narrated video (trial) */}
+      {VIDEO_CHAPTERS[chapter.id] && (
+        <section className="card p-4">
+          <p className="text-xs font-bold mb-2">🎬 شاهد الفصل كفيديو مروي <span className="font-normal text-[var(--text-dim)]">(تجريبي)</span></p>
+          <video
+            controls
+            preload="none"
+            poster={`/videos/al-ayyam/${chapter.id}-poster.jpg`}
+            className="w-full rounded-xl border border-[var(--border)] bg-black"
+            playsInline
+          >
+            <source src={`/videos/al-ayyam/${chapter.id}.mp4`} type="video/mp4" />
+          </video>
+          <p className="text-[10px] text-[var(--text-dim)] mt-1.5">مشاهد أرشيفية من عصره: مكتبة الكونجرس (مجموعة ماتسون) وويكيميديا كومنز — ملك عام.</p>
+        </section>
+      )}
 
       {/* Audio player */}
       <section className="card p-4">
