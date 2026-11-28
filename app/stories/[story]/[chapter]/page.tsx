@@ -1,6 +1,7 @@
 import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { stories, getStory, getChapter } from "@/lib/content/stories";
+import AlAyyamChapter from "@/components/stories/AlAyyamChapter";
 
 export default async function ChapterPage({ params }: { params: Promise<{ story: string; chapter: string }> }) {
   const { story: storyId, chapter: chapterId } = await params;
@@ -11,6 +12,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ story:
   const idx = story.chapters.findIndex((c) => c.id === chapterId);
   const prev = idx > 0 ? story.chapters[idx - 1] : null;
   const next = idx < story.chapters.length - 1 ? story.chapters[idx + 1] : null;
+
+  if (story.id === "al-ayyam") {
+    return <AlAyyamChapter story={story} chapter={chapter} prev={prev} next={next} />;
+  }
 
   return (
     <div>
