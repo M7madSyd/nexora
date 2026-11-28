@@ -2354,6 +2354,59 @@ export const english: Subject = {
         { id: "en7-q20", question: "Which sentence is a correct suggestion?", options: ["Let's watch a film tonight.", "Let's watching a film tonight.", "How about watch a film?", "Shall we watching a film?"], correctIndex: 0, explanation: "Let's + مصدر (بدون to). ⚠️ How about + verb-ing، Shall we + مصدر." },
       ],
     },
+    {
+      id: "monte-cristo-1-6",
+      title: "The Count of Monte Cristo: Chapters 1-6",
+      status: "مكتمل",
+      review: [
+        {
+          heading: "الشخصيات الأساسية",
+          points: [
+            "Edmond Dantès = بحّار شاب أمين، بطل القصة — Mercédès = خطيبته الجميلة.",
+            "Danglars = محاسب السفينة، يحسد دانتيس على الترقية — Fernand = صياد يحب مرسيدس ويغار من دانتيس — Caderousse = جار دانتيس الجشع.",
+            "M. Morrel = صاحب السفينة الكريم — Villefort = وكيل النيابة الطموح — Abbé Faria = القس العالِم صديق السجن.",
+          ],
+        },
+        {
+          heading: "الفصول 1-3: الوصول والمؤامرة والاعتقال",
+          points: [
+            "تعود سفينة Pharaon إلى مرسيليا بعد وفاة قائدها Leclère أثناء الرحلة، فيرشّح موريل الشاب دانتيس قائدًا جديدًا.",
+            "دانجلار وفرناند يكتبان خطابًا مجهولًا يتّهم دانتيس بحمل رسالة لصالح نابليون (خيانة سياسية)، وكاديروس يشهد المؤامرة دون أن يمنعها.",
+            "يُعتقل دانتيس يوم حفل خطوبته على مرسيدس، ويحقق معه فيلفورت الذي يكتشف أن الرسالة موجهة لأبيه نورتييه، فيمزّقها ويرسل دانتيس للسجن بلا محاكمة ليحمي نفسه.",
+          ],
+        },
+        {
+          heading: "الفصول 4-6: السجن والأمل وسر الكنز",
+          points: [
+            "يسجن دانتيس في قلعة إف (Château d'If): سجن جزيرة منيع وسط البحر، ويقضي سنوات في اليأس.",
+            "يتعرف على الأب فاريا (Abbé Faria) الذي كان يحفر نفقًا للهرب؛ فيعلّمه اللغات والعلوم والتاريخ ويحلّل معه مؤامرة اعتقاله.",
+            "قبل وفاته يخبر فاريا دانتيس بسر كنز ضخم مخبأ في جزيرة مونتي كريستو — وهو ما سيغيّر مصيره كله.",
+          ],
+        },
+      ],
+      quiz: [
+        { id: "en8-q1", question: "Edmond Dantès works as a ______ on the ship Pharaon.", options: ["sailor", "captain", "merchant", "lawyer"], correctIndex: 0, explanation: "دانتيس بحّار شاب (ضابط أول) على سفينة فرعون، ثم يُرشَّح قائدًا." },
+        { id: "en8-q2", question: "The Pharaon arrives at the port of ______.", options: ["Marseilles", "Paris", "Monte Cristo", "Elba"], correctIndex: 0, explanation: "مرسيليا ميناء وصول السفينة في الفصل الأول. ⚠️ Elba محطة الرسالة، وMonte Cristo جزيرة الكنز." },
+        { id: "en8-q3", question: "Captain ______ died during the voyage, leaving Dantès in charge.", options: ["Leclère", "Morrel", "Villefort", "Faria"], correctIndex: 0, explanation: "الكابتن لوكلير توفي أثناء الرحلة فقاد دانتيس السفينة بكفاءة." },
+        { id: "en8-q4", question: "M. Morrel, the ship's kind ______, decides to make Dantès the new captain.", options: ["owner", "sailor", "lawyer", "jailer"], correctIndex: 0, explanation: "موريل صاحب السفينة الكريم الذي يكافئ دانتيس بالترقية. ✓" },
+        { id: "en8-q5", question: "Dantès is engaged to the beautiful ______.", options: ["Mercédès", "Faria", "Elba", "Pharaon"], correctIndex: 0, explanation: "مرسيدس خطيبة دانتيس ومحبوبته الوحيدة. ✓" },
+        { id: "en8-q6", question: "Danglars is jealous of Dantès because of his ______.", options: ["promotion", "wealth", "prison", "treasure"], correctIndex: 0, explanation: "دانجلار محاسب السفينة الحاسد: غيّرته ترقية دانتيس كقائد شاب. ✓" },
+        { id: "en8-q7", question: "Fernand wants to marry ______, so he hates Dantès.", options: ["Mercédès", "Noirtier", "Elba", "Faria"], correctIndex: 0, explanation: "فرناند يحب مرسيدس ويغار من خطوبتها لدانتيس. ✓" },
+        { id: "en8-q8", question: "Caderousse is Dantès's ______ who watches the plot but does nothing.", options: ["neighbour", "lawyer", "captain", "brother"], correctIndex: 0, explanation: "كاديروس الجار الجشع: رأى المؤامرة وسكت عنها. ✓" },
+        { id: "en8-q9", question: "The plot against Dantès is an anonymous ______ accusing him of treason.", options: ["letter", "ship", "treasure map", "prison"], correctIndex: 0, explanation: "خطاب مجهول كتبه دانجلار يتهم دانتيس بحمل رسالة لصالح نابليون. ✓" },
+        { id: "en8-q10", question: "Dantès is arrested during his ______ feast.", options: ["betrothal", "birthday", "welcome", "farewell"], correctIndex: 0, explanation: "اعتُقل في يوم حفل خطوبته — أقسى توقيت في القصة. betrothal = خطوبة. ⚠️" },
+        { id: "en8-q11", question: "Villefort is the deputy ______ who questions Dantès.", options: ["prosecutor", "captain", "shipowner", "priest"], correctIndex: 0, explanation: "فيلفورت وكيل النيابة (deputy prosecutor) الطموح. ✓" },
+        { id: "en8-q12", question: "Villefort destroys the letter because it was addressed to his own ______.", options: ["father", "son", "friend", "captain"], correctIndex: 0, explanation: "الرسالة كانت لوالده نورتييه — لو انكشفت لهدمت مستقبله السياسي، فأحرقها وسجن دانتيس. ✓" },
+        { id: "en8-q13", question: "Dantès is sent to ______, a fortress prison on an island.", options: ["Château d'If", "Elba", "Marseilles", "Monte Cristo"], correctIndex: 0, explanation: "قلعة إف: سجن الجزيرة المنيع. ⚠️ لا تخلطها مع جزيرة مونتي كريستو (مكان الكنز)." },
+        { id: "en8-q14", question: "In prison, Dantès meets Abbé Faria, an old learned ______.", options: ["priest", "sailor", "guard", "merchant"], correctIndex: 0, explanation: "الأب فاريا قس عالم أصبح صديقه ومعلمه في السجن. ✓" },
+        { id: "en8-q15", question: "Abbé Faria was digging a ______ to escape from prison.", options: ["tunnel", "ship", "wall", "bridge"], correctIndex: 0, explanation: "كان يحفر نفقًا للهروب ووصل خطأً إلى زنزانة دانتيس — بداية الصداقة. ✓" },
+        { id: "en8-q16", question: "Faria teaches Dantès languages, science and ______.", options: ["history", "fishing", "sailing", "cooking"], correctIndex: 0, explanation: "علّمه اللغات والعلوم والتاريخ — التعليم الذي حوّل دانتيس لرجل آخر. ✓" },
+        { id: "en8-q17", question: "Before he dies, Faria tells Dantès about a treasure hidden on the island of ______.", options: ["Monte Cristo", "Elba", "If", "Marseilles"], correctIndex: 0, explanation: "سر الكنز في جزيرة مونتي كريستو — عنوان القصة ومفتاح الانتقام. ✓" },
+        { id: "en8-q18", question: "Who actually wrote the treacherous letter?", options: ["Danglars", "Villefort", "Morrel", "Faria"], correctIndex: 0, explanation: "دانجلار كتب الخطاب (بيده اليسرى ليخفي خطّه) وأملاه الحقد والغيرة. ✓" },
+        { id: "en8-q19", question: "Dantès was sent to prison without a ______.", options: ["trial", "letter", "ship", "captain"], correctIndex: 0, explanation: "بلا محاكمة (trial) — ظلم فيلفورت هو جذر القصة كلها. ✓" },
+        { id: "en8-q20", question: "Which pair are BOTH enemies of Dantès?", options: ["Danglars and Fernand", "Morrel and Faria", "Villefort and Morrel", "Mercédès and Caderousse"], correctIndex: 0, explanation: "الأعداء: دانجلار وفرناند وكاديروس وفيلفورت. موريل صديق كريم، وفاريا معلمه، ومرسيدس حبيبته الوفية. ✓" },
+      ],
+    },
   ],
 };
 
