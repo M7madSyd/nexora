@@ -15,6 +15,8 @@ import FaradayLab from "@/components/FaradayLab";
 import InductionLab from "@/components/InductionLab";
 import DynamoLab from "@/components/DynamoLab";
 import TransformerLab from "@/components/TransformerLab";
+import ACCircuitsLab from "@/components/ACCircuitsLab";
+import RLCLab from "@/components/RLCLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -46,6 +48,11 @@ export default function PhysicsLabPage() {
         <InductionLab />
         <DynamoLab />
         <TransformerLab />
+      </div>
+      <h2 className="text-lg font-black mt-6 mb-3">🔆 الباب الرابع: دوائر التيار المتردد</h2>
+      <div className="space-y-5">
+        <ACCircuitsLab />
+        <RLCLab />
       </div>
     </div>
   );
