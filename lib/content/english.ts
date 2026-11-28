@@ -2699,6 +2699,59 @@ export const english: Subject = {
         { id: "en14-q20", question: "University is a great ______ to build your future; don't waste it.", options: ["opportunity", "lecture", "grade", "fee"], correctIndex: 0, explanation: "opportunity = فرصة. ✓" },
       ],
     },
+    {
+      id: "monte-cristo-7-12",
+      title: "The Count of Monte Cristo: Chapters 7-12",
+      status: "مكتمل",
+      review: [
+        {
+          heading: "الفصول 7-8: الهروب والكنز",
+          points: [
+            "بعد موت الأب فاريا يختبئ دانتيس في كيس الدفن بدلًا من جثة صديقه، فيُلقى في البحر ويسبح حتى ينقذه بحّارة سفينة مهربين.",
+            "يصل أخيرًا إلى جزيرة مونتي كريستو ويجد الكنز في الكهف كما وصف فاريا تمامًا — ذهب وجواهر لا تُحصى.",
+            "من سجين يائس رقم 34 إلى واحد من أغنى رجال أوروبا — التحول الكبير في القصة.",
+          ],
+        },
+        {
+          heading: "الفصول 9-10: الهوية الجديدة وخطة العدالة",
+          points: [
+            "يعود دانتيس بهوية جديدة: «الكونت دي مونتي كريستو» الغامض صاحب الثروة الخرافية، ولا يعرفه أحد من أعدائه.",
+            "يكافئ الوفيين: ينقذ صاحب السفينة موريل من الإفلاس والانتحار بسفينة جديدة وثروة.",
+            "ويكتشف ما حدث في غيابه: أبوه مات جوعًا، ومرسيدس تزوجت فرناند (أصبح الكونت دي مورسير)، وأعداؤه في قمة المجتمع — فيبدأ خطة العدالة بصبر: يفضح فرناند، ويُفلس دانجلار، ويطارد ضمير فيلفورت.",
+          ],
+        },
+        {
+          heading: "الفصول 11-12: سقوط المذنبين وفجر جديد",
+          points: [
+            "يسقط الجناة واحدًا تلو الآخر: فرناند تنكشف خيانته فيهجره أهله، ودانجلار يخسر ثروته، وفيلفورت يفقد عقله بعد مأساة أسرته، وكاديروس يلقى نهايته وهو يستغل الآخرين.",
+            "يتساءل دانتيس: هل تجاوز الانتقام حد العدالة؟ ويتعلم أن الرحمة أعظم من القسوة.",
+            "النهاية: سلام داخلي مع هايديه، ورسالة القصة الخالدة: «Wait and hope» — انتظر وتفاءل.",
+          ],
+        },
+      ],
+      quiz: [
+        { id: "en15-q1", question: "Dantès escapes from the Château d'If by hiding in:", options: ["Faria's burial sack", "a supply boat", "a guard's uniform", "the tunnel alone"], correctIndex: 0, explanation: "الخطة العبقرية: أخذ مكان جثة فاريا في كيس الدفن فأُلقي في البحر حرًا. ✓" },
+        { id: "en15-q2", question: "After escaping into the sea, Dantès is rescued by:", options: ["smugglers' ship", "a navy ship", "Morrel's Pharaon", "fishermen from Marseilles"], correctIndex: 0, explanation: "أنقذته سفينة مهربين وعمل معهم فترة قبل البحث عن الكنز. ✓" },
+        { id: "en15-q3", question: "Dantès finds the treasure in a ______ on the island of Monte Cristo.", options: ["cave", "castle", "ship", "temple"], correctIndex: 0, explanation: "الكنز مخبأ في كهف بالجزيرة كما أخبره فاريا. ✓" },
+        { id: "en15-q4", question: "After finding the treasure, Dantès becomes:", options: ["one of the richest men in Europe", "a ship captain again", "a lawyer in Paris", "the prison governor"], correctIndex: 0, explanation: "الكنز جعله من أغنى أغنياء أوروبا — وهي قوته الجديدة في الانتقام. ✓" },
+        { id: "en15-q5", question: "Dantès returns to society with a new identity as:", options: ["the Count of Monte Cristo", "Abbé Faria", "Captain Leclère", "M. Morrel"], correctIndex: 0, explanation: "الكونت دي مونتي كريستو — هوية غامضة لا يعرفها أعداؤه. ✓" },
+        { id: "en15-q6", question: "The first person Dantès rewards is the loyal:", options: ["M. Morrel", "Caderousse", "Villefort", "Danglars"], correctIndex: 0, explanation: "أنقذ موريل الكريم من الإفلاس والانتحار بسفينة جديدة ومال — الوفاء قبل الانتقام. ✓" },
+        { id: "en15-q7", question: "While Dantès was in prison, his father:", options: ["died of hunger", "became rich", "moved to Paris", "forgot his son"], correctIndex: 0, explanation: "مات أبوه جوعًا وحزنًا — أقسى ما اكتشفه بعد خروجه. ✓" },
+        { id: "en15-q8", question: "During his years in prison, Mercédès married:", options: ["Fernand", "Danglars", "Morrel's son", "Villefort"], correctIndex: 0, explanation: "تزوجت فرناند الذي أصبح الكونت دي مورسير — وهي لم تعرف بمؤامرته أبدًا. ✓" },
+        { id: "en15-q9", question: "Fernand is now known in Parisian society as:", options: ["the Count de Morcerf", "the Count of Monte Cristo", "Baron Danglars's clerk", "the shipowner"], correctIndex: 0, explanation: "فرناند صار الكونت دي مورسير — لقب اشتراه بمال الخيانة. ✓" },
+        { id: "en15-q10", question: "Danglars became a rich ______ in Paris.", options: ["banker", "sailor", "priest", "jailer"], correctIndex: 0, explanation: "دانجلار صار بارونًا ومصرفيًا ثريًا — فكانت ضربته في المال. ✓" },
+        { id: "en15-q11", question: "How does the Count take revenge on Danglars?", options: ["He ruins him financially", "He sends him to prison", "He challenges him to a duel", "He tells the police about the letter"], correctIndex: 0, explanation: "دمّره ماليًا بخطة محكمة — لكل عدو عقاب يناسب جريمته وطمعه. ✓" },
+        { id: "en15-q12", question: "Fernand's fall comes when his ______ is exposed in public.", options: ["betrayal of Ali Pasha", "false name", "secret prison", "stolen ship"], correctIndex: 0, explanation: "انكشفت خيانته لعلي باشا (الذي باع زوجته وابنته هايديه) فانهارت سمعته وهجرته أسرته. ✓" },
+        { id: "en15-q13", question: "Villefort loses his ______ after the tragedy that strikes his family.", options: ["mind", "money", "job only", "house"], correctIndex: 0, explanation: "فيلفورت جنّ بعد انهيار أسرته — العقاب الأشد للظلم الأشد. ✓" },
+        { id: "en15-q14", question: "Caderousse dies while trying to:", options: ["exploit and rob others", "save Dantès", "find the treasure", "protect Mercédès"], correctIndex: 0, explanation: "مات بنفس طريقته: جشعًا وهو يحاول السرقة والابتزاز. ✓" },
+        { id: "en15-q15", question: "Haydée is the princess whom the Count ______ and later loves.", options: ["rescued", "married in Marseilles", "imprisoned", "robbed"], correctIndex: 0, explanation: "اشتراها وأنقذها (هي ابنة علي باشا) ثم أحبته وأحبها في النهاية. ✓" },
+        { id: "en15-q16", question: "By the end, Dantès questions whether his revenge crossed the line of:", options: ["justice", "money", "friendship", "law only"], correctIndex: 0, explanation: "أزمة ضمير حقيقية: هل صار قاضيًا أم متجبرًا؟ وهذا عمق القصة الأخلاقي. ✓" },
+        { id: "en15-q17", question: "The Count finally learns that ______ is greater than cruelty.", options: ["mercy", "revenge", "money", "power"], correctIndex: 0, explanation: "الرحمة والمغفرة — الدرس الذي ختم به رحلته. ✓" },
+        { id: "en15-q18", question: "The novel's famous closing message is:", options: ["Wait and hope", "Revenge is sweet", "Money is everything", "Trust no one"], correctIndex: 0, explanation: "«انتظر وتفاءل» — من أشهر النهايات في الأدب العالمي. ✓" },
+        { id: "en15-q19", question: "At the end, Dantès sails away with ______ to start a new life.", options: ["Haydée", "Mercédès", "Faria", "Morrel"], correctIndex: 0, explanation: "يبحر مع هايديه لفجر جديد — عنوان الفصل الأخير: A New Dawn. ✓" },
+        { id: "en15-q20", question: "Which pair did the Count REWARD, not punish?", options: ["Morrel and Maximilien", "Danglars and Fernand", "Villefort and Caderousse", "Fernand and Mercédès"], correctIndex: 0, explanation: "موريل وابنه ماكسيميليان (الذي ساعد في سعادته مع فالنتين) — العدل عنده وفاء قبل أن يكون عقابًا. ✓" },
+      ],
+    },
   ],
 };
 
