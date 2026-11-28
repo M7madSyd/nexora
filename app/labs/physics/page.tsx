@@ -9,6 +9,8 @@ import MetersCircuitLab from "@/components/MetersCircuitLab";
 import CoilFieldLab from "@/components/CoilFieldLab";
 import MagneticForceLab from "@/components/MagneticForceLab";
 import GalvanometerLab from "@/components/GalvanometerLab";
+import TorqueLab from "@/components/TorqueLab";
+import OhmmeterLab from "@/components/OhmmeterLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -31,6 +33,8 @@ export default function PhysicsLabPage() {
         <CoilFieldLab />
         <MagneticForceLab />
         <GalvanometerLab />
+        <TorqueLab />
+        <OhmmeterLab />
       </div>
     </div>
   );
