@@ -11,6 +11,9 @@ import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/pro
 // Chapters that have a narrated cinematic video (trial: ch1 only)
 const VIDEO_CHAPTERS: Record<string, true> = { ch1: true };
 
+// Chapters whose narration mp3 exists (ch12+ pending audio production)
+const AUDIO_CHAPTERS: Record<string, true> = { intro: true, ch1: true, ch2: true, ch3: true, ch4: true, ch5: true, ch6: true, ch7: true, ch8: true, ch9: true, ch10: true, ch11: true };
+
 const KIND_STYLE: Record<HighlightKind, string> = {
   person: "bg-amber-400/25 text-amber-700 dark:text-amber-300",
   place: "bg-sky-400/25 text-sky-700 dark:text-sky-300",
@@ -144,6 +147,7 @@ export default function AlAyyamChapter({
       )}
 
       {/* Audio player */}
+      {AUDIO_CHAPTERS[chapter.id] && (
       <section className="card p-4">
         <div className="flex items-center gap-3 flex-wrap">
           <button
@@ -172,6 +176,7 @@ export default function AlAyyamChapter({
           </div>
         </div>
       </section>
+      )}
 
       {/* Highlight legend */}
       <div className="flex flex-wrap gap-2 text-[11px]">
