@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "@/components/HardLink";
-import { getFavorites, getScores, type Score } from "@/lib/local";
+import { ensureSyncDown, getFavorites, getScores, type Score } from "@/lib/local";
 import { subjects } from "@/lib/content";
 
 export default function FavoritesPage() {
@@ -11,7 +11,7 @@ export default function FavoritesPage() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    Promise.resolve().then(() => {
+    ensureSyncDown().finally(() => {
       setFavs(getFavorites());
       setScores(getScores());
       setReady(true);

@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { isFavorite, toggleFavorite } from "@/lib/local";
+import { useEffect, useSyncExternalStore } from "react";
+import { ensureSyncDown, isFavorite, toggleFavorite } from "@/lib/local";
 
 const FAV_EVENT = "nexora:favorites";
 
@@ -20,6 +20,11 @@ export default function FavoriteButton({ id }: { id: string }) {
     () => isFavorite(id),
     () => false
   );
+  useEffect(() => {
+    ensureSyncDown().then((ok) => {
+      if (ok) window.dispatchEvent(new Event(FAV_EVENT));
+    });
+  }, []);
   return (
     <button
       onClick={() => {

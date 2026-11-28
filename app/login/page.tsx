@@ -51,7 +51,7 @@ export default function LoginPage() {
         <div className="text-4xl mb-2">👋</div>
         <h1 className="text-xl font-black mb-1">أهلًا {displayName}!</h1>
         <p className="text-sm text-[var(--text-dim)] mb-4">
-          ملفات مكتبتك مربوطة بحسابك — ودرجاتك ومفضلاتك محفوظة على الجهاز ده
+          ملفاتك ودرجاتك ومفضلاتك متزامنة بحسابك — متاحة من أي جهاز
         </p>
         {isAdmin && (
           <a href="/admin" className="btn btn-primary w-full mb-2 block">🛡️ لوحة المدير</a>
@@ -76,7 +76,7 @@ export default function LoginPage() {
       <div className="card p-6">
         <h1 className="text-xl font-black mb-1 text-center">👤 حسابك على هذاكر معاك</h1>
         <p className="text-sm text-[var(--text-dim)] text-center mb-5">
-          حساب واحد ليك ولأصحابك: ملفات المكتبة والصلاحيات
+          حساب واحد ليك ولأصحابك: مكتبة الملفات، ودرجاتك ومفضلاتك متزامنة على كل أجهزتك
         </p>
         {configured ? <EmailAuth /> : (
           <p className="text-xs text-[var(--text-dim)] text-center">

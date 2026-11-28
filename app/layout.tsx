@@ -2,20 +2,31 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Canonical from "@/components/Canonical";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hazakerm3ak.vercel.app"),
-  title: "هذاكر معاك 💪",
-  description: "هذاكر معاك — منصة تعليمية لتالتة ثانوي شعبة رياضة: دروس وامتحانات بأسلوب الامتحان ومعامل تفاعلية. تعلم أذكى، إنجاز أكبر",
+  title: {
+    default: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    template: "%s | هذاكر معاك",
+  },
+  description: "هذاكر معاك — منصة تعليمية مجانية لتالتة ثانوي شعبة رياضة: دروس ومراجعات وامتحانات بأسلوب الامتحان في الرياضيات والفيزياء والكيمياء والعربي والإنجليزي والإيطالي، معامل فيزياء تفاعلية، مكتبة ملفات، وحكايات صوتية. تعلم أذكى، إنجاز أكبر",
+  keywords: ["تالتة ثانوي", "3 ثانوي", "شعبة رياضة", "امتحانات", "فيزياء", "رياضيات", "كيمياء", "ثانوية عامة 2026", "هذاكر معاك"],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "هذاكر معاك 💪",
-    description: "منصة تعليمية لتالتة ثانوي شعبة رياضة: دروس وامتحانات بأسلوب الامتحان، معامل تفاعلية، مكتبة ملفات، وبحث عام.",
+    title: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    description: "دروس وامتحانات بأسلوب الامتحان لكل مواد تالتة ثانوي رياضة، معامل فيزياء تفاعلية، مكتبة ملفات، وحكايات صوتية — مجانًا.",
     url: "https://hazakerm3ak.vercel.app",
     siteName: "هذاكر معاك",
     locale: "ar_EG",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    description: "دروس وامتحانات بأسلوب الامتحان لكل مواد تالتة ثانوي رياضة — مجانًا.",
   },
 };
 
@@ -40,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
         </div>
         <Navbar />
+        <Canonical />
       </body>
     </html>
   );
