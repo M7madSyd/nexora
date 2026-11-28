@@ -62,8 +62,13 @@ export default function CRTLab() {
           <rect x={gunX - 20} y={H / 2 - 25} width="20" height="50" fill="var(--border)" rx="3" />
           <rect x={midX - 30} y={H / 2 - 45} width="60" height="8" fill="var(--border)" rx="2" />
           <rect x={midX - 30} y={H / 2 + 37} width="60" height="8" fill="var(--border)" rx="2" />
-          <path d={`M ${gunX} ${H / 2} L ${midX} ${H / 2} L ${screenX} ${H / 2 - bend}`} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="6 4" />
-          <circle cx={screenX} cy={H / 2 - bend} r="7" fill="var(--accent)" />
+          <path d={`M ${gunX} ${H / 2} L ${midX} ${H / 2} L ${screenX} ${H / 2 - bend}`} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="6 4">
+            <animate attributeName="stroke-dashoffset" from="0" to="-20" dur={`${(11000 - vAcc) / 5000}s`} repeatCount="indefinite" />
+          </path>
+          <circle cx={screenX} cy={H / 2 - bend} r="7" fill="var(--accent)">
+            <animate attributeName="r" values="7;9;7" dur="0.9s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="1;0.6;1" dur="0.9s" repeatCount="indefinite" />
+          </circle>
           <rect x={screenX + 4} y="20" width="6" height={H - 40} fill="var(--border)" rx="3" />
         </svg>
         <p className="text-xs text-[var(--text-dim)] mt-1">البقعة المضيئة على الشاشة بتتحرك مع جهد الانحراف (تصوير تقريبي)</p>
