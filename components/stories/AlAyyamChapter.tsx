@@ -110,6 +110,18 @@ export default function AlAyyamChapter({
     setJustDone({ points: first, badges: newBadges });
   }
 
+  const [nightRead, setNightRead] = useState(false);
+  useEffect(() => {
+    try { setNightRead(localStorage.getItem("nexora:al-ayyam-night") === "1"); } catch {}
+  }, []);
+  function toggleNight() {
+    setNightRead((v) => {
+      const nv = !v;
+      try { localStorage.setItem("nexora:al-ayyam-night", nv ? "1" : "0"); } catch {}
+      return nv;
+    });
+  }
+
   const paragraphs = useMemo(() => chapter.ar.map((p) => highlightText(p, chapter.id)), [chapter]);
 
   return (
@@ -178,17 +190,30 @@ export default function AlAyyamChapter({
       </section>
       )}
 
-      {/* Highlight legend */}
-      <div className="flex flex-wrap gap-2 text-[11px]">
+      {/* Highlight legend + reading mode */}
+      <div className="flex flex-wrap items-center gap-2 text-[11px]">
         {(Object.keys(KIND_LABEL) as HighlightKind[]).map((k) => (
           <span key={k} className={`rounded-full px-2 py-1 ${KIND_STYLE[k]}`}>{KIND_LABEL[k]}</span>
         ))}
+        <button
+          onClick={toggleNight}
+          className={`ms-auto rounded-full px-3 py-1 font-bold border transition ${nightRead ? "border-amber-400 bg-[#17130d] text-amber-200" : "border-[var(--border)] text-[var(--text-dim)] hover:border-amber-400"}`}
+        >
+          {nightRead ? "☀️ وضع النهار" : "🌙 وضع القراءة الليلية"}
+        </button>
       </div>
 
       {/* Reading surface: short moments */}
       <section className="space-y-3">
         {chapter.ar.map((p, i) => (
-          <p key={i} className="card p-4 leading-loose text-[15px] md:text-base border-r-4 border-r-amber-500/60">
+          <p
+            key={i}
+            className={
+              nightRead
+                ? "rounded-xl border border-[#2b2419] bg-[#17130d] text-amber-100/95 p-4 leading-loose text-[15px] md:text-base border-r-4 border-r-amber-400/70"
+                : "card p-4 leading-loose text-[15px] md:text-base border-r-4 border-r-amber-500/60"
+            }
+          >
             {paragraphs[i]}
           </p>
         ))}

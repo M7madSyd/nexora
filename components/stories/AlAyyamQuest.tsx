@@ -161,13 +161,15 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
 
       {/* ===== Badges ===== */}
       <section>
-        <h2 className="text-xl font-black mb-3">🏅 شارات الرحلة</h2>
+        <h2 className="text-xl font-black mb-1">🏅 شارات الرحلة</h2>
+        <p className="text-xs text-[var(--text-dim)] mb-3">مفيش حاجة مقفولة: كل الفصول والتحديات والمراجعة متاحة من أول مرة — الشارات بتتكسب لوحدها كل ما تقرأ أكتر.</p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {BADGES.map((b) => {
             const earned = ready && progress.badges.includes(b.id);
             return (
-              <div key={b.id} className={`rounded-2xl border p-3 text-center transition ${earned ? "border-amber-500/60 bg-amber-500/10" : "border-[var(--border)] bg-[var(--card)] opacity-55"}`}>
-                <p className="text-2xl">{earned ? b.icon : "🔒"}</p>
+              <div key={b.id} className={`rounded-2xl border p-3 text-center transition ${earned ? "border-amber-500/60 bg-amber-500/10" : "border-[var(--border)] bg-[var(--card)]"}`}>
+                <p className={`text-2xl ${earned ? "" : "grayscale opacity-60"}`}>{b.icon}</p>
+                {!earned && <p className="text-[10px] text-[var(--text-dim)] mt-0.5">لم تكسبها بعد</p>}
                 <p className="font-bold text-sm mt-1">{b.title}</p>
                 <p className="text-[11px] text-[var(--text-dim)] mt-0.5">{b.desc}</p>
               </div>

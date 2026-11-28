@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ChapterChallenge, QuizQ } from "@/lib/content/al-ayyam-quest";
+import { INTERACT, type ChapterChallenge, type QuizQ } from "@/lib/content/al-ayyam-quest";
 import { getProgress, recordChallenge } from "@/lib/al-ayyam/progress";
 
 function shuffle<T>(arr: T[]): T[] {
@@ -13,7 +13,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-type Stage = "mcq" | "order" | "match" | "result";
+type Stage = "mcq" | "interact" | "order" | "match" | "result";
 
 export default function AlAyyamChallenge({
   chapterId,
@@ -28,6 +28,18 @@ export default function AlAyyamChallenge({
   );
   const hasOrder = !!challenge.order?.length;
   const hasMatch = !!challenge.match?.length;
+  const interactSet = INTERACT[chapterId];
+  const interactQs: { label: string; q: QuizQ }[] = useMemo(
+    () =>
+      interactSet
+        ? [
+            { label: "🔮 توقّع ماذا سيحدث", q: interactSet.predict },
+            { label: "🔍 اكتشف التفصيلة المخفية", q: interactSet.details },
+            { label: "🗺️ حدّد المكان والزمان", q: interactSet.whereWhen },
+          ]
+        : [],
+    [interactSet]
+  );
 
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("mcq");
@@ -47,12 +59,17 @@ export default function AlAyyamChallenge({
   const [pairResults, setPairResults] = useState<Record<string, boolean>>({});
   const [lastWrongPair, setLastWrongPair] = useState(false);
 
+  const [ii, setIi] = useState(0);
+  const [iPicked, setIPicked] = useState<number | null>(null);
+  const [iFirstTry, setIFirstTry] = useState(0);
+  const [iWrong, setIWrong] = useState<{ label: string; q: QuizQ; picked: string }[]>([]);
+
   const [finalScore, setFinalScore] = useState(0);
   const [finalTotal, setFinalTotal] = useState(0);
 
   const prevBest = getProgress().challenges[chapterId];
   const quizCount = allQuiz.length;
-  const total = quizCount + (hasOrder ? 2 : 0) + (hasMatch ? (challenge.match?.length ?? 0) : 0);
+  const total = quizCount + interactQs.length + (hasOrder ? 2 : 0) + (hasMatch ? (challenge.match?.length ?? 0) : 0);
 
   function start() {
     setOpen(true);
@@ -70,6 +87,30 @@ export default function AlAyyamChallenge({
     setPairs({});
     setPairResults({});
     setLastWrongPair(false);
+    setIi(0);
+    setIPicked(null);
+    setIFirstTry(0);
+    setIWrong([]);
+  }
+
+  function pickInteract(i: number) {
+    if (iPicked !== null) return;
+    setIPicked(i);
+    const it = interactQs[ii];
+    if (i === it.q.correct) setIFirstTry((n) => n + 1);
+    else setIWrong((w) => [...w, { label: it.label, q: it.q, picked: it.q.options[i] }]);
+  }
+
+  function afterQuizStages() {
+    if (hasOrder) setStage("order");
+    else if (hasMatch) setStage("match");
+    else finish();
+  }
+
+  function nextInteract() {
+    setIPicked(null);
+    if (ii + 1 < interactQs.length) setIi(ii + 1);
+    else afterQuizStages();
   }
 
   function pick(i: number) {
@@ -84,12 +125,10 @@ export default function AlAyyamChallenge({
     setPicked(null);
     if (qi + 1 < quizCount) {
       setQi(qi + 1);
-    } else if (hasOrder) {
-      setStage("order");
-    } else if (hasMatch) {
-      setStage("match");
+    } else if (interactQs.length > 0) {
+      setStage("interact");
     } else {
-      finish();
+      afterQuizStages();
     }
   }
 
@@ -134,7 +173,7 @@ export default function AlAyyamChallenge({
   function finish(orderPts?: number) {
     const op = orderPts ?? (orderChecked ? 2 : 0);
     const mp = Object.values(pairResults).filter(Boolean).length;
-    const score = firstTry + (hasOrder ? op : 0) + (hasMatch ? mp : 0);
+    const score = firstTry + iFirstTry + (hasOrder ? op : 0) + (hasMatch ? mp : 0);
     setFinalScore(score);
     setFinalTotal(total);
     recordChallenge(chapterId, score, total);
@@ -146,7 +185,7 @@ export default function AlAyyamChallenge({
       <section className="card p-4 text-center border-dashed">
         <p className="font-black mb-1">🎯 تحدي الفصل <span className="text-xs font-normal text-[var(--text-dim)]">(اختياري تمامًا)</span></p>
         <p className="text-xs text-[var(--text-dim)] mb-3">
-          {quizCount} أسئلة فهم واستنتاج{hasOrder ? " + ترتيب أحداث" : ""}{hasMatch ? " + ربط شخصيات" : ""} — تقدر تكمل الرحلة بدونها
+          {quizCount} أسئلة فهم واستنتاج{interactQs.length ? " + توقع وتفاصيل مخفية ومكان وزمان" : ""}{hasOrder ? " + ترتيب أحداث" : ""}{hasMatch ? " + ربط شخصيات" : ""} — تقدر تكمل الرحلة بدونها
         </p>
         {prevBest && <p className="text-xs text-amber-500 font-bold mb-2">أفضل نتيجة ليك: {prevBest.score} من {prevBest.total} ⭐</p>}
         <button onClick={start} className="btn btn-primary px-8">ابدأ التحدي</button>
@@ -200,7 +239,55 @@ export default function AlAyyamChallenge({
           )}
           {picked !== null && (
             <button onClick={nextQ} className="btn btn-primary w-full mt-3">
-              {qi + 1 < quizCount ? "السؤال التالي ⬅" : hasOrder ? "إلى ترتيب الأحداث ⬅" : hasMatch ? "إلى ربط الشخصيات ⬅" : "النتيجة ⬅"}
+              {qi + 1 < quizCount ? "السؤال التالي ⬅" : interactQs.length ? "إلى التفاعل ⬅" : hasOrder ? "إلى ترتيب الأحداث ⬅" : hasMatch ? "إلى ربط الشخصيات ⬅" : "النتيجة ⬅"}
+            </button>
+          )}
+        </div>
+      )}
+
+      {stage === "interact" && interactQs.length > 0 && (
+        <div>
+          <div className="flex justify-between text-xs text-[var(--text-dim)] mb-2">
+            <span>تفاعل {ii + 1} من {interactQs.length}</span>
+            <span className="text-amber-500 font-bold">{interactQs[ii].label}</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-[var(--bg-soft)] overflow-hidden mb-3">
+            <div className="h-full bg-amber-400 transition-all" style={{ width: `${((ii + (iPicked !== null ? 1 : 0)) / interactQs.length) * 100}%` }} />
+          </div>
+          <p className="font-bold mb-3 leading-relaxed">{interactQs[ii].q.q}</p>
+          <div className="space-y-2">
+            {interactQs[ii].q.options.map((op, i) => {
+              const isRight = i === interactQs[ii].q.correct;
+              const isPicked = i === iPicked;
+              return (
+                <button
+                  key={i}
+                  onClick={() => pickInteract(i)}
+                  disabled={iPicked !== null}
+                  className={`w-full text-right rounded-xl border p-3 text-sm transition ${
+                    iPicked === null
+                      ? "border-[var(--border)] hover:border-[var(--accent)]"
+                      : isRight
+                      ? "border-emerald-500 bg-emerald-500/10 font-bold"
+                      : isPicked
+                      ? "border-red-500 bg-red-500/10"
+                      : "border-[var(--border)] opacity-60"
+                  }`}
+                >
+                  {op} {iPicked !== null && isRight && "✅"} {iPicked !== null && isPicked && !isRight && "❌"}
+                </button>
+              );
+            })}
+          </div>
+          {iPicked !== null && (
+            <div className="mt-3 rounded-xl bg-[var(--bg-soft)] p-3 text-sm leading-relaxed">
+              <p className="font-bold text-xs text-amber-500 mb-1">التفسير:</p>
+              {interactQs[ii].q.why}
+            </div>
+          )}
+          {iPicked !== null && (
+            <button onClick={nextInteract} className="btn btn-primary w-full mt-3">
+              {ii + 1 < interactQs.length ? "التالي ⬅" : hasOrder ? "إلى ترتيب الأحداث ⬅" : hasMatch ? "إلى ربط الشخصيات ⬅" : "النتيجة ⬅"}
             </button>
           )}
         </div>
@@ -315,11 +402,20 @@ export default function AlAyyamChallenge({
           <p className="text-sm mb-3">
             {finalScore === finalTotal ? "ممتاز! علامة كاملة 🏆" : finalScore >= finalTotal * 0.7 ? "برافو! نتيجة قوية 💪" : finalScore >= finalTotal * 0.4 ? "كويس — راجع أخطاءك تحت 👇" : "راجع الأخطاء وحاول تاني 💪"}
           </p>
-          {wrong.length > 0 && (
+          {(wrong.length > 0 || iWrong.length > 0) && (
             <div className="text-right space-y-2 mb-3">
               <p className="font-bold text-sm">مراجعة الأخطاء:</p>
               {wrong.map((w, i) => (
                 <div key={i} className="rounded-xl bg-[var(--bg-soft)] p-3 text-sm">
+                  <p className="font-bold">{w.q.q}</p>
+                  <p className="text-red-500 text-xs mt-1">إجابتك: {w.picked} ❌</p>
+                  <p className="text-emerald-500 text-xs">الصح: {w.q.options[w.q.correct]} ✅</p>
+                  <p className="text-xs text-[var(--text-dim)] mt-1">{w.q.why}</p>
+                </div>
+              ))}
+              {iWrong.map((w, i) => (
+                <div key={`i-${i}`} className="rounded-xl bg-[var(--bg-soft)] p-3 text-sm">
+                  <p className="text-[11px] font-bold text-amber-500">{w.label}</p>
                   <p className="font-bold">{w.q.q}</p>
                   <p className="text-red-500 text-xs mt-1">إجابتك: {w.picked} ❌</p>
                   <p className="text-emerald-500 text-xs">الصح: {w.q.options[w.q.correct]} ✅</p>
