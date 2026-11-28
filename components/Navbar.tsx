@@ -2,7 +2,9 @@
 
 import Link from "@/components/HardLink";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { getSupabase } from "@/lib/supabase/client";
 
 const items = [
   { href: "/", label: "الرئيسية", icon: "🏠" },
@@ -17,6 +19,17 @@ const items = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    const sb = getSupabase();
+    if (!sb) return;
+    sb.auth.getSession().then(async ({ data }) => {
+      const uid = data.session?.user.id;
+      if (!uid) return;
+      const { data: p } = await sb.from("profiles").select("role").eq("id", uid).single();
+      if (p?.role === "admin") setIsAdmin(true);
+    });
+  }, []);
   return (
     <>
       {/* Top bar (desktop) */}
@@ -29,6 +42,9 @@ export default function Navbar() {
               {it.icon} {it.label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link href="/admin" className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${pathname === "/admin" ? "bg-[var(--card-hover)] text-[var(--text)]" : "text-[var(--text-dim)] hover:text-[var(--text)]"}`}>🛡️ المدير</Link>
+          )}
           <Link href="/login" className="mr-auto px-3 py-2 rounded-lg text-sm text-[var(--text-dim)] hover:text-[var(--text)] whitespace-nowrap">👤 حسابي</Link>
           <ThemeToggle />
         </div>
@@ -36,7 +52,7 @@ export default function Navbar() {
       <div className="hidden md:block h-14" />
       {/* Bottom nav (mobile) */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border)] backdrop-blur" style={{ background: "var(--nav-bg)" }}>
-        <div className="grid grid-cols-9">
+        <div className={`grid ${isAdmin ? "grid-cols-10" : "grid-cols-9"}`}>
           {items.map((it) => (
             <Link key={it.href} href={it.href}
               className={`flex flex-col items-center py-2 text-[10px] ${pathname === it.href ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
@@ -44,6 +60,12 @@ export default function Navbar() {
               {it.label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link href="/admin" className={`flex flex-col items-center py-2 text-[10px] ${pathname === "/admin" ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+              <span className="text-lg">🛡️</span>
+              المدير
+            </Link>
+          )}
           <div className="flex flex-col items-center py-2 text-[10px] text-[var(--text-dim)]">
             <ThemeToggle />
           </div>
