@@ -11,7 +11,6 @@ import {
   completionPct,
   firstIncomplete,
   getProgress,
-  isChapterUnlocked,
 } from "@/lib/al-ayyam/progress";
 
 const EMPTY: AyyamProgress = { completed: [], lastChapter: null, points: 0, badges: [], challenges: {} };
@@ -108,7 +107,7 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
         <div className="flex items-end justify-between mb-3">
           <div>
             <h2 className="text-xl font-black">🗺️ خريطة الرحلة</h2>
-            <p className="text-xs text-[var(--text-dim)]">من القرية إلى الأزهر — كل محطة تفتح اللي بعدها</p>
+            <p className="text-xs text-[var(--text-dim)]">من القرية إلى الأزهر — كل المحطات مفتوحة، ادخل أي فصل في أي وقت</p>
           </div>
           <Link href="/stories" className="text-xs text-[var(--text-dim)] hover:text-[var(--text)]">→ كل الحكايات</Link>
         </div>
@@ -116,7 +115,6 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
         <ol className="relative space-y-4 before:absolute before:inset-y-2 before:right-[27px] before:w-0.5 before:border-r-2 before:border-dashed before:border-[var(--border)]">
           {story.chapters.map((c, i) => {
             const st = STATIONS.find((s) => s.chapterId === c.id);
-            const unlocked = !ready || isChapterUnlocked(chapterIds, c.id, progress);
             const done = ready && progress.completed.includes(c.id);
             const isNext = ready && !done && c.id === resumeId;
             const inner = (
@@ -125,9 +123,7 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
                   ? "border-amber-500/50 bg-amber-500/5"
                   : isNext
                   ? "border-[var(--accent)] bg-[var(--card)] shadow-md"
-                  : unlocked
-                  ? "border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)]"
-                  : "border-[var(--border)] bg-[var(--bg-soft)] opacity-60"
+                  : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)]"
               }`}>
                 <span className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-black text-sm ${
                   done ? "bg-amber-400 border-amber-500 text-amber-950" : isNext ? "bg-[var(--accent)] border-[var(--accent)] text-[#07101f]" : "bg-[var(--bg-soft)] border-[var(--border)] text-[var(--text-dim)]"
@@ -142,16 +138,12 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
                   <p className="text-xs text-[var(--text-dim)] truncate">{st?.short}</p>
                   <p className="text-[11px] text-[var(--text-dim)] mt-0.5">📍 {st?.place}</p>
                 </div>
-                <span className="text-lg shrink-0">{done ? "✅" : unlocked ? (isNext ? "⬅️" : "🔓") : "🔒"}</span>
+                <span className="text-lg shrink-0">{done ? "✅" : isNext ? "⬅️" : "📖"}</span>
               </div>
             );
             return (
               <li key={c.id} className="relative">
-                {unlocked ? (
-                  <Link href={`/stories/${story.id}/${c.id}`} className="block">{inner}</Link>
-                ) : (
-                  <div title="أنهِ الفصل السابق لفتح هذه المحطة">{inner}</div>
-                )}
+                <Link href={`/stories/${story.id}/${c.id}`} className="block">{inner}</Link>
               </li>
             );
           })}
