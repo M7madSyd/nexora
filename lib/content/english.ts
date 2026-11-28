@@ -6435,7 +6435,7 @@ export const italian: Subject = {
         {
           id: "it1-q24",
           question: "الرقم ١٩ بالإيطالي:",
-          options: ["nove", "novanta", "diciannove", "diciannove"],
+          options: ["nove", "novanta", "diciannove", "diciotto"],
           correctIndex: 2,
           explanation: "diciannove = ١٩. nove = ٩، novanta = ٩٠.",
         },
@@ -6817,7 +6817,7 @@ export const italian: Subject = {
         {
           id: "it2-q25",
           question: "جمع (la casa) هو:",
-          options: ["i casi", "le case", "le case", "la case"],
+          options: ["i casi", "le case", "le casi", "la case"],
           correctIndex: 1,
           explanation: "المؤنث المنتهي بـ a يجمع على e: casa ⇒ case، والأداة la ⇒ le.",
         },
@@ -7065,7 +7065,7 @@ export const italian: Subject = {
         {
           id: "it3-q5",
           question: "تصريف الفعل (leggere = يقرأ) مع io:",
-          options: ["leggo", "leggi", "legge", "leggo"],
+          options: ["leggo", "leggi", "legge", "leggono"],
           correctIndex: 0,
           explanation: "io مع كل العائلات تنتهي بـ o: leggo.",
         },
@@ -7163,7 +7163,7 @@ export const italian: Subject = {
         {
           id: "it3-q19",
           question: "تصريف الفعل الشاذ (venire = يأتي) مع lui:",
-          options: ["vene", "viene", "venga", "vene"],
+          options: ["vene", "viene", "venga", "venite"],
           correctIndex: 1,
           explanation: "venire شاذ: vengo, vieni, viene, veniamo, venite, vengono.",
         },
@@ -7184,7 +7184,7 @@ export const italian: Subject = {
         {
           id: "it3-q22",
           question: "تصريف الفعل (preferire = يفضل) مع loro:",
-          options: ["preferono", "preferiscono", "preferano", "preferono"],
+          options: ["preferono", "preferiscono", "preferano", "preferisce"],
           correctIndex: 1,
           explanation: "loro في مجموعة -isc- تاخذ iscono: preferiscono.",
         },
@@ -8225,7 +8225,7 @@ export const italian: Subject = {
       quiz: [
         { id: "it7-q1", question: "أكمل بالماضي القريب: Io ho ______ una pizza. (أكلت)", options: ["mangiato", "mangiare", "mangio", "mangi"], correctIndex: 0, explanation: "mangiare ⟵ mangiato (قاعدة -are ⟵ -ato) مع avere. ✓" },
         { id: "it7-q2", question: "اسم مفعول الفعل vendere (يبيع) هو:", options: ["venduto", "vendato", "vendito", "vendere"], correctIndex: 0, explanation: "أفعال -ere ⟵ -uto: vendere ⟵ venduto. ✓" },
-        { id: "it7-q3", question: "اسم مفعول الفعل dormire (ينام) هو:", options: ["dormito", "dormuto", "dormato", "dormito"], correctIndex: 0, explanation: "أفعال -ire ⟵ -ito: dormire ⟵ dormito. ✓" },
+        { id: "it7-q3", question: "اسم مفعول الفعل dormire (ينام) هو:", options: ["dormito", "dormuto", "dormato", "dormendo"], correctIndex: 0, explanation: "أفعال -ire ⟵ -ito: dormire ⟵ dormito. ✓" },
         { id: "it7-q4", question: "أكمل: Noi ______ studiato molto ieri. (ذاكرنا كثيرًا أمس)", options: ["abbiamo", "siamo", "avete", "sono"], correctIndex: 0, explanation: "studiare فعل متعدٍّ يأخذ avere: noi abbiamo studiato. ✓" },
         { id: "it7-q5", question: "أكمل: Lei ______ andata al mare. (هي ذهبت إلى البحر)", options: ["è", "ha", "sei", "hai"], correctIndex: 0, explanation: "andare فعل حركة يأخذ essere: lei è andata — والتاء للمؤنث. ⚠️ ha خطأ شائع." },
         { id: "it7-q6", question: "أكمل: Loro ______ partiti ieri. (هم سافروا أمس)", options: ["sono", "hanno", "è", "abbiamo"], correctIndex: 0, explanation: "partire فعل حركة ⟵ essere: loro sono partiti (جمع مذكر). ✓" },
@@ -8272,9 +8272,9 @@ export const italian: Subject = {
       quiz: [
         { id: "it8-q1", question: "أكمل: La ragazza ______ (طويلة)", options: ["alta", "alto", "alti", "alte"], correctIndex: 0, explanation: "مفرد مؤنث ⟵ alta. ✓" },
         { id: "it8-q2", question: "أكمل: I ragazzi ______ (طوال)", options: ["alti", "alte", "alto", "alta"], correctIndex: 0, explanation: "جمع مذكر ⟵ alti. ✓" },
-        { id: "it8-q3", question: "أكمل: Le case sono ______ (كبيرة)", options: ["grandi", "grande", "granda", "grandi"], correctIndex: 0, explanation: "grande صفة -e: المفرد grande، والجمع grandi للمذكر والمؤنث. ✓" },
+        { id: "it8-q3", question: "أكمل: Le case sono ______ (كبيرة)", options: ["grandi", "grande", "granda", "grando"], correctIndex: 0, explanation: "grande صفة -e: المفرد grande، والجمع grandi للمذكر والمؤنث. ✓" },
         { id: "it8-q4", question: "أكمل: Un ragazzo ______ (سعيد)", options: ["felice", "felici", "felica", "felico"], correctIndex: 0, explanation: "felice لا يتغير بالنوع: مفرد مذكر أو مؤنث = felice. ✓" },
-        { id: "it8-q5", question: "أكمل: Le ragazze sono ______ (سعيدات)", options: ["felici", "felice", "felicee", "felici"], correctIndex: 0, explanation: "جمع صفة -e ⟵ -i: felici. ✓" },
+        { id: "it8-q5", question: "أكمل: Le ragazze sono ______ (سعيدات)", options: ["felici", "felice", "felicee", "felica"], correctIndex: 0, explanation: "جمع صفة -e ⟵ -i: felici. ✓" },
         { id: "it8-q6", question: "مكان الصفة الطبيعي في الإيطالي:", options: ["بعد الاسم", "قبل الاسم دائمًا", "في آخر الجملة", "قبل الفعل"], correctIndex: 0, explanation: "الأصل: الصفة بعد الاسم (una casa grande) — عكس الإنجليزي. ⚠️" },
         { id: "it8-q7", question: "«كتاب جميل» = un ______ libro.", options: ["bel", "bello", "belli", "bella"], correctIndex: 0, explanation: "bello قبل مفرد مذكر يبدأ بحرف ساكن يصير bel: un bel libro. ✓" },
         { id: "it8-q8", question: "«بيتي» (أنا أتكلم) = la ______ casa.", options: ["mia", "mio", "miei", "mie"], correctIndex: 0, explanation: "casa مفرد مؤنث ⟵ mia — المطابقة مع المملوك. ✓" },

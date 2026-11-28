@@ -4,30 +4,74 @@ import { useEffect, useRef, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 
+type TimedSession = { picked: (number | null)[]; idx: number; left: number; savedAt: number };
+
+function loadSession(key: string): TimedSession | null {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as TimedSession) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function TimedExam({
   quizId,
   questions,
   minutes,
+  scoreId,
 }: {
   quizId: string;
   questions: QuizQuestion[];
   minutes: number;
+  scoreId?: string;
 }) {
-  const [idx, setIdx] = useState(0);
-  const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
-  const [left, setLeft] = useState(minutes * 60);
+  const sessionKey = `nexora:timed:${quizId}`;
+  const [saved] = useState(() => loadSession(sessionKey));
+  const sessionValid = saved != null && saved.picked.length === questions.length;
+  const [idx, setIdx] = useState(() => (sessionValid ? Math.min(saved!.idx, questions.length - 1) : 0));
+  const [picked, setPicked] = useState<(number | null)[]>(() => (sessionValid ? saved!.picked : questions.map(() => null)));
+  const [left, setLeft] = useState(() => {
+    if (!sessionValid) return minutes * 60;
+    const elapsed = Math.floor((Date.now() - saved!.savedAt) / 1000);
+    return Math.max(0, saved!.left - elapsed);
+  });
   const [done, setDone] = useState(false);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
   const submitted = useRef(false);
 
   const score = picked.filter((p, i) => p !== null && p === questions[i].correctIndex).length;
   const answered = picked.filter((p) => p !== null).length;
+  const missing = questions.length - answered;
+
+  function clearSession() {
+    try {
+      sessionStorage.removeItem(sessionKey);
+    } catch {}
+  }
 
   function finish() {
     if (submitted.current) return;
     submitted.current = true;
     setDone(true);
-    recordScore(quizId, score, questions.length);
+    clearSession();
+    recordScore(scoreId ?? quizId, score, questions.length);
   }
+
+  // تسليم بتأكيد لو فيه أسئلة من غير إجابة
+  function requestFinish() {
+    if (missing > 0 && !confirmSubmit) {
+      setConfirmSubmit(true);
+      return;
+    }
+    finish();
+  }
+
+  // استئناف بعد ريفريش: لو الوقت خلص وهو خارج، سلّم على طول
+  useEffect(() => {
+    if (sessionValid && left <= 0) finish();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (done) return;
@@ -45,6 +89,17 @@ export default function TimedExam({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 
+  // حفظ الجلسة — الريفريش يرجعك لنفس السؤال ونفس إجاباتك والوقت مكمل
+  useEffect(() => {
+    if (done) return;
+    try {
+      sessionStorage.setItem(
+        sessionKey,
+        JSON.stringify({ picked, idx, left, savedAt: Date.now() } satisfies TimedSession)
+      );
+    } catch {}
+  }, [picked, idx, left, done, sessionKey]);
+
   const mm = Math.floor(left / 60);
   const ss = left % 60;
   const urgent = left <= 120;
@@ -61,6 +116,19 @@ export default function TimedExam({
           <p className="grad-text text-xl font-black mb-1">{pct}%</p>
           <p className="text-[var(--text-dim)]">{cheer}</p>
           <p className="text-xs text-[var(--text-dim)] mt-2">جاوبت على {answered} من {questions.length} سؤال</p>
+          <button
+            onClick={() => {
+              setPicked(questions.map(() => null));
+              setIdx(0);
+              setLeft(minutes * 60);
+              setDone(false);
+              setConfirmSubmit(false);
+              submitted.current = false;
+            }}
+            className="btn btn-primary w-full mt-4"
+          >
+            🔄 أعد نفس الامتحان
+          </button>
         </div>
         <h3 className="font-black mb-3">مراجعة الإجابات:</h3>
         <div className="space-y-3">
@@ -103,6 +171,14 @@ export default function TimedExam({
           style={{ width: `${(left / (minutes * 60)) * 100}%`, background: urgent ? "var(--bad)" : "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width 1s linear" }}
         />
       </div>
+      {confirmSubmit && missing > 0 && (
+        <div className="card p-4 mb-4 border !border-[var(--bad)] text-sm text-center">
+          ⚠️ لسه فاضل {missing} {missing === 1 ? "سؤال" : "أسئلة"} من غير إجابة. دوس «تسليم» تاني لو متأكد، أو كمّل إجاباتك.
+          <button onClick={() => setConfirmSubmit(false)} className="block mx-auto mt-2 text-xs underline text-[var(--text-dim)]">
+            كمّل الإجابات
+          </button>
+        </div>
+      )}
       <div className="card p-5">
         <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}>{q.question}</p>
         <div className="space-y-3">
@@ -111,7 +187,10 @@ export default function TimedExam({
             return (
               <button
                 key={i}
-                onClick={() => setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)))}
+                onClick={() => {
+                  setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)));
+                  setConfirmSubmit(false);
+                }}
                 className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)] text-[var(--text)]" : ""}`}
               >
                 <span className="ml-2 text-[var(--text-dim)]">{["أ", "ب", "ج", "د"][i]}.</span>
@@ -129,13 +208,13 @@ export default function TimedExam({
               التالي ←
             </button>
           ) : (
-            <button onClick={finish} className="btn btn-primary flex-1">
+            <button onClick={requestFinish} className="btn btn-primary flex-1">
               سلّم الامتحان 🏁
             </button>
           )}
         </div>
       </div>
-      <button onClick={finish} className="w-full text-center text-xs text-[var(--text-dim)] mt-3 underline">
+      <button onClick={requestFinish} className="w-full text-center text-xs text-[var(--text-dim)] mt-3 underline">
         تسليم مبكر
       </button>
     </div>

@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "@/components/HardLink";
-import { getFavorites, getScores } from "@/lib/local";
+import { getFavorites, getScores, type Score } from "@/lib/local";
 import { subjects } from "@/lib/content";
 
 export default function FavoritesPage() {
   const [favs, setFavs] = useState<string[]>([]);
-  const [scores, setScores] = useState<Record<string, { best: number; total: number; attempts: number }>>({});
+  const [scores, setScores] = useState<Record<string, Score>>({});
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -62,16 +62,27 @@ export default function FavoritesPage() {
       ) : (
         <div className="space-y-2">
           {doneQuizzes.map(([id, sc]) => {
-            const [sid, lid] = id.split("/");
+            const parts = id.split("/");
+            const isExam = parts[0] === "exam" || parts[0] === "exam-timed";
+            const sid = isExam ? parts[1] : parts[0];
+            const lid = isExam ? undefined : parts[1];
             const s = subjects.find((x) => x.id === sid);
-            const l = s?.lessons.find((x) => x.id === lid);
-            const name = l ? l.title : id === `exam/${sid}` ? "امتحان شامل" : id;
+            const l = lid ? s?.lessons.find((x) => x.id === lid) : undefined;
+            const name = l
+              ? l.title
+              : isExam && s
+                ? `${parts[0] === "exam-timed" ? "⏱ امتحان مؤقت" : "📝 تدريب شامل"} — ${s.title}`
+                : id;
+            const last = sc.history?.at(-1);
             return (
               <div key={id} className="card p-3 flex items-center gap-3">
                 <span className="text-2xl">{s?.icon ?? "📝"}</span>
                 <div className="flex-1">
                   <p className="font-bold text-sm">{name}</p>
-                  <p className="text-xs text-[var(--text-dim)]">{sc.attempts} محاولة</p>
+                  <p className="text-xs text-[var(--text-dim)]">
+                    {sc.attempts} {sc.attempts === 1 ? "محاولة" : "محاولات"}
+                    {last ? ` • آخرها ${last.score}/${last.total}` : ""}
+                  </p>
                 </div>
                 <span className="chip">🏆 أفضل نتيجة: {sc.best}/{sc.total}</span>
               </div>

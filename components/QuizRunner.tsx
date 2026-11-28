@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 
@@ -8,56 +8,131 @@ type Answer = { picked: number; correct: boolean };
 
 const EXAM_SIZE = 20;
 
-function draw(pool: QuizQuestion[]): QuizQuestion[] {
-  const shuffled = [...pool];
-  for (let i = shuffled.length - 1; i > 0; i--) {
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return shuffled.slice(0, EXAM_SIZE);
+  return copy;
+}
+
+// أول ظهور بس لكل نص سؤال — عشان سؤال بنفس الصيغة متكررش في نفس السحبة
+function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
+  const seen = new Set<string>();
+  return pool.filter((q) => {
+    const k = q.question.trim();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+type Session = { ids: string[]; idx: number; answers: Answer[] };
+
+function loadSession(key: string): Session | null {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as Session) : null;
+  } catch {
+    return null;
+  }
 }
 
 export default function QuizRunner({
   quizId,
   questions,
+  scoreId,
 }: {
   quizId: string;
   questions: QuizQuestion[];
+  scoreId?: string;
 }) {
-  const chunked = questions.length > EXAM_SIZE;
-  const [examSet, setExamSet] = useState<QuizQuestion[] | null>(chunked ? null : questions);
-  const [idx, setIdx] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<Answer[]>([]);
-  const [done, setDone] = useState(false);
+  const pool = dedupByStem(questions);
+  const chunked = pool.length > EXAM_SIZE;
+  const sessionKey = `nexora:quiz:${quizId}`;
 
-  if (examSet === null) {
-    const examCount = Math.ceil(questions.length / EXAM_SIZE);
+  // كل الهوكس فوق قبل أي return مشروط
+  const [saved] = useState(() => loadSession(sessionKey));
+  const [examSet, setExamSet] = useState<QuizQuestion[] | null>(() => {
+    if (!chunked) return pool;
+    if (saved) {
+      const byId = new Map(pool.map((q) => [q.id, q]));
+      const restored = saved.ids.map((id) => byId.get(id)).filter(Boolean) as QuizQuestion[];
+      if (restored.length === saved.ids.length) return restored;
+    }
+    return null;
+  });
+  // للامتحانات القصيرة (غير المقسّمة): الاسترجاع بس لو نفس الأسئلة بنفس الترتيب
+  const sessionValid =
+    saved != null &&
+    (chunked
+      ? examSet !== null
+      : saved.ids.length === pool.length && saved.ids.every((id, i) => pool[i]?.id === id));
+  const [idx, setIdx] = useState(() => (sessionValid ? Math.min(saved!.idx, Math.max(0, pool.length - 1)) : 0));
+  const [picked, setPicked] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>(() => (sessionValid ? saved!.answers : []));
+  const [done, setDone] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  // حفظ الجلسة أثناء الحل — الريفريش يرجعك لنفس المكان
+  useEffect(() => {
+    if (!examSet || done) return;
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({ ids: examSet.map((q) => q.id), idx, answers } satisfies Session));
+    } catch {}
+  }, [examSet, idx, answers, done, sessionKey]);
+
+  function clearSession() {
+    try {
+      sessionStorage.removeItem(sessionKey);
+    } catch {}
+  }
+
+  // تقسيم البنك لامتحانات متمايزة من غير تكرار بين الكروت
+  function buildChunks(): QuizQuestion[][] {
+    const shuffled = shuffle(pool);
+    const chunks: QuizQuestion[][] = [];
+    for (let i = 0; i < shuffled.length; i += EXAM_SIZE) chunks.push(shuffled.slice(i, i + EXAM_SIZE));
+    return chunks;
+  }
+
+  const [chunks, setChunks] = useState<QuizQuestion[][]>(buildChunks);
+
+  if (chunked && examSet === null) {
     return (
       <div className="card p-6 text-center">
         <div className="text-4xl mb-2">📝</div>
-        <h2 className="text-xl font-black mb-1">بنك الدرس: {questions.length} سؤال</h2>
-        <p className="text-[var(--text-dim)] text-sm mb-5">مقسّمين لامتحانات قصيرة، كل امتحان {EXAM_SIZE} سؤال بيتسحبوا عشوائي — ولو دخلت تاني هتلاقي أسئلة جديدة</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {Array.from({ length: examCount }, (_, k) => (
+        <h2 className="text-xl font-black mb-1">بنك الدرس: {pool.length} سؤال</h2>
+        <p className="text-[var(--text-dim)] text-sm mb-5">
+          متقسّمين {chunks.length} امتحانات من غير تكرار بينهم — كل امتحان {EXAM_SIZE} سؤال أو أقل
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+          {chunks.map((chunk, k) => (
             <button
-              key={k}
-              onClick={() => { setExamSet(draw(questions)); setIdx(0); setPicked(null); setAnswers([]); setDone(false); }}
+              key={`${shuffleSeed}-${k}`}
+              onClick={() => { setExamSet(chunk); setIdx(0); setPicked(null); setAnswers([]); setDone(false); }}
               className="card p-4 font-bold hover:border-[var(--accent)] transition"
             >
               <div className="text-2xl mb-1">🎯</div>
               امتحان {k + 1}
-              <p className="text-xs text-[var(--text-dim)] font-normal mt-1">{EXAM_SIZE} سؤال عشوائي</p>
+              <p className="text-xs text-[var(--text-dim)] font-normal mt-1">{chunk.length} سؤال</p>
             </button>
           ))}
         </div>
+        <button
+          onClick={() => { setChunks(buildChunks()); setShuffleSeed((s) => s + 1); }}
+          className="btn btn-ghost text-sm"
+        >
+          🔀 خلط جديد للامتحانات
+        </button>
       </div>
     );
   }
 
-  questions = examSet;
-  const q = questions[idx];
-  const score = useMemo(() => answers.filter((a) => a.correct).length, [answers]);
+  const active = examSet ?? pool;
+  const q = active[idx];
+  const score = answers.filter((a) => a.correct).length;
 
   function pick(i: number) {
     if (picked !== null) return;
@@ -66,9 +141,10 @@ export default function QuizRunner({
   }
 
   function next() {
-    if (idx + 1 >= questions.length) {
+    if (idx + 1 >= active.length) {
       setDone(true);
-      recordScore(quizId, score, questions.length);
+      clearSession();
+      recordScore(scoreId ?? quizId, score, active.length);
     } else {
       setIdx(idx + 1);
       setPicked(null);
@@ -76,6 +152,7 @@ export default function QuizRunner({
   }
 
   function restart() {
+    clearSession();
     setIdx(0);
     setPicked(null);
     setAnswers([]);
@@ -84,14 +161,14 @@ export default function QuizRunner({
   }
 
   if (done) {
-    const pct = Math.round((score / questions.length) * 100);
+    const pct = Math.round((score / active.length) * 100);
     const cheer =
       pct >= 85 ? "وحش 🔥 نتيجة تفتح النفس!" : pct >= 60 ? "كويس جدًا 💪 لسه شوية وتوصل للقمة" : "مشكلة ولا يهمك — راجع الشرح وارجع تاني، هتعرفها 😌";
-    const missed = questions.filter((_, i) => !answers[i]?.correct);
+    const missed = active.filter((_, i) => !answers[i]?.correct);
     return (
       <div className="card p-6 text-center">
         <div className="text-5xl mb-2">{pct >= 60 ? "🏆" : "📖"}</div>
-        <h2 className="text-2xl font-black mb-1">نتيجتك: {score} من {questions.length}</h2>
+        <h2 className="text-2xl font-black mb-1">نتيجتك: {score} من {active.length}</h2>
         <p className="grad-text text-xl font-black mb-1">{pct}%</p>
         <p className="text-[var(--text-dim)] mb-5">{cheer}</p>
         {missed.length > 0 && (
@@ -108,7 +185,7 @@ export default function QuizRunner({
             </ul>
           </div>
         )}
-        <button onClick={restart} className="btn btn-primary w-full">{chunked ? "🎯 امتحان جديد بأسئلة جديدة" : "🔄 أعد الامتحان"}</button>
+        <button onClick={restart} className="btn btn-primary w-full">{chunked ? "🎯 ارجع لامتحانات الدرس" : "🔄 أعد الامتحان"}</button>
       </div>
     );
   }
@@ -116,11 +193,11 @@ export default function QuizRunner({
   return (
     <div>
       <div className="flex items-center justify-between mb-3 text-sm text-[var(--text-dim)]">
-        <span>سؤال {idx + 1} من {questions.length}</span>
+        <span>سؤال {idx + 1} من {active.length}</span>
         <span className="chip">✅ {score} صح</span>
       </div>
       <div className="h-1.5 rounded-full bg-[var(--bg-soft)] mb-5 overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / questions.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
+        <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
         <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}>{q.question}</p>
@@ -151,7 +228,7 @@ export default function QuizRunner({
       </div>
       {picked !== null && (
         <button onClick={next} className="btn btn-primary w-full mt-4">
-          {idx + 1 >= questions.length ? "شوف نتيجتك 🏁" : "السؤال اللي بعده ⬅"}
+          {idx + 1 >= active.length ? "شوف نتيجتك 🏁" : "السؤال اللي بعده ⬅"}
         </button>
       )}
     </div>

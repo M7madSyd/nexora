@@ -21,7 +21,7 @@ export default function Navbar() {
     <>
       {/* Top bar (desktop) */}
       <nav className="hidden md:block fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] backdrop-blur" style={{ background: "var(--nav-bg)" }}>
-        <div className="mx-auto max-w-5xl px-4 h-14 flex items-center gap-1 overflow-x-auto">
+        <div className="mx-auto max-w-5xl px-4 min-h-14 py-1 flex items-center justify-center gap-1 flex-wrap">
           <Link href="/" className="font-black text-lg grad-text ml-4 whitespace-nowrap">هذاكر معاك</Link>
           {items.map((it) => (
             <Link key={it.href} href={it.href}

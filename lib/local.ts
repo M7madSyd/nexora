@@ -31,7 +31,8 @@ export function setUser(u: LocalUser | null) {
   else if (typeof window !== "undefined") localStorage.removeItem(KEY.user);
 }
 
-export type Score = { best: number; total: number; attempts: number; lastAt: string };
+export type Attempt = { score: number; total: number; at: string };
+export type Score = { best: number; total: number; attempts: number; lastAt: string; history?: Attempt[] };
 
 export function getScores(): Record<string, Score> {
   return read(KEY.scores, {});
@@ -39,11 +40,13 @@ export function getScores(): Record<string, Score> {
 export function recordScore(quizId: string, score: number, total: number) {
   const all = getScores();
   const prev = all[quizId];
+  const history = [...(prev?.history ?? []), { score, total, at: new Date().toISOString() }].slice(-10);
   all[quizId] = {
     best: Math.max(prev?.best ?? 0, score),
     total,
     attempts: (prev?.attempts ?? 0) + 1,
     lastAt: new Date().toISOString(),
+    history,
   };
   write(KEY.scores, all);
 }
