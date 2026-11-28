@@ -9,7 +9,7 @@ import AlAyyamChallenge from "./AlAyyamChallenge";
 import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/progress";
 
 // Chapters that have a narrated cinematic video (trial: ch1 only)
-const VIDEO_CHAPTERS: Record<string, true> = { ch1: true };
+const VIDEO_CHAPTERS: Record<string, true> = { ch1: true, ch2: true };
 
 // Chapters whose narration mp3 exists (ch12+ pending audio production)
 const AUDIO_CHAPTERS: Record<string, true> = { intro: true, ch1: true, ch2: true, ch3: true, ch4: true, ch5: true, ch6: true, ch7: true, ch8: true, ch9: true, ch10: true, ch11: true };
