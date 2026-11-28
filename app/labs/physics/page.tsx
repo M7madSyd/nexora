@@ -17,6 +17,9 @@ import DynamoLab from "@/components/DynamoLab";
 import TransformerLab from "@/components/TransformerLab";
 import ACCircuitsLab from "@/components/ACCircuitsLab";
 import RLCLab from "@/components/RLCLab";
+import PhotoelectricLab from "@/components/PhotoelectricLab";
+import QuantumLab from "@/components/QuantumLab";
+import CRTLab from "@/components/CRTLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -53,6 +56,12 @@ export default function PhysicsLabPage() {
       <div className="space-y-5">
         <ACCircuitsLab />
         <RLCLab />
+      </div>
+      <h2 className="text-lg font-black mt-6 mb-3">⚛️ الباب الخامس: الفيزياء الحديثة</h2>
+      <div className="space-y-5">
+        <PhotoelectricLab />
+        <QuantumLab />
+        <CRTLab />
       </div>
     </div>
   );
