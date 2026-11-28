@@ -10,7 +10,7 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
   return (
     <div>
       <div className="flex gap-2 mb-4">
-        <button onClick={() => setTab("quiz")} className={`btn flex-1 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}>📝 امتحان الدرس ({lesson.quiz.length})</button>
+        <button onClick={() => setTab("quiz")} className={`btn flex-1 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}>📝 {lesson.quiz.length > 20 ? `امتحانات الدرس (${lesson.quiz.length} سؤال)` : `امتحان الدرس (${lesson.quiz.length})`}</button>
         <button onClick={() => setTab("review")} className={`btn flex-1 ${tab === "review" ? "btn-primary" : "btn-ghost"}`}>🗒️ مراجعة</button>
         <FavoriteButton id={`${subjectId}/${lesson.id}`} />
       </div>

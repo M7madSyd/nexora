@@ -6,6 +6,17 @@ import { recordScore } from "@/lib/local";
 
 type Answer = { picked: number; correct: boolean };
 
+const EXAM_SIZE = 20;
+
+function draw(pool: QuizQuestion[]): QuizQuestion[] {
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, EXAM_SIZE);
+}
+
 export default function QuizRunner({
   quizId,
   questions,
@@ -13,11 +24,38 @@ export default function QuizRunner({
   quizId: string;
   questions: QuizQuestion[];
 }) {
+  const chunked = questions.length > EXAM_SIZE;
+  const [examSet, setExamSet] = useState<QuizQuestion[] | null>(chunked ? null : questions);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [done, setDone] = useState(false);
 
+  if (examSet === null) {
+    const examCount = Math.ceil(questions.length / EXAM_SIZE);
+    return (
+      <div className="card p-6 text-center">
+        <div className="text-4xl mb-2">📝</div>
+        <h2 className="text-xl font-black mb-1">بنك الدرس: {questions.length} سؤال</h2>
+        <p className="text-[var(--text-dim)] text-sm mb-5">مقسّمين لامتحانات قصيرة، كل امتحان {EXAM_SIZE} سؤال بيتسحبوا عشوائي — ولو دخلت تاني هتلاقي أسئلة جديدة</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {Array.from({ length: examCount }, (_, k) => (
+            <button
+              key={k}
+              onClick={() => { setExamSet(draw(questions)); setIdx(0); setPicked(null); setAnswers([]); setDone(false); }}
+              className="card p-4 font-bold hover:border-[var(--accent)] transition"
+            >
+              <div className="text-2xl mb-1">🎯</div>
+              امتحان {k + 1}
+              <p className="text-xs text-[var(--text-dim)] font-normal mt-1">{EXAM_SIZE} سؤال عشوائي</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  questions = examSet;
   const q = questions[idx];
   const score = useMemo(() => answers.filter((a) => a.correct).length, [answers]);
 
@@ -42,6 +80,7 @@ export default function QuizRunner({
     setPicked(null);
     setAnswers([]);
     setDone(false);
+    if (chunked) setExamSet(null);
   }
 
   if (done) {
@@ -69,7 +108,7 @@ export default function QuizRunner({
             </ul>
           </div>
         )}
-        <button onClick={restart} className="btn btn-primary w-full">🔄 أعد الامتحان</button>
+        <button onClick={restart} className="btn btn-primary w-full">{chunked ? "🎯 امتحان جديد بأسئلة جديدة" : "🔄 أعد الامتحان"}</button>
       </div>
     );
   }
