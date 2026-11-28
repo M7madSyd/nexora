@@ -59,7 +59,7 @@ export const BADGES: Badge[] = [
   { id: "sheikh", title: "الشيخ الصغير", icon: "📿", desc: "أنهيت فصول حفظ القرآن (4-6)", needs: ["ch4", "ch5", "ch6"] },
   { id: "path", title: "طريق العلم", icon: "🕌", desc: "أنهيت فصلي الاستعداد والعلماء (7-8)", needs: ["ch7", "ch8"] },
   { id: "azhar", title: "ابن الأزهر", icon: "🎓", desc: "أنهيت فصلي القاهرة والأزهر (9-10)", needs: ["ch9", "ch10"] },
-  { id: "dean", title: "عميد الأدب", icon: "👑", desc: "أكملت رحلة الأيام كلها", needs: ["ch11"] },
+  { id: "dean", title: "عميد الأدب", icon: "👑", desc: "أكملت رحلة الأيام كلها حتى العودة أستاذًا", needs: ["ch18"] },
 ];
 
 export function getProgress(): AyyamProgress {

@@ -33,6 +33,13 @@ export const STATIONS: Station[] = [
   { chapterId: "ch9", scene: "journey", place: "الطريق إلى القاهرة", short: "من القرية إلى الأزهر: الضجيج والوحدة" },
   { chapterId: "ch10", scene: "azhar", place: "الأزهر", short: "الإمام محمد عبده وسر التحول" },
   { chapterId: "ch11", scene: "books", place: "الأزهر — عالم الأدب", short: "إقبالي على الأدب: بذرة الصراع مع التقليد" },
+  { chapterId: "ch12", scene: "azhar", place: "الأزهر", short: "سنين الأزهر الثقيلة: شرح لمتن وحاشية على شرح" },
+  { chapterId: "ch13", scene: "azhar", place: "الأزهر — باب الخروج", short: "الصدام والخروج: باب يُغلق وباب ينفتح (1908)" },
+  { chapterId: "ch14", scene: "books", place: "الجامعة الأهلية — القاهرة", short: "الجامعة الأهلية تفتح الباب: العلم على الطريقة الحديثة" },
+  { chapterId: "ch15", scene: "journey", place: "البحر — الطريق إلى فرنسا", short: "البعثة إلى فرنسا (1914): مرسيليا ثم مونبلييه" },
+  { chapterId: "ch16", scene: "town", place: "باريس", short: "باريس وسنين الحرب: دروس السوربون وشهية أقوى من الجوع" },
+  { chapterId: "ch17", scene: "books", place: "باريس — دروس القراءة", short: "سوزان.. الصوت الحنون: القارئة التي صارت رفيقة العمر" },
+  { chapterId: "ch18", scene: "journey", place: "العودة إلى مصر", short: "الدكتوراه والعودة أستاذًا: فلسفة ابن خلدون الاجتماعية" },
 ];
 
 export function stationFor(chapterId: string): Station | undefined {
