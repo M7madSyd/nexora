@@ -32,6 +32,29 @@ export default function GalvanometerLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 140" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* ميناء الجلفانومتر */}
+            <path d="M 60 110 A 100 100 0 0 1 260 110" fill="none" stroke="var(--text)" strokeWidth={2.5} />
+            {[0, 1, 2, 3, 4].map((k) => {
+              const ang = (180 - k * 45) * (Math.PI / 180);
+              return <line key={k} x1={160 - 82 * Math.cos(ang)} y1={110 - 82 * Math.sin(ang)} x2={160 - 95 * Math.cos(ang)} y2={110 - 95 * Math.sin(ang)} stroke="var(--text-dim)" strokeWidth={2} />;
+            })}
+            <text x={60} y={128} fontSize="9" fill="var(--text-dim)">0</text>
+            <text x={248} y={128} fontSize="9" fill="var(--text-dim)">{mode === "ammeter" ? `${ig}mA` : `${(igA * (rg + Math.max(0, rm))).toFixed(1)}V`}</text>
+            {/* المؤشر ينحرف لأقصى انحراف مع اهتزاز بسيط */}
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="45 160 110;43 160 110;45 160 110" dur="1.4s" repeatCount="indefinite" />
+              <line x1={160} y1={110} x2={160} y2={25} stroke="#ef4444" strokeWidth={3} />
+            </g>
+            <circle cx={160} cy={110} r={5} fill="var(--text)" />
+            {/* التوصيلة */}
+            <text x={160} y={60} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              {mode === "ammeter" ? `مجزئ التيار Rs على التوازي = ${rs === Infinity ? "∞" : rs.toFixed(3)} Ω` : `المقاومة المضاعفة Rm على التوالي = ${Math.max(0, rm).toFixed(0)} Ω`}
+            </text>
+            <text x={160} y={76} fontSize="9" fill="var(--text-dim)" textAnchor="middle">
+              {mode === "ammeter" ? "معظم التيار يعدي في المجزئ والجلفانومتر ياخد نصيبه الثابت" : "المقاومة الكبيرة تخلي التيار كله في حدود Ig"}
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>أقصى تيار للجلفانومتر Iɢ</span><span className="text-[var(--accent)]">{ig} mA</span></label>
             <input type="range" min={1} max={50} step={1} value={ig} onChange={(e) => setIg(+e.target.value)} />

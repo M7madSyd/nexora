@@ -25,6 +25,24 @@ export default function OhmmeterLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 145" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* ميناء الأوميتر — تدريج عكسي: الصفر يمين */}
+            <path d="M 60 115 A 100 100 0 0 1 260 115" fill="none" stroke="var(--text)" strokeWidth={2.5} />
+            <text x={52} y={132} fontSize="10" fill="var(--text-dim)">∞</text>
+            <text x={252} y={132} fontSize="10" fill="var(--text-dim)">0Ω</text>
+            <text x={152} y={40} fontSize="9" fill="var(--text-dim)">Rx</text>
+            {/* المؤشر بزاوية تتبع نسبة الانحراف */}
+            <g transform={`rotate(${-45 + (Math.min(deflection, 100) / 100) * 90} 160 115)`}>
+              <line x1={160} y1={115} x2={160} y2={30} stroke="#ef4444" strokeWidth={3} />
+            </g>
+            <circle cx={160} cy={115} r={5} fill="var(--text)" />
+            <text x={160} y={75} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              انحراف {deflection.toFixed(0)}% ⇒ Rx = {rx} Ω
+            </text>
+            <text x={160} y={90} fontSize="8.5" fill="var(--text-dim)" textAnchor="middle">
+              {rx === 0 ? "طرفان ملامسان ⇒ أقصى انحراف (الصفر يمينًا!)" : rx > rInt * 3 ? "مقاومة كبيرة ⇒ انحراف صغير جهة ∞" : "لاحظ التدريج العكسي غير المنتظم"}
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>بطارية الأوميتر E</span><span className="text-[var(--accent)]">{e} V</span></label>
             <input type="range" min={1.5} max={9} step={0.5} value={e} onChange={(e) => setE(+e.target.value)} />

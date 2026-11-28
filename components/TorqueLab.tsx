@@ -25,6 +25,31 @@ export default function TorqueLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 160" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* خطوط المجال */}
+            {[0, 1, 2, 3].map((k) => (
+              <line key={k} x1={15} y1={30 + k * 32} x2={305} y2={30 + k * 32} stroke="var(--border)" strokeWidth={1.2} strokeDasharray="5 5">
+                <animate attributeName="stroke-dashoffset" from="0" to="-10" dur={`${(11 - b * 10) / 2}s`} repeatCount="indefinite" />
+              </line>
+            ))}
+            <text x={300} y={20} fontSize="10" fill="var(--text-dim)" textAnchor="end" fontWeight="bold">B ←</text>
+            {/* الملف مائل بزاوية θ مع المجال */}
+            <g transform={`rotate(${-theta + 90} 160 80)`}>
+              <rect x={110} y={55} width={100} height={50} rx={6} fill="none" stroke="#f59e0b" strokeWidth={3.5} />
+              {/* قوة على الجانبين */}
+              <line x1={110} y1={80} x2={110} y2={80 - Math.min(30, tau * 60)} stroke="#22c55e" strokeWidth={3} markerEnd="url(#arrT)" />
+              <line x1={210} y1={80} x2={210} y2={80 + Math.min(30, tau * 60)} stroke="#22c55e" strokeWidth={3} markerEnd="url(#arrT)" />
+            </g>
+            <defs>
+              <marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#22c55e" />
+              </marker>
+            </defs>
+            <circle cx={160} cy={80} r={3.5} fill="var(--text)" />
+            <text x={160} y={150} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              θ = {theta}° ⇒ τ = {tau.toExponential(2)} N·m {theta === 0 ? "(لا عزم — الملف موازي المجال)" : ""}
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>عدد اللفات N</span><span className="text-[var(--accent)]">{n}</span></label>
             <input type="range" min={1} max={500} step={1} value={n} onChange={(e) => setN(+e.target.value)} />

@@ -33,6 +33,42 @@ export default function CoilFieldLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {shape === "loop" ? (
+              <g>
+                {/* لفات الملف الدائري */}
+                {[0, 1, 2].map((k) => (
+                  <circle key={k} cx={160} cy={75} r={40 + k * 5} fill="none" stroke="#b45309" strokeWidth={2} opacity={0.8 - k * 0.2} />
+                ))}
+                {/* خطوط المجال عبر المركز — تدفق يتبع B */}
+                {[0, 1, 2].map((k) => (
+                  <line key={k} x1={30} y1={55 + k * 20} x2={290} y2={55 + k * 20} stroke="#3b82f6" strokeWidth={1.5} strokeDasharray="7 6" markerEnd="url(#arrC)">
+                    <animate attributeName="stroke-dashoffset" from="0" to="-13" dur={`${Math.max(0.4, 2.5 - b * 400)}s`} repeatCount="indefinite" />
+                  </line>
+                ))}
+                <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">المجال في المركز B = {(b * 1000).toFixed(3)}×10⁻³ T</text>
+              </g>
+            ) : (
+              <g>
+                {/* الملف الحلزوني */}
+                {[0, 1, 2, 3, 4, 5].map((k) => (
+                  <ellipse key={k} cx={95 + k * 26} cy={75} rx={9} ry={40} fill="none" stroke="#b45309" strokeWidth={2.5} />
+                ))}
+                {/* المجال المنتظم داخل الحلزوني */}
+                {[0, 1, 2].map((k) => (
+                  <line key={k} x1={60} y1={55 + k * 20} x2={260} y2={55 + k * 20} stroke="#3b82f6" strokeWidth={1.5} strokeDasharray="7 6">
+                    <animate attributeName="stroke-dashoffset" from="0" to="-13" dur={`${Math.max(0.4, 2.5 - b * 400)}s`} repeatCount="indefinite" />
+                  </line>
+                ))}
+                <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">المجال داخل الحلزوني B = {(b * 1000).toFixed(3)}×10⁻³ T (منتظم)</text>
+              </g>
+            )}
+            <defs>
+              <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#3b82f6" />
+              </marker>
+            </defs>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>عدد اللفات N</span><span className="text-[var(--accent)]">{n} لفة</span></label>
             <input type="range" min={1} max={500} step={1} value={n} onChange={(e) => setN(+e.target.value)} />
