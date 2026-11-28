@@ -37,6 +37,29 @@ export default function DynamoLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* قطبان */}
+            <rect x={15} y={35} width={35} height={80} rx={5} fill="#ef4444" />
+            <text x={32} y={79} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="bold">N</text>
+            <rect x={270} y={35} width={35} height={80} rx={5} fill="#3b82f6" />
+            <text x={287} y={79} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="bold">S</text>
+            {/* خطوط المجال */}
+            {[0, 1, 2].map((k) => (
+              <line key={k} x1={52} y1={50 + k * 25} x2={268} y2={50 + k * 25} stroke="var(--border)" strokeWidth={1} strokeDasharray="4 4" />
+            ))}
+            {/* الملف الدوّار — سرعة الدوران تتبع التردد */}
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="0 160 75" to="360 160 75" dur={`${(110 - freq) / 22}s`} repeatCount="indefinite" />
+              <rect x={135} y={50} width={50} height={50} rx={4} fill="none" stroke="#f59e0b" strokeWidth={3.5} />
+              <circle cx={135} cy={75} r={4} fill="#f59e0b" />
+              <circle cx={185} cy={75} r={4} fill="none" stroke="#f59e0b" strokeWidth={2} />
+            </g>
+            {/* محور الدوران */}
+            <circle cx={160} cy={75} r={3} fill="var(--text)" />
+            <text x={160} y={135} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              ملف يدور بتردد {freq} Hz ⇒ الفيض يتغير جيبيًا ⇒ emf جيبية
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>عدد اللفات N</span><span className="text-[var(--accent)]">{n}</span></label>
             <input type="range" min={10} max={500} step={10} value={n} onChange={(e) => setN(+e.target.value)} />

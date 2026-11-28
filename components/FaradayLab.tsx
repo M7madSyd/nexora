@@ -29,6 +29,34 @@ export default function FaradayLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* خطوط المجال خلال الملف — كثافتها واتجاه تدفقها يتبعان التغير */}
+            {[0, 1, 2, 3, 4].map((k) => (
+              <line key={k} x1={20} y1={30 + k * 24} x2={300} y2={30 + k * 24} stroke="var(--border)" strokeWidth={1.5} strokeDasharray="8 6">
+                <animate attributeName="stroke-dashoffset" from="0" to={increasing ? -14 : 14} dur={`${Math.max(0.6, 2.5 - emf / 5)}s`} repeatCount="indefinite" />
+              </line>
+            ))}
+            {/* الملف */}
+            {[0, 1, 2, 3].map((k) => (
+              <ellipse key={k} cx={140 + k * 14} cy={79} rx={8} ry={52} fill="none" stroke="#b45309" strokeWidth={2.5} />
+            ))}
+            {/* مقياس الفيض: شريط يتغير طوله من Φ1 لـ Φ2 خلال Δt */}
+            <rect x={20} y={136} width={280} height={1} fill="none" />
+            <text x={20} y={18} fontSize="9" fill="var(--text-dim)">الفيض Φ خلال الملف:</text>
+            <rect x={120} y={10} height={8} fill="#22c55e" rx={3}>
+              <animate attributeName="width" values={`${Math.min(180, Math.abs(phi1) * 400)};${Math.min(180, Math.abs(phi2) * 400)}`} dur={`${dt}s`} repeatCount="indefinite" />
+            </rect>
+            <text x={305} y={18} fontSize="9" fill="var(--text-dim)" textAnchor="end">Φ₁→Φ₂</text>
+            {emf > 0 && (
+              <text x={160} y={130} fontSize="12" fill="#22c55e" textAnchor="middle" fontWeight="bold">
+                emf مستحثة = {emf.toFixed(2)} V
+                <animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite" />
+              </text>
+            )}
+            {emf === 0 && (
+              <text x={160} y={130} fontSize="11" fill="var(--text-dim)" textAnchor="middle">لا تغير في الفيض ⇒ emf = 0</text>
+            )}
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>عدد اللفات N</span><span className="text-[var(--accent)]">{n}</span></label>
             <input type="range" min={1} max={1000} step={1} value={n} onChange={(e) => setN(+e.target.value)} />
@@ -58,18 +86,18 @@ export default function FaradayLab() {
         <div className="space-y-3">
           <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
             <p className="text-xs text-[var(--text-dim)]">الفيض الابتدائي Φ₁</p>
-            <p className="text-lg font-black" dir="ltr">{phi1.toExponential(3)} Wb</p>
+            <p className="text-lg font-black">{phi1.toExponential(3)} Wb</p>
           </div>
           <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
             <p className="text-xs text-[var(--text-dim)]">الفيض النهائي Φ₂</p>
-            <p className="text-lg font-black" dir="ltr">{phi2.toExponential(3)} Wb</p>
+            <p className="text-lg font-black">{phi2.toExponential(3)} Wb</p>
           </div>
           <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
             <p className="text-xs text-[var(--text-dim)]">الق.د.ك المستحثة (متوسطة) |emf|</p>
-            <p className="text-2xl font-black grad-text" dir="ltr">{emf.toFixed(3)} V</p>
+            <p className="text-2xl font-black grad-text">{emf.toFixed(3)} V</p>
             <p className="text-xs text-[var(--text-dim)]">{b1 === b2 ? "لا تغير في الفيض ⇒ لا يوجد حث" : increasing ? "الفيض يزيد ⇒ التيار المستحث يعاكس الزيادة (قاعدة لنز)" : "الفيض يقل ⇒ التيار المستحث يقاوم النقص"}</p>
           </div>
-          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm" dir="ltr">
+          <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">
             <p className="font-bold mb-1">📐 emf = −N ΔΦ/Δt ، Φ = B A cosθ</p>
             <p>= {n} × ({phi2.toExponential(2)} − {phi1.toExponential(2)}) / {dt}</p>
           </div>

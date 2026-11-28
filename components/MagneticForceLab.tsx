@@ -40,6 +40,43 @@ export default function MagneticForceLab() {
       {mode === "wire" ? (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
+            <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+              {/* خطوط المجال B أفقية */}
+              {[0, 1, 2].map((k) => (
+                <line key={k} x1={15} y1={35 + k * 40} x2={305} y2={35 + k * 40} stroke="var(--border)" strokeWidth={1.5} strokeDasharray="6 5" markerEnd="url(#arrB)">
+                  <animate attributeName="stroke-dashoffset" from="0" to={-11 * (1 + b)} dur="1.5s" repeatCount="indefinite" />
+                </line>
+              ))}
+              <defs>
+                <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 z" fill="var(--text-dim)" />
+                </marker>
+                <marker id="arrF" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#ef4444" />
+                </marker>
+              </defs>
+              <text x={300} y={22} fontSize="11" fill="var(--text-dim)" textAnchor="end" fontWeight="bold">B ←</text>
+              {/* السلك — يتحرك بمقدار يتبع القوة */}
+              <g>
+                <animateTransform attributeName="transform" type="translate"
+                  values={fWire === 0 ? "0 0" : `0 0;${Math.min(45, 8 + fWire * 45)} 0;0 0`}
+                  dur="2.2s" repeatCount="indefinite" />
+                <line x1={160} y1={20} x2={160} y2={130} stroke="#f59e0b" strokeWidth={4} />
+                {/* نقاط التيار تصعد في السلك بسرعة تتبع I */}
+                {[0, 1, 2].map((k) => (
+                  <circle key={k} r={3.5} fill="#3b82f6">
+                    <animateMotion dur={`${(61 - i) / 15}s`} repeatCount="indefinite" path="M 160 125 V 25" />
+                  </circle>
+                ))}
+                {/* سهم القوة */}
+                {fWire > 0 && (
+                  <line x1={160} y1={75} x2={160 + Math.min(45, 8 + fWire * 45)} y2={75} stroke="#ef4444" strokeWidth={3} markerEnd="url(#arrF)" />
+                )}
+              </g>
+              <text x={160} y={145} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+                {fWire === 0 ? "θ=0 ⇒ لا قوة — السلك موازي للمجال" : `القوة F تدفع السلك جانبًا (فلمنج يسرى) — F = ${fWire.toExponential(2)} N`}
+              </text>
+            </svg>
             <div>
               <label className="flex justify-between text-sm font-bold mb-1"><span>كثافة الفيض B</span><span className="text-[var(--accent)]">{b} T</span></label>
               <input type="range" min={0.05} max={2} step={0.05} value={b} onChange={(e) => setB(+e.target.value)} />
@@ -60,10 +97,10 @@ export default function MagneticForceLab() {
           <div className="space-y-3">
             <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
               <p className="text-xs text-[var(--text-dim)]">القوة المغناطيسية F</p>
-              <p className="text-2xl font-black grad-text" dir="ltr">{fWire.toFixed(4)} N</p>
+              <p className="text-2xl font-black grad-text">{fWire.toFixed(4)} N</p>
               <p className="text-xs text-[var(--text-dim)]">الاتجاه بقاعدة فلمنج لليد اليسرى {theta === 0 ? "— القوة صفر عند التوازي!" : "— عمودية على المستوى"}</p>
             </div>
-            <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm" dir="ltr">
+            <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">
               <p className="font-bold mb-1">📐 F = B I L sinθ</p>
               <p>= {b} × {i} × {(l / 100).toFixed(2)} × sin({theta}°)</p>
             </div>
@@ -92,10 +129,10 @@ export default function MagneticForceLab() {
           <div className="space-y-3">
             <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
               <p className="text-xs text-[var(--text-dim)]">القوة لكل متر طول F/L</p>
-              <p className="text-2xl font-black grad-text" dir="ltr">{fPerL.toExponential(3)} N/m</p>
+              <p className="text-2xl font-black grad-text">{fPerL.toExponential(3)} N/m</p>
               <p className="text-xs font-bold mt-1">{sameDir ? "🤝 قوة تجاذب — التياران في نفس الاتجاه" : "↔️ قوة تنافر — التياران في اتجاهين متعاكسين"}</p>
             </div>
-            <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm" dir="ltr">
+            <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-sm">
               <p className="font-bold mb-1">📐 F/L = μ I₁ I₂ / 2πd</p>
               <p>= (4π×10⁻⁷ × {i1} × {i2}) / (2π × {(d / 100).toFixed(2)})</p>
               <p className="text-xs mt-1 text-[var(--text-dim)]">= 2×10⁻⁷ × {i1} × {i2} / {(d / 100).toFixed(2)}</p>

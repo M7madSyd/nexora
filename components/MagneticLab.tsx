@@ -32,8 +32,12 @@ export default function MagneticLab() {
           </div>
 
           <svg viewBox="0 0 200 140" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
-            <circle cx="100" cy="70" r={Math.min(58, 12 + d * 1.8)} fill="none" stroke="var(--accent)" strokeDasharray="4 4" strokeWidth="1.5" />
-            <circle cx="100" cy="70" r="26" fill="none" stroke="var(--accent-2)" strokeDasharray="3 3" strokeWidth="1" />
+            <circle cx="100" cy="70" r={Math.min(58, 12 + d * 1.8)} fill="none" stroke="var(--accent)" strokeDasharray="4 4" strokeWidth="1.5">
+              <animate attributeName="stroke-dashoffset" from="0" to="-16" dur={`${(61 - i) / 12}s`} repeatCount="indefinite" />
+            </circle>
+            <circle cx="100" cy="70" r="26" fill="none" stroke="var(--accent-2)" strokeDasharray="3 3" strokeWidth="1">
+              <animate attributeName="stroke-dashoffset" from="0" to="-12" dur={`${(61 - i) / 12}s`} repeatCount="indefinite" />
+            </circle>
             <circle cx="100" cy="70" r="7" fill="var(--accent)" />
             <text x="100" y="74" textAnchor="middle" fontSize="9" fill="#0b1220" fontWeight="bold">I</text>
             <line x1="100" y1="70" x2={100 + Math.min(58, 12 + d * 1.8)} y2="70" stroke="var(--text-dim)" strokeWidth="1" />

@@ -40,6 +40,32 @@ export default function InductionLab() {
       {mode === "wire" && (
         <div className="grid md:grid-cols-2 gap-5">
           <div className="space-y-3">
+            <svg viewBox="0 0 320 140" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+              {/* المجال للداخل (X) */}
+              {[0, 1, 2, 3, 4, 5].map((c) =>
+                [0, 1].map((r) => (
+                  <g key={`${c}-${r}`}>
+                    <line x1={42 + c * 46 - 5} y1={45 + r * 50 - 5} x2={42 + c * 46 + 5} y2={45 + r * 50 + 5} stroke="var(--border)" strokeWidth={1.5} />
+                    <line x1={42 + c * 46 + 5} y1={45 + r * 50 - 5} x2={42 + c * 46 - 5} y2={45 + r * 50 + 5} stroke="var(--border)" strokeWidth={1.5} />
+                  </g>
+                ))
+              )}
+              <text x={305} y={20} fontSize="10" fill="var(--text-dim)" textAnchor="end" fontWeight="bold">B للداخل ⊗</text>
+              {/* السلك المتحرك — سرعته تتبع v */}
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0 0;120 0;0 0" dur={`${(21 - v) / 3}s`} repeatCount="indefinite" />
+                <line x1={70} y1={25} x2={70} y2={115} stroke="#f59e0b" strokeWidth={4} />
+                <text x={70} y={132} fontSize="9" fill="#f59e0b" textAnchor="middle" fontWeight="bold">السلك l</text>
+              </g>
+              {/* سهم السرعة */}
+              <defs>
+                <marker id="arrV" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 z" fill="#22c55e" />
+                </marker>
+              </defs>
+              <line x1={80} y1={15} x2={130} y2={15} stroke="#22c55e" strokeWidth={2.5} markerEnd="url(#arrV)" />
+              <text x={105} y={11} fontSize="9" fill="#22c55e" textAnchor="middle">v</text>
+            </svg>
             <div>
               <label className="flex justify-between text-sm font-bold mb-1"><span>كثافة الفيض B</span><span className="text-[var(--accent)]">{b} T</span></label>
               <input type="range" min={0.1} max={2} step={0.1} value={b} onChange={(e) => setB(+e.target.value)} />
