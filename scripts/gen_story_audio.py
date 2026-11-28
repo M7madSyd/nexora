@@ -15,8 +15,10 @@ VOICES = {
 def parse_stories():
     txt = io.open(SRC, encoding="utf-8").read()
     stories = []
-    for sm in re.finditer(r'\{\s*\n\s*id: "(al-ayyam|monte-cristo)",(.*?)\n  \},\n\];', txt, re.S):
-        sid, body = sm.group(1), sm.group(2)
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r'\n  \{\n    id: "(al-ayyam|monte-cristo)",', txt)]
+    for i, (pos, sid) in enumerate(starts):
+        end = starts[i + 1][0] if i + 1 < len(starts) else txt.index("\n];", pos)
+        body = txt[pos:end]
         chapters = []
         for cm in re.finditer(r'\{\s*\n\s*id: "([^"]+)",\s*\n\s*title: "(.*?)",(.*?)\n      \},', body, re.S):
             cid, title, cbody = cm.group(1), cm.group(2), cm.group(3)
