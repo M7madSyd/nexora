@@ -25,8 +25,8 @@ export const PHYSICS_CHAPTERS: PhysicsChapter[] = [
     id: "ch3",
     title: "الباب الثالث: الحث الكهرومغناطيسي",
     icon: "⚡",
-    desc: "فاراداي والفيض، الحث الذاتي والمتبادل، التيارات الدوامية، الدينامو، المحرك الكهربي، المحول",
-    labs: ["faraday", "induction", "eddy", "dynamo", "motor", "transformer"],
+    desc: "فاراداي والفيض، قاعدة لنز واتجاه التيار المستحث، الحث الذاتي والمتبادل، التيارات الدوامية، الدينامو، المحرك، المحول",
+    labs: ["faraday", "induction", "lenz", "eddy", "dynamo", "motor", "transformer"],
   },
   {
     id: "ch4",
