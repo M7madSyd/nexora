@@ -23,12 +23,23 @@ export default function Navbar() {
   useEffect(() => {
     const sb = getSupabase();
     if (!sb) return;
-    sb.auth.getSession().then(async ({ data }) => {
+    let cancelled = false;
+    async function check() {
+      const { data } = await sb!.auth.getSession();
       const uid = data.session?.user.id;
-      if (!uid) return;
-      const { data: p } = await sb.from("profiles").select("role").eq("id", uid).single();
-      if (p?.role === "admin") setIsAdmin(true);
-    });
+      if (!uid) { if (!cancelled) setIsAdmin(false); return; }
+      // flaky connections: retry the role read a few times before giving up
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const { data: p, error } = await sb!.from("profiles").select("role").eq("id", uid).single();
+        if (cancelled) return;
+        if (p?.role === "admin") { setIsAdmin(true); return; }
+        if (!error) return; // definitive answer: not admin
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      }
+    }
+    check();
+    const { data: sub } = sb.auth.onAuthStateChange(() => check());
+    return () => { cancelled = true; sub.subscription.unsubscribe(); };
   }, []);
   return (
     <>
