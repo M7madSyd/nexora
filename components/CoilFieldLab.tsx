@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FieldLines from "./FieldLines";
 
 const MU = 4 * Math.PI * 1e-7; // نفاذية الفراغ المغناطيسية
 
@@ -37,14 +38,10 @@ export default function CoilFieldLab() {
             {shape === "loop" ? (
               <g>
                 {/* لفات الملف الدائري */}
+                {/* خطوط الفيض عبر الملف وحوله — كثافتها وتدفقها يتبعان B */}
+                <FieldLines kind="loop" strength={Math.min(1, b / 0.03)} cx={160} cy={75} span={145} scale={0.62} />
                 {[0, 1, 2].map((k) => (
                   <circle key={k} cx={160} cy={75} r={40 + k * 5} fill="none" stroke="#b45309" strokeWidth={2} opacity={0.8 - k * 0.2} />
-                ))}
-                {/* خطوط المجال عبر المركز — تدفق يتبع B */}
-                {[0, 1, 2].map((k) => (
-                  <line key={k} x1={30} y1={55 + k * 20} x2={290} y2={55 + k * 20} stroke="#3b82f6" strokeWidth={1.5} strokeDasharray="7 6" markerEnd="url(#arrC)">
-                    <animate attributeName="stroke-dashoffset" from="0" to="-13" dur={`${Math.max(0.4, 2.5 - b * 400)}s`} repeatCount="indefinite" />
-                  </line>
                 ))}
                 <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">المجال في المركز B = {(b * 1000).toFixed(3)}×10⁻³ T</text>
               </g>
@@ -54,12 +51,8 @@ export default function CoilFieldLab() {
                 {[0, 1, 2, 3, 4, 5].map((k) => (
                   <ellipse key={k} cx={95 + k * 26} cy={75} rx={9} ry={40} fill="none" stroke="#b45309" strokeWidth={2.5} />
                 ))}
-                {/* المجال المنتظم داخل الحلزوني */}
-                {[0, 1, 2].map((k) => (
-                  <line key={k} x1={60} y1={55 + k * 20} x2={260} y2={55 + k * 20} stroke="#3b82f6" strokeWidth={1.5} strokeDasharray="7 6">
-                    <animate attributeName="stroke-dashoffset" from="0" to="-13" dur={`${Math.max(0.4, 2.5 - b * 400)}s`} repeatCount="indefinite" />
-                  </line>
-                ))}
+                {/* خطوط الفيض المنتظمة داخل الحلزوني والعائدة خارجه */}
+                <FieldLines kind="solenoid" strength={Math.min(1, b / 0.03)} cx={160} cy={75} span={140} scale={0.62} />
                 <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">المجال داخل الحلزوني B = {(b * 1000).toFixed(3)}×10⁻³ T (منتظم)</text>
               </g>
             )}
@@ -71,7 +64,7 @@ export default function CoilFieldLab() {
           </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>عدد اللفات N</span><span className="text-[var(--accent)]">{n} لفة</span></label>
-            <input type="range" min={1} max={500} step={1} value={n} onChange={(e) => setN(+e.target.value)} />
+            <input type="range" min={5} max={500} step={5} value={n} onChange={(e) => setN(+e.target.value)} />
           </div>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>شدة التيار I</span><span className="text-[var(--accent)]">{i} A</span></label>

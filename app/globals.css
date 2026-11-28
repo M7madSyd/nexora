@@ -72,4 +72,25 @@ html, body {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-input[type="range"] { accent-color: var(--accent); width: 100%; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 34px; /* مساحة لمس أكبر للموبايل */
+  background: transparent; cursor: pointer; touch-action: pan-x;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  margin-top: -8px; height: 24px; width: 24px; border-radius: 50%;
+  background: var(--accent); border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,.4);
+}
+input[type="range"]::-moz-range-track {
+  height: 8px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border);
+}
+input[type="range"]::-moz-range-thumb {
+  height: 18px; width: 18px; border-radius: 50%;
+  background: var(--accent); border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,.4);
+}

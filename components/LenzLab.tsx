@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FieldLines from "./FieldLines";
 
 export default function LenzLab() {
   const [pole, setPole] = useState<"N" | "S">("N"); // القطب المواجه للملف
@@ -38,16 +39,13 @@ export default function LenzLab() {
       <div className="grid md:grid-cols-2 gap-5">
         <div>
           <svg viewBox="0 0 380 200" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
-            {/* خطوط المجال من المغناطيس */}
-            {[0, 1, 2].map((k) => (
-              <line key={k} x1={40} y1={70 + k * 30} x2={200} y2={70 + k * 30} stroke="var(--border)" strokeWidth={1} strokeDasharray="3 5" />
-            ))}
-            {/* المغناطيس المتحرك */}
+            {/* المغناطيس المتحرك وخطوط فيضه تتحرك معه */}
             <g>
               <animateTransform attributeName="transform" type="translate"
                 values={motion === "in" ? "0 0;80 0;0 0" : "80 0;0 0;80 0"}
                 keyTimes={motion === "in" ? "0;0.55;1" : "0;0.55;1"}
                 dur={`${dur}s`} repeatCount="indefinite" />
+              <FieldLines kind="magnet" strength={0.3 + speed / 8} direction={pole === "N" ? 1 : -1} cx={65} cy={100} scale={0.55} span={290} />
               {/* نصفا المغناطيس — القطب المواجه للملف هو اليمين */}
               <rect x={30} y={70} width={35} height={60} rx={4} fill={pole === "S" ? "#ef4444" : "#3b82f6"} />
               <text x={47} y={104} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="bold">{pole === "S" ? "N" : "S"}</text>

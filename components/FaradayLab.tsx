@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FieldLines from "./FieldLines";
 
 export default function FaradayLab() {
   const [n, setN] = useState(200);
@@ -30,12 +31,12 @@ export default function FaradayLab() {
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
           <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
-            {/* خطوط المجال خلال الملف — كثافتها واتجاه تدفقها يتبعان التغير */}
-            {[0, 1, 2, 3, 4].map((k) => (
-              <line key={k} x1={20} y1={30 + k * 24} x2={300} y2={30 + k * 24} stroke="var(--border)" strokeWidth={1.5} strokeDasharray="8 6">
-                <animate attributeName="stroke-dashoffset" from="0" to={increasing ? -14 : 14} dur={`${Math.max(0.6, 2.5 - emf / 5)}s`} repeatCount="indefinite" />
-              </line>
-            ))}
+            {/* مغناطيس + خطوط فيضه المارّة في الملف — الكثافة تتبع المجال */}
+            <rect x={28} y={49} width={37} height={60} rx={4} fill="#3b82f6" />
+            <text x={46} y={85} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="bold">S</text>
+            <rect x={65} y={49} width={37} height={60} rx={4} fill="#ef4444" />
+            <text x={83} y={85} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="bold">N</text>
+            <FieldLines kind="magnet" strength={Math.min(1, Math.max(b1, b2))} direction={1} cx={65} cy={79} scale={0.5} span={200} />
             {/* الملف */}
             {[0, 1, 2, 3].map((k) => (
               <ellipse key={k} cx={140 + k * 14} cy={79} rx={8} ry={52} fill="none" stroke="#b45309" strokeWidth={2.5} />
