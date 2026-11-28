@@ -31,10 +31,13 @@ def parse_stories():
 def gen(voice, text, path):
     if os.path.exists(path) and os.path.getsize(path) > 1000:
         return True
+    tmp = path + ".tmp"
     for attempt in range(4):
+        if os.path.exists(tmp): os.remove(tmp)
         r = subprocess.run([EDGE, "--voice", voice, "--rate=-5%", "--text", text,
-                            "--write-media", path], capture_output=True, text=True)
-        if os.path.exists(path) and os.path.getsize(path) > 1000:
+                            "--write-media", tmp], capture_output=True, text=True)
+        if os.path.exists(tmp) and os.path.getsize(tmp) > 1000:
+            os.replace(tmp, path)
             return True
         time.sleep(2 + attempt * 2)
     print("FAILED:", path, r.stderr[-200:], file=sys.stderr)

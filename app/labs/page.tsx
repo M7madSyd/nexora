@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 
 export default function LabsPage() {
   return (

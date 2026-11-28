@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import LeChatelierLab from "@/components/LeChatelierLab";
 import KcLab from "@/components/KcLab";
 import CationAnalysisLab from "@/components/CationAnalysisLab";

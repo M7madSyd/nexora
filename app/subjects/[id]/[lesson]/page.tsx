@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getSubject, getLesson, subjects } from "@/lib/content";
 import LessonView from "@/components/LessonView";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 import OhmLab from "@/components/OhmLab";

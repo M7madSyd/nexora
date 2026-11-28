@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 
 export default function PhysicsLabPage() {

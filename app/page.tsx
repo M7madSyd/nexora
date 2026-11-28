@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { subjects, totalQuestions } from "@/lib/content";
 
 export default function Home() {

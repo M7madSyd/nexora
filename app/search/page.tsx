@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { useSearchParams } from "next/navigation";
 import { subjects } from "@/lib/content";
 

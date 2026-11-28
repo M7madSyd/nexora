@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/HardLink";
 import { stories } from "@/lib/content/stories";
 
 export default function StoriesPage() {
