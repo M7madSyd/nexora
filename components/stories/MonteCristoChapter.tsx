@@ -27,14 +27,19 @@ export default function MonteCristoChapter({ chapter }: { chapter: MCBookChapter
   const [finished, setFinished] = useState<{ badges: Badge[]; pts: number } | null>(null);
   const [wasDone, setWasDone] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [mp3, setMp3] = useState<boolean | null>(null);
+  const mp3Url = `/audio/stories/monte-cristo/book/ch${chapter.n}.mp3`;
 
   useEffect(() => {
     try { const v = localStorage.getItem(PREF); if (v) setPref({ ...DEF, ...JSON.parse(v) }); } catch { /* ignore */ }
+    setMp3(null);
+    fetch(mp3Url, { method: "HEAD" }).then((r) => setMp3(r.ok && (r.headers.get("content-type") ?? "").includes("audio"))).catch(() => setMp3(false));
     setTtsOk(typeof window !== "undefined" && "speechSynthesis" in window);
     setLastChapter(chapter.id);
     setWasDone(getProgress().completed.includes(chapter.id));
     return () => { if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel(); };
-  }, [chapter.id]);
+  }, [chapter.id, mp3Url]);
 
   useEffect(() => { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { /* ignore */ } }, [pref]);
 
@@ -99,9 +104,15 @@ export default function MonteCristoChapter({ chapter }: { chapter: MCBookChapter
           <button style={btn()} onClick={() => setPref((p) => ({ ...p, size: Math.min(26, p.size + 1) }))} aria-label="تكبير الخط">أ+</button>
           <button style={btn()} onClick={() => setPref((p) => ({ ...p, line: p.line >= 2.3 ? 1.6 : +(p.line + 0.3).toFixed(1) }))}>↕ تباعد</button>
           <button style={btn(night)} onClick={() => setPref((p) => ({ ...p, night: !p.night }))}>{night ? "☀️ نهاري" : "🌙 ليلي"}</button>
-          {ttsOk && <button style={btn(speaking)} onClick={toggleSpeak}>{speaking ? "⏹ إيقاف" : "🔊 اسمع الإنجليزي"}</button>}
+          {mp3 === false && ttsOk && <button style={btn(speaking)} onClick={toggleSpeak}>{speaking ? "⏹ إيقاف" : "🔊 اسمع الإنجليزي"}</button>}
         </div>
 
+        {mp3 && (
+          <div className="mb-3 p-3 rounded-xl" style={{ background: NAVY, border: `1px solid ${GOLD}` }}>
+            <p className="text-xs mb-1" style={{ color: GOLD }}>🎧 استمع للفصل (English narration)</p>
+            <audio ref={audioRef} controls preload="none" src={mp3Url} style={{ width: "100%" }} />
+          </div>
+        )}
         <p className="text-xs mb-1" style={{ color: GOLD }}>Chapter {chapter.n} · الترم {chapter.term === 1 ? "الأول" : "الثاني"}</p>
         <h1 className="text-2xl font-black mb-1" dir="ltr" style={{ textAlign: "left" }}>{chapter.title}</h1>
         <p className="font-bold mb-4">{chapter.titleAr}</p>
