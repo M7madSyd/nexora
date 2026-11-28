@@ -140,14 +140,18 @@ export default function QuizRunner({
     setAnswers((a) => [...a, { picked: i, correct: i === q.correctIndex }]);
   }
 
+  function goTo(n: number) {
+    setIdx(n);
+    setPicked(answers[n]?.picked ?? null);
+  }
+
   function next() {
     if (idx + 1 >= active.length) {
       setDone(true);
       clearSession();
       recordScore(scoreId ?? quizId, score, active.length);
     } else {
-      setIdx(idx + 1);
-      setPicked(null);
+      goTo(idx + 1);
     }
   }
 
@@ -226,11 +230,18 @@ export default function QuizRunner({
           </div>
         )}
       </div>
-      {picked !== null && (
-        <button onClick={next} className="btn btn-primary w-full mt-4">
-          {idx + 1 >= active.length ? "شوف نتيجتك 🏁" : "السؤال اللي بعده ⬅"}
-        </button>
-      )}
+      <div className="flex gap-2 mt-4">
+        {idx > 0 && (
+          <button onClick={() => goTo(idx - 1)} className="btn btn-ghost">
+            → السابق
+          </button>
+        )}
+        {picked !== null && (
+          <button onClick={next} className="btn btn-primary flex-1">
+            {idx + 1 >= active.length ? "شوف نتيجتك 🏁" : "السؤال اللي بعده ⬅"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
