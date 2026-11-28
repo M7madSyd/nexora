@@ -6,13 +6,17 @@ export default function OhmLab() {
   const [v, setV] = useState(12);
   const [r, setR] = useState(6);
   const [internal, setInternal] = useState(0);
+  const reset = () => { setV(12); setR(6); setInternal(0); };
   const i = v / (r + internal);
   const p = i * i * r;
   const vOut = i * r;
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">⚡ معمل قانون أوم والدائرة المغلقة</h3>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-black mb-1">⚡ معمل قانون أوم والدائرة المغلقة</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+      </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">غيّر الجهد والمقاومات وشوف التيار والقدرة بتتغير إزاي — نفس حسابات I = E÷(R+r)</p>
 
       <div className="grid md:grid-cols-2 gap-5">

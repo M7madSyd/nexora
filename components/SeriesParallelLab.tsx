@@ -6,6 +6,7 @@ export default function SeriesParallelLab() {
   const [mode, setMode] = useState<"series" | "parallel">("series");
   const [v, setV] = useState(12);
   const [rs, setRs] = useState([4, 6, 8]);
+  const reset = () => { setMode("series"); setV(12); setRs([4, 6, 8]); };
 
   const series = mode === "series";
   const req = series ? rs.reduce((s, r) => s + r, 0) : 1 / rs.reduce((s, r) => s + 1 / r, 0);
@@ -16,7 +17,10 @@ export default function SeriesParallelLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🔗 معمل التوالي والتوازي</h3>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-black mb-1">🔗 معمل التوالي والتوازي</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+      </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">3 مقاومات وبطارية — بدّل بين التوالي والتوازي وقارن التيار والجهد على كل مقاومة</p>
 
       <div className="flex gap-2 mb-4">

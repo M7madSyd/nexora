@@ -5,6 +5,7 @@ import { useState } from "react";
 export default function MagneticLab() {
   const [i, setI] = useState(20);
   const [d, setD] = useState(5);
+  const reset = () => { setI(20); setD(5); };
 
   const dm = d / 100;
   const b = (2e-7 * i) / dm; // تسلا
@@ -13,7 +14,10 @@ export default function MagneticLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🧭 معمل المجال المغناطيسي حول سلك</h3>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-black mb-1">🧭 معمل المجال المغناطيسي حول سلك</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+      </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">سلك مستقيم يمر فيه تيار — غيّر التيار والمسافة وشوف كثافة الفيض B = 2×10⁻⁷ × I ÷ d</p>
 
       <div className="grid md:grid-cols-2 gap-5">

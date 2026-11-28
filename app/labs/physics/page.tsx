@@ -3,6 +3,9 @@ import OhmLab from "@/components/OhmLab";
 import KirchhoffLab from "@/components/KirchhoffLab";
 import SeriesParallelLab from "@/components/SeriesParallelLab";
 import MagneticLab from "@/components/MagneticLab";
+import ResistivityLab from "@/components/ResistivityLab";
+import BatteriesLab from "@/components/BatteriesLab";
+import MetersCircuitLab from "@/components/MetersCircuitLab";
 
 export default function PhysicsLabPage() {
   return (
@@ -10,10 +13,17 @@ export default function PhysicsLabPage() {
       <Link href="/labs" className="text-sm text-[var(--text-dim)] hover:text-[var(--text)]">→ كل المعامل</Link>
       <h1 className="text-2xl font-black mt-1 mb-1">🧲 معمل الفيزياء</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">تجارب التيار الكهربي والمغناطيسية — غيّر القيم وشوف القوانين شغالة قدامك</p>
+      <h2 className="text-lg font-black mt-2 mb-3">⚡ الباب الأول: التيار الكهربي وقوانين كيرشوف</h2>
       <div className="space-y-5">
         <OhmLab />
-        <KirchhoffLab />
+        <ResistivityLab />
+        <BatteriesLab />
         <SeriesParallelLab />
+        <MetersCircuitLab />
+        <KirchhoffLab />
+      </div>
+      <h2 className="text-lg font-black mt-6 mb-3">🧲 الباب الثاني: المجال المغناطيسي</h2>
+      <div className="space-y-5">
         <MagneticLab />
       </div>
     </div>
