@@ -112,6 +112,15 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
           <Link href="/stories" className="text-xs text-[var(--text-dim)] hover:text-[var(--text)]">→ كل الحكايات</Link>
         </div>
 
+        <Link href="/stories/al-ayyam/review" className="card p-3 mb-4 flex items-center gap-2 hover:border-[var(--accent)] transition">
+          <span className="text-lg">📖</span>
+          <div className="flex-1">
+            <p className="font-bold text-sm">مراجعة ليلة الامتحان</p>
+            <p className="text-[11px] text-[var(--text-dim)]">ملخص ونقاط امتحان كل فصل في صفحة واحدة</p>
+          </div>
+          <span className="text-[var(--text-dim)]">⬅</span>
+        </Link>
+
         <ol className="relative space-y-4 before:absolute before:inset-y-2 before:right-[27px] before:w-0.5 before:border-r-2 before:border-dashed before:border-[var(--border)]">
           {story.chapters.map((c, i) => {
             const st = STATIONS.find((s) => s.chapterId === c.id);

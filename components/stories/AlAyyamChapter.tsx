@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/HardLink";
 import type { Story, StoryChapter } from "@/lib/content/stories";
-import { CHALLENGES, HIGHLIGHTS, stationFor, type HighlightKind } from "@/lib/content/al-ayyam-quest";
+import { CHALLENGES, ENRICHMENT, HIGHLIGHTS, stationFor, type HighlightKind } from "@/lib/content/al-ayyam-quest";
 import Scene from "./scenes";
 import AlAyyamChallenge from "./AlAyyamChallenge";
 import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/progress";
@@ -215,6 +215,23 @@ export default function AlAyyamChapter({
           </button>
         )}
       </section>
+
+      {ENRICHMENT[chapter.id] && (
+        <section className="card p-4">
+          <p className="text-xs font-bold mb-2">📌 ملخص الفصل</p>
+          <ul className="space-y-1.5 mb-4">
+            {ENRICHMENT[chapter.id].summary.map((s, i) => (
+              <li key={i} className="text-sm leading-relaxed flex gap-2"><span className="text-[var(--accent)]">•</span><span>{s}</span></li>
+            ))}
+          </ul>
+          <p className="text-xs font-bold mb-2 text-amber-600 dark:text-amber-400">⭐ نقاط الامتحان</p>
+          <ul className="space-y-1.5">
+            {ENRICHMENT[chapter.id].examPoints.map((s, i) => (
+              <li key={i} className="text-sm leading-relaxed flex gap-2"><span>✔️</span><span>{s}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {CHALLENGES[chapter.id] && <AlAyyamChallenge chapterId={chapter.id} challenge={CHALLENGES[chapter.id]} />}
 
