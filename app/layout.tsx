@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Canonical from "@/components/Canonical";
 import Announcements from "@/components/Announcements";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hazakerm3ak.vercel.app"),
+  alternates: { canonical: "./" },
   title: {
     default: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
     template: "%s | هذاكر معاك",
@@ -53,7 +53,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
         </div>
         <Navbar />
-        <Canonical />
       </body>
     </html>
   );
