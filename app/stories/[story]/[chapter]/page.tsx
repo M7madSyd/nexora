@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { stories, getStory, getChapter } from "@/lib/content/stories";
+
+export default async function ChapterPage({ params }: { params: Promise<{ story: string; chapter: string }> }) {
+  const { story: storyId, chapter: chapterId } = await params;
+  const story = getStory(storyId);
+  if (!story) return notFound();
+  const chapter = getChapter(story, chapterId);
+  if (!chapter) return notFound();
+  const idx = story.chapters.findIndex((c) => c.id === chapterId);
+  const prev = idx > 0 ? story.chapters[idx - 1] : null;
+  const next = idx < story.chapters.length - 1 ? story.chapters[idx + 1] : null;
+
+  return (
+    <div>
+      <Link href={`/stories/${story.id}`} className="text-sm text-[var(--text-dim)]">→ {story.title}</Link>
+
+      <div className="card p-5 mt-2 mb-4">
+        <p className="text-xs text-[var(--text-dim)] mb-1">{story.icon} {story.title}</p>
+        <h1 className="text-xl font-black mb-4">{chapter.title}</h1>
+        <div className="space-y-4">
+          {chapter.ar.map((p, i) => (
+            <p key={i} className="leading-loose text-[15px]">{p}</p>
+          ))}
+        </div>
+      </div>
+
+      {chapter.en && (
+        <div className="card p-5 mb-4" dir="ltr">
+          <p className="text-xs text-[var(--text-dim)] mb-1">📖 The same chapter in English</p>
+          {chapter.enTitle && <h2 className="text-lg font-black mb-4">{chapter.enTitle}</h2>}
+          <div className="space-y-4">
+            {chapter.en.map((p, i) => (
+              <p key={i} className="leading-relaxed text-[15px]">{p}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex justify-between gap-3 text-sm">
+        {prev ? (
+          <Link href={`/stories/${story.id}/${prev.id}`} className="card p-3 flex-1 hover:border-[var(--accent)] transition">
+            <span className="text-xs text-[var(--text-dim)]">الفصل السابق</span>
+            <p className="font-bold">→ {prev.title}</p>
+          </Link>
+        ) : <span className="flex-1" />}
+        {next ? (
+          <Link href={`/stories/${story.id}/${next.id}`} className="card p-3 flex-1 text-left hover:border-[var(--accent)] transition">
+            <span className="text-xs text-[var(--text-dim)]">الفصل التالي</span>
+            <p className="font-bold">{next.title} ⬅</p>
+          </Link>
+        ) : <span className="flex-1" />}
+      </div>
+    </div>
+  );
+}
+
+export function generateStaticParams() {
+  return stories.flatMap((s) => s.chapters.map((c) => ({ story: s.id, chapter: c.id })));
+}

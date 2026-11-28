@@ -11,6 +11,7 @@ const items = [
   { href: "/exams", label: "الامتحانات", icon: "📝" },
   { href: "/summaries", label: "الملخصات", icon: "🗒️" },
   { href: "/labs", label: "المعامل", icon: "🧪" },
+  { href: "/stories", label: "الحكايات", icon: "📖" },
   { href: "/favorites", label: "المفضلة", icon: "⭐" },
 ];
 
@@ -35,7 +36,7 @@ export default function Navbar() {
       <div className="hidden md:block h-14" />
       {/* Bottom nav (mobile) */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border)] backdrop-blur" style={{ background: "var(--nav-bg)" }}>
-        <div className="grid grid-cols-8">
+        <div className="grid grid-cols-9">
           {items.map((it) => (
             <Link key={it.href} href={it.href}
               className={`flex flex-col items-center py-2 text-[10px] ${pathname === it.href ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>

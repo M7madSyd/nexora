@@ -35,6 +35,20 @@ export default function Home() {
         ))}
       </div>
 
+      <h2 className="font-black text-lg mb-3">📖 الحكايات المقروءة</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
+        <Link href="/stories/al-ayyam" className="card p-4 block hover:border-[var(--accent)] transition">
+          <div className="text-2xl mb-1">🎙️</div>
+          <h3 className="font-bold">الأيام — طه حسين يروي حياته</h3>
+          <p className="text-xs text-[var(--text-dim)]">عميد الأدب يحكي سيرته بنفسه فصلًا فصلًا</p>
+        </Link>
+        <Link href="/stories/monte-cristo" className="card p-4 block hover:border-[var(--accent)] transition">
+          <div className="text-2xl mb-1">🏴‍☠️</div>
+          <h3 className="font-bold">مونت كريستو — الكونت يروي قصته</h3>
+          <p className="text-xs text-[var(--text-dim)]">كل فصل بالعربي ثم بالإنجليزي — افهم الأحداث واللغة</p>
+        </Link>
+      </div>
+
       <h2 className="font-black text-lg mb-3">⚡ وصل لأي حتة بسرعة</h2>
       <div className="grid grid-cols-2 gap-3">
         <Link href="/exams" className="card p-4 block hover:border-[var(--accent)] transition">
