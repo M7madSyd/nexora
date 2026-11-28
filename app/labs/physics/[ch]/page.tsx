@@ -30,6 +30,9 @@ import QuantumLab from "@/components/QuantumLab";
 import CRTLab from "@/components/CRTLab";
 import BohrLab from "@/components/BohrLab";
 import XRayLab from "@/components/XRayLab";
+import LaserLab from "@/components/LaserLab";
+import SemiconductorLab from "@/components/SemiconductorLab";
+import LogicGatesLab from "@/components/LogicGatesLab";
 
 const LABS: Record<string, () => React.JSX.Element> = {
   ohm: OhmLab,
@@ -61,6 +64,9 @@ const LABS: Record<string, () => React.JSX.Element> = {
   crt: CRTLab,
   bohr: BohrLab,
   xray: XRayLab,
+  laser: LaserLab,
+  semiconductor: SemiconductorLab,
+  gates: LogicGatesLab,
 };
 
 export function generateStaticParams() {
