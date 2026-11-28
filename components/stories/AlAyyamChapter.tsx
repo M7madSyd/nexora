@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/HardLink";
 import type { Story, StoryChapter } from "@/lib/content/stories";
-import { HIGHLIGHTS, stationFor, type HighlightKind } from "@/lib/content/al-ayyam-quest";
+import { CHALLENGES, HIGHLIGHTS, stationFor, type HighlightKind } from "@/lib/content/al-ayyam-quest";
 import Scene from "./scenes";
+import AlAyyamChallenge from "./AlAyyamChallenge";
 import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/progress";
 
 const KIND_STYLE: Record<HighlightKind, string> = {
@@ -189,6 +190,8 @@ export default function AlAyyamChapter({
           </button>
         )}
       </section>
+
+      {CHALLENGES[chapter.id] && <AlAyyamChallenge chapterId={chapter.id} challenge={CHALLENGES[chapter.id]} />}
 
       {/* Prev / Next */}
       <nav className="flex justify-between gap-3 text-sm">
