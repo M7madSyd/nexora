@@ -158,7 +158,7 @@ function EmailAuth() {
         setMsg(`حصلت مشكلة: ${error.message}`);
       } else {
         setMode("code");
-        setMsg("بعتنالك كود تأكيد من ٦ أرقام على إيميلك 📬 اكتبه هنا");
+        setMsg("بعتنالك إيميل تأكيد 📬 فيه كود من ٦ أرقام اكتبه هنا — أو دوس على اللينك اللي فيه وهيدخّلك على طول");
       }
     } finally {
       setBusy(false);
