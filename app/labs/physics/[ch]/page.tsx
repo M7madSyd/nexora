@@ -23,6 +23,8 @@ import ACCircuitsLab from "@/components/ACCircuitsLab";
 import RLCLab from "@/components/RLCLab";
 import RLLab from "@/components/RLLab";
 import RCLab from "@/components/RCLab";
+import ThermalAmmeterLab from "@/components/ThermalAmmeterLab";
+import FrequencyEffectLab from "@/components/FrequencyEffectLab";
 import PhotoelectricLab from "@/components/PhotoelectricLab";
 import QuantumLab from "@/components/QuantumLab";
 import CRTLab from "@/components/CRTLab";
@@ -49,6 +51,8 @@ const LABS: Record<string, () => React.JSX.Element> = {
   ac: ACCircuitsLab,
   rl: RLLab,
   rc: RCLab,
+  thermal: ThermalAmmeterLab,
+  frequency: FrequencyEffectLab,
   rlc: RLCLab,
   photoelectric: PhotoelectricLab,
   quantum: QuantumLab,

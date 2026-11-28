@@ -32,8 +32,8 @@ export const PHYSICS_CHAPTERS: PhysicsChapter[] = [
     id: "ch4",
     title: "الباب الرابع: دوائر التيار المتردد",
     icon: "🔆",
-    desc: "دوائر R وL وC، دوائر RL وRC، الممانعة، فرق الطور، دائرة RLC والرنين",
-    labs: ["ac", "rl", "rc", "rlc"],
+    desc: "دوائر R وL وC وRL وRC، الممانعة وفرق الطور، الأميتر الحراري، تأثير التردد، RLC والرنين",
+    labs: ["ac", "rl", "rc", "thermal", "frequency", "rlc"],
   },
   {
     id: "ch5",
