@@ -42,7 +42,7 @@ export async function syncFavorite(lessonId: string, on: boolean): Promise<void>
   const uid = await getUserId();
   if (!sb || !uid) return;
   if (on) {
-    await sb.from("favorites").upsert({ user_id: uid, lesson_id: lessonId }, { onConflict: "user_id,lesson_id" });
+    await sb.from("favorites").upsert({ user_id: uid, lesson_id: lessonId }, { onConflict: "user_id,lesson_id", ignoreDuplicates: true });
   } else {
     await sb.from("favorites").delete().eq("user_id", uid).eq("lesson_id", lessonId);
   }
