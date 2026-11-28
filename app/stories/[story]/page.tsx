@@ -1,11 +1,13 @@
 import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { stories, getStory } from "@/lib/content/stories";
+import AlAyyamQuest from "@/components/stories/AlAyyamQuest";
 
 export default async function StoryPage({ params }: { params: Promise<{ story: string }> }) {
   const { story: storyId } = await params;
   const story = getStory(storyId);
   if (!story) return notFound();
+  if (story.id === "al-ayyam") return <AlAyyamQuest story={story} />;
   return (
     <div>
       <Link href="/stories" className="text-sm text-[var(--text-dim)]">→ كل الحكايات</Link>
