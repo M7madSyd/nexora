@@ -277,6 +277,72 @@ function SceneBody({ scene }: { scene: SceneId }) {
           </g>
         </>
       );
+    case "ship":
+      return (
+        <>
+          <Sky colors={["#f2b57e", "#d98d6a", "#5f7ba0"]} />
+          <Sun x={130} y={96} r={40} />
+          <rect y="288" width="800" height="162" fill="#3f6d8e" />
+          <path d="M0 320 Q 100 310 200 320 T 400 320 T 600 320 T 800 320" stroke="#5b87a8" strokeWidth="5" fill="none" opacity="0.8" />
+          <path d="M0 360 Q 100 350 200 360 T 400 360 T 600 360 T 800 360" stroke="#5b87a8" strokeWidth="5" fill="none" opacity="0.55" />
+          <g transform="translate(430 258)">
+            <path d="M-210 40 L 218 40 L 178 96 Q 0 118 -178 96 Z" fill="#3a3f4a" />
+            <rect x="-196" y="14" width="388" height="28" fill="#e8e2d2" />
+            <rect x="-160" y="-12" width="300" height="28" fill="#d9d2bd" />
+            <rect x="-150" y="-40" width="34" height="32" fill="#8a4a3a" />
+            <rect x="-150" y="-48" width="34" height="10" fill="#3a3f4a" />
+            <rect x="-60" y="-40" width="34" height="32" fill="#8a4a3a" />
+            <rect x="-60" y="-48" width="34" height="10" fill="#3a3f4a" />
+            <path d="M-133 -56 q 6 -14 2 -26 M-43 -56 q 6 -14 2 -26" stroke="#b8b0a0" strokeWidth="6" fill="none" strokeLinecap="round" opacity="0.6" />
+            {Array.from({ length: 9 }).map((_, i) => (
+              <circle key={i} cx={-170 + i * 42} cy={28} r={5} fill="#f2e7ce" opacity="0.9" />
+            ))}
+            {Array.from({ length: 7 }).map((_, i) => (
+              <rect key={i} x={-146 + i * 42} y={-4} width={14} height={12} rx={2} fill="#7c8aa0" />
+            ))}
+            <rect x="150" y="-70" width="8" height="44" fill="#6b5a44" />
+            <path d="M158 -70 l 34 12 l -34 12 Z" fill="#c94f3d" />
+          </g>
+        </>
+      );
+    case "paris":
+      return (
+        <>
+          <Sky colors={["#e8d9b8", "#cfc0a4", "#a8a4b4"]} />
+          <circle cx="660" cy="84" r="36" fill="#f6ecd2" opacity="0.85" />
+          <rect y="330" width="800" height="120" fill="#8d7a66" />
+          <g transform="translate(400 330)" fill="#5e4a44">
+            <path d="M-70 0 Q -40 -60 -18 -110 L -10 -110 L -8 -160 Q -6 -190 -3 -205 L -3 -218 L 3 -218 L 3 -205 Q 6 -190 8 -160 L 10 -110 L 18 -110 Q 40 -60 70 0 Z" />
+            <path d="M-42 0 Q 0 -44 42 0 Z" fill="#8d7a66" />
+            <rect x="-24" y="-116" width="48" height="8" />
+            <rect x="-11" y="-166" width="22" height="7" />
+          </g>
+          <g transform="translate(40 180)">
+            <rect width="180" height="150" fill="#cbb894" />
+            <path d="M0 0 h180 l -12 -26 h -156 Z" fill="#6e5a4e" />
+            {Array.from({ length: 3 }).map((_, r) =>
+              Array.from({ length: 4 }).map((_, c) => (
+                <rect key={`${r}-${c}`} x={18 + c * 40} y={26 + r * 40} width={20} height={26} fill="#7c6a52" />
+              ))
+            )}
+            <rect y="140" width="180" height="10" fill="#a8946e" />
+          </g>
+          <g transform="translate(560 196)">
+            <rect width="200" height="134" fill="#d4c19c" />
+            <path d="M0 0 h200 l -14 -24 h -172 Z" fill="#6e5a4e" />
+            {Array.from({ length: 3 }).map((_, r) =>
+              Array.from({ length: 4 }).map((_, c) => (
+                <rect key={`${r}-${c}`} x={20 + c * 44} y={22 + r * 38} width={22} height={26} fill="#7c6a52" />
+              ))
+            )}
+            <rect y="124" width="200" height="10" fill="#ab9878" />
+          </g>
+          <g transform="translate(520 330)">
+            <rect x="-4" y="-58" width="8" height="58" fill="#4a3a30" />
+            <circle cy="-66" r="12" fill="#ffdf9e" opacity="0.9" />
+          </g>
+        </>
+      );
   }
 }
 
