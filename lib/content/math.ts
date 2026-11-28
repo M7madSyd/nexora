@@ -1896,5 +1896,58 @@ export const math: Subject = {
         },
       ],
     },
+    {
+      id: "integration",
+      title: "التفاضل والتكامل: التكامل (غير المحدد والمحدد والمساحات)",
+      status: "مكتمل",
+      review: [
+        {
+          heading: "التكامل غير المحدد",
+          points: [
+            "التكامل هو العملية العكسية للاشتقاق: إذا كانت F′(x) = f(x) فإن ∫f(x)dx = F(x) + C.",
+            "القاعدة الأساسية: ∫xⁿdx = xⁿ⁺¹/(n+1) + C عندما n ≠ −1.",
+            "⚠️ لا تنسَ ثابت التكامل C أبدًا في التكامل غير المحدد — فقده خطأ شائع يكلّفك الدرجة كاملة.",
+          ],
+        },
+        {
+          heading: "التكامل المحدد والنظرية الأساسية",
+          points: [
+            "∫(من a إلى b) f(x)dx = F(b) − F(a) — الثابت C يختفي لأنه يُطرح من نفسه.",
+            "النظرية الأساسية: إذا كانت G(x) = ∫(من a إلى x) f(t)dt فإن G′(x) = f(x).",
+            "تكامل الدالة الفردية على فترة متماثلة [−a, a] يساوي صفرًا دائمًا.",
+          ],
+        },
+        {
+          heading: "التكامل والمساحات",
+          points: [
+            "مساحة المنطقة بين منحنى y = f(x) ومحور السينات من a إلى b = ∫(من a إلى b) f(x)dx عندما يكون المنحنى أعلى المحور.",
+            "إذا كان المنحنى أسفل المحور فالتكامل سالب والمساحة هي القيمة المطلقة.",
+            "⚠️ فخ الامتحان: المساحة دائمًا كمية موجبة — لا تكتبها سالبة.",
+          ],
+        },
+      ],
+      quiz: [
+        { id: "ma3-q1", question: "∫ 3x² dx =", options: ["x³ + C", "6x + C", "3x³ + C", "x³/3 + C"], correctIndex: 0, explanation: "بقاعدة القوى: 3 × x³/3 = x³.\nلاحظ أن 6x هو مشتقة 3x² وليس تكاملها. ⚠️", difficulty: "سهل" },
+        { id: "ma3-q2", question: "∫ (2x + 1) dx =", options: ["x² + x + C", "2 + C", "x² + C", "2x² + x + C"], correctIndex: 0, explanation: "∫2x dx = x² و∫1 dx = x.\nالخيار «2» هو الاشتقاق وليس التكامل. ⚠️", difficulty: "سهل" },
+        { id: "ma3-q3", question: "∫ cos x dx =", options: ["sin x + C", "−sin x + C", "cos x + C", "tan x + C"], correctIndex: 0, explanation: "لأن مشتقة sin x هي cos x.\n⚠️ لا تخلط: تكامل cos هو sin الموجبة، بينما مشتقة cos هي −sin.", difficulty: "سهل" },
+        { id: "ma3-q4", question: "∫ sec²x dx =", options: ["tan x + C", "sec x + C", "−cot x + C", "sec x tan x + C"], correctIndex: 0, explanation: "لأن مشتقة tan x هي sec²x.\nالخيار sec x tan x هو مشتقة sec x وليس تكامل sec²x.", difficulty: "سهل" },
+        { id: "ma3-q5", question: "قيمة ∫(من 0 إلى 1) x² dx =", options: ["1/3", "1", "1/2", "3"], correctIndex: 0, explanation: "الدالة الأصلية x³/3: عند 1 ⟵ 1/3، عند 0 ⟵ 0.\nالناتج: 1/3 − 0 = 1/3. ✓", difficulty: "سهل" },
+        { id: "ma3-q6", question: "∫(من 1 إلى 2) 2x dx =", options: ["3", "4", "2", "1"], correctIndex: 0, explanation: "الأصلية x²: عند 2 ⟵ 4، عند 1 ⟵ 1.\nالناتج: 4 − 1 = 3. ✓", difficulty: "سهل" },
+        { id: "ma3-q7", question: "إذا كانت G(x) = ∫(من 0 إلى x) f(t) dt فإن G′(x) =", options: ["f(x)", "F(x) + C", "∫f(x) dx", "f′(x)"], correctIndex: 0, explanation: "النظرية الأساسية في التفاضل والتكامل: الاشتقاق يلغي التكامل فيعيد الدالة الأصلية f(x). ✓", difficulty: "متوسط" },
+        { id: "ma3-q8", question: "∫ (x² + 3x) dx =", options: ["x³/3 + 3x²/2 + C", "2x + 3 + C", "x³ + 3x² + C", "3x³ + 2x² + C"], correctIndex: 0, explanation: "∫x²dx = x³/3 و∫3x dx = 3x²/2.\nالخيار 2x + 3 هو الاشتقاق. ⚠️", difficulty: "متوسط" },
+        { id: "ma3-q9", question: "∫(من 0 إلى π/2) cos x dx =", options: ["1", "0", "π/2", "−1"], correctIndex: 0, explanation: "الأصلية sin x: sin(π/2) − sin 0 = 1 − 0 = 1. ✓", difficulty: "متوسط" },
+        { id: "ma3-q10", question: "مساحة المنطقة المحصورة بين المنحنى y = x ومحور السينات والمستقيمين x = 0، x = 2 تساوي:", options: ["2 وحدة مربعة", "4 وحدات مربعة", "1 وحدة مربعة", "8 وحدات مربعة"], correctIndex: 0, explanation: "∫(من 0 إلى 2) x dx = [x²/2] = 2 − 0 = 2.\n(وهي أيضًا مساحة مثلث قائم قاعدته وارتفاعه 2). ✓", difficulty: "متوسط" },
+        { id: "ma3-q11", question: "∫ (1/x) dx =", options: ["ln |x| + C", "−1/x² + C", "1 + C", "eˣ + C"], correctIndex: 0, explanation: "حالة خاصة: قاعدة القوى لا تنطبق عند n = −1 (قسمة على صفر).\n⚠️ الخيار −1/x² هو مشتقة 1/x وليس تكاملها.", difficulty: "متوسط" },
+        { id: "ma3-q12", question: "∫ eˣ dx =", options: ["eˣ + C", "x eˣ⁻¹ + C", "ln x + C", "eˣ/x + C"], correctIndex: 0, explanation: "الدالة الأسية eˣ تكاملها هو نفسها: eˣ + C.\nالخيار الثاني يطبق قاعدة قوى خاطئة على أساس متغير. ⚠️", difficulty: "سهل" },
+        { id: "ma3-q13", question: "∫(من 0 إلى 3) 3x² dx =", options: ["27", "9", "18", "81"], correctIndex: 0, explanation: "الأصلية x³: عند 3 ⟵ 27، عند 0 ⟵ 0.\nالناتج: 27. ✓", difficulty: "سهل" },
+        { id: "ma3-q14", question: "∫ 5x⁴ dx =", options: ["x⁵ + C", "20x³ + C", "5x⁵ + C", "x⁵/5 + C"], correctIndex: 0, explanation: "5 × x⁵/5 = x⁵. ✓\nالخيار 20x³ هو الاشتقاق.", difficulty: "سهل" },
+        { id: "ma3-q15", question: "∫ sin x dx =", options: ["−cos x + C", "cos x + C", "−sin x + C", "tan x + C"], correctIndex: 0, explanation: "لأن مشتقة (−cos x) = sin x.\n⚠️ الفخ الأشهر: تكامل sin هو **سالب** cos، بينما مشتقة sin هي cos الموجبة.", difficulty: "سهل" },
+        { id: "ma3-q16", question: "∫(من 0 إلى 2) (2x + 2) dx =", options: ["8", "6", "4", "10"], correctIndex: 0, explanation: "الأصلية x² + 2x: عند 2 ⟵ 4 + 4 = 8، عند 0 ⟵ 0.\nالناتج: 8. ✓", difficulty: "متوسط" },
+        { id: "ma3-q17", question: "مساحة المنطقة أسفل المنحنى y = x² من x = 0 إلى x = 1 تساوي:", options: ["1/3 وحدة مربعة", "1 وحدة مربعة", "1/2 وحدة مربعة", "3 وحدات مربعة"], correctIndex: 0, explanation: "∫(من 0 إلى 1) x² dx = [x³/3] = 1/3. ✓", difficulty: "متوسط" },
+        { id: "ma3-q18", question: "∫(من −1 إلى 1) x³ dx =", options: ["0", "2", "1/2", "1/4"], correctIndex: 0, explanation: "x³ دالة فردية والفترة متماثلة حول الصفر ⟵ التكامل يساوي صفرًا مباشرة.\nتحقق: [x⁴/4] من −1 إلى 1 = 1/4 − 1/4 = 0. ✓", difficulty: "صعب" },
+        { id: "ma3-q19", question: "∫ (1/x²) dx =", options: ["−1/x + C", "1/x + C", "ln x² + C", "−2/x³ + C"], correctIndex: 0, explanation: "اكتبها x⁻² ثم طبّق القاعدة: x⁻¹/(−1) = −1/x.\n⚠️ خطأ الإشارة هنا شائع جدًا؛ الخيار −2/x³ هو مشتقة 1/x².", difficulty: "صعب" },
+        { id: "ma3-q20", question: "∫(من 0 إلى π) sin x dx =", options: ["2", "0", "−2", "π"], correctIndex: 0, explanation: "الأصلية −cos x: (−cos π) − (−cos 0) = 1 + 1 = 2. ✓\nلاحظ أنها تمثل مساحة نصف موجة الجيب.", difficulty: "صعب" },
+      ],
+    },
   ],
 };
