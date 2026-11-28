@@ -39,6 +39,34 @@ export default function PhotoelectricLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* سطح الفلز */}
+            <rect x={190} y={45} width={110} height={75} fill="#9ca3af" opacity={0.55} />
+            <rect x={190} y={45} width={110} height={10} fill="#d1d5db" opacity={0.8} />
+            <text x={245} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">{METALS[metal].name} (φ={phi} eV)</text>
+            {/* الفوتونات الواردة — تباعد القمم يتبع λ */}
+            {[0, 1, 2].map((k) => {
+              const s = 4 + ((lambda - 200) / 500) * 8;
+              let d = "";
+              for (let x = 15; x <= 185; x += 3) {
+                d += (x === 15 ? "M" : "L") + x + " " + (60 + k * 30 - 7 * Math.sin((x - 15) / s)).toFixed(1) + " ";
+              }
+              return <path key={k} d={d} fill="none" stroke="#f59e0b" strokeWidth={1.8} strokeDasharray="1000" strokeDashoffset={0} opacity={0.5 + intensity / 200}>
+                <animate attributeName="stroke-dashoffset" from="0" to="-30" dur={`${1.6 - intensity / 120}s`} repeatCount="indefinite" />
+              </path>;
+            })}
+            <text x={100} y={30} fontSize="9" fill="#f59e0b" textAnchor="middle">فوتونات λ={lambda}nm (شدة {intensity}%)</text>
+            {/* الإلكترونات المنبعثة — سرعتها تتبع KE */}
+            {emitted && [0, 1, 2].map((k) => (
+              <circle key={k} r={4} fill="#3b82f6">
+                <animateMotion dur={`${Math.max(0.5, 2.2 - keMax)}s`} begin={`${k * 0.5}s`} repeatCount="indefinite" path={`M 195 ${60 + k * 25} l -70 -18`} />
+                <animate attributeName="opacity" values="1;1;0" dur={`${Math.max(0.5, 2.2 - keMax)}s`} begin={`${k * 0.5}s`} repeatCount="indefinite" />
+              </circle>
+            ))}
+            <text x={160} y={137} fontSize="10" fill={emitted ? "#22c55e" : "#ef4444"} textAnchor="middle" fontWeight="bold">
+              {emitted ? `انبعاث! KE_max = ${keMax.toFixed(2)} eV` : "لا انبعاث — hf < φ مهما زادت الشدة"}
+            </text>
+          </svg>
           <div>
             <label className="text-sm font-bold mb-2 block">الفلز (دالة الشغل φ)</label>
             <div className="flex gap-2 flex-wrap">

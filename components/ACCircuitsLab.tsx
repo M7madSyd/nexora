@@ -33,6 +33,29 @@ export default function ACCircuitsLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            <line x1={10} y1={75} x2={310} y2={75} stroke="var(--border)" strokeWidth={1} />
+            {(() => {
+              const ph = mode === "L" ? Math.PI / 2 : mode === "C" ? -Math.PI / 2 : 0;
+              let dv = "", di = "";
+              for (let x = 10; x <= 310; x += 5) {
+                const t = ((x - 10) / 300) * Math.PI * 4;
+                dv += (x === 10 ? "M" : "L") + x + " " + (75 - 45 * Math.sin(t)).toFixed(1) + " ";
+                di += (x === 10 ? "M" : "L") + x + " " + (75 - 30 * Math.sin(t - ph)).toFixed(1) + " ";
+              }
+              return (<>
+                <path d={dv} fill="none" stroke="#3b82f6" strokeWidth={2.5} />
+                <path d={di} fill="none" stroke="#22c55e" strokeWidth={2.5} strokeDasharray="7 5">
+                  <animate attributeName="stroke-dashoffset" from="0" to="-12" dur={`${(110 - f) / 40}s`} repeatCount="indefinite" />
+                </path>
+              </>);
+            })()}
+            <text x={20} y={20} fontSize="10" fill="#3b82f6" fontWeight="bold">الجهد V</text>
+            <text x={20} y={36} fontSize="10" fill="#22c55e" fontWeight="bold">التيار I</text>
+            <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              {mode === "R" ? "دائرة R: التيار والجهد متفقان في الطور تمامًا" : mode === "L" ? "دائرة L: التيار يتأخر عن الجهد بربع دورة (90°)" : "دائرة C: التيار يتقدم على الجهد بربع دورة (90°)"}
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>الجهد الفعال V</span><span className="text-[var(--accent)]">{v} V</span></label>
             <input type="range" min={10} max={500} step={10} value={v} onChange={(e) => setV(+e.target.value)} />

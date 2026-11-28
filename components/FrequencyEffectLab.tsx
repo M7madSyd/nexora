@@ -29,6 +29,29 @@ export default function FrequencyEffectLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 165" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {(() => {
+              const xl = 2 * Math.PI * f * l;
+              const xc = 1 / (2 * Math.PI * f * c * 1e-6);
+              const r0 = 100;
+              const mx = Math.max(xl, xc, r0, 1);
+              const bar = (val: number, x: number, col: string, name: string) => (
+                <g key={name}>
+                  <rect x={x} y={135 - (val / mx) * 105} width={55} height={(val / mx) * 105} fill={col} rx={4} opacity={0.85} />
+                  <text x={x + 27} y={150} fontSize="9" fill="var(--text-dim)" textAnchor="middle">{name}</text>
+                  <text x={x + 27} y={128 - (val / mx) * 105} fontSize="9" fill={col} textAnchor="middle" fontWeight="bold">{val.toFixed(0)}Ω</text>
+                </g>
+              );
+              return (<>
+                {bar(xl, 30, "#f59e0b", "XL=2πfL")}
+                {bar(r0, 132, "#9ca3af", "R")}
+                {bar(xc, 234, "#3b82f6", "XC=1/2πfC")}
+                <text x={160} y={14} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+                  f = {f} Hz: XL {Math.abs(xl - xc) < mx * 0.05 ? "≈ XC — دي نقطة الرنين!" : xl > xc ? "> XC (الدائرة حثية)" : "< XC (الدائرة سعوية)"}
+                </text>
+              </>);
+            })()}
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>التردد f</span><span className="text-[var(--accent)]">{f} Hz</span></label>
             <input type="range" min={10} max={1000} step={10} value={f} onChange={(e) => setF(+e.target.value)} />

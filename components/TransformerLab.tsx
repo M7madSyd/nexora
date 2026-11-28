@@ -30,6 +30,29 @@ export default function TransformerLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 160" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            {/* القلب الحديدي */}
+            <rect x={95} y={20} width={130} height={14} fill="#9ca3af" opacity={0.65} />
+            <rect x={95} y={126} width={130} height={14} fill="#9ca3af" opacity={0.65} />
+            <rect x={95} y={20} width={14} height={120} fill="#9ca3af" opacity={0.65} />
+            <rect x={211} y={20} width={14} height={120} fill="#9ca3af" opacity={0.65} />
+            {/* الفيض المتردد في القلب */}
+            <line x1={112} y1={27} x2={208} y2={27} stroke="#3b82f6" strokeWidth={2} strokeDasharray="8 6">
+              <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite" />
+            </line>
+            {/* لفات الابتدائي */}
+            {Array.from({ length: Math.min(8, Math.max(2, Math.round(np / 150))) }).map((_, k) => (
+              <ellipse key={k} cx={88} cy={32 + k * 13} rx={11} ry={6} fill="none" stroke="#f59e0b" strokeWidth={2} />
+            ))}
+            {/* لفات الثانوي */}
+            {Array.from({ length: Math.min(8, Math.max(2, Math.round(ns / 150))) }).map((_, k) => (
+              <ellipse key={k} cx={232} cy={32 + k * 13} rx={11} ry={6} fill="none" stroke="#22c55e" strokeWidth={2} />
+            ))}
+            <text x={70} y={152} fontSize="9" fill="#f59e0b" fontWeight="bold">ابتدائي {np} لفة — {vp}V</text>
+            <text x={250} y={152} fontSize="9" fill="#22c55e" fontWeight="bold" textAnchor="end">ثانوي {ns} لفة — {vs.toFixed(1)}V</text>
+            <text x={160} y={60} fontSize="11" fill="var(--text)" textAnchor="middle" fontWeight="bold">{stepUp ? "⬆️ رافع للجهد" : stepUp === false && ns < np ? "⬇️ خافض للجهد" : "1:1"}</text>
+            <text x={160} y={76} fontSize="9" fill="var(--text-dim)" textAnchor="middle">Vs/Vp = Ns/Np — الكفاءة {eff}%</text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>جهد الابتدائي Vp</span><span className="text-[var(--accent)]">{vp} V</span></label>
             <input type="range" min={10} max={500} step={10} value={vp} onChange={(e) => setVp(+e.target.value)} />

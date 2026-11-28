@@ -28,6 +28,30 @@ export default function RCLab() {
 
       <div className="grid md:grid-cols-2 gap-5">
         <div className="space-y-3">
+          <svg viewBox="0 0 320 150" className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
+            <line x1={10} y1={75} x2={310} y2={75} stroke="var(--border)" strokeWidth={1} />
+            {(() => {
+              const xc = 1 / (2 * Math.PI * f * c * 1e-6);
+              const ph = Math.atan(xc / r);
+              let dv = "", di = "";
+              for (let x = 10; x <= 310; x += 5) {
+                const t = ((x - 10) / 300) * Math.PI * 4;
+                dv += (x === 10 ? "M" : "L") + x + " " + (75 - 45 * Math.sin(t)).toFixed(1) + " ";
+                di += (x === 10 ? "M" : "L") + x + " " + (75 - 30 * Math.sin(t + ph)).toFixed(1) + " ";
+              }
+              return (<>
+                <path d={dv} fill="none" stroke="#3b82f6" strokeWidth={2.5} />
+                <path d={di} fill="none" stroke="#22c55e" strokeWidth={2.5} strokeDasharray="7 5">
+                  <animate attributeName="stroke-dashoffset" from="0" to="-12" dur={`${(110 - f) / 40}s`} repeatCount="indefinite" />
+                </path>
+              </>);
+            })()}
+            <text x={20} y={20} fontSize="10" fill="#3b82f6" fontWeight="bold">V</text>
+            <text x={20} y={36} fontSize="10" fill="#22c55e" fontWeight="bold">I (متقدم)</text>
+            <text x={160} y={140} fontSize="10" fill="var(--text-dim)" textAnchor="middle">
+              زاوية الطور φ = {(Math.atan(1 / (2 * Math.PI * f * c * 1e-6) / r) * 180 / Math.PI).toFixed(1)}° تقديم — XC = {(1 / (2 * Math.PI * f * c * 1e-6)).toFixed(1)} Ω
+            </text>
+          </svg>
           <div>
             <label className="flex justify-between text-sm font-bold mb-1"><span>الجهد الفعال V</span><span className="text-[var(--accent)]">{v} V</span></label>
             <input type="range" min={10} max={500} step={10} value={v} onChange={(e) => setV(+e.target.value)} />
