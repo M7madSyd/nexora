@@ -58,4 +58,61 @@ export const bookUnit7: Lesson = {
   ],
 };
 
-export const bookTerm2Units: Lesson[] = [bookUnit7];
+export const bookUnit8: Lesson = {
+  id: "book-unit8",
+  title: "Unit 8: A Journey Through Time",
+  status: "مكتمل",
+  review: [
+    { heading: "Vocabulary: Lesson 1 (The Crossroads of Civilizations)", points: [
+      "geographical = related to the physical features of the earth's surface",
+      "strategically = in a way that is important for planning and advantage in position",
+      "peninsula = a piece of land almost surrounded by water but connected to the mainland",
+      "maritime = related to the sea, shipping, or navigation",
+      "confluence = coming together of two rivers or streams",
+    ]},
+    { heading: "Vocabulary: Lesson 2 (Hammurabi) and Lesson 4 (Ancient China)", points: [
+      "fertile (soil) = land where crops grow easily; irrigation = bringing water from rivers to fields; scribe = a person who writes records; ziggurat = a temple that rises high into the sky; foundation = a strong base",
+      "dynasty = a ruler's family line",
+      "innovation = the act of creating something new",
+      "Silk Road = a long-distance trade route connecting East and West",
+      "terracotta = a type of baked clay used for sculptures",
+      "porcelain = fine ceramic material used for art and dishes",
+    ]},
+    { heading: "Grammar: Active and Passive Voice", points: [
+      "Active: Subject + verb + object. The subject performs the action. e.g. Engineers built the canal.",
+      "Passive: Subject + be + past participle (+ by + agent). The subject receives the action. e.g. The canal was built by engineers.",
+      "Use the passive when the agent is unknown (The pyramid was constructed thousands of years ago), unimportant (Cotton is grown in the Nile Delta), obvious (The criminal was arrested), or in formal/scientific writing.",
+      "Use the active voice when the subject is important or performs the action.",
+    ]},
+    { heading: "Facts from the reading texts", points: [
+      "Egypt connects three continents: Africa, Asia and Europe. The Sinai Peninsula is Egypt's only land bridge to Asia.",
+      "The Suez Canal was completed in 1869 and created a direct water route between Europe and Asia.",
+      "The Nile flows north for over 4,000 miles and created the fertile Nile Delta.",
+      "Ancient China was called The Middle Kingdom. Paper, printing, gunpowder and the compass came from China. The Terracotta Army guards the tomb of China's first emperor, Qin Shi Huang.",
+    ]},
+  ],
+  quiz: [
+    mk("bu8-q1", "'A piece of land almost surrounded by water but connected to the mainland' is a ..........", ["peninsula", "confluence", "dynasty", "foundation"], 0, "من تمرين Match في الكتاب: peninsula = a piece of land almost surrounded by water but connected to the mainland (مثل شبه جزيرة سيناء)."),
+    mk("bu8-q2", "'Maritime' means ..........", ["related to the sea, shipping, or navigation", "related to the physical features of the earth", "coming together of two rivers", "a ruler's family line"], 0, "من تمرين الكتاب: maritime = related to the sea, shipping, or navigation."),
+    mk("bu8-q3", "The 'confluence' of two rivers is ..........", ["their coming together", "their length", "their flooding", "their delta"], 0, "confluence = coming together of two rivers or streams. (الكتاب)"),
+    mk("bu8-q4", "'Strategically' means ..........", ["in a way that is important for planning and advantage in position", "in a way related to the sea", "in a very quick way", "in a way that is old"], 0, "من تمرين الكتاب: strategically = in a way that is important for planning and advantage in position."),
+    mk("bu8-q5", "The Sinai Peninsula connects Egypt to ..........", ["Asia", "north Africa", "south Africa", "western Europe"], 0, "النص: The Sinai Peninsula is Egypt's only land bridge to Asia and beyond."),
+    mk("bu8-q6", "The Suez Canal was completed in ..........", ["1869", "1769", "1969", "2009"], 0, "النص: The Suez Canal, completed in 1869, revolutionized global trade."),
+    mk("bu8-q7", "The Nile River flows north for over .......... miles.", ["4,000", "2,000", "3,000", "5,000"], 0, "النص: flowing north for over 4,000 miles from East Africa."),
+    mk("bu8-q8", "Ancient farmers used .......... systems to bring water from rivers to their fields.", ["irrigation", "ziggurat", "scribe", "foundation"], 0, "الجملة من تمرين الكتاب (fertile - foundation - scribe - ziggurat - irrigation): irrigation systems تنقل المياه من الأنهار للحقول."),
+    mk("bu8-q9", "In Mesopotamia, a .......... was responsible for writing records on clay tablets.", ["scribe", "ziggurat", "foundation", "irrigation"], 0, "scribe = كاتب يسجل السجلات. الجملة من تمرين الكتاب."),
+    mk("bu8-q10", "The new school was built on a strong stone ..........", ["foundation", "scribe", "ziggurat", "irrigation"], 0, "foundation = الأساس. الجملة من تمرين الكتاب."),
+    mk("bu8-q11", "Choose the passive sentence.", ["The Suez Canal was opened in 1869.", "Egypt borders three countries.", "Tourists visit the Pyramids every year.", "Engineers built the canal."], 0, "Passive = be + past participle: was opened. باقي الجمل Active (تمرين Label في الكتاب)."),
+    mk("bu8-q12", "The new library .......... last year.", ["was built", "was building", "built", "builds"], 0, "المكتبة لا تبني نفسها ⇒ مبني للمجهول في الماضي: was + built. (تمرين الكتاب)"),
+    mk("bu8-q13", "The concert .......... by thousands of fans.", ["was enjoyed", "enjoyed", "is enjoying", "was enjoying"], 0, "وجود by + agent و the concert هو المفعول ⇒ was enjoyed. (تمرين الكتاب)"),
+    mk("bu8-q14", "The packages .......... by the delivery service.", ["are being delivered", "delivered", "are delivering", "is delivered"], 0, "الفاعل جمع (packages) والفعل مستمر مبني للمجهول ⇒ are being delivered. (تمرين الكتاب)"),
+    mk("bu8-q15", "Change into the passive: 'Ferdinand de Lesseps designed the Suez Canal.'", ["The Suez Canal was designed by Ferdinand de Lesseps.", "The Suez Canal designed by Ferdinand de Lesseps.", "The Suez Canal is designed by Ferdinand de Lesseps.", "Ferdinand de Lesseps was designed the Suez Canal."], 0, "Past Simple Active ⇒ Passive: was + p.p. + by + agent. (تمرين الكتاب)"),
+    mk("bu8-q16", "Find the mistake: 'Many tourists are visited the Nile River every year.'", ["are visited → visit", "every → each", "Nile → Niles", "tourists → tourist"], 0, "الفاعل هنا السياح وهم يقومون بالزيارة، فالجملة Active: visit. (تمرين Find and correct في الكتاب)"),
+    mk("bu8-q17", "The Great Wall of China was built mainly to ..........", ["protect China against invasions", "trade goods", "show wealth and power", "support agriculture"], 0, "النص: the Great Wall, built to protect its people from northern invasions."),
+    mk("bu8-q18", "Which invention did NOT come from Ancient China?", ["Steam engine", "Compass", "Gunpowder", "Printing"], 0, "النص: Paper, printing, gunpowder, and the compass all originated here. المحرك البخاري ليس منها."),
+    mk("bu8-q19", "The Terracotta Army was created to ..........", ["guard a tomb", "fight in battle", "protect the Great Wall", "teach soldiers"], 0, "النص: thousands of life-sized clay soldiers built to guard the tomb of China's first emperor, Qin Shi Huang."),
+    mk("bu8-q20", "A 'dynasty' is ..........", ["a ruler's family line", "a long-distance trade route", "fine ceramic material", "a type of baked clay"], 0, "من تمرين الكتاب: dynasty = a ruler's family line (Shang, Zhou, Han)."),
+  ],
+};
+
+export const bookTerm2Units: Lesson[] = [bookUnit7, bookUnit8];
