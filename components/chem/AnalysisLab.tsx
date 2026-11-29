@@ -96,7 +96,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
         <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-center">
           <Tube s={tube} />
           <p className="font-black mt-2 text-sm">
-            {target === null ? "اضغط «عينة جديدة» للبدء" : done ? `${target.name} ${target.sym} (المجموعة ${target.group}) ✅` : `${noun} X مجهول ❓`}
+            {target === null ? "اضغط «عينة جديدة» للبدء" : done ? `${target.name} (${target.sym}) المجموعة ${target.group} ✅` : `${noun} X مجهول ❓`}
           </p>
           {target === null || done ? (
             <button onClick={start} className="btn btn-primary mt-3 text-sm">{target === null ? "عينة جديدة 🧫" : "عينة جديدة 🔁"}</button>
@@ -135,7 +135,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
             {ions.map((c, i) => (
               <button key={c.sym} onClick={() => pick(i)}
                 className={`chip ${guess === i && i !== idx ? "!border-[var(--bad)] !text-[var(--bad)]" : "hover:border-[var(--accent)]"}`}>
-                {c.sym}
+                <bdi dir="ltr">{c.sym}</bdi>
               </button>
             ))}
           </div>
@@ -145,7 +145,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
 
       {done && earned !== null && (
         <div className="mt-4 rounded-xl p-3 border border-[var(--good)] bg-[var(--bg-soft)]">
-          <p className="font-black text-[var(--good)]">صح! 🎉 +{earned} نقطة. {target!.name} ({target!.sym}) من المجموعة {target!.group}</p>
+          <p className="font-black text-[var(--good)]">صح! 🎉 +{earned} نقطة. {target!.name} (<bdi dir="ltr">{target!.sym}</bdi>) من المجموعة {target!.group}</p>
         </div>
       )}
     </div>
