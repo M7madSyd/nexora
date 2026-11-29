@@ -40,7 +40,24 @@ function groupArabic(s: Subject): Subject {
   return { ...s, lessons: lessons.map((l, i) => ({ l, i })).sort((a, b) => order(a.l.id) - order(b.l.id) || a.i - b.i).map((x) => x.l) };
 }
 
-export const subjects: Subject[] = [math, physics, chemistry, groupArabic(arabic), english, italian];
+const G_PHYS: Record<string, string> = {
+  "ohm-resistance": "⚡ الباب الأول: الكهربية التيارية", "series-parallel": "⚡ الباب الأول: الكهربية التيارية", "emf-internal": "⚡ الباب الأول: الكهربية التيارية", "power-energy": "⚡ الباب الأول: الكهربية التيارية", "kirchhoff": "⚡ الباب الأول: الكهربية التيارية",
+  "magnetic-effects": "🧲 الباب الثاني: التأثيرات المغناطيسية", "measuring-devices": "🧲 الباب الثاني: التأثيرات المغناطيسية",
+  "induction-emf": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "ac-circuits": "〰️ الباب الرابع: دوائر التيار المتردد",
+  "modern-physics": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "atomic-spectra-xray": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "laser": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "semiconductors": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة",
+};
+const G_CHEM: Record<string, string> = {
+  "transition-elements": "🧪 الباب الأول: العناصر الانتقالية", "chemical-analysis": "🔬 الباب الثاني: التحليل الكيميائي",
+  "equilibrium-state": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "le-chatelier": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "kc-calculations": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "reaction-rate": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل",
+  "electrochemistry": "🔋 الباب الرابع: الكيمياء الكهربية", "organic-chemistry": "🧬 الباب الخامس: الكيمياء العضوية",
+};
+function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
+  return { ...s, lessons: s.lessons.map((l) => { const g = f(l.id); return g && !l.group ? { ...l, group: g } : l; }) };
+}
+const groupEnglish = (id: string) => id.startsWith("book-unit") ? "📘 وحدات الكتاب (Units 1-12)" : id.startsWith("model-exam") ? "📝 نماذج الوزارة الاسترشادية" : id.startsWith("eng-vocab") ? "🔤 المفردات" : id.startsWith("monte-cristo") ? "📖 القصة: Count of Monte Cristo" : undefined;
+const groupItalian = (id: string) => id.startsWith("italian-book") ? "📘 وحدات الكتاب (Unità)" : "🇮🇹 شرح الأساسيات (دروس سابقة)";
+
+export const subjects: Subject[] = [math, groupBy(physics, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic(arabic), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
 
 export function getSubject(id: string) {
   return subjects.find((s) => s.id === id);
