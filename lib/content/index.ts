@@ -12,14 +12,15 @@ import { mathBookHigher } from "./math-book7";
 import { mathBookExpLog } from "./math-book8";
 import { mathBookRates } from "./math-book9";
 import { mathBookMonotone } from "./math-book10";
+import { mathBookExtrema } from "./math-book11";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
   "math-book-polar": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-vectors": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-line": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-plane": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "geometry-3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات",
-  "math-book-implicit": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-higher": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-rates": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-monotone": "📈 الوحدة ٣: التفاضل والتكامل", "limits-continuity": "📈 الوحدة ٣: التفاضل والتكامل", "differentiation": "📈 الوحدة ٣: التفاضل والتكامل", "integration": "📈 الوحدة ٣: التفاضل والتكامل",
+  "math-book-implicit": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-higher": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-rates": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-monotone": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-extrema": "📈 الوحدة ٣: التفاضل والتكامل", "limits-continuity": "📈 الوحدة ٣: التفاضل والتكامل", "differentiation": "📈 الوحدة ٣: التفاضل والتكامل", "integration": "📈 الوحدة ٣: التفاضل والتكامل",
   "mechanics": "⚙️ الميكانيكا",
 };
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, ...mathBase.lessons];
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, ...mathBase.lessons];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
