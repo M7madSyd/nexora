@@ -176,4 +176,59 @@ export const bookUnit9: Lesson = {
   ],
 };
 
-export const bookTerm2Units: Lesson[] = [bookUnit7, bookUnit8, bookUnit9];
+export const bookUnit10: Lesson = {
+  id: "book-unit10",
+  title: "Unit 10: Peoples' Hospitality and Kindness",
+  status: "مكتمل",
+  review: [
+    { heading: "Vocabulary: Lesson 1 and Lesson 2", points: [
+      "politeness = respectful and well-mannered behavior",
+      "hospitality = friendly and welcoming treatment of guests",
+      "gesture = a movement or action that expresses a feeling",
+      "compliment = a positive remark about someone",
+      "generosity = the quality of giving more than expected",
+      "thoughtful = a kind and caring person, showing you are thinking about what someone else needs",
+      "backpacking = traveling with your clothes and things in a large backpack, usually on a budget",
+      "unhesitatingly = without stopping to think, doing something right away because you are happy to help",
+    ]},
+    { heading: "Grammar: Relative pronouns and relative clauses", points: [
+      "who = people; whom = people (more formal, as an object); whose = possession; which = things or animals; that = people, things or animals; when = time; where = places.",
+      "Defining clauses give essential information, with no commas: The students who study hard always get good marks.",
+      "Non-defining clauses add extra information, with commas, and cannot use 'that': My brother, who studies hard, always gets high marks.",
+      "The relative pronoun can be omitted when it is the object: The book (that) I bought is interesting.",
+      "Past participle instead of a passive relative clause: The car stolen last night has been found. Present participle instead of an active one: The man talking to my father is my teacher.",
+    ]},
+    { heading: "Facts from the reading text 'Welcoming Strangers'", points: [
+      "In individualistic countries like the United States, hospitality is often planned for a specific event, and kindness is often a one-on-one act shown to friends and family.",
+      "In collectivist societies, such as parts of Africa, hospitality is a way of life: a spontaneous, generous gesture extended to everyone, including strangers.",
+      "In Morocco, refusing a host's offer of mint tea is seen as rude. Finishing all the food on your plate shows that you enjoyed the meal in many cultures.",
+      "Differences in hospitality are linked to a country's history, social customs, and climate.",
+    ]},
+    { heading: "Diary writing", points: [
+      "A diary has: date and day, greeting (Dear diary), an introduction, a body with events and feelings, and a conclusion with a closing thought or wish.",
+    ]},
+  ],
+  quiz: [
+    mk("bu10-q1", "'Friendly and welcoming treatment of guests' is ..........", ["hospitality", "politeness", "generosity", "compliment"], 0, "من تمرين الكتاب: hospitality = friendly and welcoming treatment of guests."),
+    mk("bu10-q2", "'Respectful and well-mannered behavior' is ..........", ["politeness", "generosity", "gesture", "compliment"], 0, "من تمرين الكتاب: politeness = respectful and well-mannered behavior."),
+    mk("bu10-q3", "A 'gesture' is ..........", ["a movement or action that expresses a feeling", "a positive remark about someone", "the quality of giving more than expected", "a kind of food"], 0, "من تمرين الكتاب: gesture = a movement or action that expresses a feeling."),
+    mk("bu10-q4", "'The quality of giving more than expected' is ..........", ["generosity", "politeness", "hospitality", "gesture"], 0, "من تمرين الكتاب: generosity = the quality of giving more than expected."),
+    mk("bu10-q5", "A 'compliment' is ..........", ["a positive remark about someone", "a respectful behavior", "a welcoming treatment", "a movement that expresses a feeling"], 0, "من تمرين الكتاب: compliment = a positive remark about someone."),
+    mk("bu10-q6", "A 'thoughtful' person is ..........", ["kind and caring, thinking about what someone else needs", "always in a hurry", "afraid of strangers", "very rich"], 0, "من تمرين الكتاب: thoughtful = a kind and caring person, showing you are thinking about what someone else needs."),
+    mk("bu10-q7", "'Backpacking' means ..........", ["traveling with your things in a large backpack, usually on a budget", "carrying heavy books to school", "flying first class", "staying in luxury hotels"], 0, "من تمرين الكتاب: backpacking = traveling with your clothes and things in a large backpack, usually on a budget."),
+    mk("bu10-q8", "'Unhesitatingly' means ..........", ["without stopping to think, doing something right away because you are happy to help", "very slowly and carefully", "angrily", "with fear"], 0, "من تمرين الكتاب: unhesitatingly = without stopping to think, doing something right away because you are happy to help."),
+    mk("bu10-q9", "The family .......... invited me for dinner was incredibly kind.", ["who", "whose", "which", "where"], 0, "family هنا أشخاص ⇒ who. (تمرين الكتاب)"),
+    mk("bu10-q10", "Istanbul, .......... is Turkey's largest city, is famous for its hospitality.", ["which", "who", "whose", "where"], 0, "Istanbul مدينة (شيء) وبين فاصلتين (non-defining) ⇒ which. ولا نستخدم that هنا. (تمرين الكتاب)"),
+    mk("bu10-q11", "The guest house .......... we stayed had a very friendly owner.", ["where", "who", "whose", "whom"], 0, "guest house مكان ⇒ where (we stayed there). (تمرين الكتاب)"),
+    mk("bu10-q12", "The woman .......... daughter speaks English helped translate for us.", ["whose", "who", "which", "where"], 0, "daughter تخص المرأة ⇒ whose (ملكية). (تمرين الكتاب)"),
+    mk("bu10-q13", "The moment .......... I arrived, they offered me tea and food.", ["when", "where", "who", "whose"], 0, "moment وقت ⇒ when. (تمرين الكتاب)"),
+    mk("bu10-q14", "Find the mistake: 'The man which helped me was very kind.'", ["which → who", "helped → help", "very → much", "kind → kindly"], 0, "man شخص ⇒ who (أو that). which للأشياء. (تمرين Find and correct في الكتاب)"),
+    mk("bu10-q15", "Find the mistake: 'The woman whose her house we stayed in was like a mother to us.'", ["whose her → whose", "stayed → stay", "was → were", "like → as"], 0, "whose يغني عن her (ضمير الملكية مكرر). (تمرين الكتاب)"),
+    mk("bu10-q16", "Which sentence uses a non-defining relative clause correctly?", ["My brother, who studies hard, always gets high marks.", "My brother, that studies hard, always gets high marks.", "My brother who studies hard, always gets high marks.", "My brother, whom studies hard, always gets high marks."], 0, "النوع non-defining بفاصلتين ولا نستخدم فيه that (مثال الكتاب: My brother, who studies hard, always gets high marks)."),
+    mk("bu10-q17", "According to the passage 'Welcoming Strangers', hospitality in individualistic societies is ..........", ["often planned for a specific event", "a spontaneous way of life", "never shown to friends", "only for strangers"], 0, "النص: In many individualistic countries ... hospitality is often planned on a specific event, such as a dinner party. بينما في collectivist societies هي way of life."),
+    mk("bu10-q18", "In Morocco, refusing a host's offer of .......... is seen as rude.", ["mint tea", "coffee", "juice", "bread"], 0, "النص: In Morocco, for instance, refusing a host's offer of mint tea is seen as rude."),
+    mk("bu10-q19", "According to the passage, the differences in how hospitality is expressed are linked to ..........", ["a country's history, social customs, and climate", "language only", "food habits only", "government rules"], 0, "النص: These differences are often linked to a country's history, social customs, and even climate."),
+  ],
+};
+
+export const bookTerm2Units: Lesson[] = [bookUnit7, bookUnit8, bookUnit9, bookUnit10];
