@@ -56,11 +56,11 @@ function Passage({ text }: { text: string }) {
     else rows.push({ a: cur.trim() });
   }
   return (
-    <div dir="rtl" className="text-sm sm:text-base leading-loose mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto">
+    <div dir="rtl" className="text-[12.5px] sm:text-base leading-loose mb-4 px-1.5 py-2 sm:p-3 rounded-xl bg-black/20 max-h-80 overflow-y-auto">
       {rows.map((r, i) => (
-        <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-6 mb-1">
-          <span className="flex-1 min-w-[40%] text-center">{r.a}</span>
-          {r.b !== undefined && <span className="flex-1 min-w-[40%] text-center">{r.b}</span>}
+        <div key={i} className="flex items-baseline justify-between gap-x-2 mb-1">
+          <span className="flex-1 basis-0 text-center">{r.a}</span>
+          {r.b !== undefined && <span className="flex-1 basis-0 text-center">{r.b}</span>}
         </div>
       ))}
     </div>
