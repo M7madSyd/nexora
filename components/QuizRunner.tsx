@@ -22,7 +22,7 @@ function shuffle<T>(arr: T[]): T[] {
 function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
   const seen = new Set<string>();
   return pool.filter((q) => {
-    const k = q.question.trim();
+    const k = (q.passage ? q.passage.slice(0, 60) + "|" : "") + q.question.trim();
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
@@ -205,7 +205,7 @@ export default function QuizRunner({
         <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
-        {q.passage && <div dir="ltr" className="text-left text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto">{q.passage}</div>}
+        {q.passage && <div dir={/[\u0600-\u06FF]/.test(q.passage) ? "rtl" : "ltr"} className={`text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto whitespace-pre-line ${/[\u0600-\u06FF]/.test(q.passage) ? "text-right" : "text-left"}`}>{q.passage}</div>}
         <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
         <div className="space-y-3">
           {q.options.map((opt, i) => {
