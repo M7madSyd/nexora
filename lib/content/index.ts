@@ -6,8 +6,9 @@ import { mathBookPolar } from "./math-book";
 import { mathBookVectors } from "./math-book2";
 import { mathBookLine } from "./math-book3";
 import { mathBookPlane } from "./math-book4";
+import { mathBookBinomial } from "./math-book5";
 
-const math: Subject = { ...mathBase, lessons: [mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, ...mathBase.lessons] };
+const math: Subject = { ...mathBase, lessons: [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, ...mathBase.lessons] };
 import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
