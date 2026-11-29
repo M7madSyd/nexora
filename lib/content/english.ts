@@ -5,6 +5,7 @@ import { bookTerm2Units } from "./english-book2";
 import { modelExams } from "./english-models";
 import { arabicPractice } from "./arabic-practice";
 import { arabicMinistry } from "./arabic-ministry";
+import { italianBookU12 } from "./italian-book";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
@@ -6273,8 +6274,9 @@ export const italian: Subject = {
   title: "الإيطالي",
   icon: "🇮🇹",
   color: "#22d3ee",
-  description: "من الصفر: حروف وتحيات وأرقام وقواعد أساسية",
+  description: "من الصفر: حروف وتحيات وأرقام وقواعد أساسية + دروس كتاب الوزارة",
   lessons: [
+    italianBookU12,
     {
       id: "it-basics",
       title: "البداية: التحيات والأرقام",
