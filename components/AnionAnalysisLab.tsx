@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Anion = {
+export type Anion = {
   sym: string;
   name: string;
   group: string;
@@ -14,9 +14,9 @@ type Anion = {
   agno3: string;
 };
 
-const no = "لا يحدث تغيير ملحوظ";
+export const no = "لا يحدث تغيير ملحوظ";
 
-const anions: Anion[] = [
+export const anions: Anion[] = [
   { sym: "CO₃²⁻", name: "الكربونات", group: "الأولى", hcl: "فوران وتصاعد غاز CO₂ عديم اللون والرائحة", h2so4: "فوران وتصاعد غاز CO₂", bacl2: "يتكون راسب أبيض من BaCO₃ يذوب في HCl المخفف", lime: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)", lead: no, agno3: "يتكون راسب من كربونات الفضة" },
   { sym: "SO₃²⁻", name: "الكبريتيت", group: "الأولى", hcl: "تصاعد غاز SO₂ نفاذ الرائحة (يخضّر ورقة مبللة بثاني كرومات البوتاسيوم المحمض)", h2so4: "تصاعد غاز SO₂", bacl2: "يتكون راسب أبيض من BaSO₃ يذوب في HCl المخفف", lime: no, lead: no, agno3: "راسب أبيض من كبريتيت الفضة يسود بالتسخين" },
   { sym: "S²⁻", name: "الكبريتيد", group: "الأولى", hcl: "تصاعد غاز H₂S كريه الرائحة (رائحة البيض الفاسد)", h2so4: no, bacl2: no, lime: no, lead: "تسود الورقة المبللة بأسيتات الرصاص (راسب أسود PbS)", agno3: "راسب أسود من كبريتيد الفضة" },

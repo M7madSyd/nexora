@@ -135,7 +135,7 @@ function EmailAuth() {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
       if (error) { say(friendlyAuthError(error.message)); setBusy(false); return; }
       say("تم تسجيل الدخول ✅ ثانية واحدة...", true);
-      window.location.reload();
+      window.location.href = "/";
     } catch {
       say(friendlyAuthError("network"));
       setBusy(false);
@@ -167,7 +167,7 @@ function EmailAuth() {
         say("الإيميل ده عليه حساب بالفعل. سجّل دخول أو استعمل «نسيت الباسورد».");
         return;
       }
-      if (data.session) { window.location.reload(); return; } // confirmation disabled: already signed in
+      if (data.session) { window.location.href = "/"; return; } // confirmation disabled: already signed in
       setMode("sent");
       say("بعتنالك إيميل تأكيد 📬 افتحه ودوس على اللينك. لو مش لاقيه بص على السبام", true);
     } catch {

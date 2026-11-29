@@ -10,6 +10,7 @@ const MC = "nexora:monte-cristo-progress";
 const MCR = "nexora:monte-cristo-reader";
 const THEME = "nexora:theme";
 const AYN = "nexora:al-ayyam-night";
+const CHEM = "nexora:chem-lab";
 const SET_AT = "nexora:settings-at";
 
 type Obj = Record<string, unknown>;
@@ -78,6 +79,13 @@ async function doSync(): Promise<boolean> {
   if (server === null) return false;
   const ay = mergeProgress(lget(AY), server["al-ayyam-progress"], "challenges", "score");
   const mc = mergeProgress(lget(MC), server["monte-cristo-progress"], "puzzles", "solved");
+  const lc = isObj(lget(CHEM)) ? (lget(CHEM) as Obj) : {};
+  const sc = isObj(server["chem-lab"]) ? (server["chem-lab"] as Obj) : {};
+  const counts: Record<string, number> = {};
+  for (const src of [lc.counts, sc.counts]) for (const [k, v] of Object.entries(isObj(src) ? src : {})) counts[k] = Math.max(counts[k] ?? 0, Number(v) || 0);
+  const chem = { points: Math.max(Number(lc.points) || 0, Number(sc.points) || 0), counts, badges: [...new Set([...arr(lc.badges), ...arr(sc.badges)])] };
+  lset(CHEM, chem);
+  void pushUserData("chem-lab", chem);
   lset(AY, ay);
   lset(MC, mc);
   await Promise.all([pushUserData("al-ayyam-progress", ay), pushUserData("monte-cristo-progress", mc)]);

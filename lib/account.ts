@@ -2,7 +2,7 @@
 
 import { getSupabase } from "./supabase/client";
 
-const USER_KEYS = ["nexora:scores", "nexora:favorites", "nexora:al-ayyam-progress", "nexora:monte-cristo-progress", "nexora:settings-at"];
+const USER_KEYS = ["nexora:scores", "nexora:favorites", "nexora:al-ayyam-progress", "nexora:monte-cristo-progress", "nexora:settings-at", "nexora:chem-lab"];
 
 /** Everything above is already synced to the account, so it is cleared on sign-out (no leaking into the next user on a shared device). */
 export async function signOutAndClear() {

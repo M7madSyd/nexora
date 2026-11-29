@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { recordChemEvent } from "@/lib/chem/progress";
+
+const SUP: Record<number, string> = { 1: "", 2: "²", 3: "³", 4: "⁴" };
 
 const presets = [
   { name: "هابر: N₂ + 3H₂ ⇌ 2NH₃", reactants: [{ sym: "N₂", coef: 1, conc: 0.1 }, { sym: "H₂", coef: 3, conc: 0.3 }], products: [{ sym: "NH₃", coef: 2, conc: 0.2 }] },
@@ -12,10 +15,16 @@ export default function KcLab() {
   const [preset, setPreset] = useState(0);
   const [concs, setConcs] = useState<number[][]>(presets.map((p) => [...p.reactants.map((r) => r.conc), ...p.products.map((pr) => pr.conc)]));
 
+  const logged = useRef(false);
   const p = presets[preset];
   const values = concs[preset];
   const species = [...p.reactants.map((r) => ({ ...r, side: "R" as const })), ...p.products.map((r) => ({ ...r, side: "P" as const }))];
 
+  const reacts = species.filter((x) => x.side === "R");
+  const prods = species.filter((x) => x.side === "P");
+  const val = (sp: (typeof species)[number]) => Math.max(values[species.indexOf(sp)] ?? 0, 0);
+  const numV = prods.reduce((a, sp) => a * Math.pow(val(sp), sp.coef), 1);
+  const denV = reacts.reduce((a, sp) => a * Math.pow(val(sp), sp.coef), 1);
   const { kc, verdict } = useMemo(() => {
     let num = 1;
     let den = 1;
@@ -56,9 +65,10 @@ export default function KcLab() {
               max={1}
               step={0.01}
               value={values[i]}
-              onChange={(e) =>
-                setConcs((prev) => prev.map((arr, pi) => (pi === preset ? arr.map((v, vi) => (vi === i ? Number(e.target.value) : v)) : arr)))
-              }
+              onChange={(e) => {
+                if (!logged.current) { logged.current = true; recordChemEvent("kc"); }
+                setConcs((prev) => prev.map((arr, pi) => (pi === preset ? arr.map((v, vi) => (vi === i ? Number(e.target.value) : v)) : arr)));
+              }}
               className="flex-1"
             />
             <span className="text-sm font-bold w-16 text-left" dir="ltr">{values[i].toFixed(2)}</span>
@@ -77,6 +87,19 @@ export default function KcLab() {
           </>
         )}
       </div>
+
+      {kc !== null && (
+        <div className="mt-4 rounded-xl p-4 border border-[var(--border)] bg-[var(--bg-soft)] text-sm space-y-2" dir="rtl">
+          <p className="font-black">📝 الحل خطوة بخطوة</p>
+          <p><b>١) القانون:</b></p>
+          <p dir="ltr" className="font-mono text-xs text-left">Kc = {prods.map((s) => `[${s.sym}]${SUP[s.coef] ?? ""}`).join(" × ")} / {reacts.map((s) => `[${s.sym}]${SUP[s.coef] ?? ""}`).join(" × ")}</p>
+          <p><b>٢) التعويض بالتراكيز:</b></p>
+          <p dir="ltr" className="font-mono text-xs text-left">Kc = {prods.map((s) => `(${val(s).toFixed(2)})${SUP[s.coef] ?? ""}`).join(" × ")} / {reacts.map((s) => `(${val(s).toFixed(2)})${SUP[s.coef] ?? ""}`).join(" × ")}</p>
+          <p><b>٣) الحساب:</b></p>
+          <p dir="ltr" className="font-mono text-xs text-left">Kc = {numV.toPrecision(3)} / {denV.toPrecision(3)} = {kc >= 1000 || kc < 0.001 ? kc.toExponential(2) : kc.toFixed(3)}</p>
+          <p><b>٤) الاستنتاج:</b> {verdict}</p>
+        </div>
+      )}
       <p className="text-xs text-[var(--text-dim)] mt-3">💡 فتكر: Kc لا تتغير بتغيير التركيزات في تجربة حقيقية عند نفس الحرارة — هنا بنحسبها كتدريب على القانون. تتغير فعليًا بدرجة الحرارة بس.</p>
     </div>
   );

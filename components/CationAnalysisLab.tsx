@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Cation = {
+export type Cation = {
   sym: string;
   name: string;
   group: string;
@@ -14,9 +14,9 @@ type Cation = {
   flame: string;
 };
 
-const none = "لا يتكون راسب";
+export const none = "لا يتكون راسب";
 
-const cations: Cation[] = [
+export const cations: Cation[] = [
   { sym: "Ag⁺", name: "الفضة الأحادية", group: "الأولى", hcl: "يتكون راسب أبيض من كلوريد الفضة AgCl (لا يذوب في الماء الساخن، يذوب في NH4OH)", h2s: none, nh4: none, naohx: "—", ammco3: none, flame: "لا يعطي لونًا مميزًا" },
   { sym: "Pb²⁺", name: "الرصاص الثنائي", group: "الأولى", hcl: "يتكون راسب أبيض من كلوريد الرصاص PbCl₂ (يذوب في الماء الساخن ويتبلور عند التبريد)", h2s: none, nh4: none, naohx: "—", ammco3: none, flame: "لا يعطي لونًا مميزًا" },
   { sym: "Cu²⁺", name: "النحاس الثنائي", group: "الثانية", hcl: none, h2s: "يتكون راسب أسود من كبريتيد النحاس CuS (يذوب في HNO₃ الساخن)", nh4: none, naohx: "—", ammco3: none, flame: "يلون اللهب أخضر مزرق" },

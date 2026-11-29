@@ -1,8 +1,8 @@
 import Link from "@/components/HardLink";
 import LeChatelierLab from "@/components/LeChatelierLab";
 import KcLab from "@/components/KcLab";
-import CationAnalysisLab from "@/components/CationAnalysisLab";
-import AnionAnalysisLab from "@/components/AnionAnalysisLab";
+import AnalysisLab from "@/components/chem/AnalysisLab";
+import ChemProgressPanel from "@/components/chem/ChemProgressPanel";
 import FreeChemLab from "@/components/FreeChemLab";
 
 export default function ChemistryLabPage() {
@@ -10,11 +10,12 @@ export default function ChemistryLabPage() {
     <div>
       <Link href="/labs" className="text-sm text-[var(--text-dim)] hover:text-[var(--text)]">→ كل المعامل</Link>
       <h1 className="text-2xl font-black mt-1 mb-1">⚗️ معمل الكيمياء</h1>
-      <p className="text-[var(--text-dim)] text-sm mb-5">تجارب التحليل الكيميائي بالكواشف: الكشف عن الكاتيونات بالمجموعات التحليلية، وعن الأنيونات بالكواشف الأساسية والتأكيدية</p>
+      <p className="text-[var(--text-dim)] text-sm mb-5">معمل افتراضي آمن: أنابيب اختبار متحركة، تحليل كاتيونات وأنيونات بعينات مجهولة (ملاحظة واستنتاج وتفسير)، اتزان بالجزيئات، وحاسبة Kc بالخطوات</p>
+      <ChemProgressPanel />
       <div className="space-y-5">
         <FreeChemLab />
-        <CationAnalysisLab />
-        <AnionAnalysisLab />
+        <AnalysisLab mode="cation" />
+        <AnalysisLab mode="anion" />
         <LeChatelierLab />
         <KcLab />
       </div>

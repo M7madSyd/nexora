@@ -1,3 +1,4 @@
+import AuthGate from "@/components/AuthGate";
 import AccountSync from "@/components/AccountSync";
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="mx-auto max-w-5xl px-4 pt-6 md:pt-20">
           <Announcements />
           <AccountSync />
-          {children}
+          <AuthGate>{children}</AuthGate>
           <footer className="mt-10 mb-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-dim)]">
             <span>هذاكر معاك 💪</span>
             <span className="flex gap-4">
