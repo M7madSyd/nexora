@@ -10,8 +10,9 @@ import { mathBookBinomial } from "./math-book5";
 import { mathBookImplicit } from "./math-book6";
 import { mathBookHigher } from "./math-book7";
 import { mathBookExpLog } from "./math-book8";
+import { mathBookRates } from "./math-book9";
 
-const math: Subject = { ...mathBase, lessons: [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, ...mathBase.lessons] };
+const math: Subject = { ...mathBase, lessons: [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, ...mathBase.lessons] };
 import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
