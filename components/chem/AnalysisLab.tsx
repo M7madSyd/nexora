@@ -6,6 +6,7 @@ import { cations, none } from "../CationAnalysisLab";
 import { anions, no } from "../AnionAnalysisLab";
 import { CATION_BASE_COLOR, CATION_EXTRA, ANION_EXTRA, CATION_REAGENT_GROUP, ANION_REAGENT_GROUP, type Extra } from "@/lib/chem/analysis";
 import { addChemPoints, recordChemEvent } from "@/lib/chem/progress";
+import { addLog } from "@/lib/chem/log";
 
 type Mode = "cation" | "anion";
 type Ion = { sym: string; name: string; group: string } & Record<string, string>;
@@ -59,6 +60,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
     setTube((t) => ({ id: t.id + 1, liquid: (mode === "cation" && CATION_BASE_COLOR[ions[i].sym]) || "#e0f2fe" }));
   }
 
+  const noun0 = mode === "cation" ? "كاتيون" : "أنيون";
   function run(key: string, label: string) {
     if (!target || done || used.includes(key)) return;
     const ex: Extra | undefined = extras[target.sym]?.[key];
@@ -73,6 +75,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
     setUsed((p) => [...p, key]);
     setTube((t) => ({ id: t.id + 1, liquid: ex?.liquid ?? base, ppt: ex?.ppt ?? null, gas: !!ex?.gas, gasColor: ex?.gasColor, flame: ex?.flame ?? null, dropColor: key === "flame" ? undefined : "#94a3b8" }));
     recordChemEvent("test");
+    addLog({ t: Date.now(), mode, reagent: label, obs: `${noun0} مجهول: ${obs}` });
   }
 
   function pick(i: number) {
