@@ -16,18 +16,40 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
           <p className="text-sm text-[var(--text-dim)]">{subject.description}</p>
         </div>
       </div>
-      <div className="space-y-3">
-        {subject.lessons.map((l, i) => (
+      {(() => {
+        const row = (l: (typeof subject.lessons)[number], n: number) => (
           <Link key={l.id} href={`/subjects/${subject.id}/${l.id}`} className="card p-4 flex items-center gap-3 hover:border-[var(--accent)] transition">
-            <span className="w-8 h-8 rounded-full bg-[var(--bg-soft)] border border-[var(--border)] flex items-center justify-center font-black text-sm">{i + 1}</span>
+            <span className="w-8 h-8 rounded-full bg-[var(--bg-soft)] border border-[var(--border)] flex items-center justify-center font-black text-sm">{n}</span>
             <div className="flex-1">
               <h2 className="font-bold">{l.title}</h2>
               <p className="text-xs text-[var(--text-dim)]">{l.quiz.length} سؤال + مراجعة</p>
             </div>
             {l.status && <span className="chip">{l.status}</span>}
           </Link>
-        ))}
-      </div>
+        );
+        const groups: { name: string; items: typeof subject.lessons }[] = [];
+        const flat: typeof subject.lessons = [];
+        for (const l of subject.lessons) {
+          if (!l.group) { flat.push(l); continue; }
+          let g = groups.find((x) => x.name === l.group);
+          if (!g) { g = { name: l.group, items: [] }; groups.push(g); }
+          g.items.push(l);
+        }
+        return (
+          <div className="space-y-3">
+            {groups.map((g, gi) => (
+              <details key={g.name} className="card p-3" open={gi === 0}>
+                <summary className="cursor-pointer font-black flex items-center justify-between">
+                  <span>{g.name}</span>
+                  <span className="text-xs text-[var(--text-dim)]">{g.items.length} درس · {g.items.reduce((n, l) => n + l.quiz.length, 0)} سؤال</span>
+                </summary>
+                <div className="space-y-3 mt-3">{g.items.map((l, i) => row(l, i + 1))}</div>
+              </details>
+            ))}
+            {flat.map((l, i) => row(l, i + 1))}
+          </div>
+        );
+      })()}
     </div>
   );
 }

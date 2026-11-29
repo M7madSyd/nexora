@@ -4,6 +4,7 @@ import { bookTerm1Units } from "./english-book";
 import { bookTerm2Units } from "./english-book2";
 import { modelExams } from "./english-models";
 import { arabicPractice } from "./arabic-practice";
+import { arabicMinistry } from "./arabic-ministry";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
@@ -2782,6 +2783,7 @@ title: "العربي",
   color: "#f87171",
   description: "النصوص، القراءة، البلاغة، قصة الأيام، النحو، الأدب",
   lessons: [
+    ...arabicMinistry,
     ...arabicPractice,
     {
       id: "ar-nosos",

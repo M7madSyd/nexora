@@ -14,6 +14,7 @@ export type Lesson = {
   id: string;
   title: string;
   status?: "مكتمل" | "لسه في النص" | "قريبًا";
+  group?: string;
   review: ReviewSection[];
   quiz: QuizQuestion[];
 };
