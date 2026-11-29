@@ -29,6 +29,7 @@ import { appBookAccel } from "./math-book24";
 import { appBookNewton } from "./math-book25";
 import { appBookLift } from "./math-book26";
 import { appBookImpulse } from "./math-book27";
+import { appBookWork } from "./math-book28";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -45,8 +46,9 @@ const MATH_GROUPS: Record<string, string> = {
   "app-book-newton": "🚀 الديناميكا",
   "app-book-lift": "🚀 الديناميكا",
   "app-book-impulse": "🚀 الديناميكا",
+  "app-book-work": "⚡ الشغل والطاقة",
 };
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookNewton, appBookLift, appBookImpulse, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookNewton, appBookLift, appBookImpulse, appBookWork, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
