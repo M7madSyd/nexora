@@ -20,6 +20,7 @@ import { mathBookIntMethods } from "./math-book15";
 import { mathBookDefInt } from "./math-book16";
 import { mathBookIntApps } from "./math-book17";
 import { appBookMoments } from "./math-book18";
+import { appBookParallel } from "./math-book19";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -27,8 +28,9 @@ const MATH_GROUPS: Record<string, string> = {
   "math-book-implicit": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-higher": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-rates": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-monotone": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-extrema": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-curves": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-apps": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-methods": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-def-int": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-apps": "📈 الوحدة ٣: التفاضل والتكامل", "limits-continuity": "📈 الوحدة ٣: التفاضل والتكامل", "differentiation": "📈 الوحدة ٣: التفاضل والتكامل", "integration": "📈 الوحدة ٣: التفاضل والتكامل",
   "mechanics": "⚙️ الميكانيكا",
   "app-book-moments": "⚙️ الميكانيكا",
+  "app-book-parallel": "⚙️ الميكانيكا",
 };
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
