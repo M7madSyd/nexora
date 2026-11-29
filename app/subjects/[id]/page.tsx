@@ -22,7 +22,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             <span className="w-8 h-8 rounded-full bg-[var(--bg-soft)] border border-[var(--border)] flex items-center justify-center font-black text-sm">{n}</span>
             <div className="flex-1">
               <h2 className="font-bold">{l.title}</h2>
-              <p className="text-xs text-[var(--text-dim)]">{l.quiz.length} سؤال + مراجعة</p>
+              <p className="text-xs text-[var(--text-dim)]">{l.quiz.length > 0 ? `${l.quiz.length} سؤال + مراجعة` : "شرح فقط"}</p>
             </div>
             {l.status && <span className="chip">{l.status}</span>}
           </Link>

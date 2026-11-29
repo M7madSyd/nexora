@@ -5,7 +5,7 @@ import { bookTerm2Units } from "./english-book2";
 import { modelExams } from "./english-models";
 import { arabicPractice } from "./arabic-practice";
 import { arabicMinistry } from "./arabic-ministry";
-import { italianBookU12 } from "./italian-book";
+import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
@@ -6269,7 +6269,7 @@ title: "العربي",
   ],
 };
 
-export const italian: Subject = {
+const italianRaw: Subject = {
   id: "italian",
   title: "الإيطالي",
   icon: "🇮🇹",
@@ -6277,6 +6277,8 @@ export const italian: Subject = {
   description: "من الصفر: حروف وتحيات وأرقام وقواعد أساسية + دروس كتاب الوزارة",
   lessons: [
     italianBookU12,
+    italianBookU34,
+    italianBookU56,
     {
       id: "it-basics",
       title: "البداية: التحيات والأرقام",
@@ -8369,4 +8371,12 @@ export const italian: Subject = {
       ],
     },
   ],
+};
+
+// Old basic lessons stay as explanation-only (quizzes kept in file, not shown); book lessons keep explanation + practice.
+const BOOK_ITALIAN = new Set(["italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6"]);
+export const italian: Subject = {
+  ...italianRaw,
+  description: "كتاب الوزارة 3ث ترم 1 (Unità 1-6: شرح وحل) + دروس الأساسيات (شرح فقط)",
+  lessons: italianRaw.lessons.map((l) => (BOOK_ITALIAN.has(l.id) ? l : { ...l, quiz: [] })),
 };
