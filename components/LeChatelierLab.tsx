@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { recordChemEvent } from "@/lib/chem/progress";
 
-type Stress = "none" | "addN2" | "addH2" | "removeNH3" | "heat" | "cool" | "pressure";
+type Stress = "none" | "addN2" | "addH2" | "removeNH3" | "heat" | "cool" | "pressure" | "catalyst";
 type Counts = [number, number, number]; // N2, H2, NH3 (qualitative particle picture, not exact amounts)
 
 const BASE: Counts = [4, 12, 8];
@@ -15,6 +15,7 @@ const info: Record<Stress, { label: string; shift: -1 | 0 | 1; why: string; at: 
   removeNH3: { label: "سحب NH₃ (ناتج)", shift: 1, why: "نقص ناتج ⇒ النظام يعوضه بمزيد من التفاعل الطردي (وده مبدأ التصنيع الفعلي).", at: [4, 12, 4], after: [3, 9, 6], kc: "Kc ثابتة (نفس الحرارة)" },
   heat: { label: "رفع درجة الحرارة", shift: -1, why: "التفاعل طارد للحرارة ⇒ الحرارة كأنها ناتج. إضافتها تزيح الاتزان عكسيًا (الماص) ⇒ يقل NH₃ وتقل Kc.", at: BASE, after: [5, 15, 6], kc: "Kc تقل", hot: "up" },
   cool: { label: "خفض درجة الحرارة", shift: 1, why: "سحب حرارة من تفاعل طارد ⇒ الاتزان يزيح طرديًا لتعويضها ⇒ يزداد NH₃ وتزداد Kc.", at: BASE, after: [3, 9, 10], kc: "Kc تزيد", hot: "down" },
+  catalyst: { label: "إضافة عامل حفاز", shift: 0, why: "العامل الحفاز يقلل طاقة التنشيط فيسرّع التفاعلين الطردي والعكسي بنفس القدر، فيصل النظام للاتزان أسرع دون أن يتغير وضع الاتزان ولا Kc (كما في الكتاب).", at: BASE, after: BASE, kc: "Kc ثابتة" },
   pressure: { label: "زيادة الضغط (تصغير الحجم)", shift: 1, why: "4 مولات غاز ⇒ 2 مول: زيادة الضغط تزيح ناحية العدد الأقل من المولات (النواتج) ⇒ يزداد NH₃. Kc ثابتة.", at: BASE, after: [3, 9, 10], kc: "Kc ثابتة (نفس الحرارة)", small: true },
 };
 
@@ -67,7 +68,7 @@ export default function LeChatelierLab() {
   return (
     <div className="card p-5">
       <h3 className="font-black mb-1">🧪 معمل الاتزان الكيميائي (تفاعل هابر)</h3>
-      <p className="text-xs text-[var(--text-dim)] mb-3"><span dir="ltr" className="font-mono">N₂ + 3H₂ ⇌ 2NH₃ + heat</span> جرّب كل إجهاد وشوف الجزيئات بتتحرك والاتزان بيزيح قدامك. (الرسم نوعي مش كميات دقيقة)</p>
+      <p className="text-xs text-[var(--text-dim)] mb-3"><span dir="ltr" className="font-mono">N₂ + 3H₂ ⇌ 2NH₃  ΔH = −92 kJ</span> جرّب كل إجهاد وشوف الجزيئات بتتحرك والاتزان بيزيح قدامك. (الرسم نوعي مش كميات دقيقة)</p>
 
       <div className="flex flex-wrap gap-2 mb-4">
         {(Object.keys(info) as Stress[]).filter((k) => k !== "none").map((k) => (

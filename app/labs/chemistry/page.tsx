@@ -4,6 +4,7 @@ import KcLab from "@/components/KcLab";
 import AnalysisLab from "@/components/chem/AnalysisLab";
 import ChemProgressPanel from "@/components/chem/ChemProgressPanel";
 import { IonChallenge, RevisionCards, Notebook } from "@/components/chem/ChemExtras";
+import No2Lab from "@/components/chem/No2Lab";
 import FreeChemLab from "@/components/FreeChemLab";
 
 export default function ChemistryLabPage() {
@@ -18,6 +19,7 @@ export default function ChemistryLabPage() {
         <AnalysisLab mode="cation" />
         <AnalysisLab mode="anion" />
         <LeChatelierLab />
+        <No2Lab />
         <KcLab />
         <IonChallenge />
         <RevisionCards />

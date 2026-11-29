@@ -13,6 +13,7 @@ export type TubeState = {
 };
 
 const CSS = `
+@keyframes chFade{from{opacity:0}to{opacity:.32}}
 @keyframes chDrop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(75px);opacity:.9}}
 @keyframes chSettle{0%{transform:translateY(-90px);opacity:0}25%{opacity:1}100%{transform:translateY(0);opacity:1}}
 @keyframes chBubble{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px) scale(1.1);opacity:0}}
@@ -24,7 +25,7 @@ const CSS = `
 export default function Tube({ s }: { s: TubeState }) {
   const parts = useMemo(() => {
     const r = (i: number) => ((i * 9301 + 49297 + s.id * 233) % 233280) / 233280;
-    return Array.from({ length: 16 }, (_, i) => ({ x: 62 + r(i + 1) * 36, y: 150 + r(i + 40) * 14, d: r(i + 80) * 1.2, rad: 2.2 + r(i + 120) * 2.2 }));
+    return Array.from({ length: 26 }, (_, i) => ({ x: 62 + r(i + 1) * 36, y: 150 + r(i + 40) * 14, d: r(i + 80) * 1.2, rad: 2.2 + r(i + 120) * 2.2 }));
   }, [s.id]);
   const bub = useMemo(() => {
     const r = (i: number) => ((i * 7919 + 1237 + s.id * 101) % 100003) / 100003;
@@ -45,8 +46,9 @@ export default function Tube({ s }: { s: TubeState }) {
       )}
       <g clipPath="url(#chTubeClip)">
         <rect className="ch-liq" x="40" y="96" width="80" height="120" fill={s.liquid} opacity=".85" />
+        {s.ppt && <rect key={`${s.id}-cloud`} x="40" y="96" width="80" height="120" fill={s.ppt} opacity=".32" style={{ animation: "chFade 1.2s ease-out both" }} />}
         {s.ppt && parts.map((p, i) => (
-          <circle key={`${s.id}-p${i}`} className="ch-anim" cx={p.x} cy={p.y} r={p.rad} fill={s.ppt!} stroke="#0003" strokeWidth=".5"
+          <circle key={`${s.id}-p${i}`} className="ch-anim" cx={p.x} cy={p.y} r={p.rad} fill={s.ppt!} stroke="#64748b" strokeWidth=".9"
             style={{ animation: `chSettle ${1.4 + p.d}s ease-out ${0.5 + p.d * 0.5}s both` }} />
         ))}
         {s.gas && bub.map((b, i) => (

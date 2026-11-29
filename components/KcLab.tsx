@@ -6,6 +6,7 @@ import { recordChemEvent } from "@/lib/chem/progress";
 const SUP: Record<number, string> = { 1: "", 2: "²", 3: "³", 4: "⁴" };
 
 const presets = [
+  { name: "مثال الكتاب: I₂ + H₂ ⇌ 2HI", reactants: [{ sym: "I₂", coef: 1, conc: 0.221 }, { sym: "H₂", coef: 1, conc: 0.221 }], products: [{ sym: "HI", coef: 2, conc: 1.563 }] },
   { name: "هابر: N₂ + 3H₂ ⇌ 2NH₃", reactants: [{ sym: "N₂", coef: 1, conc: 0.1 }, { sym: "H₂", coef: 3, conc: 0.3 }], products: [{ sym: "NH₃", coef: 2, conc: 0.2 }] },
   { name: "تحلل HI: 2HI ⇌ H₂ + I₂", reactants: [{ sym: "HI", coef: 2, conc: 0.4 }], products: [{ sym: "H₂", coef: 1, conc: 0.1 }, { sym: "I₂", coef: 1, conc: 0.1 }] },
   { name: "إسترة: CH₃COOH + C₂H₅OH ⇌ Ester + H₂O", reactants: [{ sym: "حمض", coef: 1, conc: 0.5 }, { sym: "كحول", coef: 1, conc: 0.5 }], products: [{ sym: "إستر", coef: 1, conc: 0.3 }, { sym: "ماء", coef: 1, conc: 0.3 }] },
@@ -100,7 +101,7 @@ export default function KcLab() {
           <p><b>٤) الاستنتاج:</b> {verdict}</p>
         </div>
       )}
-      <p className="text-xs text-[var(--text-dim)] mt-3">💡 فتكر: Kc لا تتغير بتغيير التركيزات في تجربة حقيقية عند نفس الحرارة — هنا بنحسبها كتدريب على القانون. تتغير فعليًا بدرجة الحرارة بس.</p>
+      <p className="text-xs text-[var(--text-dim)] mt-3">📘 من الكتاب: Kc &lt; 1 ⇒ التفاعل لا يسير جيدًا نحو النواتج والعكسي فعّال. Kc &gt; 1 ⇒ التفاعل يستمر إلى قرب نهايته. لا يُكتب تركيز المواد الصلبة والماء النقي (كمذيب) في قانون Kc. وقيمة Kc لا تتغير بتغيير التركيزات، وإنما تتغير بدرجة الحرارة فقط. هنا بنغيّر التركيزات كتدريب على تطبيق القانون.</p>
     </div>
   );
 }
