@@ -34,6 +34,7 @@ import { appBookEnergy } from "./math-book29";
 import { appBookPower } from "./math-book30";
 import { physBookCh1 } from "./ph-book1";
 import { physBookCh2 } from "./ph-book2";
+import { physBookCh3 } from "./ph-book3";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -92,9 +93,9 @@ function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
 const groupEnglish = (id: string) => id.startsWith("book-unit") ? "📘 وحدات الكتاب (Units 1-12)" : id.startsWith("model-exam") ? "📝 نماذج الوزارة الاسترشادية" : id.startsWith("eng-vocab") ? "🔤 المفردات" : id.startsWith("monte-cristo") ? "📖 القصة: Count of Monte Cristo" : undefined;
 const groupItalian = (id: string) => id.startsWith("italian-book") ? "📘 وحدات الكتاب (Unità)" : "🇮🇹 شرح الأساسيات (دروس سابقة)";
 
-const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2];
-const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية" };
-const PHYS_OLD_EXPLAIN = new Set(["ohm-resistance", "series-parallel", "emf-internal", "power-energy", "kirchhoff", "magnetic-effects", "measuring-devices"]);
+const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2, physBookCh3];
+const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي" };
+const PHYS_OLD_EXPLAIN = new Set(["ohm-resistance", "series-parallel", "emf-internal", "power-energy", "kirchhoff", "magnetic-effects", "measuring-devices", "induction-emf"]);
 const physicsBook: Subject = { ...physics, lessons: [...PHYS_BOOK.map((l) => ({ ...l, group: PHYS_BOOK_GROUP[l.id] })), ...physics.lessons.map((l) => (PHYS_OLD_EXPLAIN.has(l.id) ? { ...l, quiz: [] } : l))] };
 export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic(arabic), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
 
