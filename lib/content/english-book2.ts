@@ -115,4 +115,65 @@ export const bookUnit8: Lesson = {
   ],
 };
 
-export const bookTerm2Units: Lesson[] = [bookUnit7, bookUnit8];
+export const bookUnit9: Lesson = {
+  id: "book-unit9",
+  title: "Unit 9: The Universe's Mysteries",
+  status: "مكتمل",
+  review: [
+    { heading: "Vocabulary: Lesson 1 and Lesson 2", points: [
+      "boundary = the edge or limit of an area",
+      "dimension = a measurement or aspect of something",
+      "opportunity = a chance to do something",
+      "curiosity = a strong desire to know or learn something",
+      "mystery = something that is difficult to explain or understand",
+      "invisible = something that cannot be seen; trapdoor = a secret or hidden door; horizon = the line where the earth or the sky seem to meet",
+    ]},
+    { heading: "Vocabulary: Lesson 4 (The Mystery of Black Holes)", points: [
+      "universe = everything that exists: space, time, matter, and energy",
+      "cosmos = another word for the universe, often used in poetry or science",
+      "gravity = the force that pulls objects toward each other, like Earth pulling us down",
+      "galaxy = a huge system of stars, gas, and dust held together by gravity",
+      "Milky Way = the galaxy that contains our Solar System",
+      "singularity = the point in a black hole where matter is crushed to infinite density",
+      "event horizon = the point of no return: nothing can escape once it passes this boundary",
+    ]},
+    { heading: "Grammar: to-infinitive vs. gerund", points: [
+      "Verbs + infinitive (to + base verb): want, need, hope, plan, decide, agree, refuse, offer, promise, seem, appear, tend. e.g. Scientists want to discover more about black holes.",
+      "Verbs + gerund (verb + -ing): enjoy, finish, avoid, suggest, practice, consider, imagine, mind, risk. e.g. I enjoy reading about space exploration.",
+      "remember to + base = don't forget (future action); remember + -ing = recall a past action.",
+      "stop to + base = pause in order to do something; stop + -ing = quit the activity.",
+      "try to + base = make an effort; try + -ing = experiment with a method.",
+      "begin, start, continue, like, love, hate, prefer + to + base or -ing with the same meaning.",
+    ]},
+    { heading: "Facts from the reading text", points: [
+      "Most black holes form when massive stars, at least 20 times heavier than our sun, reach the end of their lives and collapse under their own gravity in less than a second.",
+      "Stellar black holes (from collapsed stars) are the most common. Supermassive black holes can be millions or billions of times heavier than the sun and sit at the center of most galaxies, including the Milky Way.",
+      "Black holes bend space and time. In 2019, scientists captured the first photograph of a black hole's shadow.",
+      "Black holes help control how galaxies form and evolve.",
+    ]},
+  ],
+  quiz: [
+    mk("bu9-q1", "'A strong desire to know or learn something' is called ..........", ["curiosity", "boundary", "opportunity", "dimension"], 0, "من تمرين الكتاب: curiosity = a strong desire to know or learn something."),
+    mk("bu9-q2", "'The edge or limit of an area' is a ..........", ["boundary", "mystery", "dimension", "curiosity"], 0, "من تمرين الكتاب: boundary = the edge or limit of an area."),
+    mk("bu9-q3", "'Something that is difficult to explain or understand' is a ..........", ["mystery", "opportunity", "boundary", "dimension"], 0, "من تمرين الكتاب: mystery = something that is difficult to explain or understand."),
+    mk("bu9-q4", "The word 'invisible' means ..........", ["something that cannot be seen", "a secret or hidden door", "the line where the earth and sky seem to meet", "a strong desire to learn"], 0, "من تمرين الكتاب (Lesson 2): invisible = something that cannot be seen."),
+    mk("bu9-q5", "'Horizon' is ..........", ["the line where the earth or the sky seem to meet", "a secret or hidden door", "something that cannot be seen", "the edge of a galaxy"], 0, "من تمرين الكتاب: horizon = the line where the earth or the sky seem to meet."),
+    mk("bu9-q6", "The 'event horizon' is described in the passage as ..........", ["the edge of a black hole", "the beginning of time", "a new galaxy", "a type of star"], 0, "إجابة الكتاب: the event horizon = the edge of a black hole (a point of no return)."),
+    mk("bu9-q7", "Which statement about black holes is a MYTH, according to the 'Myth or Fact?' dialogue?", ["Black holes swallow everything in space.", "Black holes only pull in things that get very close.", "If the Sun became a black hole, Earth would stay in orbit.", "The event horizon is the edge of a black hole."], 0, "الحوار في الكتاب: Student B says 'That's a myth! They only pull in things that get very close.'"),
+    mk("bu9-q8", "According to the broadcast, black holes are important because ..........", ["they keep galaxies together", "they destroy all light", "they create new planets", "they replace stars"], 0, "إجابة تمرين الاستماع في الكتاب: They keep galaxies together."),
+    mk("bu9-q9", "Scientists refuse .......... without evidence.", ["to guess", "guessed", "to guessing", "guess"], 0, "refuse من أفعال الـ infinitive ⇒ to guess. (تمرين الكتاب)"),
+    mk("bu9-q10", "Many people enjoy .......... black holes as portals.", ["imagining", "to imagine", "to imagining", "imagine"], 0, "enjoy من أفعال الـ gerund ⇒ imagining. (تمرين الكتاب)"),
+    mk("bu9-q11", "Astronomers hope .......... new discoveries soon.", ["to reveal", "revealing", "to revealing", "reveal"], 0, "hope + to + base verb ⇒ to reveal. (تمرين الكتاب)"),
+    mk("bu9-q12", "Experts avoid .......... unproven theories.", ["making", "to make", "to making", "make"], 0, "avoid من أفعال الـ gerund ⇒ making. (تمرين الكتاب)"),
+    mk("bu9-q13", "Do you mind .......... this theory again?", ["explaining", "to explain", "to explaining", "explain"], 0, "mind + gerund ⇒ explaining. (تمرين الكتاب)"),
+    mk("bu9-q14", "I can't imagine .......... on another planet.", ["living", "to live", "to living", "live"], 0, "imagine + gerund ⇒ living. (تمرين الكتاب)"),
+    mk("bu9-q15", "'He stopped to observe the stars.' means he ..........", ["paused in order to observe the stars", "quit observing the stars", "forgot the stars", "tried to observe the stars"], 0, "قاعدة الكتاب: stop + to + verb = pause in order to do something. أما stop + -ing فتعني ترك النشاط."),
+    mk("bu9-q16", "Most black holes are created when ..........", ["massive stars at least 20 times heavier than our sun reach the end of their lives", "two galaxies meet", "planets cool down", "a comet hits a star"], 0, "النص: Most black holes are created when massive stars, at least 20 times heavier than our sun, reach the end of their lives."),
+    mk("bu9-q17", "Which is true about supermassive black holes?", ["They are typically found at the center of galaxies.", "They are formed from the collapse of a single star.", "They are the most common type.", "They are smaller than stellar black holes."], 0, "إجابة الكتاب: They are typically found at the center of galaxies (النص: sit at the center of most galaxies)."),
+    mk("bu9-q18", "What is the 'singularity' of a black hole?", ["The point where a star's mass is compressed into an extremely small point", "A region where stars are formed", "A black hole with a mass greater than our sun", "The boundary that light cannot cross"], 0, "إجابة الكتاب والنص: all the star's mass is compressed into an extremely small point called a singularity. الحد الذي لا يخرج منه الضوء هو event horizon."),
+    mk("bu9-q19", "What happened in 2019, according to the text?", ["Scientists captured the first photograph of a black hole's shadow.", "The first black hole was discovered.", "Einstein predicted black holes.", "A black hole was created in a laboratory."], 0, "النص: In 2019, scientists captured the first photograph of a black hole's shadow, proving many theories."),
+    mk("bu9-q20", "Our Solar System is part of a large spiral .......... of stars and planets, called the Milky Way.", ["galaxy", "singularity", "gravity", "event horizon"], 0, "galaxy = huge system of stars, gas, and dust held together by gravity. (تمرين الكتاب)"),
+  ],
+};
+
+export const bookTerm2Units: Lesson[] = [bookUnit7, bookUnit8, bookUnit9];

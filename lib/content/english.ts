@@ -5,7 +5,7 @@ import { bookTerm2Units } from "./english-book2";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
-const HIDDEN_ENGLISH = new Set(["eng-grammar", "eng-reading-1", "eng-unit2", "english-unit4", "english-unit5", "english-unit6", "english-unit7", "english-unit8"]);
+const HIDDEN_ENGLISH = new Set(["eng-grammar", "eng-reading-1", "eng-unit2", "english-unit4", "english-unit5", "english-unit6", "english-unit7", "english-unit8", "english-unit9"]);
 
 const englishAll: Subject = {
   id: "english",
