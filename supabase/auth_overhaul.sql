@@ -64,3 +64,17 @@ begin
 end $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- 6) block self-promotion on first insert (applied live after the first run)
+create or replace function public.profiles_guard_ins() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() and auth.uid() is not null then
+    new.role := 'student';
+    new.banned := false;
+  end if;
+  return new;
+end $$;
+drop trigger if exists profiles_guard_ins_trg on profiles;
+create trigger profiles_guard_ins_trg before insert on profiles
+  for each row execute function public.profiles_guard_ins();
