@@ -2,6 +2,7 @@
 // Only positive results are listed; any other reagent/ion pair means "no visible change".
 
 export type Extra = {
+  obs?: string; // observation text when not stored on the ion row
   ppt?: string; // precipitate colour
   gas?: boolean;
   gasColor?: string;
@@ -55,12 +56,14 @@ export const ANION_EXTRA: Record<string, Record<string, Extra>> = {
     h2so4: { gas: true, gasColor: "#e2e8f0", eq: "HCO₃⁻ + H⁺ → H₂O + CO₂↑", expl: "نفس تفاعل الحمض المخفف: طرد CO₂." },
     bacl2: { eq: "لا تفاعل", expl: "بيكربونات الباريوم تذوب في الماء فلا يتكوّن راسب في البارد. هذا هو الفرق العملي عن الكربونات التي ترسّب BaCO₃ أبيض." },
     lime: { ppt: "#f8fafc", eq: "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O", expl: "غاز CO₂ الناتج يعكّر ماء الجير بتكوّن CaCO₃ الأبيض." },
+    heat: { obs: "بعد BaCl₂: يتكون راسب أبيض عند التسخين ويتصاعد CO₂", ppt: "#f8fafc", gas: true, gasColor: "#e2e8f0", eq: "Ba(HCO₃)₂ → BaCO₃↓ + H₂O + CO₂↑", expl: "بيكربونات الباريوم ذائبة في البارد، وبالتسخين تتحلل إلى كربونات الباريوم غير الذائبة. هكذا نميّز البيكربونات عن الكربونات التي ترسّب BaCO₃ حتى في البارد." },
   },
   "SO₃²⁻": {
     hcl: { gas: true, gasColor: "#e2e8f0", eq: "SO₃²⁻ + 2H⁺ → H₂O + SO₂↑", expl: "يتصاعد SO₂ ذو الرائحة النفاذة. يخضّر ورقة ثاني كرومات البوتاسيوم المحمضة لأنه عامل مختزل." },
     h2so4: { gas: true, gasColor: "#e2e8f0", eq: "SO₃²⁻ + 2H⁺ → H₂O + SO₂↑", expl: "طرد SO₂ بالحمض." },
     bacl2: { ppt: "#f8fafc", eq: "Ba²⁺ + SO₃²⁻ → BaSO₃↓", expl: "كبريتيت الباريوم راسب أبيض يذوب في HCl المخفف." },
     agno3: { ppt: "#f8fafc", eq: "2Ag⁺ + SO₃²⁻ → Ag₂SO₃↓", expl: "كبريتيت الفضة أبيض ويسود بالتسخين." },
+    heat: { obs: "راسب كبريتيت الفضة الأبيض (من AgNO₃) يسود عند التسخين", ppt: "#334155", eq: "Ag₂SO₃ →(Δ) Ag (أسود)", expl: "تسخين راسب كبريتيت الفضة يحلله فيسود الراسب لتكوّن الفضة الدقيقة. وهذا تأكيد للكبريتيت." },
   },
   "S²⁻": {
     hcl: { gas: true, gasColor: "#fef08a", eq: "S²⁻ + 2H⁺ → H₂S↑", expl: "يتصاعد H₂S برائحة البيض الفاسد." },

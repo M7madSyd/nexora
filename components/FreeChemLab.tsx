@@ -33,6 +33,7 @@ const reagents = [
   { key: "agno3", name: "محلول AgNO₃", type: "anion" },
   { key: "lime", name: "ماء الجير الرائق (للغاز الناتج)", type: "anion" },
   { key: "lead", name: "ورقة أسيتات الرصاص (للغاز)", type: "anion" },
+  { key: "heat", name: "♨️ تسخين المحلول (بعد BaCl₂ أو AgNO₃)", type: "anion" },
   { key: "flame", name: "🔥 كشف اللهب", type: "cation" },
 ] as const;
 
@@ -58,6 +59,7 @@ const A: Record<string, Record<string, Obs>> = {
     hcl: { gas: true, note: "فوران وتصاعد غاز CO₂ عديم اللون والرائحة" },
     h2so4: { gas: true, note: "فوران وتصاعد غاز CO₂" },
     bacl2: { note: "لا يتكون راسب في البارد (بيكربونات الباريوم ذائبة)، وده بيفرّقها عن الكربونات" },
+    heat: { ppt: "#f8fafc", gas: true, note: "بعد إضافة BaCl₂ ثم التسخين: يتكون راسب أبيض من BaCO₃ ويتصاعد CO₂ (Ba(HCO₃)₂ → BaCO₃↓ + H₂O + CO₂↑)" },
     lime: { ppt: "#f8fafc", note: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)" },
   },
   "SO₃²⁻": {
@@ -65,6 +67,7 @@ const A: Record<string, Record<string, Obs>> = {
     h2so4: { gas: true, note: "تصاعد غاز SO₂" },
     bacl2: { ppt: "#f8fafc", note: "راسب أبيض من BaSO₃ يذوب في HCl المخفف" },
     agno3: { ppt: "#f8fafc", note: "راسب أبيض من كبريتيت الفضة يسود بالتسخين" },
+    heat: { ppt: "#334155", note: "تسخين راسب Ag₂SO₃ الأبيض (من AgNO₃): يسود نتيجة تكوّن فضة دقيقة" },
   },
   "S²⁻": {
     hcl: { gas: true, note: "تصاعد غاز H₂S كريه الرائحة (رائحة البيض الفاسد)" },

@@ -26,6 +26,7 @@ const TESTS: Record<Mode, { key: string; label: string; short: string }[]> = {
     { key: "lime", label: "ماء الجير الرائق (للغاز)", short: "ماء الجير" },
     { key: "lead", label: "ورقة أسيتات الرصاص (للغاز)", short: "أسيتات الرصاص" },
     { key: "agno3", label: "AgNO₃ (كشف تأكيدي)", short: "AgNO₃" },
+    { key: "heat", label: "تسخين العينة (بعد BaCl₂ أو AgNO₃)", short: "♨️ تسخين" },
   ],
 };
 
@@ -67,7 +68,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
       ? g ? `النتيجة موجبة ⇒ الـ${mode === "cation" ? "كاتيون" : "أنيون"} من المجموعة ${g}.` : "نتيجة مميزة تساعد في التعيين النهائي."
       : g ? `النتيجة سالبة ⇒ مش من المجموعة ${g}.` : "لا تدل على وجود هذا الاختبار الإيجابي في العينة.";
     const raw = (target[key] as string | undefined) ?? "";
-    const obs = !raw || raw === skip || raw === "—" ? (mode === "cation" ? "لا يتكون راسب ولا يحدث تغيير ملحوظ" : "لا يحدث تغيير ملحوظ") : raw;
+    const obs = ex?.obs ? ex.obs : !raw || raw === skip || raw === "—" ? (mode === "cation" ? "لا يتكون راسب ولا يحدث تغيير ملحوظ" : "لا يحدث تغيير ملحوظ") : raw;
     setRecs((p) => [...p, { label, obs, concl, eq: positive ? ex!.eq : "لا يوجد تفاعل مميز", expl: positive ? ex!.expl : ex?.expl ?? "لا يتكون ناتج مميز مع هذا الكاشف، فنستبعد المجموعة المقابلة ونكمل بالكاشف التالي.", positive }]);
     setUsed((p) => [...p, key]);
     setTube((t) => ({ id: t.id + 1, liquid: ex?.liquid ?? base, ppt: ex?.ppt ?? null, gas: !!ex?.gas, gasColor: ex?.gasColor, flame: ex?.flame ?? null, dropColor: key === "flame" ? undefined : "#94a3b8" }));
