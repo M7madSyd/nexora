@@ -56,3 +56,25 @@ export async function fetchServerFavorites(): Promise<string[] | null> {
   if (error || !data) return null;
   return (data as { lesson_id: string }[]).map((r) => r.lesson_id);
 }
+
+// ---- generic per-user data (progress, settings) stored in user_data(key,value) ----
+export async function fetchUserData(): Promise<Record<string, unknown> | null> {
+  const sb = getSupabase();
+  const uid = await getUserId();
+  if (!sb || !uid) return null;
+  const { data, error } = await sb.from("user_data").select("key,value");
+  if (error || !data) return null;
+  const out: Record<string, unknown> = {};
+  for (const r of data as { key: string; value: unknown }[]) out[r.key] = r.value;
+  return out;
+}
+
+export async function pushUserData(key: string, value: unknown): Promise<boolean> {
+  const sb = getSupabase();
+  const uid = await getUserId();
+  if (!sb || !uid) return false;
+  const { error } = await sb
+    .from("user_data")
+    .upsert({ user_id: uid, key, value, updated_at: new Date().toISOString() }, { onConflict: "user_id,key" });
+  return !error;
+}

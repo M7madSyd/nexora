@@ -81,6 +81,7 @@ export function toggleFavorite(id: string): string[] {
 let syncDownPromise: Promise<boolean> | null = null;
 
 /** Pull server attempts + favorites into local storage, push local-only favorites up. Runs once per tab. */
+export function resetSyncDown() { syncDownPromise = null; }
 export function ensureSyncDown(): Promise<boolean> {
   if (!syncDownPromise) syncDownPromise = doSyncDown();
   return syncDownPromise;

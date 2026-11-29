@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase/client";
+import PasswordInput from "@/components/PasswordInput";
+import { friendlyAuthError, passwordProblem } from "@/lib/account";
 
 export default function ResetPage() {
   const router = useRouter();
@@ -12,6 +14,7 @@ export default function ResetPage() {
   const [ready, setReady] = useState(false);
   const [sessionOk, setSessionOk] = useState(false);
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const sb = getSupabase();
@@ -29,17 +32,21 @@ export default function ResetPage() {
   async function save() {
     const sb = getSupabase();
     if (!sb) return;
-    if (password.length < 6) {
-      setMsg("الباسورد لازم تكون ٦ حروف على الأقل");
+    if (busy) return;
+    const pp = passwordProblem(password);
+    if (pp) {
+      setMsg(pp);
       return;
     }
     if (password !== confirm) {
       setMsg("الباسوردين مش متطابقين");
       return;
     }
+    setBusy(true);
     const { error } = await sb.auth.updateUser({ password });
+    setBusy(false);
     if (error) {
-      setMsg(`حصلت مشكلة: ${error.message}`);
+      setMsg(friendlyAuthError(error.message));
     } else {
       setDone(true);
       setMsg("اتغيّرت ✅ هنحوّلك لتسجيل الدخول...");
@@ -59,23 +66,9 @@ export default function ResetPage() {
           </p>
         ) : (
           <div className="space-y-3 mt-4">
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              placeholder="الباسورد الجديدة"
-              dir="ltr"
-              className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm text-right"
-            />
-            <input
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              type="password"
-              placeholder="أكّد الباسورد الجديدة"
-              dir="ltr"
-              className="w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm text-right"
-            />
-            <button onClick={save} disabled={done} className="btn btn-primary w-full disabled:opacity-40">
+            <PasswordInput value={password} onChange={setPassword} placeholder="الباسورد الجديدة (٨ حروف على الأقل)" autoComplete="new-password" />
+            <PasswordInput value={confirm} onChange={setConfirm} placeholder="أكّد الباسورد الجديدة" autoComplete="new-password" />
+            <button onClick={save} disabled={done || busy} className="btn btn-primary w-full disabled:opacity-40">
               احفظ الباسورد الجديدة
             </button>
           </div>

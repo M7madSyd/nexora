@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { pushSettings } from "@/lib/userdata";
 
 const KEY = "nexora:theme";
 
@@ -19,6 +20,7 @@ export default function ThemeToggle() {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     localStorage.setItem(KEY, next);
+    pushSettings();
   }
 
   return (

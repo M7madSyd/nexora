@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/HardLink";
 import { MC_BOOK_CHAPTERS, type MCBookChapter } from "@/lib/content/monte-cristo-book";
+import { pushSettings } from "@/lib/userdata";
 import { BADGES, completeChapter, getProgress, recordPuzzle, setLastChapter, type Badge } from "@/lib/monte-cristo/progress";
 
 const NAVY = "#0b1b3a";
@@ -41,7 +42,7 @@ export default function MonteCristoChapter({ chapter }: { chapter: MCBookChapter
     return () => { if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel(); };
   }, [chapter.id, mp3Url]);
 
-  useEffect(() => { try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { /* ignore */ } }, [pref]);
+  useEffect(() => { try { localStorage.setItem(PREF, JSON.stringify(pref)); pushSettings(); } catch { /* ignore */ } }, [pref]);
 
   useEffect(() => {
     const on = () => {

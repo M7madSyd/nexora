@@ -4,6 +4,7 @@
 // challenge scores also flow into the existing quiz_attempts sync when logged in.
 
 import { recordScore } from "@/lib/local";
+import { pushProgress } from "@/lib/userdata";
 
 const KEY = "nexora:al-ayyam-progress";
 
@@ -46,6 +47,7 @@ function read(): AyyamProgress {
 function write(p: AyyamProgress) {
   if (typeof window === "undefined") return;
   localStorage.setItem(KEY, JSON.stringify(p));
+  pushProgress("al-ayyam");
 }
 
 export const CHAPTER_POINTS = 10;

@@ -34,7 +34,8 @@ function read(): MCProgress {
   }
 }
 
-function write(p: MCProgress) { if (typeof window !== "undefined") localStorage.setItem(KEY, JSON.stringify(p)); }
+import { pushProgress } from "@/lib/userdata";
+function write(p: MCProgress) { if (typeof window !== "undefined") { localStorage.setItem(KEY, JSON.stringify(p)); pushProgress("monte-cristo"); } }
 
 export function getProgress(): MCProgress { return read(); }
 

@@ -6,6 +6,7 @@ import type { Story, StoryChapter } from "@/lib/content/stories";
 import { CHALLENGES, ENRICHMENT, HIGHLIGHTS, stationFor, type HighlightKind } from "@/lib/content/al-ayyam-quest";
 import Scene from "./scenes";
 import AlAyyamChallenge from "./AlAyyamChallenge";
+import { pushSettings } from "@/lib/userdata";
 import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/progress";
 
 // Chapters that have a narrated cinematic video (all 19)
@@ -117,7 +118,7 @@ export default function AlAyyamChapter({
   function toggleNight() {
     setNightRead((v) => {
       const nv = !v;
-      try { localStorage.setItem("nexora:al-ayyam-night", nv ? "1" : "0"); } catch {}
+      try { localStorage.setItem("nexora:al-ayyam-night", nv ? "1" : "0"); pushSettings(); } catch {}
       return nv;
     });
   }
