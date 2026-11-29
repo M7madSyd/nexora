@@ -205,6 +205,7 @@ export default function QuizRunner({
         <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
+        {q.passage && <div dir="ltr" className="text-left text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto">{q.passage}</div>}
         <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
         <div className="space-y-3">
           {q.options.map((opt, i) => {

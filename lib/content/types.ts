@@ -4,6 +4,7 @@ export type QuizQuestion = {
   options: string[];
   correctIndex: number;
   explanation: string;
+  passage?: string;
   difficulty?: "سهل" | "متوسط" | "صعب";
 };
 

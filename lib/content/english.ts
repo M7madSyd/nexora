@@ -2,6 +2,7 @@ import { Subject } from "./types";
 
 import { bookTerm1Units } from "./english-book";
 import { bookTerm2Units } from "./english-book2";
+import { modelExams } from "./english-models";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
@@ -2768,6 +2769,7 @@ export const english: Subject = {
   lessons: [
     ...bookTerm1Units,
     ...bookTerm2Units,
+    ...modelExams,
     ...englishAll.lessons.filter((l) => !HIDDEN_ENGLISH.has(l.id)),
   ],
 };
