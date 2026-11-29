@@ -4,8 +4,9 @@ import { chemistry } from "./chemistry";
 import { math as mathBase } from "./math";
 import { mathBookPolar } from "./math-book";
 import { mathBookVectors } from "./math-book2";
+import { mathBookLine } from "./math-book3";
 
-const math: Subject = { ...mathBase, lessons: [mathBookPolar, mathBookVectors, ...mathBase.lessons] };
+const math: Subject = { ...mathBase, lessons: [mathBookPolar, mathBookVectors, mathBookLine, ...mathBase.lessons] };
 import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
