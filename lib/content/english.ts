@@ -10,6 +10,9 @@ import { arabicMinistry } from "./arabic-ministry";
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
 const HIDDEN_ENGLISH = new Set(["eng-grammar", "eng-reading-1", "eng-unit2", "english-unit4", "english-unit5", "english-unit6", "english-unit7", "english-unit8", "english-unit9", "english-unit10", "english-unit11", "english-unit12"]);
 
+// Vocab questions whose correct answer word does not appear in the 3rd-secondary book (hidden, kept in file).
+const HIDDEN_VOCAB_Q = new Set(["en1-q3", "en1-q4", "en1-q6", "en1-q28", "en1-q51", "en1-q54", "en1-q57", "en1-q80", "en1-q81"]);
+
 const englishAll: Subject = {
   id: "english",
   title: "الإنجليزي",
@@ -2772,7 +2775,7 @@ export const english: Subject = {
     ...bookTerm1Units,
     ...bookTerm2Units,
     ...modelExams,
-    ...englishAll.lessons.filter((l) => !HIDDEN_ENGLISH.has(l.id)),
+    ...englishAll.lessons.filter((l) => !HIDDEN_ENGLISH.has(l.id)).map((l) => (l.id === "eng-vocab-1" ? { ...l, quiz: l.quiz.filter((q) => !HIDDEN_VOCAB_Q.has(q.id)) } : l)),
   ],
 };
 
