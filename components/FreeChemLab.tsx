@@ -14,6 +14,7 @@ const salts = [
   { name: "كلوريد الألومنيوم AlCl₃", cation: "Al³⁺", anion: "Cl⁻" },
   { name: "كلوريد الكالسيوم CaCl₂", cation: "Ca²⁺", anion: "Cl⁻" },
   { name: "كربونات الصوديوم Na₂CO₃", cation: "Na⁺", anion: "CO₃²⁻" },
+  { name: "بيكربونات الصوديوم NaHCO₃", cation: "Na⁺", anion: "HCO₃⁻" },
   { name: "كبريتيت الصوديوم Na₂SO₃", cation: "Na⁺", anion: "SO₃²⁻" },
   { name: "كبريتيد الصوديوم Na₂S", cation: "Na⁺", anion: "S²⁻" },
   { name: "نيتريت الصوديوم NaNO₂", cation: "Na⁺", anion: "NO₂⁻" },
@@ -52,6 +53,12 @@ const A: Record<string, Record<string, Obs>> = {
     bacl2: { ppt: "#f8fafc", note: "راسب أبيض من BaCO₃ يذوب في HCl المخفف" },
     lime: { ppt: "#f8fafc", note: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)" },
     agno3: { ppt: "#f8fafc", note: "راسب أبيض من كربونات الفضة يذوب في HNO₃ المخفف" },
+  },
+  "HCO₃⁻": {
+    hcl: { gas: true, note: "فوران وتصاعد غاز CO₂ عديم اللون والرائحة" },
+    h2so4: { gas: true, note: "فوران وتصاعد غاز CO₂" },
+    bacl2: { note: "لا يتكون راسب في البارد (بيكربونات الباريوم ذائبة)، وده بيفرّقها عن الكربونات" },
+    lime: { ppt: "#f8fafc", note: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)" },
   },
   "SO₃²⁻": {
     hcl: { gas: true, note: "تصاعد غاز SO₂ نفاذ الرائحة (يخضّر ورقة مبللة بثاني كرومات البوتاسيوم المحمض)" },

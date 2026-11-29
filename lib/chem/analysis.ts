@@ -50,6 +50,12 @@ export const ANION_EXTRA: Record<string, Record<string, Extra>> = {
     lime: { ppt: "#f8fafc", eq: "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O", expl: "غاز CO₂ يعكّر ماء الجير بتكوّن CaCO₃ الأبيض." },
     agno3: { ppt: "#f8fafc", eq: "2Ag⁺ + CO₃²⁻ → Ag₂CO₃↓", expl: "كربونات الفضة تترسب، وتذوب في HNO₃ المخفف." },
   },
+  "HCO₃⁻": {
+    hcl: { gas: true, gasColor: "#e2e8f0", eq: "HCO₃⁻ + H⁺ → H₂O + CO₂↑", expl: "الحمض يحوّل البيكربونات إلى حمض كربونيك غير ثابت يتحلل إلى CO₂. تشبه الكربونات في هذا الكشف." },
+    h2so4: { gas: true, gasColor: "#e2e8f0", eq: "HCO₃⁻ + H⁺ → H₂O + CO₂↑", expl: "نفس تفاعل الحمض المخفف: طرد CO₂." },
+    bacl2: { eq: "لا تفاعل", expl: "بيكربونات الباريوم تذوب في الماء فلا يتكوّن راسب في البارد. هذا هو الفرق العملي عن الكربونات التي ترسّب BaCO₃ أبيض." },
+    lime: { ppt: "#f8fafc", eq: "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O", expl: "غاز CO₂ الناتج يعكّر ماء الجير بتكوّن CaCO₃ الأبيض." },
+  },
   "SO₃²⁻": {
     hcl: { gas: true, gasColor: "#e2e8f0", eq: "SO₃²⁻ + 2H⁺ → H₂O + SO₂↑", expl: "يتصاعد SO₂ ذو الرائحة النفاذة. يخضّر ورقة ثاني كرومات البوتاسيوم المحمضة لأنه عامل مختزل." },
     h2so4: { gas: true, gasColor: "#e2e8f0", eq: "SO₃²⁻ + 2H⁺ → H₂O + SO₂↑", expl: "طرد SO₂ بالحمض." },
