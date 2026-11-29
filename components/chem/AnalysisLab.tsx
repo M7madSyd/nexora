@@ -6,6 +6,7 @@ import { cations, none } from "../CationAnalysisLab";
 import { anions, no } from "../AnionAnalysisLab";
 import { CATION_BASE_COLOR, CATION_EXTRA, ANION_EXTRA, CATION_REAGENT_GROUP, ANION_REAGENT_GROUP, type Extra } from "@/lib/chem/analysis";
 import { addChemPoints, recordChemEvent } from "@/lib/chem/progress";
+import { ANION_TEST_KEYS } from "@/lib/chem/anionData";
 import { addLog } from "@/lib/chem/log";
 
 type Mode = "cation" | "anion";
@@ -18,17 +19,10 @@ const TESTS: Record<Mode, { key: string; label: string; short: string }[]> = {
     { key: "nh4", label: "NH₄OH (المجموعة الثالثة)", short: "NH₄OH" },
     { key: "naohx", label: "NaOH بوفرة (تمييز الثالثة)", short: "NaOH وفرة" },
     { key: "ammco3", label: "(NH₄)₂CO₃ (المجموعة الخامسة)", short: "(NH₄)₂CO₃" },
+    { key: "h2so4d", label: "H₂SO₄ مخفف (تأكيدي للكالسيوم)", short: "H₂SO₄ مخفف" },
     { key: "flame", label: "كشف اللهب", short: "لهب" },
   ],
-  anion: [
-    { key: "hcl", label: "HCl مخفف (المجموعة الأولى)", short: "HCl" },
-    { key: "h2so4", label: "H₂SO₄ مركز ساخن (المجموعة الثانية)", short: "H₂SO₄" },
-    { key: "bacl2", label: "BaCl₂ (المجموعة الثالثة)", short: "BaCl₂" },
-    { key: "lime", label: "ماء الجير الرائق (للغاز)", short: "ماء الجير" },
-    { key: "lead", label: "ورقة أسيتات الرصاص (للغاز)", short: "أسيتات الرصاص" },
-    { key: "agno3", label: "AgNO₃ (كشف تأكيدي)", short: "AgNO₃" },
-    { key: "heat", label: "تسخين العينة (بعد BaCl₂ أو AgNO₃)", short: "♨️ تسخين" },
-  ],
+  anion: ANION_TEST_KEYS.map(({ key, label, short }) => ({ key, label, short })),
 };
 
 type Rec = { label: string; obs: string; concl: string; eq: string; expl: string; positive: boolean };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ANION_DATA, ANION_TEST_KEYS } from "@/lib/chem/anionData";
 
 // أنواع النتيجة البصرية
 type Obs = { ppt?: string; gas?: boolean; flame?: string; note: string } | null;
@@ -20,22 +21,21 @@ const salts = [
   { name: "نيتريت الصوديوم NaNO₂", cation: "Na⁺", anion: "NO₂⁻" },
   { name: "يوديد البوتاسيوم KI", cation: "K⁺", anion: "I⁻" },
   { name: "كبريتات الصوديوم Na₂SO₄", cation: "Na⁺", anion: "SO₄²⁻" },
+  { name: "ثيوكبريتات الصوديوم Na₂S₂O₃", cation: "Na⁺", anion: "S₂O₃²⁻" },
+  { name: "بروميد الصوديوم NaBr", cation: "Na⁺", anion: "Br⁻" },
+  { name: "فوسفات الصوديوم Na₃PO₄", cation: "Na⁺", anion: "PO₄³⁻" },
 ];
 
-const reagents = [
+const reagents: { key: string; name: string; type: string }[] = [
   { key: "hcl", name: "حمض HCl مخفف", type: "both" },
-  { key: "h2so4", name: "حمض H₂SO₄ مركز ساخن", type: "anion" },
   { key: "h2s", name: "غاز H₂S في وسط حمضي", type: "cation" },
   { key: "nh4", name: "محلول NH₄OH", type: "cation" },
   { key: "naohx", name: "محلول NaOH بوفرة", type: "cation" },
   { key: "ammco3", name: "محلول (NH₄)₂CO₃", type: "cation" },
-  { key: "bacl2", name: "محلول BaCl₂", type: "anion" },
-  { key: "agno3", name: "محلول AgNO₃", type: "anion" },
-  { key: "lime", name: "ماء الجير الرائق (للغاز الناتج)", type: "anion" },
-  { key: "lead", name: "ورقة أسيتات الرصاص (للغاز)", type: "anion" },
-  { key: "heat", name: "♨️ تسخين المحلول (بعد BaCl₂ أو AgNO₃)", type: "anion" },
+  { key: "h2so4d", name: "حمض H₂SO₄ مخفف (تأكيدي للكالسيوم)", type: "cation" },
   { key: "flame", name: "🔥 كشف اللهب", type: "cation" },
-] as const;
+  ...ANION_TEST_KEYS.filter((t) => t.key !== "hcl").map((t) => ({ key: t.key, name: t.label, type: "anion" })),
+];
 
 const C: Record<string, Record<string, Obs>> = {
   "Ag⁺": { hcl: { ppt: "#f1f5f9", note: "راسب أبيض من كلوريد الفضة AgCl (يذوب في NH₄OH)" }, flame: { note: "لا يعطي لونًا مميزًا للهب" } },
@@ -44,55 +44,12 @@ const C: Record<string, Record<string, Obs>> = {
   "Fe²⁺": { nh4: { ppt: "#86efac", note: "راسب أبيض مخضر من Fe(OH)₂ يتحول سطحه تدريجيًا للبني المحمر في الهواء" }, naohx: { ppt: "#86efac", note: "راسب أبيض مخضر لا يذوب في الوفرة" } },
   "Fe³⁺": { nh4: { ppt: "#b45309", note: "راسب بني محمر جيلاتيني من Fe(OH)₃" }, naohx: { ppt: "#b45309", note: "راسب بني محمر لا يذوب في الوفرة" } },
   "Al³⁺": { nh4: { ppt: "#f8fafc", note: "راسب أبيض جيلاتيني من Al(OH)₃" }, naohx: { ppt: "#f8fafc", note: "راسب أبيض جيلاتيني يذوب في الوفرة مكونًا ميتا ألومينات الصوديوم NaAlO₂ الذائبة" } },
-  "Ca²⁺": { ammco3: { ppt: "#f8fafc", note: "راسب أبيض من كربونات الكالسيوم CaCO₃ (يذوب في HCl المخفف)" }, flame: { flame: "#dc2626", note: "يتلون اللهب أحمر طوبي" } },
+  "Ca²⁺": { ammco3: { ppt: "#f8fafc", note: "راسب أبيض من كربونات الكالسيوم CaCO₃ (يذوب في HCl المخفف)" }, flame: { flame: "#dc2626", note: "يتلون اللهب أحمر طوبي" }, h2so4d: { ppt: "#f8fafc", note: "راسب أبيض من كبريتات الكالسيوم CaSO₄ (CaCl₂ + H₂SO₄ → 2HCl + CaSO₄↓)" } },
 };
 
-const A: Record<string, Record<string, Obs>> = {
-  "CO₃²⁻": {
-    hcl: { gas: true, note: "فوران وتصاعد غاز CO₂ عديم اللون والرائحة" },
-    h2so4: { gas: true, note: "فوران وتصاعد غاز CO₂" },
-    bacl2: { ppt: "#f8fafc", note: "راسب أبيض من BaCO₃ يذوب في HCl المخفف" },
-    lime: { ppt: "#f8fafc", note: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)" },
-    agno3: { ppt: "#f8fafc", note: "راسب أبيض من كربونات الفضة يذوب في HNO₃ المخفف" },
-  },
-  "HCO₃⁻": {
-    hcl: { gas: true, note: "فوران وتصاعد غاز CO₂ عديم اللون والرائحة" },
-    h2so4: { gas: true, note: "فوران وتصاعد غاز CO₂" },
-    bacl2: { note: "لا يتكون راسب في البارد (بيكربونات الباريوم ذائبة)، وده بيفرّقها عن الكربونات" },
-    heat: { ppt: "#f8fafc", gas: true, note: "بعد إضافة BaCl₂ ثم التسخين: يتكون راسب أبيض من BaCO₃ ويتصاعد CO₂ (Ba(HCO₃)₂ → BaCO₃↓ + H₂O + CO₂↑)" },
-    lime: { ppt: "#f8fafc", note: "يتعكر ماء الجير الرائق (راسب أبيض CaCO₃)" },
-  },
-  "SO₃²⁻": {
-    hcl: { gas: true, note: "تصاعد غاز SO₂ نفاذ الرائحة (يخضّر ورقة مبللة بثاني كرومات البوتاسيوم المحمض)" },
-    h2so4: { gas: true, note: "تصاعد غاز SO₂" },
-    bacl2: { ppt: "#f8fafc", note: "راسب أبيض من BaSO₃ يذوب في HCl المخفف" },
-    agno3: { ppt: "#f8fafc", note: "راسب أبيض من كبريتيت الفضة يسود بالتسخين" },
-    heat: { ppt: "#334155", note: "تسخين راسب Ag₂SO₃ الأبيض (من AgNO₃): يسود نتيجة تكوّن فضة دقيقة" },
-  },
-  "S²⁻": {
-    hcl: { gas: true, note: "تصاعد غاز H₂S كريه الرائحة (رائحة البيض الفاسد)" },
-    lead: { ppt: "#0f172a", note: "تسود الورقة المبللة بأسيتات الرصاص (راسب أسود PbS)" },
-    agno3: { ppt: "#0f172a", note: "راسب أسود من كبريتيد الفضة" },
-  },
-  "NO₂⁻": {
-    hcl: { gas: true, note: "تصاعد غاز NO عديم اللون يتأكسد في الهواء إلى أبخرة بنية محمرة NO₂ عند فوهة الأنبوبة" },
-  },
-  "Cl⁻": {
-    h2so4: { gas: true, note: "تصاعد أبخرة عديمة اللون من غاز HCl" },
-    agno3: { ppt: "#f1f5f9", note: "راسب أبيض من كلوريد الفضة AgCl يذوب في NH₄OH" },
-  },
-  "I⁻": {
-    h2so4: { gas: true, note: "تصاعد أبخرة بنفسجية من بخار اليود تزرّق ورقة النشا" },
-    agno3: { ppt: "#facc15", note: "راسب أصفر من يوديد الفضة AgI لا يذوب في NH₄OH" },
-  },
-  "NO₃⁻": {
-    h2so4: { gas: true, note: "تصاعد أبخرة بنية محمرة من غاز NO₂" },
-    agno3: { note: "لا يتكون راسب (كل أملاح النترات تذوب في الماء)" },
-  },
-  "SO₄²⁻": {
-    bacl2: { ppt: "#f8fafc", note: "راسب أبيض من BaSO₄ لا يذوب في HCl المخفف (كشف تأكيدي)" },
-  },
-};
+const A: Record<string, Record<string, Obs>> = Object.fromEntries(
+  ANION_DATA.map((a) => [a.sym, Object.fromEntries(Object.entries(a.tests).map(([k, t]) => [k, { ppt: t.ppt, gas: t.gas, note: t.obs }]))])
+);
 
 export default function FreeChemLab() {
   const [saltIdx, setSaltIdx] = useState(0);

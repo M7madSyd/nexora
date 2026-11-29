@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { cations, none } from "../CationAnalysisLab";
 import { anions, no } from "../AnionAnalysisLab";
+import { ANION_TEST_KEYS } from "@/lib/chem/anionData";
 import { addChemPoints } from "@/lib/chem/progress";
 import { getLog, clearLog, getNote, setNote, type LogEntry } from "@/lib/chem/log";
 
 type Ion = { sym: string; name: string; group: string } & Record<string, string>;
 const SETS = {
   cation: { ions: cations as unknown as Ion[], skip: none, keys: { hcl: "HCl", h2s: "H₂S", nh4: "NH₄OH", naohx: "NaOH بوفرة", ammco3: "(NH₄)₂CO₃", flame: "اللهب" } as Record<string, string>, noun: "الكاتيون" },
-  anion: { ions: anions as unknown as Ion[], skip: no, keys: { hcl: "HCl", h2so4: "H₂SO₄", bacl2: "BaCl₂", lime: "ماء الجير", lead: "أسيتات الرصاص", agno3: "AgNO₃" } as Record<string, string>, noun: "الأنيون" },
+  anion: { ions: anions as unknown as Ion[], skip: no, keys: Object.fromEntries(ANION_TEST_KEYS.map((t) => [t.key, t.short])) as Record<string, string>, noun: "الأنيون" },
 };
 type Mode = keyof typeof SETS;
 
