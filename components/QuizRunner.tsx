@@ -40,6 +40,33 @@ function loadSession(key: string): Session | null {
   }
 }
 
+function Passage({ text }: { text: string }) {
+  const ar = /[\u0600-\u06FF]/.test(text);
+  const lines = text.split("\n");
+  const isVerse = ar && lines.length >= 2 && lines.some((l, i) => i > 0 && /^\s+\S/.test(l) && !/^\s/.test(lines[i - 1]));
+  if (!isVerse) {
+    return <div dir={ar ? "rtl" : "ltr"} className={`text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto whitespace-pre-line ${ar ? "text-right" : "text-left"}`}>{text}</div>;
+  }
+  const rows: { a: string; b?: string }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const cur = lines[i];
+    if (!cur.trim()) continue;
+    const next = lines[i + 1];
+    if (!/^\s/.test(cur) && next !== undefined && /^\s+\S/.test(next)) { rows.push({ a: cur.trim(), b: next.trim() }); i++; }
+    else rows.push({ a: cur.trim() });
+  }
+  return (
+    <div dir="rtl" className="text-sm sm:text-base leading-loose mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto">
+      {rows.map((r, i) => (
+        <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-6 mb-1">
+          <span className="flex-1 min-w-[40%] text-center">{r.a}</span>
+          {r.b !== undefined && <span className="flex-1 min-w-[40%] text-center">{r.b}</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function QuizRunner({
   quizId,
   questions,
@@ -205,7 +232,7 @@ export default function QuizRunner({
         <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
-        {q.passage && <div dir={/[\u0600-\u06FF]/.test(q.passage) ? "rtl" : "ltr"} className={`text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto whitespace-pre-line ${/[\u0600-\u06FF]/.test(q.passage) ? "text-right" : "text-left"}`}>{q.passage}</div>}
+        {q.passage && <Passage text={q.passage} />}
         <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
         <div className="space-y-3">
           {q.options.map((opt, i) => {
