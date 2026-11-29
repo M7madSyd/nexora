@@ -1,7 +1,10 @@
 import { Subject } from "./types";
 import { physics } from "./physics";
 import { chemistry } from "./chemistry";
-import { math } from "./math";
+import { math as mathBase } from "./math";
+import { mathBookPolar } from "./math-book";
+
+const math: Subject = { ...mathBase, lessons: [mathBookPolar, ...mathBase.lessons] };
 import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
