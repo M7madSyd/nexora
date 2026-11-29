@@ -23,6 +23,7 @@ import { appBookMoments } from "./math-book18";
 import { appBookParallel } from "./math-book19";
 import { appBookEquilibrium } from "./math-book20";
 import { appBookCouples } from "./math-book21";
+import { appBookResultCouple } from "./math-book22";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -33,8 +34,9 @@ const MATH_GROUPS: Record<string, string> = {
   "app-book-parallel": "⚙️ الميكانيكا",
   "app-book-equilibrium": "⚙️ الميكانيكا",
   "app-book-couples": "⚙️ الميكانيكا",
+  "app-book-result-couple": "⚙️ الميكانيكا",
 };
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
