@@ -69,7 +69,7 @@ const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
   ["📝 النصوص: نماذج الوزارة (استرشادي وسابق)", (id) => id.startsWith("ar-min-")],
   ["📖 قراءة عامة", (id) => id.startsWith("ar-gen-") || id === "ar-qiraa" || id === "qiraah-quds"],
   ["📚 قراءة أدبية", (id) => id.startsWith("ar-lit-")],
-  ["🎼 النصوص المقررة", (id) => id === "ar-nosos" || id === "ahwaka-ya-watani"],
+  ["🎼 النصوص المقررة", (id) => id === "ar-nosos" || id === "ahwaka-ya-watani" || id === "ar-naima"],
   ["🎭 القصة: الأيام", (id) => id === "ar-qissa" || id === "alayam-part2"],
   ["✨ البلاغة", (id) => id === "ar-balagha" || id === "balagha-advanced"],
   ["📜 الأدب", (id) => id === "ar-adab" || id === "adab-diwan-apollo"],

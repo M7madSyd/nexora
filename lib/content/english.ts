@@ -5,6 +5,7 @@ import { bookTerm2Units } from "./english-book2";
 import { modelExams } from "./english-models";
 import { arabicPractice } from "./arabic-practice";
 import { arabicMinistry } from "./arabic-ministry";
+import { arabicNaima } from "./arabic-naima";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
@@ -2789,6 +2790,7 @@ title: "العربي",
   lessons: [
     ...arabicMinistry,
     ...arabicPractice,
+    arabicNaima,
     {
       id: "ar-nosos",
       title: "النصوص: غربة وحنين، المساء، التكافل، البيروني، رثاء مي",
