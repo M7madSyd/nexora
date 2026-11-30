@@ -70,7 +70,7 @@ const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
   ["📖 قراءة عامة", (id) => id.startsWith("ar-gen-") || id === "ar-qiraa" || id === "ar-masrah" || id === "ar-kenisa" || id === "ar-ilm" || id === "ar-qiyam" || id === "qiraah-quds"],
   ["📚 قراءة أدبية", (id) => id.startsWith("ar-lit-")],
   ["🎼 النصوص المقررة", (id) => id === "ar-nosos" || id === "ahwaka-ya-watani" || id === "ar-naima" || id === "ar-nosour"],
-  ["🎭 القصة: الأيام", (id) => id === "ar-qissa" || id === "ar-ayyam-1b" || id === "ar-ayyam-2a" || id === "alayam-part2"],
+  ["🎭 القصة: الأيام", (id) => id === "ar-qissa" || id === "ar-ayyam-1b" || id === "ar-ayyam-2a" || id === "ar-ayyam-2b" || id === "alayam-part2"],
   ["✨ البلاغة", (id) => id === "ar-balagha" || id === "balagha-advanced"],
   ["📜 الأدب", (id) => id === "ar-adab" || id === "adab-diwan-apollo"],
   ["✏️ النحو", (id) => id.startsWith("nahw-") || id === "ar-nahw" || id === "nahw567" || id === "nahw-general"],
