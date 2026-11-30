@@ -17,6 +17,7 @@ import { arabicAyyam2c } from "./arabic-ayyam-2c";
 import { arabicAyyam2d } from "./arabic-ayyam-2d";
 import { arabicAyyam2e } from "./arabic-ayyam-2e";
 import { arabicAyyam2f } from "./arabic-ayyam-2f";
+import { arabicAyyam2g } from "./arabic-ayyam-2g";
 import { arabicKenisa } from "./arabic-kenisa";
 import { arabicIlm, arabicQiyam } from "./arabic-reading45";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
@@ -2815,6 +2816,7 @@ title: "العربي",
     arabicAyyam2d,
     arabicAyyam2e,
     arabicAyyam2f,
+    arabicAyyam2g,
     arabicKenisa,
     arabicIlm,
     arabicQiyam,
