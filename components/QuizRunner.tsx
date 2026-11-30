@@ -77,31 +77,24 @@ export default function QuizRunner({
   scoreId?: string;
 }) {
   const pool = dedupByStem(questions);
-  const chunked = pool.length > EXAM_SIZE;
   const sessionKey = `nexora:quiz:${quizId}`;
 
   // كل الهوكس فوق قبل أي return مشروط
   const [saved] = useState(() => loadSession(sessionKey));
+  // الجلسة المحفوظة (الريفريش يرجعك لنفس الأسئلة) — غير كده نسحب أسئلة عشوائية جديدة كل محاولة
   const [examSet, setExamSet] = useState<QuizQuestion[] | null>(() => {
-    if (!chunked) return pool;
     if (saved) {
       const byId = new Map(pool.map((q) => [q.id, q]));
       const restored = saved.ids.map((id) => byId.get(id)).filter(Boolean) as QuizQuestion[];
-      if (restored.length === saved.ids.length) return restored;
+      if (restored.length > 0 && restored.length === saved.ids.length) return restored;
     }
     return null;
   });
-  // للامتحانات القصيرة (غير المقسّمة): الاسترجاع بس لو نفس الأسئلة بنفس الترتيب
-  const sessionValid =
-    saved != null &&
-    (chunked
-      ? examSet !== null
-      : saved.ids.length === pool.length && saved.ids.every((id, i) => pool[i]?.id === id));
-  const [idx, setIdx] = useState(() => (sessionValid ? Math.min(saved!.idx, Math.max(0, pool.length - 1)) : 0));
+  const sessionValid = saved != null && examSet !== null;
+  const [idx, setIdx] = useState(() => (sessionValid ? Math.min(saved!.idx, Math.max(0, saved!.ids.length - 1)) : 0));
   const [picked, setPicked] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Answer[]>(() => (sessionValid ? saved!.answers : []));
   const [done, setDone] = useState(false);
-  const [shuffleSeed, setShuffleSeed] = useState(0);
 
   // حفظ الجلسة أثناء الحل — الريفريش يرجعك لنفس المكان
   useEffect(() => {
@@ -117,48 +110,36 @@ export default function QuizRunner({
     } catch {}
   }
 
-  // تقسيم البنك لامتحانات متمايزة من غير تكرار بين الكروت
-  function buildChunks(): QuizQuestion[][] {
-    const shuffled = shuffle(pool);
-    const chunks: QuizQuestion[][] = [];
-    for (let i = 0; i < shuffled.length; i += EXAM_SIZE) chunks.push(shuffled.slice(i, i + EXAM_SIZE));
-    return chunks;
+  // سحب عشوائي من بنك الدرس: حد أقصى EXAM_SIZE سؤال، ومحاولة جديدة = أسئلة جديدة
+  function begin() {
+    setExamSet(shuffle(pool).slice(0, EXAM_SIZE));
+    setIdx(0);
+    setPicked(null);
+    setAnswers([]);
+    setDone(false);
   }
 
-  const [chunks, setChunks] = useState<QuizQuestion[][]>(buildChunks);
+  // لو البنك صغير (20 أو أقل) نبدأ على طول بترتيب عشوائي بعد التحميل (عشان ميحصلش اختلاف مع السيرفر)
+  useEffect(() => {
+    if (examSet === null && pool.length > 0 && pool.length <= EXAM_SIZE) begin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  if (chunked && examSet === null) {
+  if (examSet === null) {
+    if (pool.length <= EXAM_SIZE) return <div className="card p-6 text-center text-[var(--text-dim)]">⏳</div>;
     return (
       <div className="card p-6 text-center">
         <div className="text-4xl mb-2">📝</div>
         <h2 className="text-xl font-black mb-1">بنك الدرس: {pool.length} سؤال</h2>
         <p className="text-[var(--text-dim)] text-sm mb-5">
-          متقسّمين {chunks.length} امتحانات من غير تكرار بينهم — كل امتحان {EXAM_SIZE} سؤال أو أقل
+          كل محاولة بتسحب {EXAM_SIZE} سؤال عشوائي من البنك، ولو أعدتها هتلاقي أسئلة مختلفة
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-          {chunks.map((chunk, k) => (
-            <button
-              key={`${shuffleSeed}-${k}`}
-              onClick={() => { setExamSet(chunk); setIdx(0); setPicked(null); setAnswers([]); setDone(false); }}
-              className="card p-4 font-bold hover:border-[var(--accent)] transition"
-            >
-              <div className="text-2xl mb-1">🎯</div>
-              امتحان {k + 1}
-              <p className="text-xs text-[var(--text-dim)] font-normal mt-1">{chunk.length} سؤال</p>
-            </button>
-          ))}
-        </div>
-        <button
-          onClick={() => { setChunks(buildChunks()); setShuffleSeed((s) => s + 1); }}
-          className="btn btn-ghost text-sm"
-        >
-          🔀 خلط جديد للامتحانات
-        </button>
+        <button onClick={begin} className="btn btn-primary w-full">🎯 ابدأ امتحان جديد ({EXAM_SIZE} سؤال)</button>
       </div>
     );
   }
 
-  const active = examSet ?? pool;
+  const active = examSet;
   const q = active[idx];
   const score = answers.filter((a) => a.correct).length;
 
@@ -189,7 +170,7 @@ export default function QuizRunner({
     setPicked(null);
     setAnswers([]);
     setDone(false);
-    if (chunked) setExamSet(null);
+    begin();
   }
 
   if (done) {
@@ -217,7 +198,7 @@ export default function QuizRunner({
             </ul>
           </div>
         )}
-        <button onClick={restart} className="btn btn-primary w-full">{chunked ? "🎯 ارجع لامتحانات الدرس" : "🔄 أعد الامتحان"}</button>
+        <button onClick={restart} className="btn btn-primary w-full">{pool.length > EXAM_SIZE ? "🎯 امتحان جديد بأسئلة مختلفة" : "🔄 أعد الامتحان (ترتيب جديد)"}</button>
       </div>
     );
   }
