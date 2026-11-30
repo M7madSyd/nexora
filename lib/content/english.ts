@@ -7,6 +7,7 @@ import { arabicPractice } from "./arabic-practice";
 import { arabicMinistry } from "./arabic-ministry";
 import { arabicNaima } from "./arabic-naima";
 import { arabicNosour } from "./arabic-nosour";
+import { arabicKenisa } from "./arabic-kenisa";
 import { arabicIlm, arabicQiyam } from "./arabic-reading45";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
 
@@ -2794,6 +2795,7 @@ title: "العربي",
     ...arabicPractice,
     arabicNaima,
     arabicNosour,
+    arabicKenisa,
     arabicIlm,
     arabicQiyam,
     {
