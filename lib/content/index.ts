@@ -3,6 +3,7 @@ import { physics } from "./physics";
 import { chemistry as chemistryBase } from "./chemistry";
 import { orgPolyAlkynes, orgCyclicBenzene } from "./chem-org-b";
 import { orgAlcohols } from "./chem-org-c";
+import { orgPhenols } from "./chem-org-d";
 import { math as mathBase } from "./math";
 import { mathBookPolar } from "./math-book";
 import { mathBookVectors } from "./math-book2";
@@ -95,7 +96,7 @@ const G_PHYS: Record<string, string> = {
 const G_CHEM: Record<string, string> = {
   "transition-elements": "🧪 الباب الأول: العناصر الانتقالية", "chemical-analysis": "🔬 الباب الثاني: التحليل الكيميائي",
   "equilibrium-state": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "le-chatelier": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "kc-calculations": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "reaction-rate": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل",
-  "electrochemistry": "🔋 الباب الرابع: الكيمياء الكهربية", "organic-chemistry": "🧬 الباب الخامس: الكيمياء العضوية", "organic-alkanes-alkenes": "🧬 الباب الخامس: الكيمياء العضوية", "organic-esters-life": "🧬 الباب الخامس: الكيمياء العضوية", "organic-poly-alkynes": "🧬 الباب الخامس: الكيمياء العضوية", "organic-alcohols": "🧬 الباب الخامس: الكيمياء العضوية", "organic-cyclic-benzene": "🧬 الباب الخامس: الكيمياء العضوية",
+  "electrochemistry": "🔋 الباب الرابع: الكيمياء الكهربية", "organic-chemistry": "🧬 الباب الخامس: الكيمياء العضوية", "organic-alkanes-alkenes": "🧬 الباب الخامس: الكيمياء العضوية", "organic-esters-life": "🧬 الباب الخامس: الكيمياء العضوية", "organic-poly-alkynes": "🧬 الباب الخامس: الكيمياء العضوية", "organic-phenols": "🧬 الباب الخامس: الكيمياء العضوية", "organic-alcohols": "🧬 الباب الخامس: الكيمياء العضوية", "organic-cyclic-benzene": "🧬 الباب الخامس: الكيمياء العضوية",
 };
 function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
   return { ...s, lessons: s.lessons.map((l) => { const g = f(l.id); return g && !l.group ? { ...l, group: g } : l; }) };
@@ -107,7 +108,7 @@ const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2, physBookCh3, ph
 const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "phys-book-ch4": "〰️ الباب الرابع: دوائر التيار المتردد", "phys-book-ch5": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch6": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch7": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch8": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-review": "📝 مراجعة عامة على الكتاب" };
 const PHYS_OLD_EXPLAIN = new Set(["ohm-resistance", "series-parallel", "emf-internal", "power-energy", "kirchhoff", "magnetic-effects", "measuring-devices", "induction-emf", "ac-circuits", "modern-physics", "atomic-spectra-xray", "laser", "semiconductors"]);
 const physicsBook: Subject = { ...physics, lessons: [...PHYS_BOOK.map((l) => ({ ...l, group: PHYS_BOOK_GROUP[l.id] })), ...physics.lessons.map((l) => (PHYS_OLD_EXPLAIN.has(l.id) ? { ...l, quiz: [] } : l))] };
-const chemistry = { ...chemistryBase, lessons: chemistryBase.lessons.flatMap((l) => l.id === "organic-alkanes-alkenes" ? [l, orgPolyAlkynes, orgCyclicBenzene, orgAlcohols] : [l]) };
+const chemistry = { ...chemistryBase, lessons: chemistryBase.lessons.flatMap((l) => l.id === "organic-alkanes-alkenes" ? [l, orgPolyAlkynes, orgCyclicBenzene, orgAlcohols, orgPhenols] : [l]) };
 export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic(arabic), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
 
 export function getSubject(id: string) {
