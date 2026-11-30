@@ -40,6 +40,7 @@ import { physBookCh5 } from "./ph-book5";
 import { physBookCh6 } from "./ph-book6";
 import { physBookCh7 } from "./ph-book7";
 import { physBookCh8 } from "./ph-book8";
+import { physBookReview } from "./ph-bookr";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -98,8 +99,8 @@ function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
 const groupEnglish = (id: string) => id.startsWith("book-unit") ? "📘 وحدات الكتاب (Units 1-12)" : id.startsWith("model-exam") ? "📝 نماذج الوزارة الاسترشادية" : id.startsWith("eng-vocab") ? "🔤 المفردات" : id.startsWith("monte-cristo") ? "📖 القصة: Count of Monte Cristo" : undefined;
 const groupItalian = (id: string) => id.startsWith("italian-book") ? "📘 وحدات الكتاب (Unità)" : "🇮🇹 شرح الأساسيات (دروس سابقة)";
 
-const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2, physBookCh3, physBookCh4, physBookCh5, physBookCh6, physBookCh7, physBookCh8];
-const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "phys-book-ch4": "〰️ الباب الرابع: دوائر التيار المتردد", "phys-book-ch5": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch6": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch7": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch8": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة" };
+const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2, physBookCh3, physBookCh4, physBookCh5, physBookCh6, physBookCh7, physBookCh8, physBookReview];
+const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "phys-book-ch4": "〰️ الباب الرابع: دوائر التيار المتردد", "phys-book-ch5": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch6": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch7": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch8": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-review": "📝 مراجعة عامة على الكتاب" };
 const PHYS_OLD_EXPLAIN = new Set(["ohm-resistance", "series-parallel", "emf-internal", "power-energy", "kirchhoff", "magnetic-effects", "measuring-devices", "induction-emf", "ac-circuits", "modern-physics", "atomic-spectra-xray", "laser", "semiconductors"]);
 const physicsBook: Subject = { ...physics, lessons: [...PHYS_BOOK.map((l) => ({ ...l, group: PHYS_BOOK_GROUP[l.id] })), ...physics.lessons.map((l) => (PHYS_OLD_EXPLAIN.has(l.id) ? { ...l, quiz: [] } : l))] };
 export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic(arabic), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
