@@ -21,7 +21,7 @@ import { arabicAyyam2g } from "./arabic-ayyam-2g";
 import { arabicKenisa } from "./arabic-kenisa";
 import { arabicIlm, arabicQiyam } from "./arabic-reading45";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
-import { italianBookU5Dialogue, italianBookU6Shopping } from "./italian-book-dialogues";
+import { italianBookU12Dialogue, italianBookU34Dialogue, italianBookU5Dialogue, italianBookU6Shopping } from "./italian-book-dialogues";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
 // eng-grammar / eng-reading-1: topics not in Units 1-3 of the book. eng-unit2 / english-unit4/5/6: replaced by book-sourced units (english-book.ts).
@@ -6311,6 +6311,8 @@ const italianRaw: Subject = {
     italianBookU12,
     italianBookU34,
     italianBookU56,
+    italianBookU12Dialogue,
+    italianBookU34Dialogue,
     italianBookU5Dialogue,
     italianBookU6Shopping,
     {
@@ -8408,7 +8410,7 @@ const italianRaw: Subject = {
 };
 
 // Old basic lessons stay as explanation-only (quizzes kept in file, not shown); book lessons keep explanation + practice.
-const BOOK_ITALIAN = new Set(["italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6", "italian-book-u5-dialogue", "italian-book-u6-shopping"]);
+const BOOK_ITALIAN = new Set(["italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6", "italian-book-u1-2-dialogue", "italian-book-u3-4-dialogue", "italian-book-u5-dialogue", "italian-book-u6-shopping"]);
 export const italian: Subject = {
   ...italianRaw,
   description: "كتاب الوزارة 3ث ترم 1 (Unità 1-6: شرح وحل) + دروس الأساسيات (شرح فقط)",
