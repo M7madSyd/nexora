@@ -9,6 +9,7 @@ import { arabicNaima } from "./arabic-naima";
 import { arabicNosour } from "./arabic-nosour";
 import { arabicMasrah } from "./arabic-masrah";
 import { arabicNahw567 } from "./arabic-nahw567";
+import { arabicNahwGeneral } from "./arabic-nahw-general";
 import { arabicKenisa } from "./arabic-kenisa";
 import { arabicIlm, arabicQiyam } from "./arabic-reading45";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
@@ -2799,6 +2800,7 @@ title: "العربي",
     arabicNosour,
     arabicMasrah,
     arabicNahw567,
+    arabicNahwGeneral,
     arabicKenisa,
     arabicIlm,
     arabicQiyam,

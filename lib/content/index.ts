@@ -73,7 +73,7 @@ const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
   ["🎭 القصة: الأيام", (id) => id === "ar-qissa" || id === "alayam-part2"],
   ["✨ البلاغة", (id) => id === "ar-balagha" || id === "balagha-advanced"],
   ["📜 الأدب", (id) => id === "ar-adab" || id === "adab-diwan-apollo"],
-  ["✏️ النحو", (id) => id.startsWith("nahw-") || id === "ar-nahw" || id === "nahw567"],
+  ["✏️ النحو", (id) => id.startsWith("nahw-") || id === "ar-nahw" || id === "nahw567" || id === "nahw-general"],
   ["🧪 قصائد تدريب من تأليفنا (مش من الوزارة)", (id) => id.startsWith("ar-nus-")],
 ];
 function groupArabic(s: Subject): Subject {
