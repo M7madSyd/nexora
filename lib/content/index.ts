@@ -91,7 +91,7 @@ const G_PHYS: Record<string, string> = {
 const G_CHEM: Record<string, string> = {
   "transition-elements": "🧪 الباب الأول: العناصر الانتقالية", "chemical-analysis": "🔬 الباب الثاني: التحليل الكيميائي",
   "equilibrium-state": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "le-chatelier": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "kc-calculations": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل", "reaction-rate": "⚖️ الباب الثالث: الاتزان وسرعة التفاعل",
-  "electrochemistry": "🔋 الباب الرابع: الكيمياء الكهربية", "organic-chemistry": "🧬 الباب الخامس: الكيمياء العضوية",
+  "electrochemistry": "🔋 الباب الرابع: الكيمياء الكهربية", "organic-chemistry": "🧬 الباب الخامس: الكيمياء العضوية", "organic-alkanes-alkenes": "🧬 الباب الخامس: الكيمياء العضوية", "organic-esters-life": "🧬 الباب الخامس: الكيمياء العضوية",
 };
 function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
   return { ...s, lessons: s.lessons.map((l) => { const g = f(l.id); return g && !l.group ? { ...l, group: g } : l; }) };
