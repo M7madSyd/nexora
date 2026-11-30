@@ -7,6 +7,7 @@ import { arabicPractice } from "./arabic-practice";
 import { arabicMinistry } from "./arabic-ministry";
 import { arabicNaima } from "./arabic-naima";
 import { arabicNosour } from "./arabic-nosour";
+import { arabicIlm, arabicQiyam } from "./arabic-reading45";
 import { italianBookU12, italianBookU34, italianBookU56 } from "./italian-book";
 
 // Lessons hidden from the UI (kept in this file): not traceable to the ministry student book 2026/2027.
@@ -2793,6 +2794,8 @@ title: "العربي",
     ...arabicPractice,
     arabicNaima,
     arabicNosour,
+    arabicIlm,
+    arabicQiyam,
     {
       id: "ar-nosos",
       title: "النصوص: غربة وحنين، المساء، التكافل، البيروني، رثاء مي",

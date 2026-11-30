@@ -67,7 +67,7 @@ import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
   ["📝 النصوص: نماذج الوزارة (استرشادي وسابق)", (id) => id.startsWith("ar-min-")],
-  ["📖 قراءة عامة", (id) => id.startsWith("ar-gen-") || id === "ar-qiraa" || id === "qiraah-quds"],
+  ["📖 قراءة عامة", (id) => id.startsWith("ar-gen-") || id === "ar-qiraa" || id === "ar-ilm" || id === "ar-qiyam" || id === "qiraah-quds"],
   ["📚 قراءة أدبية", (id) => id.startsWith("ar-lit-")],
   ["🎼 النصوص المقررة", (id) => id === "ar-nosos" || id === "ahwaka-ya-watani" || id === "ar-naima" || id === "ar-nosour"],
   ["🎭 القصة: الأيام", (id) => id === "ar-qissa" || id === "alayam-part2"],
