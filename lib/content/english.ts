@@ -8382,6 +8382,16 @@ const italianRaw: Subject = {
             "في الجملة الشرطية الواقعية: se + المستقبل في الفرعين: Se avrò tempo, verrò = لو كان عندي وقت، سآتي. ⚠️ ليس se + المضارع هنا مثل الإنجليزي.",
           ],
         },
+        {
+          heading: "من الكتاب (Unità 1): استخدامات المستقبل والمستقبل المركب",
+          points: [
+            "المستقبل البسيط يعبّر عن: مشروع (I miei andranno in vacanza a settembre)، توقع (Domenica non pioverà)، افتراض (Sarà già mezzogiorno? = يا ترى الساعة بقت 12؟)، وعد (Oggi non mangerò neppure un gelato!)، شك (Non credo che tornerete per le 5)، أمر (Quando entrerà il preside saluterete tutti!).",
+            "المستقبل المركب (Futuro composto) = essere أو avere في المستقبل البسيط + اسم المفعول (participio passato): avrò finito, sarò arrivato/a.",
+            "يُستخدم المستقبل المركب لفعل مستقبلي يحدث قبل فعل مستقبلي آخر، وغالبًا بعد: quando, dopo che, appena, non appena. مثال: Uscirete solo dopo che avrete finito i compiti.",
+            "في الكلام اليومي كثيرًا ما يُستبدل المستقبل المركب بالبسيط: Uscirete solo dopo che finirete i compiti.",
+            "المستقبل المركب يعبّر أيضًا عن شك أو احتمال: Perché non avranno risposto al nostro invito? = يمكن ما ردّوش على دعوتنا؟",
+          ],
+        },
       ],
       quiz: [
         { id: "it9-q1", question: "أكمل: Domani io ______ (parlare) con il professore.", options: ["parlerò", "parlarò", "parlo", "parlavo"], correctIndex: 0, explanation: "أفعال -are: تتحول a إلى e قبل النهاية ⟵ parlerò. ⚠️ parlarò خطأ شائع." },
@@ -8404,13 +8414,18 @@ const italianRaw: Subject = {
         { id: "it9-q18", question: "نهاية noi في المستقبل هي:", options: ["-emo", "-iamo", "-eremo لأفعال -are فقط", "-ete"], correctIndex: 0, explanation: "النهاية الموحدة لـ noi = -emo لكل المجموعات: parleremo, crederemo, finiremo. ✓" },
         { id: "it9-q19", question: "أكمل: Quando ______ (arrivare, io) a casa, ti chiamerò.", options: ["arriverò", "arrivo", "arrivavo", "arrivarei"], correctIndex: 0, explanation: "بعد quando الدالة على المستقبل يُستعمل المستقبل: Quando arriverò, ti chiamerò. ⚠️" },
         { id: "it9-q20", question: "«سنبقى في البيت» (rimanere, noi) =", options: ["Rimarremo a casa.", "Rimaneremo a casa.", "Rimaniamo a casa domani.", "Rimarremmo a casa."], correctIndex: 0, explanation: "rimanere شاذ: جذع rimarr- ⟵ rimarremo. ⚠️ rimarremmo شرطي وليس مستقبلًا." },
+        { id: "it9-q21", question: "أكمل بالمستقبل المركب: Uscirete solo dopo che ______ (finire) i compiti.", options: ["avrete finito", "finirete finito", "avete finito", "sarete finiti"], correctIndex: 0, explanation: "المستقبل المركب = avere في المستقبل البسيط + participio: avrete finito. ✓ (من الكتاب)" },
+        { id: "it9-q22", question: "المستقبل المركب يتكوّن من:", options: ["essere أو avere في المستقبل البسيط + اسم المفعول", "essere أو avere في المضارع + اسم المفعول", "المصدر + نهايات المستقبل فقط", "avere في الماضي + المصدر"], correctIndex: 0, explanation: "Futuro composto = ausiliare essere/avere al futuro semplice + participio passato. ✓" },
+        { id: "it9-q23", question: "«Sarà già mezzogiorno?» تعبّر عن:", options: ["افتراض (يا ترى الساعة بقت 12؟)", "وعد", "أمر", "ماضي قريب"], correctIndex: 0, explanation: "المستقبل البسيط يُستخدم للافتراض: Che ora è? Sarà già mezzogiorno? (الكتاب). ✓" },
+        { id: "it9-q24", question: "أي جملة فيها وعد؟", options: ["Oggi non mangerò neppure un gelato!", "Domenica non pioverà.", "Sarà già mezzogiorno?", "I miei andranno in vacanza a settembre."], correctIndex: 0, explanation: "Oggi non mangerò neppure un gelato! = وعد (promessa). Domenica non pioverà = توقع. ✓" },
+        { id: "it9-q25", question: "أكمل: Appena ______ (finire) la partita, andremo tutti a mangiare qualcosa. (مع المستقبل المركب)", options: ["sarà finita", "avrà finita", "finirà finita", "è finito"], correctIndex: 0, explanation: "finire في المركب هنا مع essere لأن المقصود finita la partita (passivo): sarà finita. ✓ (جملة الكتاب)" },
       ],
     },
   ],
 };
 
 // Old basic lessons stay as explanation-only (quizzes kept in file, not shown); book lessons keep explanation + practice.
-const BOOK_ITALIAN = new Set(["italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6", "italian-book-u1-2-dialogue", "italian-book-u3-4-dialogue", "italian-book-u5-dialogue", "italian-book-u6-shopping"]);
+const BOOK_ITALIAN = new Set(["italian-lezione9", "italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6", "italian-book-u1-2-dialogue", "italian-book-u3-4-dialogue", "italian-book-u5-dialogue", "italian-book-u6-shopping"]);
 export const italian: Subject = {
   ...italianRaw,
   description: "كتاب الوزارة 3ث ترم 1 (Unità 1-6: شرح وحل) + دروس الأساسيات (شرح فقط)",

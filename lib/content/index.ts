@@ -69,7 +69,7 @@ const MATH_GROUPS: Record<string, string> = {
   "app-book-power": "⚡ الشغل والطاقة",
 };
 // دروس قديمة اتدمجت في دروس الكتاب (differentiation/integration) أو بقت درس 3-1 الرسمي (geometry-3d)
-const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d"]);
+const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d", "permutations-binomial", "limits-continuity", "complex-numbers"]);
 const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id)).map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
@@ -106,7 +106,7 @@ function groupBy(s: Subject, f: (id: string) => string | undefined): Subject {
   return { ...s, lessons: s.lessons.map((l) => { const g = f(l.id); return g && !l.group ? { ...l, group: g } : l; }) };
 }
 const groupEnglish = (id: string) => id.startsWith("book-unit") ? "📘 وحدات الكتاب (Units 1-12)" : id.startsWith("model-exam") ? "📝 نماذج الوزارة الاسترشادية" : id.startsWith("eng-vocab") ? "🔤 المفردات" : id.startsWith("monte-cristo") ? "📖 القصة: Count of Monte Cristo" : undefined;
-const groupItalian = (id: string) => id.startsWith("italian-book") ? "📘 وحدات الكتاب (Unità)" : "🇮🇹 شرح الأساسيات (دروس سابقة)";
+const groupItalian = (id: string) => (id.startsWith("italian-book") || id === "italian-lezione9") ? "📘 وحدات الكتاب (Unità)" : "🇮🇹 شرح الأساسيات (دروس سابقة)";
 
 const PHYS_BOOK: Subject["lessons"] = [physBookCh1, physBookCh2, physBookCh3, physBookCh4, physBookCh5, physBookCh6, physBookCh7, physBookCh8, physBookReview];
 const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "phys-book-ch4": "〰️ الباب الرابع: دوائر التيار المتردد", "phys-book-ch5": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch6": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch7": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch8": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-review": "📝 مراجعة عامة على الكتاب" };
