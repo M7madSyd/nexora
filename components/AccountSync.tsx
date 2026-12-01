@@ -17,6 +17,10 @@ export default function AccountSync() {
       const before = snap();
       await Promise.all([ensureSyncDown(), ensureUserDataSync()]);
       if (snap() !== before && !sessionStorage.getItem("nexora:synced-reload")) {
+        // On auth pages a reload would cancel the post-sign-in navigation to
+        // the requested destination (window.location.href = next). The merge
+        // has already landed in localStorage, so the next page reads it fresh.
+        if (window.location.pathname.startsWith("/login") || window.location.pathname.startsWith("/reset")) return;
         sessionStorage.setItem("nexora:synced-reload", "1");
         window.location.reload();
       }
