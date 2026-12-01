@@ -12,8 +12,8 @@ import { completeChapter, getProgress, setLastChapter } from "@/lib/al-ayyam/pro
 // Chapters that have a narrated cinematic video (all 19)
 const VIDEO_CHAPTERS: Record<string, true> = { intro: true, ch1: true, ch2: true, ch3: true, ch4: true, ch5: true, ch6: true, ch7: true, ch8: true, ch9: true, ch10: true, ch11: true, ch12: true, ch13: true, ch14: true, ch15: true, ch16: true, ch17: true, ch18: true };
 
-// Chapters whose narration mp3 exists
-const AUDIO_CHAPTERS: Record<string, true> = { intro: true, ch1: true, ch2: true, ch3: true, ch4: true, ch5: true, ch6: true, ch7: true, ch8: true, ch9: true, ch10: true, ch11: true, ch12: true, ch13: true, ch14: true, ch15: true, ch16: true, ch17: true, ch18: true };
+// Chapters whose narration mp3 exists (incl. audio-only chapters ch8b-d / ch9b-d)
+const AUDIO_CHAPTERS: Record<string, true> = { intro: true, ch1: true, ch2: true, ch3: true, ch4: true, ch5: true, ch6: true, ch7: true, ch8: true, ch8b: true, ch8c: true, ch8d: true, ch9: true, ch9b: true, ch9c: true, ch9d: true, ch10: true, ch11: true, ch12: true, ch13: true, ch14: true, ch15: true, ch16: true, ch17: true, ch18: true };
 
 const KIND_STYLE: Record<HighlightKind, string> = {
   person: "bg-amber-400/25 text-amber-700 dark:text-amber-300",
