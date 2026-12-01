@@ -1,4 +1,5 @@
 import Link from "@/components/HardLink";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSubject, subjects } from "@/lib/content";
 import { QuizQuestion } from "@/lib/content/types";
@@ -7,6 +8,19 @@ import TimedExam from "@/components/TimedExam";
 import KeepRunId from "@/components/KeepRunId";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
+  const { subject: id } = await params;
+  const subject = getSubject(id);
+  if (!subject) return { title: "تدريب" };
+  const desc = `تدريب وامتحان مؤقت في ${subject.title} لتالتة ثانوي: أسئلة عشوائية بتصحيح فوري وشرح.`;
+  return {
+    title: `امتحان ${subject.title}`,
+    description: desc,
+    alternates: { canonical: `/exams/${subject.id}` },
+    openGraph: { title: `امتحان ${subject.title} | هذاكر معاك`, description: desc, url: `/exams/${subject.id}`, siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+  };
+}
 
 const EXAM_COUNT = 15;
 
