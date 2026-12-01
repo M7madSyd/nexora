@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
+import { recordActivity } from "@/lib/progress";
 
 type Answer = { picked: number; correct: boolean };
 
@@ -159,6 +160,7 @@ export default function QuizRunner({
       setDone(true);
       clearSession();
       recordScore(scoreId ?? quizId, score, active.length);
+      recordActivity();
     } else {
       goTo(idx + 1);
     }

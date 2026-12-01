@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Lesson } from "@/lib/content/types";
 import QuizRunner from "./QuizRunner";
 import FavoriteButton from "./FavoriteButton";
 import MathLine from "./MathText";
+import { markLessonRead } from "@/lib/progress";
 
 export default function LessonView({ subjectId, lesson }: { subjectId: string; lesson: Lesson }) {
   const [tab, setTab] = useState<"quiz" | "review">(lesson.quiz.length > 0 ? "quiz" : "review");
+  useEffect(() => {
+    markLessonRead(subjectId, lesson.id);
+  }, [subjectId, lesson.id]);
   return (
     <div>
       <div className="flex gap-2 mb-4">
