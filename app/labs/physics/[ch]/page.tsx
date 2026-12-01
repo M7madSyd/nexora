@@ -1,6 +1,9 @@
 import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
+import { LAB_META } from "@/lib/physicsLabs";
+import { lawsForChapter } from "@/lib/lawSolvers";
+import LawSolver from "@/components/LawSolver";
 import type { Metadata } from "next";
 import OhmLab from "@/components/OhmLab";
 import KirchhoffLab from "@/components/KirchhoffLab";
@@ -85,10 +88,31 @@ export default async function PhysicsChapterPage({ params }: { params: Promise<{
       <Link href="/labs/physics" className="text-sm text-[var(--text-dim)] hover:text-[var(--text)]">→ كل أبواب معمل الفيزياء</Link>
       <h1 className="text-2xl font-black mt-1 mb-1">{chapter.icon} {chapter.title}</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">{chapter.desc}</p>
+      <div className="card p-4 mb-5">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h2 className="font-black">🧪 تجارب الباب ({chapter.labs.length})</h2>
+          <Link href={`/subjects/physics/phys-book-${ch}`} className="chip text-xs shrink-0">📘 درس الكتاب</Link>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-2">
+          {chapter.labs.map((id, i) => {
+            const meta = LAB_META[id];
+            return (
+              <a key={id} href={`#lab-${id}`} className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] hover:border-[var(--accent)] transition-colors block">
+                <p className="font-bold text-sm mb-1">{i + 1}. {meta ? meta.title : id}</p>
+                {meta && <p className="text-xs text-[var(--text-dim)]" dir="ltr">{meta.law}</p>}
+                {meta && <span className="chip text-[10px] mt-1 inline-block">{meta.level}</span>}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      {lawsForChapter(ch).length > 0 && <div className="mb-5"><LawSolver lawIds={lawsForChapter(ch).map((l) => l.id)} /></div>}
+
       <div className="space-y-5">
         {chapter.labs.map((id) => {
           const Lab = LABS[id];
-          return Lab ? <Lab key={id} /> : null;
+          return Lab ? <section key={id} id={`lab-${id}`} className="scroll-mt-20"><Lab /></section> : null;
         })}
       </div>
     </div>
