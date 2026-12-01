@@ -69,8 +69,8 @@ const MATH_GROUPS: Record<string, string> = {
   "app-book-power": "⚡ الشغل والطاقة",
 };
 // دروس قديمة اتدمجت في دروس الكتاب (differentiation/integration) أو بقت درس 3-1 الرسمي (geometry-3d)
-const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d", "permutations-binomial", "limits-continuity", "complex-numbers"]);
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id)).map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
+const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d", "permutations-binomial", "limits-continuity", "complex-numbers", "mechanics"]);
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
