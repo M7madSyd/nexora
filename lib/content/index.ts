@@ -8,6 +8,7 @@ import { orgAcids } from "./chem-org-e";
 import { math as mathBase } from "./math";
 import { mathBookPolar } from "./math-book";
 import { mathBookVectors } from "./math-book2";
+import { mathBookCoords3d } from "./math-book-coords3d";
 import { mathBookLine } from "./math-book3";
 import { mathBookPlane } from "./math-book4";
 import { mathBookBinomial } from "./math-book5";
@@ -49,7 +50,7 @@ import { physBookReview } from "./ph-bookr";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
-  "math-book-polar": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-vectors": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-line": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-plane": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "geometry-3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات",
+  "math-book-polar": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-coords3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-vectors": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-line": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-plane": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "geometry-3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات",
   "math-book-implicit": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-higher": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-rates": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-monotone": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-extrema": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-curves": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-apps": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-methods": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-def-int": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-apps": "📈 الوحدة ٣: التفاضل والتكامل", "limits-continuity": "📈 الوحدة ٣: التفاضل والتكامل", "differentiation": "📈 الوحدة ٣: التفاضل والتكامل", "integration": "📈 الوحدة ٣: التفاضل والتكامل",
   "mechanics": "⚙️ الميكانيكا",
   "app-book-moments": "⚙️ الميكانيكا",
@@ -67,7 +68,9 @@ const MATH_GROUPS: Record<string, string> = {
   "app-book-energy": "⚡ الشغل والطاقة",
   "app-book-power": "⚡ الشغل والطاقة",
 };
-const mathLessons = [mathBookBinomial, mathBookPolar, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
+// دروس قديمة اتدمجت في دروس الكتاب (differentiation/integration) أو بقت درس 3-1 الرسمي (geometry-3d)
+const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d"]);
+const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id)).map((l) => (l.id === "mechanics" ? l : { ...l, quiz: [] }))];
 const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
