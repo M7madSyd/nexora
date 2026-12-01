@@ -1,4 +1,12 @@
 import Link from "@/components/HardLink";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "معمل الفيزياء",
+  description: "تجارب فيزياء تفاعلية لتالتة ثانوي: الدوائر الكهربية، كيرشوف، المجال المغناطيسي والحث — جرّب بنفسك وشوف النتيجة.",
+  alternates: { canonical: "/labs/physics" },
+  openGraph: { title: "معمل الفيزياء | هذاكر معاك", description: "تجارب فيزياء تفاعلية لتالتة ثانوي: جرّب بنفسك وشوف النتيجة.", url: "/labs/physics", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
 import { PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 
 export default function PhysicsLabPage() {

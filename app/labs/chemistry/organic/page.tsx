@@ -1,4 +1,12 @@
 import Link from "@/components/HardLink";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "معمل الكيمياء العضوية",
+  description: "تجارب كيمياء عضوية تفاعلية لتالتة ثانوي: الكحولات والألدهيدات والأحماض الكربوكسيلية والإسترة — جرّب بنفسك.",
+  alternates: { canonical: "/labs/chemistry/organic" },
+  openGraph: { title: "معمل الكيمياء العضوية | هذاكر معاك", description: "تجارب كيمياء عضوية تفاعلية لتالتة ثانوي.", url: "/labs/chemistry/organic", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
 import OrganicLab from "@/components/chem/OrganicLab";
 
 export default function OrganicLabPage() {
