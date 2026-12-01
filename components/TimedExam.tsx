@@ -168,7 +168,7 @@ export default function TimedExam({
       <div className="h-1.5 rounded-full bg-[var(--bg-soft)] mb-5 overflow-hidden">
         <div
           className="h-full rounded-full"
-          style={{ width: `${(left / (minutes * 60)) * 100}%`, background: urgent ? "var(--bad)" : "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width 1s linear" }}
+          style={{ width: `${(left / (minutes * 60)) * 100}%`, background: urgent ? "var(--bad)" : "var(--accent-solid)", transition: "width 1s linear" }}
         />
       </div>
       {confirmSubmit && missing > 0 && (

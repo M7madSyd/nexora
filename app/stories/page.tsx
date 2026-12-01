@@ -1,4 +1,5 @@
 import Link from "@/components/HardLink";
+import Icon from "@/components/Icon";
 import { stories } from "@/lib/content/stories";
 
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function StoriesPage() {
   return (
     <div>
-      <h1 className="text-2xl font-black mb-1">📖 الحكايات المقروءة</h1>
+      <h1 className="text-2xl font-black mb-1"><Icon name="stories" size={22} className="inline-block ml-1" /> الحكايات المقروءة</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">البطل يروي قصته بنفسه فصلًا فصلًا — اقرأ واستمتع واتعلم</p>
 
       <div className="grid md:grid-cols-2 gap-4">

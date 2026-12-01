@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   verification: { google: "AGmnpBglOQaPtfKvXOxwTjOjQJoKqQpupILhxVCuia4" },
   title: {
-    default: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    default: "هذاكر معاك | منصة تالتة ثانوي رياضة",
     template: "%s | هذاكر معاك",
   },
   description: "هذاكر معاك — منصة تعليمية مجانية لتالتة ثانوي شعبة رياضة: دروس ومراجعات وامتحانات بأسلوب الامتحان في الرياضيات والفيزياء والكيمياء والعربي والإنجليزي والإيطالي، معامل فيزياء تفاعلية، مكتبة ملفات، وحكايات صوتية. تعلم أذكى، إنجاز أكبر",
   keywords: ["تالتة ثانوي", "3 ثانوي", "شعبة رياضة", "امتحانات", "فيزياء", "رياضيات", "كيمياء", "ثانوية عامة 2026", "هذاكر معاك"],
   robots: { index: true, follow: true },
   openGraph: {
-    title: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    title: "هذاكر معاك | منصة تالتة ثانوي رياضة",
     description: "دروس وامتحانات بأسلوب الامتحان لكل مواد تالتة ثانوي رياضة، معامل فيزياء تفاعلية، مكتبة ملفات، وحكايات صوتية — مجانًا.",
     url: "https://hazakerm3ak.vercel.app",
     siteName: "هذاكر معاك",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "هذاكر معاك 💪 | منصة تالتة ثانوي رياضة",
+    title: "هذاكر معاك | منصة تالتة ثانوي رياضة",
     description: "دروس وامتحانات بأسلوب الامتحان لكل مواد تالتة ثانوي رياضة — مجانًا.",
   },
 };
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AccountSync />
           <AuthGate>{children}</AuthGate>
           <footer className="mt-10 mb-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-dim)]">
-            <span>هذاكر معاك 💪</span>
+            <span>هذاكر معاك</span>
             <span className="flex gap-4">
               <a href="/privacy" className="hover:text-[var(--text)]">سياسة الخصوصية</a>
               <a href="/terms" className="hover:text-[var(--text)]">شروط الاستخدام</a>

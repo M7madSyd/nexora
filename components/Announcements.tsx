@@ -44,7 +44,7 @@ export default function Announcements() {
     <div className="space-y-2 mb-6">
       {items.map((a) => (
         <div key={a.id} className="card p-4 border-[var(--accent)] flex items-start gap-3">
-          <span className="text-xl">📢</span>
+          <span className="text-xl"></span>
           <div className="flex-1">
             <p className="text-sm font-bold whitespace-pre-line">{a.body}</p>
             <p className="text-[10px] text-[var(--text-dim)] mt-1">

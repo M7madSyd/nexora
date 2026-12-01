@@ -2,6 +2,7 @@
 
 import { Suspense, useMemo, useState } from "react";
 import Link from "@/components/HardLink";
+import Icon from "@/components/Icon";
 import { useSearchParams } from "next/navigation";
 import { subjects } from "@/lib/content";
 
@@ -51,7 +52,7 @@ function SearchInner() {
 
   return (
     <div>
-      <h1 className="text-2xl font-black mb-1">🔍 البحث الشامل</h1>
+      <h1 className="text-2xl font-black mb-1"><Icon name="search" size={22} className="inline-block ml-1" /> البحث الشامل</h1>
       <p className="text-[var(--text-dim)] text-sm mb-4">دوّر في أسماء الدروس والمراجعات وبنك الأسئلة كله</p>
       <input
         value={query}

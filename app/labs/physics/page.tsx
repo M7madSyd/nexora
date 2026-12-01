@@ -7,13 +7,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/labs/physics" },
   openGraph: { title: "معمل الفيزياء | هذاكر معاك", description: "تجارب فيزياء تفاعلية لتالتة ثانوي: جرّب بنفسك وشوف النتيجة.", url: "/labs/physics", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
 };
+import Icon from "@/components/Icon";
 import { PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 
 export default function PhysicsLabPage() {
   return (
     <div>
       <Link href="/labs" className="text-sm text-[var(--text-dim)] hover:text-[var(--text)]">→ كل المعامل</Link>
-      <h1 className="text-2xl font-black mt-1 mb-1">🧲 معمل الفيزياء</h1>
+      <h1 className="text-2xl font-black mt-1 mb-1"><Icon name="physics" size={22} className="inline-block ml-1" /> معمل الفيزياء</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">كل باب على صفحة لوحده عشان التجارب متخشش على بعضها — اختار الباب اللي بتذاكره</p>
       <div className="space-y-3">
         {PHYSICS_CHAPTERS.map((c) => (

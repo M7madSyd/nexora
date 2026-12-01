@@ -88,9 +88,9 @@ export default async function SubjectExamPage({
       <Link href="/exams" className="text-sm text-[var(--text-dim)]">→ كل الامتحانات</Link>
       <div className="flex items-center justify-between mt-2 mb-4 gap-3">
         <h1 className="text-xl font-black">
-          {timed ? "⏱ امتحان مؤقت" : "📝 تدريب شامل"} — {subject.icon} {subject.title}
+          {timed ? "امتحان مؤقت" : "تدريب شامل"} — {subject.title}
         </h1>
-        <Link href={newQuestionsHref} className="chip text-xs whitespace-nowrap">🔄 أسئلة جديدة</Link>
+        <Link href={newQuestionsHref} className="chip text-xs whitespace-nowrap">أسئلة جديدة</Link>
       </div>
       <KeepRunId runId={runId} />
       {timed ? (

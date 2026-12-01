@@ -55,7 +55,7 @@ export default function MagneticLab() {
           <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)]">
             <p className="text-xs text-[var(--text-dim)]">مقارنة بمجال الأرض ({earth} μT)</p>
             <div className="h-3 rounded-full bg-[var(--bg)] mt-2 overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-l from-[var(--accent)] to-[var(--accent-2)]" style={{ width: `${Math.min(100, (micro / (earth * 4)) * 100)}%` }} />
+              <div className="h-full rounded-full bg-[var(--accent-solid)]" style={{ width: `${Math.min(100, (micro / (earth * 4)) * 100)}%` }} />
             </div>
             <p className="text-xs text-[var(--text-dim)] mt-1">{micro >= earth ? `أكبر من مجال الأرض ${(micro / earth).toFixed(1)} مرة — البوصلة هتتأثر بوضوح` : "أصغر من مجال الأرض — تأثيره على البوصلة ضعيف"}</p>
           </div>

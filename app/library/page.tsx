@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
+import Icon from "@/components/Icon";
 
 type Doc = {
   id: string;
@@ -77,7 +78,7 @@ export default function LibraryPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-black mb-1">📂 مكتبة الملفات</h1>
+      <h1 className="text-2xl font-black mb-1"><Icon name="library" size={22} className="inline-block ml-1" /> مكتبة الملفات</h1>
       <p className="text-[var(--text-dim)] text-sm mb-4">كتب ومذكرات وملخصات PDF — وابحث فيها بسرعة</p>
 
       <input
