@@ -4,6 +4,7 @@ import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 import { LAB_META } from "@/lib/physicsLabs";
 import { lawsForChapter } from "@/lib/lawSolvers";
 import LawSolver from "@/components/LawSolver";
+import FitLab from "@/components/FitLab";
 import LabPractice from "@/components/LabPractice";
 import { physBookCh1 } from "@/lib/content/ph-book1";
 import { physBookCh2 } from "@/lib/content/ph-book2";
@@ -129,7 +130,9 @@ export default async function PhysicsChapterPage({ params }: { params: Promise<{
           const qs = Array.from({ length: Math.min(5, quiz.length) }, (_, k) => quiz[(start + k) % quiz.length]);
           return (
             <section key={id} id={`lab-${id}`} className="scroll-mt-20">
-              <Lab />
+              <FitLab>
+                <Lab />
+              </FitLab>
               <LabPractice questions={qs} labTitle={LAB_META[id]?.title ?? id} />
             </section>
           );
