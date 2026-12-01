@@ -1,5 +1,15 @@
 import Link from "@/components/HardLink";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "المعامل الافتراضية",
+  description: "معامل فيزياء وكيمياء تفاعلية لتالتة ثانوي: جرّب التجربة بنفسك وشوف النتيجة.",
+  alternates: { canonical: "/labs" },
+  openGraph: { title: "المعامل الافتراضية | هذاكر معاك", description: "معامل فيزياء وكيمياء تفاعلية لتالتة ثانوي: جرّب التجربة بنفسك وشوف النتيجة.", url: "/labs", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
+
+
 export default function LabsPage() {
   return (
     <div>

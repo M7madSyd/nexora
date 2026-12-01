@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { stories, getStory } from "@/lib/content/stories";
 import AlAyyamQuest from "@/components/stories/AlAyyamQuest";
 import MonteCristoHub from "@/components/stories/MonteCristoHub";
+import type { Metadata } from "next";
 
 export default async function StoryPage({ params }: { params: Promise<{ story: string }> }) {
   const { story: storyId } = await params;
@@ -40,4 +41,19 @@ export default async function StoryPage({ params }: { params: Promise<{ story: s
 
 export function generateStaticParams() {
   return stories.map((s) => ({ story: s.id }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ story: string }> }): Promise<Metadata> {
+  const { story: storyId } = await params;
+  const story = getStory(storyId);
+  if (!story) return {};
+  const url = `/stories/${story.id}`;
+  return {
+    title: story.title,
+    description: story.description,
+    alternates: { canonical: url },
+    openGraph: { title: `${story.title} | هذاكر معاك`, description: story.description, url, siteName: "هذاكر معاك", locale: "ar_EG", type: "article" },
+  };
 }

@@ -4,7 +4,7 @@ import { stories } from "@/lib/content/stories";
 import { PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 
 const BASE = "https://hazakerm3ak.vercel.app";
-const LAST = new Date("2026-11-28");
+const LAST = new Date("2026-12-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [];
@@ -19,9 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/labs/chemistry",
     "/stories",
     "/library",
-    "/search",
-    "/favorites",
-    "/login",
     "/privacy",
     "/terms",
   ];

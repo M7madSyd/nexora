@@ -1,6 +1,16 @@
 import Link from "@/components/HardLink";
 import { subjects } from "@/lib/content";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "ملخصات",
+  description: "ملخصات مراجعة لمواد تالتة ثانوي.",
+  alternates: { canonical: "/summaries" },
+  openGraph: { title: "ملخصات | هذاكر معاك", description: "ملخصات مراجعة لمواد تالتة ثانوي.", url: "/summaries", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
+
+
 export default function SummariesPage() {
   return (
     <div>

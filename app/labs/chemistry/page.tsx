@@ -7,6 +7,16 @@ import { IonChallenge, RevisionCards, Notebook } from "@/components/chem/ChemExt
 import No2Lab from "@/components/chem/No2Lab";
 import FreeChemLab from "@/components/FreeChemLab";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "معامل الكيمياء",
+  description: "معامل كيمياء تفاعلية لتالتة ثانوي.",
+  alternates: { canonical: "/labs/chemistry" },
+  openGraph: { title: "معامل الكيمياء | هذاكر معاك", description: "معامل كيمياء تفاعلية لتالتة ثانوي.", url: "/labs/chemistry", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
+
+
 export default function ChemistryLabPage() {
   return (
     <div>

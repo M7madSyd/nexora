@@ -1,6 +1,16 @@
 import Link from "@/components/HardLink";
 import { stories } from "@/lib/content/stories";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "الحكايات",
+  description: "مكتبة حكايات وقصص أدبية بفصول مرتبة وملخصات واختبارات.",
+  alternates: { canonical: "/stories" },
+  openGraph: { title: "الحكايات | هذاكر معاك", description: "مكتبة حكايات وقصص أدبية بفصول مرتبة وملخصات واختبارات.", url: "/stories", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
+
+
 export default function StoriesPage() {
   return (
     <div>

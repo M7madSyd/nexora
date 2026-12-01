@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/reset"],
+      disallow: ["/admin", "/reset", "/search", "/favorites", "/login"],
     },
     sitemap: "https://hazakerm3ak.vercel.app/sitemap.xml",
   };

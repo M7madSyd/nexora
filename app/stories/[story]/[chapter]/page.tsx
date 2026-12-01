@@ -4,6 +4,7 @@ import { stories, getStory, getChapter } from "@/lib/content/stories";
 import AlAyyamChapter from "@/components/stories/AlAyyamChapter";
 import MonteCristoChapter from "@/components/stories/MonteCristoChapter";
 import { MC_BOOK_CHAPTERS } from "@/lib/content/monte-cristo-book";
+import type { Metadata } from "next";
 
 export default async function ChapterPage({ params }: { params: Promise<{ story: string; chapter: string }> }) {
   const { story: storyId, chapter: chapterId } = await params;
@@ -80,4 +81,21 @@ export function generateStaticParams() {
     ...stories.flatMap((s) => s.chapters.map((c) => ({ story: s.id, chapter: c.id }))),
     ...MC_BOOK_CHAPTERS.map((c) => ({ story: "monte-cristo", chapter: c.id })),
   ];
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ story: string; chapter: string }> }): Promise<Metadata> {
+  const { story: storyId, chapter: chapterId } = await params;
+  const story = getStory(storyId);
+  if (!story) return {};
+  const ch = getChapter(story, chapterId);
+  const title = ch ? `${ch.title} — ${story.title}` : story.title;
+  const url = `/stories/${story.id}/${chapterId}`;
+  return {
+    title,
+    description: story.description,
+    alternates: { canonical: url },
+    openGraph: { title, description: story.description, url, siteName: "هذاكر معاك", locale: "ar_EG", type: "article" },
+  };
 }

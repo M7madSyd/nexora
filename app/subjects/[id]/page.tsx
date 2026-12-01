@@ -1,6 +1,7 @@
 import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getSubject } from "@/lib/content";
+import type { Metadata } from "next";
 
 export default async function SubjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -56,4 +57,20 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
 export function generateStaticParams() {
   return ["math", "physics", "chemistry", "arabic", "english", "italian"].map((id) => ({ id }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const subject = getSubject(id);
+  if (!subject) return {};
+  const desc = `${subject.title} لتالتة ثانوي: ${subject.description}`.slice(0, 200);
+  const url = `/subjects/${subject.id}`;
+  return {
+    title: subject.title,
+    description: desc,
+    alternates: { canonical: url },
+    openGraph: { title: `${subject.title} | هذاكر معاك`, description: desc, url, siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+  };
 }

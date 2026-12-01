@@ -2,6 +2,7 @@ import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getSubject, getLesson, subjects } from "@/lib/content";
 import LessonView from "@/components/LessonView";
+import type { Metadata } from "next";
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string; lesson: string }> }) {
   const { id, lesson } = await params;
@@ -19,4 +20,22 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
 export function generateStaticParams() {
   return subjects.flatMap((s) => s.lessons.map((l) => ({ id: s.id, lesson: l.id })));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string; lesson: string }> }): Promise<Metadata> {
+  const { id, lesson } = await params;
+  const subject = getSubject(id);
+  const les = getLesson(id, lesson);
+  if (!subject || !les) return {};
+  const first = les.review?.[0]?.points?.[0] || subject.description;
+  const desc = `${subject.title} — ${les.title}. ` + first.replace(/\s+/g, " ").slice(0, 140);
+  const url = `/subjects/${subject.id}/${les.id}`;
+  return {
+    title: les.title,
+    description: desc,
+    alternates: { canonical: url },
+    openGraph: { title: `${les.title} | ${subject.title}`, description: desc, url, siteName: "هذاكر معاك", locale: "ar_EG", type: "article" },
+  };
 }

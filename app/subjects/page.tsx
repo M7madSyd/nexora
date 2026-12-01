@@ -1,6 +1,16 @@
 import Link from "@/components/HardLink";
 import { subjects, totalQuestions } from "@/lib/content";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "كل المواد",
+  description: "دروس ومراجعات وامتحانات لكل مواد تالتة ثانوي شعبة رياضة: رياضيات وفيزياء وكيمياء وعربي وإنجليزي وإيطالي.",
+  alternates: { canonical: "/subjects" },
+  openGraph: { title: "كل المواد | هذاكر معاك", description: "دروس ومراجعات وامتحانات لكل مواد تالتة ثانوي شعبة رياضة: رياضيات وفيزياء وكيمياء وعربي وإنجليزي وإيطالي.", url: "/subjects", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+};
+
+
 export default function SubjectsPage() {
   return (
     <div>

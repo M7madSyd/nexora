@@ -1,6 +1,7 @@
 import Link from "@/components/HardLink";
 import { notFound } from "next/navigation";
 import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
+import type { Metadata } from "next";
 import OhmLab from "@/components/OhmLab";
 import KirchhoffLab from "@/components/KirchhoffLab";
 import SeriesParallelLab from "@/components/SeriesParallelLab";
@@ -92,4 +93,21 @@ export default async function PhysicsChapterPage({ params }: { params: Promise<{
       </div>
     </div>
   );
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ ch: string }> }): Promise<Metadata> {
+  const { ch } = await params;
+  const chapter = getPhysicsChapter(ch);
+  if (!chapter) return {};
+  const title = `معمل ${chapter.title}`;
+  const desc = `محاكاة تفاعلية لفيزياء تالتة ثانوي: ${chapter.title}`;
+  const url = `/labs/physics/${chapter.id}`;
+  return {
+    title,
+    description: desc,
+    alternates: { canonical: url },
+    openGraph: { title, description: desc, url, siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+  };
 }
