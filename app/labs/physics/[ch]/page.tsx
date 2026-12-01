@@ -4,6 +4,15 @@ import { getPhysicsChapter, PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
 import { LAB_META } from "@/lib/physicsLabs";
 import { lawsForChapter } from "@/lib/lawSolvers";
 import LawSolver from "@/components/LawSolver";
+import LabPractice from "@/components/LabPractice";
+import { physBookCh1 } from "@/lib/content/ph-book1";
+import { physBookCh2 } from "@/lib/content/ph-book2";
+import { physBookCh3 } from "@/lib/content/ph-book3";
+import { physBookCh4 } from "@/lib/content/ph-book4";
+import { physBookCh5 } from "@/lib/content/ph-book5";
+import { physBookCh6 } from "@/lib/content/ph-book6";
+import { physBookCh7 } from "@/lib/content/ph-book7";
+import { physBookCh8 } from "@/lib/content/ph-book8";
 import type { Metadata } from "next";
 import OhmLab from "@/components/OhmLab";
 import KirchhoffLab from "@/components/KirchhoffLab";
@@ -38,6 +47,8 @@ import LaserLab from "@/components/LaserLab";
 import SemiconductorLab from "@/components/SemiconductorLab";
 import LogicGatesLab from "@/components/LogicGatesLab";
 import LenzLab from "@/components/LenzLab";
+
+const BOOK_QUIZ: Record<string, typeof physBookCh1.quiz> = { ch1: physBookCh1.quiz, ch2: physBookCh2.quiz, ch3: physBookCh3.quiz, ch4: physBookCh4.quiz, ch5: physBookCh5.quiz, ch6: physBookCh6.quiz, ch7: physBookCh7.quiz, ch8: physBookCh8.quiz };
 
 const LABS: Record<string, () => React.JSX.Element> = {
   ohm: OhmLab,
@@ -110,9 +121,18 @@ export default async function PhysicsChapterPage({ params }: { params: Promise<{
       {lawsForChapter(ch).length > 0 && <div className="mb-5"><LawSolver lawIds={lawsForChapter(ch).map((l) => l.id)} /></div>}
 
       <div className="space-y-5">
-        {chapter.labs.map((id) => {
+        {chapter.labs.map((id, i) => {
           const Lab = LABS[id];
-          return Lab ? <section key={id} id={`lab-${id}`} className="scroll-mt-20"><Lab /></section> : null;
+          if (!Lab) return null;
+          const quiz = BOOK_QUIZ[ch] ?? [];
+          const start = (i * 5) % Math.max(quiz.length, 1);
+          const qs = Array.from({ length: Math.min(5, quiz.length) }, (_, k) => quiz[(start + k) % quiz.length]);
+          return (
+            <section key={id} id={`lab-${id}`} className="scroll-mt-20">
+              <Lab />
+              <LabPractice questions={qs} labTitle={LAB_META[id]?.title ?? id} />
+            </section>
+          );
         })}
       </div>
     </div>

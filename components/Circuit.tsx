@@ -108,9 +108,14 @@ export function OhmCircuit({ e, r, rInt, i }: { e: number; r: number; rInt: numb
     <svg viewBox="0 0 380 210" className="w-full" style={{ direction: "ltr" }}>
       <Wire x1={60} y1={50} x2={140} y2={50} />
       <Resistor x1={140} y1={50} x2={240} y2={50} label={`R = ${r} Ω`} sub={`V = ${(i * r).toFixed(2)} V`} />
-      <Wire x1={240} y1={50} x2={320} y2={50} />
+      <Wire x1={240} y1={50} x2={255} y2={50} />
+      <Bulb x={270} y={50} power={(i * i * r) / 50} />
+      <Wire x1={285} y1={50} x2={320} y2={50} />
       <Wire x1={320} y1={50} x2={320} y2={90} />
-      <Meter x={320} y={110} letter="A" label={`${i.toFixed(2)} A`} />
+      <Dial x={320} y={110} letter="A" value={i} max={3} unit="A" />
+      <Wire x1={140} y1={50} x2={140} y2={85} />
+      <Wire x1={240} y1={50} x2={240} y2={85} />
+      <Dial x={190} y={102} letter="V" value={i * r} max={Math.max(e, 1)} unit="V" label="على R" />
       <Wire x1={320} y1={130} x2={320} y2={170} />
       <Wire x1={320} y1={170} x2={60} y2={170} />
       <Wire x1={60} y1={170} x2={60} y2={136} />
@@ -126,7 +131,9 @@ export function SeriesParallelCircuit({ series, v, rs, req, per }: { series: boo
   if (series) {
     return (
       <svg viewBox="0 0 460 190" className="w-full" style={{ direction: "ltr" }}>
-        <Wire x1={50} y1={45} x2={90} y2={45} />
+        <Wire x1={50} y1={45} x2={55} y2={45} />
+        <Bulb x={70} y={45} power={Math.min(1, (v / req) / 2)} />
+        <Wire x1={85} y1={45} x2={90} y2={45} />
         {rs.map((_, k) => {
           const x1 = 90 + k * 110, x2 = x1 + 80;
           return (
@@ -236,5 +243,45 @@ export function MetersCircuit({ e, rint, r1, r2, r3, swOpen, iMain, vParallel }:
       {rint > 0 && <text x={76} y={104} fontSize="11" fill="var(--text-dim)" style={{ direction: "ltr" }}>r = {rint} Ω</text>}
       <CurrentFlow path="M 50 45 L 150 45 L 230 45 L 284 45 L 330 45 L 330 80 L 430 80 L 430 170 L 430 210 L 380 210 L 380 230 L 50 230 L 50 110 Z" i={swOpen ? 0 : iMain} />
     </svg>
+  );
+}
+
+export function Bulb({ x, y, power }: { x: number; y: number; power: number }) {
+  // لمبة يزداد توهجها مع القدرة: هالة صفراء + فتيلة
+  const glow = Math.max(0.12, Math.min(1, power));
+  return (
+    <g>
+      <circle cx={x} cy={y} r={16 + 10 * glow} fill="#fbbf24" opacity={0.35 * glow} />
+      <circle cx={x} cy={y} r="15" fill={glow > 0.6 ? "#fde68a" : "var(--bg-soft)"} stroke={C_MAIN} strokeWidth="2" />
+      <line x1={x - 8} y1={y + 8} x2={x} y2={y - 6} stroke="#d97706" strokeWidth="2" />
+      <line x1={x} y1={y - 6} x2={x + 8} y2={y + 8} stroke="#d97706" strokeWidth="2" />
+      <line x1={x - 8} y1={y + 8} x2={x - 8} y2={y + 15} stroke={C_MAIN} strokeWidth="2" />
+      <line x1={x + 8} y1={y + 8} x2={x + 8} y2={y + 15} stroke={C_MAIN} strokeWidth="2" />
+      {glow > 0.45 && (
+        <g stroke="#fbbf24" strokeWidth="2" opacity={glow}>
+          <line x1={x - 22} y1={y - 10} x2={x - 17} y2={y - 6} />
+          <line x1={x + 22} y1={y - 10} x2={x + 17} y2={y - 6} />
+          <line x1={x} y1={y - 25} x2={x} y2={y - 19} />
+        </g>
+      )}
+    </g>
+  );
+}
+
+export function Dial({ x, y, letter, value, max, unit, label }: { x: number; y: number; letter: string; value: number; max: number; unit: string; label?: string }) {
+  // جهاز قياس بمؤشر متحرك: الإبرة من -55° إلى +55° حسب القراءة
+  const frac = Math.max(0, Math.min(1, value / (max || 1)));
+  const ang = -55 + frac * 110;
+  const rad = (ang * Math.PI) / 180;
+  const nx = x + 11 * Math.sin(rad), ny = y - 11 * Math.cos(rad);
+  return (
+    <g>
+      <circle cx={x} cy={y} r="17" fill="var(--bg-soft)" stroke={C_MAIN} strokeWidth="2" />
+      <path d={`M ${x - 12} ${y - 6} A 13.4 13.4 0 0 1 ${x + 12} ${y - 6}`} fill="none" stroke="var(--text-dim)" strokeWidth="1.5" />
+      <line x1={x} y1={y} x2={nx} y2={ny} stroke="#dc2626" strokeWidth="2" />
+      <circle cx={x} cy={y} r="2" fill={C_MAIN} />
+      <text x={x} y={y + 13} textAnchor="middle" fontSize="10" fontWeight="black" fill={C_ACCENT}>{letter}</text>
+      {label && <text x={x} y={y + 34} textAnchor="middle" fontSize="11" fill="var(--text-dim)" style={{ direction: "ltr" }}>{`${value.toFixed(2)} ${unit}${label ? " — " + label : ""}`}</text>}
+    </g>
   );
 }
