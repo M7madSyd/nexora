@@ -5,12 +5,17 @@ import { usePathname } from "next/navigation";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
 import Icon from "./Icon";
 
-// The platform requires an account. Public: login, reset, privacy, terms.
-const PUBLIC = ["/login", "/reset", "/privacy", "/terms"];
+// Reading is open to visitors (lessons, stories, library, summaries, search, home).
+// Account-only: exams, labs, favorites, profile, admin.
+const PUBLIC_EXACT = ["/", "/login", "/reset", "/privacy", "/terms", "/search"];
+const PUBLIC_PREFIX = ["/subjects", "/stories", "/library", "/summaries"];
 
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
-  const isPublic = PUBLIC.some((p) => path === p || path.startsWith(p + "/"));
+  const isPublic =
+    PUBLIC_EXACT.includes(path) ||
+    PUBLIC_PREFIX.some((p) => path === p || path.startsWith(p + "/")) ||
+    ["/login", "/reset", "/privacy", "/terms"].some((p) => path.startsWith(p + "/"));
   const [state, setState] = useState<"checking" | "in" | "out">(supabaseConfigured() ? "checking" : "in");
 
   useEffect(() => {
