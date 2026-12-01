@@ -4,6 +4,7 @@
 // Local data is never discarded: on login it is merged with the server copy (union / best-of), then both sides are updated.
 
 import { fetchUserData, pushUserData } from "./sync";
+import { mergeStudyProgress, STUDY_KEY } from "./progress";
 
 const AY = "nexora:al-ayyam-progress";
 const MC = "nexora:monte-cristo-progress";
@@ -12,6 +13,7 @@ const THEME = "nexora:theme";
 const AYN = "nexora:al-ayyam-night";
 const CHEM = "nexora:chem-lab";
 const SET_AT = "nexora:settings-at";
+const STUDY = STUDY_KEY;
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);
@@ -88,7 +90,9 @@ async function doSync(): Promise<boolean> {
   void pushUserData("chem-lab", chem);
   lset(AY, ay);
   lset(MC, mc);
-  await Promise.all([pushUserData("al-ayyam-progress", ay), pushUserData("monte-cristo-progress", mc)]);
+  const study = mergeStudyProgress(lget(STUDY), server["study-progress"]);
+  lset(STUDY, study);
+  await Promise.all([pushUserData("al-ayyam-progress", ay), pushUserData("monte-cristo-progress", mc), pushUserData("study-progress", study)]);
 
   const ls = readSettings();
   const ss = isObj(server.settings) ? server.settings : null;
@@ -102,6 +106,11 @@ export function pushProgress(which: "al-ayyam" | "monte-cristo") {
   const k = which === "al-ayyam" ? AY : MC;
   void pushUserData(`${which}-progress`, lget(k));
 }
+/** Call after any local write to the study-progress key. */
+export function pushStudyProgress() {
+  void pushUserData("study-progress", lget(STUDY));
+}
+
 /** Call after a settings change (theme, night reading, reader prefs). */
 export function pushSettings() {
   try { localStorage.setItem(SET_AT, String(Date.now())); } catch { /* ignore */ }
