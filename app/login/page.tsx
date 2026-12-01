@@ -1,13 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
-import PasswordInput from "@/components/PasswordInput";
-import { friendlyAuthError, passwordProblem, signOutAndClear } from "@/lib/account";
+import AuthShell from "@/components/auth/AuthShell";
+import AuthField from "@/components/auth/AuthField";
+import { friendlyAuthError, passwordProblem, passwordStrength, safeNext, signOutAndClear, withTimeout } from "@/lib/account";
+
+type Mode = "in" | "up" | "forgot" | "sent";
+const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <LoginInner />
+    </Suspense>
+  );
+}
+
+function Loading() {
+  return (
+    <div className="auth-shell" style={{ gridTemplateColumns: "1fr", maxWidth: "28rem" }}>
+      <div className="auth-panel text-center" role="status" aria-live="polite">
+        <div className="auth-spinner mx-auto mb-3" style={{ color: "var(--accent)" }} />
+        <p className="text-sm text-[var(--text-dim)]">بنجهّز حسابك...</p>
+      </div>
+    </div>
+  );
+}
+
+function LoginInner() {
   const router = useRouter();
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
   const [ready, setReady] = useState(false);
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -20,251 +45,280 @@ export default function LoginPage() {
       Promise.resolve().then(() => setReady(true));
       return;
     }
-    sb.auth.getUser().then(async ({ data }) => {
-      const u = data.user;
-      if (u) {
-        const name =
-          (u.user_metadata?.display_name as string | undefined) ||
-          u.email?.split("@")[0] ||
-          "صديقنا";
-        // make sure a profile row exists (roles/admin/ban live there)
-        const { data: profile } = await sb
-          .from("profiles")
-          .upsert({ id: u.id, display_name: name, email: u.email ?? null }, { onConflict: "id" })
-          .select("role,banned")
-          .single();
-        if (profile?.banned) {
-          await sb.auth.signOut();
-          setBanned(true);
-          setReady(true);
-          return;
+    let alive = true;
+    // never spin forever: after 8s show the form regardless
+    const guard = setTimeout(() => alive && setReady(true), 8000);
+    withTimeout(sb.auth.getUser(), 8000)
+      .then(async ({ data }) => {
+        const u = data.user;
+        if (u) {
+          const name = (u.user_metadata?.display_name as string | undefined) || u.email?.split("@")[0] || "صديقنا";
+          // make sure a profile row exists (roles/admin/ban live there)
+          const { data: profile } = await sb
+            .from("profiles")
+            .upsert({ id: u.id, display_name: name, email: u.email ?? null }, { onConflict: "id" })
+            .select("role,banned")
+            .single();
+          if (!alive) return;
+          if (profile?.banned) {
+            await sb.auth.signOut();
+            setBanned(true);
+            return;
+          }
+          setDisplayName(name);
+          setIsAdmin(profile?.role === "admin");
         }
-        setDisplayName(name);
-        setIsAdmin(profile?.role === "admin");
-      }
-      setReady(true);
-    });
+      })
+      .catch(() => { /* fall through to the form */ })
+      .finally(() => { clearTimeout(guard); if (alive) setReady(true); });
+    return () => { alive = false; clearTimeout(guard); };
   }, []);
 
-  if (!ready)
-    return (
-      <div className="card p-6 text-center max-w-md mx-auto mt-8 animate-pulse">
-        <div className="text-4xl mb-2">👤</div>
-        <p className="text-sm text-[var(--text-dim)]">بنجهّز حسابك...</p>
-      </div>
-    );
+  if (!ready) return <Loading />;
 
   if (banned) {
     return (
-      <div className="card p-6 text-center max-w-md mx-auto mt-8">
-        <div className="text-4xl mb-2">🚫</div>
-        <h1 className="text-xl font-black mb-1">حسابك محظور</h1>
-        <p className="text-sm text-[var(--text-dim)]">
-          الحساب ده اتوقف من إدارة المنصة ومش هتقدر تسجّل دخول. لو تعتقد إن ده غلط، كلم إدارة هذاكر معاك.
-        </p>
-      </div>
+      <AuthShell title="حسابك محظور" subtitle="الحساب ده اتوقف من إدارة المنصة ومش هتقدر تسجّل دخول. لو شايف إن ده غلط، كلّم إدارة هذاكر معاك." >
+        <button type="button" className="auth-btn auth-btn-ghost" onClick={() => setBanned(false)}>رجوع</button>
+      </AuthShell>
     );
   }
 
   if (displayName) {
     return (
-      <div className="card p-6 text-center max-w-md mx-auto mt-8">
-        <div className="text-4xl mb-2">👋</div>
-        <h1 className="text-xl font-black mb-1">أهلًا {displayName}!</h1>
-        <p className="text-sm text-[var(--text-dim)] mb-4">
-          ملفاتك ودرجاتك ومفضلاتك متزامنة بحسابك — متاحة من أي جهاز
-        </p>
-        <a href="/profile" className="btn btn-primary w-full mb-2 block">⚙️ ملفي الشخصي</a>
-        {isAdmin && (
-          <a href="/admin" className="btn btn-primary w-full mb-2 block">🛡️ لوحة المدير</a>
-        )}
-        <button
-          onClick={async () => {
-            await signOutAndClear();
-            router.refresh();
-            setDisplayName(null);
-          }}
-          className="btn btn-ghost w-full"
-        >
-          تسجيل خروج
-        </button>
-      </div>
+      <AuthShell title={`أهلًا ${displayName}`} subtitle="ملفاتك ودرجاتك ومفضلاتك متزامنة بحسابك ومتاحة من أي جهاز.">
+        <div className="space-y-3">
+          {next !== "/" && <a href={next} className="auth-btn">كمّل لحيث كنت رايح</a>}
+          <a href="/" className={next !== "/" ? "auth-btn auth-btn-ghost" : "auth-btn"}>ادخل على المنصة</a>
+          <a href="/profile" className="auth-btn auth-btn-ghost">ملفي الشخصي</a>
+          {isAdmin && <a href="/admin" className="auth-btn auth-btn-ghost">لوحة المدير</a>}
+          <button
+            type="button"
+            className="auth-btn auth-btn-ghost"
+            onClick={async () => {
+              await signOutAndClear();
+              router.refresh();
+              setDisplayName(null);
+            }}
+          >
+            تسجيل خروج
+          </button>
+        </div>
+      </AuthShell>
     );
   }
 
-  return (
-    <div className="max-w-md mx-auto mt-8">
-      <div className="card p-6">
-        <h1 className="text-xl font-black mb-1 text-center">👤 حسابك على هذاكر معاك</h1>
-        <p className="text-sm text-[var(--text-dim)] text-center mb-5">
-          حساب واحد ليك ولأصحابك: مكتبة الملفات، ودرجاتك ومفضلاتك متزامنة على كل أجهزتك
-        </p>
-        {configured ? <EmailAuth /> : (
-          <p className="text-xs text-[var(--text-dim)] text-center">
-            تسجيل الدخول هيتفعّل أول ما توصّل بيانات Supabase بالمشروع.
-          </p>
-        )}
-      </div>
-    </div>
-  );
+  const heading: Record<Mode, [string, string]> = {
+    in: ["تسجيل الدخول", "ادخل بإيميلك وكمّل من حيث وقفت."],
+    up: ["إنشاء حساب جديد", "بياناتك قليلة: اسمك وإيميلك وباسورد. ومجانًا."],
+    forgot: ["استعادة الحساب", "اكتب إيميلك وهنبعتلك لينك آمن تختار منه باسورد جديدة."],
+    sent: ["اتبعتلك إيميل", "افتح الإيميل ودوس على اللينك عشان تفعّل حسابك."],
+  };
+
+  return <AuthPanels configured={configured} next={next} heading={heading} />;
 }
 
-function EmailAuth() {
-  const [mode, setMode] = useState<"in" | "up" | "forgot" | "sent">("in");
+function AuthPanels({ configured, next, heading }: { configured: boolean; next: string; heading: Record<Mode, [string, string]> }) {
+  const [mode, setMode] = useState<Mode>("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [name, setName] = useState("");
-  const [msg, setMsg] = useState<{ t: string; ok: boolean } | null>(null);
+  const [agree, setAgree] = useState(false);
+  const [errs, setErrs] = useState<Record<string, string | null>>({});
+  const [banner, setBanner] = useState<{ t: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
-  const inputCls = "w-full card p-3 bg-[var(--card)] outline-none focus:border-[var(--accent)] text-sm";
-  const say = (t: string, ok = false) => setMsg({ t, ok });
-  const go = (m: typeof mode) => { setMode(m); setMsg(null); };
-  const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  const lock = useRef(false); // blocks double submits even before React re-renders
+  const [cooldown, setCooldown] = useState(0);
 
-  async function signIn(e: React.FormEvent) {
-    e.preventDefault();
-    if (busy) return;
-    const sb = getSupabase();
-    if (!sb) return;
-    if (!validEmail(email.trim())) return say("اكتب إيميل صحيح");
-    if (!password) return say("اكتب الباسورد");
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+
+  const go = (m: Mode) => { setMode(m); setBanner(null); setErrs({}); };
+  const setErr = (k: string, v: string | null) => setErrs((e) => ({ ...e, [k]: v }));
+  const emailErr = (v: string) => (!v.trim() ? "اكتب الإيميل" : !validEmail(v.trim()) ? "الإيميل مكتوب غلط، مثال: name@gmail.com" : null);
+
+  async function run(fn: () => Promise<void>) {
+    if (lock.current) return;
+    lock.current = true;
     setBusy(true);
-    setMsg(null);
+    setBanner(null);
     try {
-      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
-      if (error) { say(friendlyAuthError(error.message)); setBusy(false); return; }
-      say("تم تسجيل الدخول ✅ ثانية واحدة...", true);
-      window.location.href = "/";
+      await fn();
     } catch {
-      say(friendlyAuthError("network"));
+      setBanner({ t: friendlyAuthError("network") + " تأكد من النت وجرّب تاني.", ok: false });
+    } finally {
+      lock.current = false;
       setBusy(false);
     }
   }
 
-  async function signUp(e: React.FormEvent) {
+  function signIn(e: React.FormEvent) {
     e.preventDefault();
-    if (busy) return;
+    const sb = getSupabase();
+    if (!sb) return;
+    const ee = emailErr(email);
+    const pe = password ? null : "اكتب الباسورد";
+    setErrs({ email: ee, password: pe });
+    if (ee || pe) return;
+    void run(async () => {
+      const { error } = await withTimeout(sb.auth.signInWithPassword({ email: email.trim(), password }));
+      if (error) {
+        const m = error.message.toLowerCase();
+        if (m.includes("not confirmed")) setBanner({ t: friendlyAuthError(error.message), ok: false });
+        else if (m.includes("invalid login")) setBanner({ t: friendlyAuthError(error.message), ok: false });
+        else setBanner({ t: friendlyAuthError(error.message), ok: false });
+        return;
+      }
+      setBanner({ t: "تم تسجيل الدخول. ثانية واحدة...", ok: true });
+      lock.current = true; // stay locked while navigating
+      window.location.href = next;
+    });
+  }
+
+  function signUp(e: React.FormEvent) {
+    e.preventDefault();
     const sb = getSupabase();
     if (!sb) return;
     const display = name.trim();
-    if (display.length < 2) return say("اكتب اسمك (حرفين على الأقل) عشان نرحّب بيك صح 🙂");
-    if (!validEmail(email.trim())) return say("اكتب إيميل صحيح");
-    const pp = passwordProblem(password);
-    if (pp) return say(pp);
-    if (password !== confirm) return say("الباسوردين مش متطابقين");
-    setBusy(true);
-    setMsg(null);
-    try {
-      const { data, error } = await sb.auth.signUp({
-        email: email.trim(),
-        password,
-        options: { data: { display_name: display }, emailRedirectTo: `${window.location.origin}/login` },
-      });
-      if (error) { say(friendlyAuthError(error.message)); return; }
+    const ne = display.length < 2 ? "اكتب اسمك (حرفين على الأقل)" : null;
+    const ee = emailErr(email);
+    const pe = passwordProblem(password);
+    const ce = password !== confirm ? "الباسوردين مش متطابقين" : null;
+    const ae = agree ? null : "لازم توافق على الشروط وسياسة الخصوصية";
+    setErrs({ name: ne, email: ee, password: pe, confirm: ce, agree: ae });
+    if (ne || ee || pe || ce || ae) return;
+    void run(async () => {
+      const { data, error } = await withTimeout(
+        sb.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { display_name: display }, emailRedirectTo: `${window.location.origin}/login` },
+        }),
+      );
+      if (error) { setBanner({ t: friendlyAuthError(error.message), ok: false }); return; }
       // Supabase returns a user with no identities (and no error) when the email is already registered
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-        say("الإيميل ده عليه حساب بالفعل. سجّل دخول أو استعمل «نسيت الباسورد».");
+        setBanner({ t: "الإيميل ده عليه حساب بالفعل. سجّل دخول أو استعمل «نسيت الباسورد».", ok: false });
         return;
       }
-      if (data.session) { window.location.href = "/"; return; } // confirmation disabled: already signed in
+      if (data.session) { lock.current = true; window.location.href = next; return; } // confirmation disabled: already signed in
       setMode("sent");
-      say("بعتنالك إيميل تأكيد 📬 افتحه ودوس على اللينك. لو مش لاقيه بص على السبام", true);
-    } catch {
-      say(friendlyAuthError("network"));
-    } finally {
-      setBusy(false);
-    }
+      setBanner({ t: "تم إنشاء الحساب. لو مش لاقي الإيميل بص على السبام.", ok: true });
+      setCooldown(30);
+    });
   }
 
-  async function resend() {
-    if (busy) return;
+  function resend() {
     const sb = getSupabase();
-    if (!sb) return;
-    setBusy(true);
-    const { error } = await sb.auth.resend({ type: "signup", email: email.trim() });
-    say(error ? friendlyAuthError(error.message) : "اتبعت إيميل التأكيد تاني 📬 استنى دقيقة وبص على الإيميل (والسبام)", !error);
-    setBusy(false);
+    if (!sb || cooldown > 0) return;
+    void run(async () => {
+      const { error } = await withTimeout(sb.auth.resend({ type: "signup", email: email.trim() }));
+      setBanner({ t: error ? friendlyAuthError(error.message) : "اتبعت إيميل التأكيد تاني. استنى دقيقة وبص على الإيميل والسبام.", ok: !error });
+      if (!error) setCooldown(30);
+    });
   }
 
-  async function forgot(e: React.FormEvent) {
+  function forgot(e: React.FormEvent) {
     e.preventDefault();
-    if (busy) return;
     const sb = getSupabase();
     if (!sb) return;
-    if (!validEmail(email.trim())) return say("اكتب إيميلك الصحيح الأول عشان نبعثلك لينك الاستعادة");
-    setBusy(true);
-    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset` });
-    say(error ? friendlyAuthError(error.message) : "لو الإيميل ده عليه حساب، بعتنا لينك الاستعادة 📬 افتحه واختار باسورد جديدة", !error);
-    setBusy(false);
+    const ee = emailErr(email);
+    setErrs({ email: ee });
+    if (ee) return;
+    void run(async () => {
+      const { error } = await withTimeout(sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset` }));
+      setBanner({
+        t: error ? friendlyAuthError(error.message) : "لو الإيميل ده عليه حساب، بعتنا لينك الاستعادة. افتحه واختار باسورد جديدة. بص على السبام لو اتأخر.",
+        ok: !error,
+      });
+    });
   }
 
-  const tab = (m: "in" | "up", label: string) => (
-    <button
-      type="button"
-      onClick={() => go(m)}
-      className={`flex-1 py-2 rounded-lg text-sm font-bold ${mode === m ? "bg-[var(--accent)] text-black" : "text-[var(--text-dim)]"}`}
-    >
-      {label}
-    </button>
-  );
+  const strength = passwordStrength(password);
+  const [title, sub] = heading[mode];
+  const spinner = <span className="auth-spinner" aria-hidden="true" />;
 
   return (
-    <div className="space-y-3">
-      {(mode === "in" || mode === "up") && (
-        <div className="flex gap-1 p-1 card">{tab("in", "تسجيل دخول")}{tab("up", "حساب جديد")}</div>
-      )}
-
-      {mode === "in" && (
-        <form onSubmit={signIn} className="space-y-3" noValidate>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="الإيميل" dir="ltr" className={`${inputCls} text-right`} />
-          <PasswordInput value={password} onChange={setPassword} placeholder="الباسورد" autoComplete="current-password" />
-          <button type="submit" disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
-            {busy ? "ثانية واحدة..." : "دخول 🚀"}
-          </button>
-          <button type="button" onClick={() => go("forgot")} className="text-xs text-[var(--text-dim)] w-full text-center">نسيت الباسورد؟</button>
-        </form>
-      )}
-
-      {mode === "up" && (
-        <form onSubmit={signUp} className="space-y-3" noValidate>
-          <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="اسمك أو اسم الشهرة 😎" className={inputCls} />
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="الإيميل" dir="ltr" className={`${inputCls} text-right`} />
-          <PasswordInput value={password} onChange={setPassword} placeholder="الباسورد (٨ حروف على الأقل)" autoComplete="new-password" />
-          <PasswordInput value={confirm} onChange={setConfirm} placeholder="أكّد الباسورد" autoComplete="new-password" />
-          <button type="submit" disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
-            {busy ? "ثانية واحدة..." : "إنشاء الحساب 🚀"}
-          </button>
-        </form>
-      )}
-
-      {mode === "sent" && (
+    <AuthShell title={title} subtitle={sub}>
+      {!configured ? (
+        <div className="auth-banner">تسجيل الدخول هيتفعّل أول ما يتوصّل المشروع بقاعدة البيانات.</div>
+      ) : (
         <>
-          <div className="card p-3 bg-[var(--card)] text-sm text-center leading-relaxed">
-            📬 الإيميل اتبعت على <span dir="ltr">{email}</span>
-            <br />
-            افتحه ودوس على لينك التأكيد. مفيش كود، اللينك هو اللي بيفعّل الحساب.
-          </div>
-          <div className="flex justify-between text-xs">
-            <button onClick={resend} disabled={busy} className="text-[var(--accent)] disabled:opacity-40">ابعت الإيميل تاني</button>
-            <button onClick={() => go("in")} className="text-[var(--text-dim)]">رجوع لتسجيل الدخول</button>
-          </div>
+          {(mode === "in" || mode === "up") && (
+            <div className="auth-tabs" role="tablist" aria-label="نوع العملية">
+              <button type="button" role="tab" aria-selected={mode === "in"} className="auth-tab" onClick={() => go("in")}>تسجيل دخول</button>
+              <button type="button" role="tab" aria-selected={mode === "up"} className="auth-tab" onClick={() => go("up")}>حساب جديد</button>
+            </div>
+          )}
+
+          {banner && (
+            <div role={banner.ok ? "status" : "alert"} aria-live="polite" className={`auth-banner ${banner.ok ? "auth-banner-ok" : "auth-banner-error"}`}>{banner.t}</div>
+          )}
+
+          {mode === "in" && (
+            <form onSubmit={signIn} noValidate>
+              <AuthField label="الإيميل" value={email} onChange={(v) => { setEmail(v); if (errs.email) setErr("email", null); }} onBlur={() => email && setErr("email", emailErr(email))} type="email" autoComplete="email" ltr placeholder="name@example.com" error={errs.email} disabled={busy} autoFocus />
+              <AuthField label="الباسورد" value={password} onChange={(v) => { setPassword(v); if (errs.password) setErr("password", null); }} type="password" autoComplete="current-password" ltr error={errs.password} disabled={busy} />
+              <button type="submit" disabled={busy} className="auth-btn">{busy ? <>{spinner} جاري الدخول</> : "دخول"}</button>
+              <div className="auth-row">
+                <button type="button" onClick={() => go("forgot")} className="auth-link">نسيت الباسورد؟</button>
+                <button type="button" onClick={() => go("up")} className="auth-link auth-link-dim">معنديش حساب</button>
+              </div>
+            </form>
+          )}
+
+          {mode === "up" && (
+            <form onSubmit={signUp} noValidate>
+              <AuthField label="الاسم" value={name} onChange={(v) => { setName(v); if (errs.name) setErr("name", null); }} autoComplete="name" placeholder="اسمك أو اسم الشهرة" error={errs.name} disabled={busy} autoFocus />
+              <AuthField label="الإيميل" value={email} onChange={(v) => { setEmail(v); if (errs.email) setErr("email", null); }} onBlur={() => email && setErr("email", emailErr(email))} type="email" autoComplete="email" ltr placeholder="name@example.com" error={errs.email} disabled={busy} />
+              <AuthField label="الباسورد" value={password} onChange={(v) => { setPassword(v); if (errs.password) setErr("password", null); }} type="password" autoComplete="new-password" ltr hint="٨ حروف على الأقل" error={errs.password} disabled={busy} />
+              {password && (
+                <div className="auth-strength" data-level={strength} aria-hidden="true" style={{ marginTop: "-.5rem", marginBottom: "1rem" }}>
+                  {[1, 2, 3].map((i) => <i key={i} data-on={strength >= i ? "1" : "0"} />)}
+                </div>
+              )}
+              <AuthField label="تأكيد الباسورد" value={confirm} onChange={(v) => { setConfirm(v); if (errs.confirm) setErr("confirm", null); }} type="password" autoComplete="new-password" ltr error={errs.confirm} disabled={busy} />
+              <label className="auth-check">
+                <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); if (errs.agree) setErr("agree", null); }} disabled={busy} aria-invalid={errs.agree ? true : undefined} />
+                <span>
+                  وافقت على <a href="/terms" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
+                </span>
+              </label>
+              {errs.agree && <p role="alert" className="auth-error" style={{ marginTop: "-.5rem", marginBottom: "1rem" }}>{errs.agree}</p>}
+              <button type="submit" disabled={busy} className="auth-btn">{busy ? <>{spinner} جاري إنشاء الحساب</> : "إنشاء الحساب"}</button>
+              <div className="auth-row">
+                <button type="button" onClick={() => go("in")} className="auth-link auth-link-dim">عندي حساب بالفعل</button>
+              </div>
+            </form>
+          )}
+
+          {mode === "sent" && (
+            <div>
+              <div className="auth-banner" dir="auto">الإيميل اتبعت على <span dir="ltr">{email}</span>. مفيش كود، اللينك هو اللي بيفعّل الحساب.</div>
+              <button type="button" onClick={resend} disabled={busy || cooldown > 0} className="auth-btn auth-btn-ghost">
+                {cooldown > 0 ? `ابعت الإيميل تاني بعد ${cooldown} ث` : "ابعت الإيميل تاني"}
+              </button>
+              <div className="auth-row">
+                <button type="button" onClick={() => go("in")} className="auth-link auth-link-dim">رجوع لتسجيل الدخول</button>
+              </div>
+            </div>
+          )}
+
+          {mode === "forgot" && (
+            <form onSubmit={forgot} noValidate>
+              <AuthField label="الإيميل" value={email} onChange={(v) => { setEmail(v); if (errs.email) setErr("email", null); }} onBlur={() => email && setErr("email", emailErr(email))} type="email" autoComplete="email" ltr placeholder="name@example.com" error={errs.email} disabled={busy} autoFocus />
+              <button type="submit" disabled={busy} className="auth-btn">{busy ? <>{spinner} جاري الإرسال</> : "ابعت لينك الاستعادة"}</button>
+              <div className="auth-row">
+                <button type="button" onClick={() => go("in")} className="auth-link auth-link-dim">رجوع لتسجيل الدخول</button>
+              </div>
+            </form>
+          )}
         </>
       )}
-
-      {mode === "forgot" && (
-        <form onSubmit={forgot} className="space-y-3" noValidate>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="الإيميل" dir="ltr" className={`${inputCls} text-right`} />
-          <button type="submit" disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
-            {busy ? "ثانية واحدة..." : "ابعت لينك الاستعادة 📬"}
-          </button>
-          <button type="button" onClick={() => go("in")} className="text-xs text-[var(--accent)] w-full text-center">رجوع لتسجيل الدخول</button>
-        </form>
-      )}
-
-      {msg && (
-        <p role="status" className={`text-xs text-center leading-relaxed ${msg.ok ? "text-[var(--accent)]" : "text-red-400"}`}>{msg.t}</p>
-      )}
-    </div>
+    </AuthShell>
   );
 }

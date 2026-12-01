@@ -29,3 +29,40 @@ export function passwordProblem(p: string): string | null {
   if (p.length < PASSWORD_MIN) return `الباسورد لازم تكون ${PASSWORD_MIN} حروف على الأقل`;
   return null;
 }
+
+/** Only same-site relative paths are allowed as a post-login destination (blocks open redirects). */
+export function safeNext(raw: string | null | undefined): string {
+  if (!raw) return "/";
+  try {
+    const v = decodeURIComponent(raw);
+    if (!v.startsWith("/") || v.startsWith("//") || v.startsWith("/\\") || v.includes("://")) return "/";
+    if (v === "/login" || v.startsWith("/login?") || v.startsWith("/reset")) return "/";
+    return v;
+  } catch {
+    return "/";
+  }
+}
+
+export class AuthTimeout extends Error {
+  constructor() { super("network timeout"); }
+}
+
+/** Never leave a button or spinner hanging: rejects after ms if the server does not answer. */
+export function withTimeout<T>(p: PromiseLike<T>, ms = 15000): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new AuthTimeout()), ms);
+    Promise.resolve(p).then(
+      (v) => { clearTimeout(t); resolve(v); },
+      (e) => { clearTimeout(t); reject(e); },
+    );
+  });
+}
+
+export function passwordStrength(p: string): 0 | 1 | 2 | 3 {
+  if (!p) return 0;
+  let s = 0;
+  if (p.length >= PASSWORD_MIN) s++;
+  if (p.length >= 12 || (/[a-zA-Z]/.test(p) && /\d/.test(p))) s++;
+  if (/[^a-zA-Z0-9]/.test(p) && p.length >= PASSWORD_MIN) s++;
+  return Math.max(p.length < PASSWORD_MIN ? 1 : s, 1) as 1 | 2 | 3;
+}

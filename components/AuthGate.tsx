@@ -26,7 +26,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (state === "out" && !isPublic) window.location.replace("/login");
+    if (state === "out" && !isPublic) {
+      const dest = window.location.pathname + window.location.search;
+      window.location.replace(dest && dest !== "/" ? `/login?next=${encodeURIComponent(dest)}` : "/login");
+    }
   }, [state, isPublic, path]);
 
   if (isPublic || state === "in") return <>{children}</>;
