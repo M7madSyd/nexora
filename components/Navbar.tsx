@@ -4,17 +4,18 @@ import Link from "@/components/HardLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import Icon, { type IconName } from "./Icon";
 import { getSupabase } from "@/lib/supabase/client";
 
-const items = [
-  { href: "/", label: "الرئيسية", icon: "🏠" },
-  { href: "/subjects", label: "المواد", icon: "📚" },
-  { href: "/library", label: "المكتبة", icon: "📂" },
-  { href: "/exams", label: "الامتحانات", icon: "📝" },
-  { href: "/summaries", label: "الملخصات", icon: "🗒️" },
-  { href: "/labs", label: "المعامل", icon: "🧪" },
-  { href: "/stories", label: "الحكايات", icon: "📖" },
-  { href: "/favorites", label: "المفضلة", icon: "⭐" },
+const items: { href: string; label: string; icon: IconName }[] = [
+  { href: "/", label: "الرئيسية", icon: "home" },
+  { href: "/subjects", label: "المواد", icon: "subjects" },
+  { href: "/library", label: "المكتبة", icon: "library" },
+  { href: "/exams", label: "الامتحانات", icon: "exams" },
+  { href: "/summaries", label: "الملخصات", icon: "summaries" },
+  { href: "/labs", label: "المعامل", icon: "labs" },
+  { href: "/stories", label: "الحكايات", icon: "stories" },
+  { href: "/favorites", label: "المفضلة", icon: "favorites" },
 ];
 
 export default function Navbar() {
@@ -46,17 +47,20 @@ export default function Navbar() {
       {/* Top bar (desktop) */}
       <nav className="hidden md:block fixed top-0 inset-x-0 z-50 border-b border-[var(--border)] backdrop-blur" style={{ background: "var(--nav-bg)" }}>
         <div className="mx-auto max-w-5xl px-4 min-h-14 py-1 flex items-center justify-center gap-1 flex-wrap">
-          <Link href="/" className="font-black text-lg grad-text ml-4 whitespace-nowrap">هذاكر معاك</Link>
+          <Link href="/" className="font-black text-lg text-[var(--accent)] ml-4 whitespace-nowrap inline-flex items-center gap-2">
+            <Icon name="book" size={20} />
+            هذاكر معاك
+          </Link>
           {items.map((it) => (
             <Link key={it.href} href={it.href}
               className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${pathname === it.href ? "bg-[var(--card-hover)] text-[var(--text)]" : "text-[var(--text-dim)] hover:text-[var(--text)]"}`}>
-              {it.icon} {it.label}
+              <Icon name={it.icon} size={15} className="ml-1" /> {it.label}
             </Link>
           ))}
           {isAdmin && (
-            <Link href="/admin" className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${pathname === "/admin" ? "bg-[var(--card-hover)] text-[var(--text)]" : "text-[var(--text-dim)] hover:text-[var(--text)]"}`}>🛡️ المدير</Link>
+            <Link href="/admin" className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${pathname === "/admin" ? "bg-[var(--card-hover)] text-[var(--text)]" : "text-[var(--text-dim)] hover:text-[var(--text)]"}`}><Icon name="admin" size={15} className="ml-1" /> المدير</Link>
           )}
-          <Link href="/login" className="mr-auto px-3 py-2 rounded-lg text-sm text-[var(--text-dim)] hover:text-[var(--text)] whitespace-nowrap">👤 حسابي</Link>
+          <Link href="/login" className="mr-auto px-3 py-2 rounded-lg text-sm text-[var(--text-dim)] hover:text-[var(--text)] whitespace-nowrap"><Icon name="account" size={15} className="ml-1" /> حسابي</Link>
           <ThemeToggle />
         </div>
       </nav>
@@ -67,13 +71,13 @@ export default function Navbar() {
           {items.map((it) => (
             <Link key={it.href} href={it.href}
               className={`flex flex-col items-center py-2 text-[10px] ${pathname === it.href ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
-              <span className="text-lg">{it.icon}</span>
+              <Icon name={it.icon} size={20} />
               {it.label}
             </Link>
           ))}
           {isAdmin && (
             <Link href="/admin" className={`flex flex-col items-center py-2 text-[10px] ${pathname === "/admin" ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
-              <span className="text-lg">🛡️</span>
+              <Icon name="admin" size={20} />
               المدير
             </Link>
           )}

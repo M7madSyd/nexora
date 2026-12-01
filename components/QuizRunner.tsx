@@ -210,7 +210,7 @@ export default function QuizRunner({
         <span className="chip">✅ {score} صح</span>
       </div>
       <div className="h-1.5 rounded-full bg-[var(--bg-soft)] mb-5 overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "linear-gradient(90deg,var(--accent),var(--accent-2))", transition: "width .3s" }} />
+        <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "var(--accent-solid)", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
         {q.passage && <Passage text={q.passage} />}

@@ -165,7 +165,7 @@ export default function AlAyyamChapter({
         <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={toggleAudio}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-lg text-amber-950 shadow hover:scale-105 transition"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-400 text-lg text-amber-950 shadow hover:scale-105 transition"
             aria-label={playing ? "إيقاف الصوت" : "تشغيل الصوت"}
           >
             {playing ? "⏸" : "▶"}
@@ -173,7 +173,7 @@ export default function AlAyyamChapter({
           <div className="flex-1 min-w-32">
             <p className="text-xs font-bold mb-1">🎧 اسمع الفصل بصوت الراوي</p>
             <div className="h-1.5 rounded-full bg-[var(--bg-soft)] overflow-hidden">
-              <div className="h-full bg-gradient-to-l from-amber-400 to-orange-500 transition-all" style={{ width: `${audioPct}%` }} />
+              <div className="h-full bg-amber-400 transition-all" style={{ width: `${audioPct}%` }} />
             </div>
           </div>
           <div className="flex gap-1">

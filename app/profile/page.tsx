@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
 import PasswordInput from "@/components/PasswordInput";
 import { friendlyAuthError, passwordProblem, signOutAndClear } from "@/lib/account";
+import Icon from "@/components/Icon";
 
 export default function ProfilePage() {
   const [ready, setReady] = useState(false);
@@ -94,7 +95,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-md mx-auto mt-8 space-y-4">
       <div className="card p-6 space-y-3">
-        <h1 className="text-xl font-black text-center">⚙️ ملفي الشخصي</h1>
+        <h1 className="text-xl font-black text-center"><Icon name="account" size={20} className="inline-block ml-1" /> ملفي الشخصي</h1>
         <p className="text-xs text-center text-[var(--text-dim)]" dir="ltr">{email}</p>
         <label className="text-xs text-[var(--text-dim)]">الاسم</label>
         <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} />
@@ -102,7 +103,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="card p-6 space-y-3">
-        <h2 className="font-black">🔑 تغيير الباسورد</h2>
+        <h2 className="font-black"><Icon name="lock" size={17} className="inline-block ml-1" /> تغيير الباسورد</h2>
         <PasswordInput value={pw} onChange={setPw} placeholder="الباسورد الجديدة (٨ حروف على الأقل)" autoComplete="new-password" />
         <PasswordInput value={pw2} onChange={setPw2} placeholder="أكّد الباسورد الجديدة" autoComplete="new-password" />
         <button onClick={savePassword} disabled={!!busy} className="btn btn-primary w-full disabled:opacity-40">{busy === "pw" ? "..." : "غيّر الباسورد"}</button>
@@ -113,7 +114,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="card p-6 space-y-3 border border-red-500/40">
-        <h2 className="font-black text-red-400">🗑️ حذف الحساب</h2>
+        <h2 className="font-black text-red-400">حذف الحساب</h2>
         <p className="text-xs text-[var(--text-dim)] leading-relaxed">
           هيتحذف حسابك وكل بياناتك نهائيًا: درجاتك ومفضلاتك وتقدّمك في القصص والإعدادات والملفات اللي رفعتها. مفيش رجوع.
         </p>

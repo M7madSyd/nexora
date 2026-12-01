@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
+import Icon from "./Icon";
 
 // The platform requires an account. Public: login, reset, privacy, terms.
 const PUBLIC = ["/login", "/reset", "/privacy", "/terms"];
@@ -35,7 +36,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   if (isPublic || state === "in") return <>{children}</>;
   return (
     <div className="card p-6 text-center max-w-md mx-auto mt-16 animate-pulse">
-      <div className="text-4xl mb-2">💪</div>
+      <div className="mb-2 text-[var(--accent)]"><Icon name="book" size={36} /></div>
       <p className="text-sm text-[var(--text-dim)]">{state === "out" ? "لازم تسجّل دخول الأول... ثانية واحدة" : "بنجهّز حسابك..."}</p>
     </div>
   );

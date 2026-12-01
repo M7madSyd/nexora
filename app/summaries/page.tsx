@@ -2,6 +2,7 @@ import Link from "@/components/HardLink";
 import { subjects } from "@/lib/content";
 
 import type { Metadata } from "next";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "ملخصات",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function SummariesPage() {
   return (
     <div>
-      <h1 className="text-2xl font-black mb-1">🗒️ الشروحات والملخصات</h1>
+      <h1 className="text-2xl font-black mb-1"><Icon name="summaries" size={22} className="inline-block ml-1" /> الشروحات والملخصات</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">مراجعة مركزة لكل درس — القوانين والأفكار اللي بتيجي في الامتحان</p>
       <div className="space-y-6">
         {subjects.map((s) => (
@@ -24,7 +25,7 @@ export default function SummariesPage() {
               {s.lessons.filter((l) => l.review.length > 0).map((l) => (
                 <Link key={l.id} href={`/subjects/${s.id}/${l.id}`} className="card p-3 flex items-center justify-between hover:border-[var(--accent)] transition">
                   <span className="font-bold text-sm">{l.title}</span>
-                  <span className="chip">🗒️ مراجعة</span>
+                  <span className="chip"><Icon name="summaries" size={13} /> مراجعة</span>
                 </Link>
               ))}
             </div>

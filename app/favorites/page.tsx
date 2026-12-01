@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "@/components/HardLink";
+import Icon from "@/components/Icon";
 import { ensureSyncDown, getFavorites, getScores, type Score } from "@/lib/local";
 import { subjects } from "@/lib/content";
 
@@ -33,7 +34,7 @@ export default function FavoritesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-black mb-1">⭐ المفضلة ودرجاتك</h1>
+      <h1 className="text-2xl font-black mb-1"><Icon name="favorites" size={22} className="inline-block ml-1" /> المفضلة ودرجاتك</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">الدروس اللي حفظتها وأعلى درجاتك في الكويزات</p>
 
       <h2 className="font-black mb-2">الدروس المفضلة</h2>

@@ -91,7 +91,7 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
               <span>{pct}%</span>
             </div>
             <div className="h-2.5 rounded-full bg-white/20 overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-l from-amber-300 to-orange-400 transition-all duration-700" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-amber-300 transition-all duration-700" style={{ width: `${pct}%` }} />
             </div>
             <div className="mt-2 flex items-center gap-4 text-xs text-white/80">
               <span>⭐ {progress.points} نقطة</span>

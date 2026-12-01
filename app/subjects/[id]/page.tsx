@@ -1,4 +1,5 @@
 import Link from "@/components/HardLink";
+import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { notFound } from "next/navigation";
 import { getSubject } from "@/lib/content";
 import type { Metadata } from "next";
@@ -11,7 +12,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
     <div>
       <Link href="/subjects" className="text-sm text-[var(--text-dim)]">→ كل المواد</Link>
       <div className="flex items-center gap-3 mt-2 mb-5">
-        <span className="text-4xl">{subject.icon}</span>
+        <span className="text-[var(--accent)]"><Icon name={SUBJECT_ICONS[subject.id] ?? "book"} size={38} strokeWidth={1.6} /></span>
         <div>
           <h1 className="text-2xl font-black">{subject.title}</h1>
           <p className="text-sm text-[var(--text-dim)]">{subject.description}</p>
@@ -28,12 +29,14 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
             {l.status && <span className="chip">{l.status}</span>}
           </Link>
         );
+        const cleanGroup = (name: string) => name.replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\s]+/u, "").trim();
         const groups: { name: string; items: typeof subject.lessons }[] = [];
         const flat: typeof subject.lessons = [];
         for (const l of subject.lessons) {
           if (!l.group) { flat.push(l); continue; }
-          let g = groups.find((x) => x.name === l.group);
-          if (!g) { g = { name: l.group, items: [] }; groups.push(g); }
+          const gname = cleanGroup(l.group);
+          let g = groups.find((x) => x.name === gname);
+          if (!g) { g = { name: gname, items: [] }; groups.push(g); }
           g.items.push(l);
         }
         return (
