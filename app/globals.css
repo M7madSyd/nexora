@@ -100,7 +100,7 @@ input[type="range"]::-moz-range-thumb {
 @media (min-width: 768px) { .auth-shell { grid-template-columns: 1fr 1.1fr; gap: 0; border: 1px solid var(--border); border-radius: 1.25rem; overflow: hidden; background: var(--card); margin-top: 2rem; } }
 .auth-brand { padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--bg-soft); }
 @media (min-width: 768px) { .auth-brand { padding: 2.5rem 2rem; border: 0; border-radius: 0; border-inline-end: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; } }
-.auth-brand-name { font-weight: 900; font-size: 1.125rem; color: var(--accent); margin-bottom: .75rem; }
+.auth-brand-name { display: flex; align-items: center; gap: .5rem; font-weight: 900; font-size: 1.125rem; color: var(--accent); margin-bottom: .75rem; }
 .auth-brand-title { font-weight: 900; font-size: 1.375rem; line-height: 1.5; margin-bottom: .5rem; }
 .auth-brand-text { color: var(--text-dim); font-size: .875rem; line-height: 1.8; margin-bottom: 1rem; }
 .auth-brand-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }

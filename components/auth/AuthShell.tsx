@@ -6,7 +6,12 @@ export default function AuthShell({ title, subtitle, children }: { title: string
   return (
     <div className="auth-shell">
       <aside className="auth-brand" aria-hidden="false">
-        <p className="auth-brand-name">هذاكر معاك 💪</p>
+        <p className="auth-brand-name">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20" /><path d="M9 8h7M9 12h5" />
+          </svg>
+          <span>هذاكر معاك</span>
+        </p>
         <h2 className="auth-brand-title">مذاكرة تالتة ثانوي في مكان واحد</h2>
         <p className="auth-brand-text">دروس من كتاب الوزارة، امتحانات بأسلوب الوزارة، ومعامل فيزياء تفاعلية. مجانًا.</p>
         <ul className="auth-brand-list">
