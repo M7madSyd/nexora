@@ -1,5 +1,6 @@
 import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
+import SubjectLessons, { LessonGroup, LessonRow } from "@/components/SubjectLessons";
 import { notFound } from "next/navigation";
 import { getSubject } from "@/lib/content";
 import type { Metadata } from "next";
@@ -8,6 +9,22 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   const subject = getSubject(id);
   if (!subject) return notFound();
+
+  // Group lessons into chapters (أبواب) by their group label; lessons with no
+  // group stay as a flat tail. Search and progress rendering happen client-side
+  // in SubjectLessons, so only a light serializable shape crosses the boundary.
+  const cleanGroup = (name: string) => name.replace(/^[\p{Extended_Pictographic}☀-➿⬀-⯿️‍\s]+/u, "").trim();
+  const toRow = (l: (typeof subject.lessons)[number]): LessonRow => ({ id: l.id, title: l.title, quiz: l.quiz.length, status: l.status });
+  const groups: LessonGroup[] = [];
+  const flat: LessonRow[] = [];
+  for (const l of subject.lessons) {
+    if (!l.group) { flat.push(toRow(l)); continue; }
+    const name = cleanGroup(l.group);
+    let g = groups.find((x) => x.name === name);
+    if (!g) { g = { name, items: [] }; groups.push(g); }
+    g.items.push(toRow(l));
+  }
+
   return (
     <div>
       <Link href="/subjects" className="text-sm text-[var(--text-dim)]">→ كل المواد</Link>
@@ -18,42 +35,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
           <p className="text-sm text-[var(--text-dim)]">{subject.description}</p>
         </div>
       </div>
-      {(() => {
-        const row = (l: (typeof subject.lessons)[number], n: number) => (
-          <Link key={l.id} href={`/subjects/${subject.id}/${l.id}`} className="card p-4 flex items-center gap-3 hover:border-[var(--accent)] transition">
-            <span className="w-8 h-8 rounded-full bg-[var(--bg-soft)] border border-[var(--border)] flex items-center justify-center font-black text-sm">{n}</span>
-            <div className="flex-1">
-              <h2 className="font-bold">{l.title}</h2>
-              <p className="text-xs text-[var(--text-dim)]">{l.quiz.length > 0 ? `${l.quiz.length} سؤال + مراجعة` : "شرح فقط"}</p>
-            </div>
-            {l.status && <span className="chip">{l.status}</span>}
-          </Link>
-        );
-        const cleanGroup = (name: string) => name.replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\s]+/u, "").trim();
-        const groups: { name: string; items: typeof subject.lessons }[] = [];
-        const flat: typeof subject.lessons = [];
-        for (const l of subject.lessons) {
-          if (!l.group) { flat.push(l); continue; }
-          const gname = cleanGroup(l.group);
-          let g = groups.find((x) => x.name === gname);
-          if (!g) { g = { name: gname, items: [] }; groups.push(g); }
-          g.items.push(l);
-        }
-        return (
-          <div className="space-y-3">
-            {groups.map((g, gi) => (
-              <details key={g.name} className="card p-3" open={gi === 0}>
-                <summary className="cursor-pointer font-black flex items-center justify-between">
-                  <span>{g.name}</span>
-                  <span className="text-xs text-[var(--text-dim)]">{g.items.length} درس · {g.items.reduce((n, l) => n + l.quiz.length, 0)} سؤال</span>
-                </summary>
-                <div className="space-y-3 mt-3">{g.items.map((l, i) => row(l, i + 1))}</div>
-              </details>
-            ))}
-            {flat.map((l, i) => row(l, i + 1))}
-          </div>
-        );
-      })()}
+      <SubjectLessons subjectId={subject.id} groups={groups} flat={flat} />
     </div>
   );
 }
