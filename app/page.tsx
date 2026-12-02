@@ -1,20 +1,24 @@
 import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
+import HomeProgress from "@/components/HomeProgress";
 import { subjects, totalQuestions } from "@/lib/content";
 
 export default function Home() {
   const allQ = subjects.reduce((n, s) => n + totalQuestions(s), 0);
+  const allLessons = subjects.reduce((n, s) => n + s.lessons.length, 0);
+  const lightSubjects = subjects.map((s) => ({ id: s.id, title: s.title, lessons: s.lessons.map((l) => ({ id: l.id, title: l.title })) }));
   return (
     <div>
-      <header className="text-center py-8">
-        <h1 className="text-5xl font-black text-[var(--accent)] mb-2 inline-flex items-center gap-3">
-          <Icon name="book" size={40} strokeWidth={2} />
+      <header className="rounded-2xl p-6 mb-6 text-center" style={{ background: "var(--accent)", color: "#07101f" }}>
+        <h1 className="text-4xl md:text-5xl font-black mb-2 inline-flex items-center gap-3">
+          <Icon name="book" size={38} strokeWidth={2} />
           هذاكر معاك
         </h1>
-        <p className="text-[var(--text-dim)] mt-1">تعلم أذكى، إنجاز أكبر</p>
+        <p className="font-bold">تعلم أذكى، إنجاز أكبر</p>
+        <p className="text-sm mt-2 opacity-80">{subjects.length} مواد • {allLessons} درس • {allQ} سؤال امتحان</p>
       </header>
 
-      <form action="/search" className="mb-8">
+      <form action="/search" className="mb-6">
         <input
           name="q"
           placeholder="دوّر في المنصة كلها: درس، قانون، سؤال..."
@@ -22,11 +26,7 @@ export default function Home() {
         />
       </form>
 
-      <div className="grid grid-cols-3 gap-3 mb-8 text-center">
-        <div className="card p-4"><p className="text-2xl font-black grad-text">{subjects.length}</p><p className="text-xs text-[var(--text-dim)]">مواد</p></div>
-        <div className="card p-4"><p className="text-2xl font-black grad-text">{subjects.reduce((n, s) => n + s.lessons.length, 0)}</p><p className="text-xs text-[var(--text-dim)]">درس</p></div>
-        <div className="card p-4"><p className="text-2xl font-black grad-text">{allQ}</p><p className="text-xs text-[var(--text-dim)]">سؤال امتحان</p></div>
-      </div>
+      <HomeProgress subjects={lightSubjects} />
 
       <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="subjects" size={20} /> المواد الدراسية</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
@@ -37,6 +37,20 @@ export default function Home() {
             <p className="text-xs text-[var(--text-dim)] mt-1">{totalQuestions(s)} سؤال</p>
           </Link>
         ))}
+      </div>
+
+      <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="labs" size={20} /> المعامل التفاعلية</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
+        <Link href="/labs/physics" className="card p-4 block hover:border-[var(--accent)] transition">
+          <div className="mb-1 text-[var(--accent)]"><Icon name="physics" size={24} /></div>
+          <h3 className="font-bold">معمل الفيزياء</h3>
+          <p className="text-xs text-[var(--text-dim)]">تجارب تفاعلية لأبواب الكتاب الثمانية + حلّالة القوانين خطوة بخطوة</p>
+        </Link>
+        <Link href="/labs/chemistry" className="card p-4 block hover:border-[var(--accent)] transition">
+          <div className="mb-1 text-[var(--accent)]"><Icon name="chemistry" size={24} /></div>
+          <h3 className="font-bold">معمل الكيمياء</h3>
+          <p className="text-xs text-[var(--text-dim)]">تحليل الشقوق، الاتزان الكيميائي، وتجارب العضوية</p>
+        </Link>
       </div>
 
       <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="stories" size={20} /> الحكايات المقروءة</h2>
