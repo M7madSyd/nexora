@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 const LASERS: Record<string, { name: string; nm: number; color: string; use: string }> = {
   hene: { name: "هيليوم-نيون", nm: 632.8, color: "#ef4444", use: "المؤشرات الضوئية وأجهزة القياس والتجارب المعملية" },
@@ -22,8 +23,8 @@ export default function LaserLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">🔦 معمل الليزر: الانبعاث المستحث والانعكاس السكاني</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل الليزر: الانبعاث المستحث والانعكاس السكاني</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">من فوتون واحد لشعاع متماسك: تلقائي × مستحث، انعكاس سكاني، ومكونات أنبوبة الليزر</p>
 

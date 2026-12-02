@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 export default function FrequencyEffectLab() {
   const [f, setF] = useState(50);
@@ -22,8 +23,8 @@ export default function FrequencyEffectLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">📈 معمل تأثير التردد على المفاعلات</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل تأثير التردد على المفاعلات</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">مصباحان متماثلان: أحدهما على التوالي مع ملف والآخر مع مكثف — حرّك التردد وشوف مين بيتوهج ومين بيخفت</p>
 

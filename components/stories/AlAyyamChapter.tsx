@@ -22,9 +22,9 @@ const KIND_STYLE: Record<HighlightKind, string> = {
 };
 
 const KIND_LABEL: Record<HighlightKind, string> = {
-  person: "👤 شخصيات",
-  place: "📍 أماكن",
-  idea: "💡 أفكار وأحداث",
+  person: "شخصيات",
+  place: "أماكن",
+  idea: "أفكار وأحداث",
 };
 
 // Wrap highlight terms in marked spans. Longest terms first so
@@ -144,7 +144,7 @@ export default function AlAyyamChapter({
         <div className="relative p-5 md:p-8 text-white">
           <p className="text-xs font-bold text-amber-200/90">{story.icon} {story.title}</p>
           <h1 className="text-xl md:text-3xl font-black mt-1 drop-shadow">{chapter.title}</h1>
-          {station && <p className="mt-2 inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs">📍 {station.place}</p>}
+          {station && <p className="mt-2 inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs">{station.place}</p>}
         </div>
       </header>
 
@@ -218,7 +218,7 @@ export default function AlAyyamChapter({
           onClick={toggleNight}
           className={`rounded-full px-3 py-1 font-bold border transition ${nightRead ? "border-amber-400 bg-[#17130d] text-amber-200" : "border-[var(--border)] text-[var(--text-dim)] hover:border-amber-400"}`}
         >
-          {nightRead ? "☀️ وضع النهار" : "🌙 وضع القراءة الليلية"}
+          {nightRead ? "وضع النهار" : "وضع القراءة الليلية"}
         </button>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 const H = 6.626e-34;
 const C = 3e8;
@@ -35,8 +36,8 @@ export default function QuantumLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">⚛️ معمل الكم: كومتون ودي برولي والجسم الأسود</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> ️ معمل الكم: كومتون ودي برولي والجسم الأسود</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">ثلاث ظواهر أسست للفيزياء الحديثة في صفحة واحدة</p>
 

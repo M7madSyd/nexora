@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 export default function EddyCurrentsLab() {
   const [b, setB] = useState(0.5); // تسلا
@@ -18,8 +19,8 @@ export default function EddyCurrentsLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">🌀 معمل التيارات الدوامية</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل التيارات الدوامية</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">صفيحة معدنية تتحرك في مجال مغناطيسي — شوف التيارات الدوامية بتتولد إزاي وبتكبح الحركة، وجرب الشرائح المعزولة</p>
 

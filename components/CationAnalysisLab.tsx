@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 export type Cation = {
   sym: string;
@@ -60,7 +61,7 @@ export default function CationAnalysisLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🔬 معمل الكشف عن الكاتيونات (المجموعات التحليلية)</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل الكشف عن الكاتيونات (المجموعات التحليلية)</h3>
       <p className="text-xs text-[var(--text-dim)] mb-4">ملح مجهول 🧫 — ضيف كواشف المجموعات بالترتيب، لاحظ الرواسب وألوانها، وحدد الكاتيون (المنهج: المجموعات 1، 2، 3، 5)</p>
 
       <div className="bg-[var(--bg-soft)] rounded-xl p-4 border border-[var(--border)] mb-4 text-center">

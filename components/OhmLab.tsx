@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 import { OhmCircuit } from "./Circuit";
 
 export default function OhmLab() {
@@ -15,8 +16,8 @@ export default function OhmLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">⚡ معمل قانون أوم والدائرة المغلقة</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل قانون أوم والدائرة المغلقة</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">غيّر الجهد والمقاومات وشوف التيار والقدرة بتتغير إزاي — نفس حسابات I = E÷(R+r)</p>
 

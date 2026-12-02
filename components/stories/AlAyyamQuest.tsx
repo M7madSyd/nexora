@@ -73,7 +73,7 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
               onClick={toggleIntro}
               className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-4 py-3 font-bold text-white backdrop-blur hover:bg-white/20 transition"
             >
-              {playing ? "⏸ إيقاف المقدمة" : "🎙️ اسمع المقدمة"}
+              {playing ? "إيقاف المقدمة" : "اسمع المقدمة"}
             </button>
           </div>
 
@@ -145,7 +145,7 @@ export default function AlAyyamQuest({ story }: { story: Story }) {
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-sm truncate">{c.title}</p>
                   <p className="text-xs text-[var(--text-dim)] truncate">{st?.short}</p>
-                  <p className="text-[11px] text-[var(--text-dim)] mt-0.5">📍 {st?.place}</p>
+                  <p className="text-[11px] text-[var(--text-dim)] mt-0.5">{st?.place}</p>
                 </div>
                 <span className="text-lg shrink-0">{done ? "✅" : isNext ? "⬅️" : "📖"}</span>
               </div>

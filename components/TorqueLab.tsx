@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 export default function TorqueLab() {
   const [n, setN] = useState(100);
@@ -18,8 +19,8 @@ export default function TorqueLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">🎡 معمل عزم الازدواج على ملف</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل عزم الازدواج على ملف</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">ملف يمر به تيار داخل مجال مغناطيسي بيتأثر بعزم ازدواج يدوّره — ده مبدأ الجلفانومتر والموتور</p>
 

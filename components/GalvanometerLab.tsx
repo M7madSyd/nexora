@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 export default function GalvanometerLab() {
   const [mode, setMode] = useState<"ammeter" | "voltmeter">("ammeter");
@@ -20,8 +21,8 @@ export default function GalvanometerLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">⚙️ معمل الجلفانومتر وتحويلاته</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> ️ معمل الجلفانومتر وتحويلاته</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">حوّل الجلفانومتر لأميتر (مجزئ تيار توازي) أو فولتميتر (مقاومة مضاعفة توالي) واحسب قيمة المقاومة المطلوبة</p>
 

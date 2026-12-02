@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { subjects } from "@/lib/content";
 import { stories } from "@/lib/content/stories";
 import { PHYSICS_CHAPTERS } from "@/lib/physicsChapters";
+import { CHEM_LABS } from "@/lib/chemLabs";
+import { MC_BOOK_CHAPTERS } from "@/lib/content/monte-cristo-book";
 
 const BASE = "https://hazakerm3ak.vercel.app";
 const LAST = new Date("2026-12-01");
@@ -17,7 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/labs",
     "/labs/physics",
     "/labs/chemistry",
+    "/labs/chemistry/organic",
     "/stories",
+    "/stories/al-ayyam/review",
     "/library",
     "/privacy",
     "/terms",
@@ -46,6 +50,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const ch of PHYSICS_CHAPTERS) {
     urls.push({ url: `${BASE}/labs/physics/${ch.id}`, lastModified: LAST, changeFrequency: "monthly", priority: 0.7 });
+    for (const lab of ch.labs) {
+      urls.push({ url: `${BASE}/labs/physics/${ch.id}/${lab}`, lastModified: LAST, changeFrequency: "monthly", priority: 0.6 });
+    }
+  }
+
+  for (const l of CHEM_LABS) {
+    urls.push({ url: `${BASE}/labs/chemistry/${l.id}`, lastModified: LAST, changeFrequency: "monthly", priority: 0.6 });
+  }
+
+  for (const c of MC_BOOK_CHAPTERS) {
+    urls.push({ url: `${BASE}/stories/monte-cristo/${c.id}`, lastModified: LAST, changeFrequency: "monthly", priority: 0.6 });
   }
 
   for (const st of stories) {

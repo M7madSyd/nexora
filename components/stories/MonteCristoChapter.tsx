@@ -104,8 +104,8 @@ export default function MonteCristoChapter({ chapter }: { chapter: MCBookChapter
           <button style={btn()} onClick={() => setPref((p) => ({ ...p, size: Math.max(14, p.size - 1) }))} aria-label="تصغير الخط">أ−</button>
           <button style={btn()} onClick={() => setPref((p) => ({ ...p, size: Math.min(26, p.size + 1) }))} aria-label="تكبير الخط">أ+</button>
           <button style={btn()} onClick={() => setPref((p) => ({ ...p, line: p.line >= 2.3 ? 1.6 : +(p.line + 0.3).toFixed(1) }))}>↕ تباعد</button>
-          <button style={btn(night)} onClick={() => setPref((p) => ({ ...p, night: !p.night }))}>{night ? "☀️ نهاري" : "🌙 ليلي"}</button>
-          {mp3 === false && ttsOk && <button style={btn(speaking)} onClick={toggleSpeak}>{speaking ? "⏹ إيقاف" : "🔊 اسمع الإنجليزي"}</button>}
+          <button style={btn(night)} onClick={() => setPref((p) => ({ ...p, night: !p.night }))}>{night ? "نهاري" : "ليلي"}</button>
+          {mp3 === false && ttsOk && <button style={btn(speaking)} onClick={toggleSpeak}>{speaking ? "إيقاف" : "اسمع الإنجليزي"}</button>}
         </div>
 
         {mp3 && (
@@ -132,7 +132,7 @@ export default function MonteCristoChapter({ chapter }: { chapter: MCBookChapter
 
         <div className="mt-5">
           <button onClick={() => setVocabOpen((v) => !v)} className="w-full text-start font-black p-3 rounded-xl" style={{ background: NAVY2, color: IVORY, border: `1px solid ${GOLD}` }}>
-            📚 مفردات الفصل من الكتاب {vocabOpen ? "▲" : "▼"}
+            مفردات الفصل من الكتاب {vocabOpen ? "▲" : "▼"}
           </button>
           {vocabOpen && (
             <div className="mt-2 space-y-1" dir="ltr" style={{ background: panel, borderRadius: 12, padding: 12, border: `1px solid ${GOLD}44` }}>

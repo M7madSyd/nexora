@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 const MU = 4 * Math.PI * 1e-7;
 
@@ -27,8 +28,8 @@ export default function MagneticForceLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">💪 معمل القوة المغناطيسية</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل القوة المغناطيسية</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">القوة على سلك يمر به تيار داخل مجال، والقوة المتبادلة بين سلكين متوازيين</p>
 

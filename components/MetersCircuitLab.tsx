@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 import { MetersCircuit } from "./Circuit";
 
 export default function MetersCircuitLab() {
@@ -25,8 +26,8 @@ export default function MetersCircuitLab() {
   return (
     <div className="card p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-black mb-1">🔧 معمل الدوائر المركبة وقراءة الأجهزة</h3>
-        <button onClick={reset} className="chip text-xs shrink-0">🔄 إعادة ضبط التجربة</button>
+        <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل الدوائر المركبة وقراءة الأجهزة</h3>
+        <button onClick={reset} className="chip text-xs shrink-0">إعادة ضبط التجربة</button>
       </div>
       <p className="text-xs text-[var(--text-dim)] mb-4">دائرة مركبة: R₁ على التوالي مع فرعين متوازيين R₂ وR₃ وبطارية لها مقاومة داخلية — افتح واقفل المفتاح وشوف قراءات الأميتر والفولتميتر</p>
 
