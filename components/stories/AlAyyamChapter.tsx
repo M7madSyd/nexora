@@ -112,9 +112,15 @@ export default function AlAyyamChapter({
   }
 
   const [nightRead, setNightRead] = useState(false);
+  const [fs, setFs] = useState(15);
   useEffect(() => {
     try { setNightRead(localStorage.getItem("nexora:al-ayyam-night") === "1"); } catch {}
+    try { const v = Number(localStorage.getItem("nexora:al-ayyam-fs")); if (v >= 13 && v <= 21) setFs(v); } catch {}
   }, []);
+  function changeFs(nv: number) {
+    setFs(nv);
+    try { localStorage.setItem("nexora:al-ayyam-fs", String(nv)); pushSettings(); } catch {}
+  }
   function toggleNight() {
     setNightRead((v) => {
       const nv = !v;
@@ -196,9 +202,21 @@ export default function AlAyyamChapter({
         {(Object.keys(KIND_LABEL) as HighlightKind[]).map((k) => (
           <span key={k} className={`rounded-full px-2 py-1 ${KIND_STYLE[k]}`}>{KIND_LABEL[k]}</span>
         ))}
+        <span className="ms-auto inline-flex items-center gap-1 text-[var(--text-dim)]">
+          الخط:
+          {([["أ", 13], ["أ+", 15], ["أ++", 18]] as const).map(([label, size]) => (
+            <button
+              key={size}
+              onClick={() => changeFs(size)}
+              className={`rounded-full px-2 py-1 font-bold border transition ${fs === size ? "border-amber-400 text-amber-400" : "border-[var(--border)] hover:border-amber-400"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </span>
         <button
           onClick={toggleNight}
-          className={`ms-auto rounded-full px-3 py-1 font-bold border transition ${nightRead ? "border-amber-400 bg-[#17130d] text-amber-200" : "border-[var(--border)] text-[var(--text-dim)] hover:border-amber-400"}`}
+          className={`rounded-full px-3 py-1 font-bold border transition ${nightRead ? "border-amber-400 bg-[#17130d] text-amber-200" : "border-[var(--border)] text-[var(--text-dim)] hover:border-amber-400"}`}
         >
           {nightRead ? "☀️ وضع النهار" : "🌙 وضع القراءة الليلية"}
         </button>
@@ -211,9 +229,10 @@ export default function AlAyyamChapter({
             key={i}
             className={
               nightRead
-                ? "rounded-xl border border-[#2b2419] bg-[#17130d] text-amber-100/95 p-4 leading-loose text-[15px] md:text-base border-r-4 border-r-amber-400/70"
-                : "card p-4 leading-loose text-[15px] md:text-base border-r-4 border-r-amber-500/60"
+                ? "rounded-xl border border-[#2b2419] bg-[#17130d] text-amber-100/95 p-4 leading-loose border-r-4 border-r-amber-400/70"
+                : "card p-4 leading-loose border-r-4 border-r-amber-500/60"
             }
+            style={{ fontSize: fs }}
           >
             {paragraphs[i]}
           </p>

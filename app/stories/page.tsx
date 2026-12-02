@@ -1,6 +1,7 @@
-import Link from "@/components/HardLink";
 import Icon from "@/components/Icon";
+import StoriesShelf from "@/components/stories/StoriesShelf";
 import { stories } from "@/lib/content/stories";
+import { MC_BOOK_CHAPTERS } from "@/lib/content/monte-cristo-book";
 
 import type { Metadata } from "next";
 
@@ -11,23 +12,21 @@ export const metadata: Metadata = {
   openGraph: { title: "الحكايات | هذاكر معاك", description: "مكتبة حكايات وقصص أدبية بفصول مرتبة وملخصات واختبارات.", url: "/stories", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
 };
 
-
 export default function StoriesPage() {
+  const shelf = stories.map((s) => ({
+    id: s.id,
+    title: s.title,
+    enTitle: s.enTitle,
+    description: s.description,
+    // Monte Cristo's real chapter list is the 12-chapter ministry book list,
+    // which is also what its progress store tracks.
+    chapterIds: s.id === "monte-cristo" ? MC_BOOK_CHAPTERS.map((c) => c.id) : s.chapters.map((c) => c.id),
+  }));
   return (
     <div>
       <h1 className="text-2xl font-black mb-1"><Icon name="stories" size={22} className="inline-block ml-1" /> الحكايات المقروءة</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">البطل يروي قصته بنفسه فصلًا فصلًا — اقرأ واستمتع واتعلم</p>
-
-      <div className="grid md:grid-cols-2 gap-4">
-        {stories.map((s) => (
-          <Link key={s.id} href={`/stories/${s.id}`} className="card p-6 block hover:bg-[var(--card-hover)] transition">
-            <p className="text-4xl mb-3">{s.icon}</p>
-            <h2 className="font-black text-lg mb-1">{s.title}</h2>
-            <p className="text-sm text-[var(--text-dim)] mb-3">{s.description}</p>
-            <span className="text-[var(--accent)] text-sm font-bold">{s.chapters.length} فصل — ابدأ القراءة ⬅</span>
-          </Link>
-        ))}
-      </div>
+      <StoriesShelf stories={shelf} />
     </div>
   );
 }
