@@ -142,7 +142,7 @@ export default function AlAyyamChapter({
         </div>
         <div className="absolute inset-0 bg-gradient-to-l from-black/65 via-black/35 to-transparent" />
         <div className="relative p-5 md:p-8 text-white">
-          <p className="text-xs font-bold text-amber-200/90">{story.icon} {story.title}</p>
+          <p className="text-xs font-bold text-amber-200/90">{story.title}</p>
           <h1 className="text-xl md:text-3xl font-black mt-1 drop-shadow">{chapter.title}</h1>
           {station && <p className="mt-2 inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs">{station.place}</p>}
         </div>
@@ -151,7 +151,7 @@ export default function AlAyyamChapter({
       {/* Narrated cinematic video */}
       {VIDEO_CHAPTERS[chapter.id] && (
         <section className="card p-4">
-          <p className="text-xs font-bold mb-2">🎬 شاهد الفصل كفيديو مروي </p>
+          <p className="text-xs font-bold mb-2">شاهد الفصل كفيديو مروي</p>
           <video
             controls
             preload="none"
@@ -177,7 +177,7 @@ export default function AlAyyamChapter({
             {playing ? "⏸" : "▶"}
           </button>
           <div className="flex-1 min-w-32">
-            <p className="text-xs font-bold mb-1">🎧 اسمع الفصل بصوت الراوي</p>
+            <p className="text-xs font-bold mb-1">اسمع الفصل بصوت الراوي</p>
             <div className="h-1.5 rounded-full bg-[var(--bg-soft)] overflow-hidden">
               <div className="h-full bg-amber-400 transition-all" style={{ width: `${audioPct}%` }} />
             </div>

@@ -29,7 +29,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ story:
       <Link href={`/stories/${story.id}`} className="text-sm text-[var(--text-dim)]">→ {story.title}</Link>
 
       <div className="card p-5 mt-2 mb-4">
-        <p className="text-xs text-[var(--text-dim)] mb-1">{story.icon} {story.title}</p>
+        <p className="text-xs text-[var(--text-dim)] mb-1">{story.title}</p>
         <h1 className="text-xl font-black mb-4">{chapter.title}</h1>
         <div className="mb-4 rounded-xl border border-[var(--border)] bg-[var(--bg-soft)] p-3">
           <p className="text-xs font-bold text-[var(--text-dim)] mb-2">🎧 اسمع الفصل</p>

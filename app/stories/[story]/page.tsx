@@ -15,7 +15,6 @@ export default async function StoryPage({ params }: { params: Promise<{ story: s
     <div>
       <Link href="/stories" className="text-sm text-[var(--text-dim)]">→ كل الحكايات</Link>
       <div className="flex items-center gap-3 mt-2 mb-5">
-        <span className="text-4xl">{story.icon}</span>
         <div>
           <h1 className="text-2xl font-black">{story.title}</h1>
           {story.enTitle && <p className="text-xs text-[var(--text-dim)]" dir="ltr" style={{ textAlign: "right" }}>{story.enTitle}</p>}
