@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "../Icon";
 import { cations, none } from "../CationAnalysisLab";
 import { anions, no } from "../AnionAnalysisLab";
 import { ANION_TEST_KEYS } from "@/lib/chem/anionData";
@@ -53,7 +54,7 @@ export function IonChallenge() {
   const ion = S.ions.find((i) => i.sym === q.answer)!;
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🎯 تحدي اكتشاف الأيون</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="bolt" size={18} /> تحدي اكتشاف الأيون</h3>
       <p className="text-xs text-[var(--text-dim)] mb-3">اختياري ومش بيقفل أي حاجة: ملاحظة من تجربة، وإنت تحدد الأيون. +5 نقاط لكل إجابة صح. النتيجة: {score.ok} / {score.total}</p>
       <div className="rounded-xl p-3 border border-[var(--border)] bg-[var(--bg-soft)] text-sm mb-3">
         <p className="text-xs text-[var(--text-dim)] mb-1">الكاشف: <b>{S.keys[q.key]}</b> ({S.noun})</p>
@@ -87,7 +88,7 @@ export function RevisionCards() {
   const move = (d: number) => { setI((x) => (x + d + S.ions.length) % S.ions.length); setFlip(false); };
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">📇 وضع المراجعة</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="note" size={18} /> وضع المراجعة</h3>
       <p className="text-xs text-[var(--text-dim)] mb-3">بطاقات لكل أيون: اضغط على البطاقة عشان تشوف الكواشف ونتايجها.</p>
       <div className="flex gap-2 mb-3">
         {(["cation", "anion"] as Mode[]).map((m) => (
@@ -127,7 +128,7 @@ export function Notebook() {
   }, []);
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">📓 دفتر المعمل وسجل التجارب</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="book" size={18} /> دفتر المعمل وسجل التجارب</h3>
       <p className="text-xs text-[var(--text-dim)] mb-3">كل كاشف تجربه في تحليل الكاتيونات والأنيونات بيتسجل هنا تلقائيًا (محفوظ على جهازك). اكتب ملاحظاتك الخاصة تحت.</p>
       <textarea value={note} onChange={(e) => { setN(e.target.value); setNote(e.target.value); }} rows={3} placeholder="ملاحظاتي..."
         className="w-full bg-[var(--bg-soft)] border border-[var(--border)] rounded-xl px-3 py-2 text-sm mb-3" />

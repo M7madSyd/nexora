@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 import { ANION_DATA, ANION_TEST_KEYS } from "@/lib/chem/anionData";
 
 // أنواع النتيجة البصرية
@@ -67,7 +68,7 @@ export default function FreeChemLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🫗 الدورق الشفاف — تجربة حرة</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="chemistry" size={18} /> الدورق الشفاف — تجربة حرة</h3>
       <p className="text-xs text-[var(--text-dim)] mb-4">اختار الملح والكاشف بنفسك وشوف الملاحظة في الدورق: رواسب وألوان وغازات ولهب</p>
 
       <div className="grid md:grid-cols-2 gap-5">

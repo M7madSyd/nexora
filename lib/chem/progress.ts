@@ -7,12 +7,12 @@ const KEY = "nexora:chem-lab";
 export type ChemProgress = { points: number; counts: Record<string, number>; badges: string[] };
 
 export const CHEM_BADGES: { id: string; icon: string; title: string; desc: string; test: (p: ChemProgress) => boolean }[] = [
-  { id: "first-test", icon: "🧪", title: "أول تجربة", desc: "جرّبت أول كاشف", test: (p) => (p.counts.test ?? 0) >= 1 },
-  { id: "cation-1", icon: "🔬", title: "محلل كاتيونات", desc: "حددت كاتيون مجهول", test: (p) => (p.counts["cation-solved"] ?? 0) >= 1 },
-  { id: "anion-1", icon: "⚗️", title: "محلل أنيونات", desc: "حددت أنيون مجهول", test: (p) => (p.counts["anion-solved"] ?? 0) >= 1 },
-  { id: "five", icon: "🏅", title: "خمس عينات", desc: "حللت 5 عينات مجهولة", test: (p) => (p.counts["cation-solved"] ?? 0) + (p.counts["anion-solved"] ?? 0) >= 5 },
-  { id: "kc", icon: "⚖️", title: "خبير Kc", desc: "حسبت Kc خطوة بخطوة", test: (p) => (p.counts.kc ?? 0) >= 1 },
-  { id: "equilibrium", icon: "🌡️", title: "لوشاتيليه", desc: "جرّبت 3 إجهادات على الاتزان", test: (p) => (p.counts.stress ?? 0) >= 3 },
+  { id: "first-test", icon: "labs", title: "أول تجربة", desc: "جرّبت أول كاشف", test: (p) => (p.counts.test ?? 0) >= 1 },
+  { id: "cation-1", icon: "search", title: "محلل كاتيونات", desc: "حددت كاتيون مجهول", test: (p) => (p.counts["cation-solved"] ?? 0) >= 1 },
+  { id: "anion-1", icon: "chemistry", title: "محلل أنيونات", desc: "حددت أنيون مجهول", test: (p) => (p.counts["anion-solved"] ?? 0) >= 1 },
+  { id: "five", icon: "favorites", title: "خمس عينات", desc: "حللت 5 عينات مجهولة", test: (p) => (p.counts["cation-solved"] ?? 0) + (p.counts["anion-solved"] ?? 0) >= 5 },
+  { id: "kc", icon: "note", title: "خبير Kc", desc: "حسبت Kc خطوة بخطوة", test: (p) => (p.counts.kc ?? 0) >= 1 },
+  { id: "equilibrium", icon: "bolt", title: "لوشاتيليه", desc: "جرّبت 3 إجهادات على الاتزان", test: (p) => (p.counts.stress ?? 0) >= 3 },
 ];
 
 export function getChem(): ChemProgress {

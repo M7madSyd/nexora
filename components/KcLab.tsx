@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Icon from "./Icon";
 import { recordChemEvent } from "@/lib/chem/progress";
 
 const SUP: Record<number, string> = { 1: "", 2: "²", 3: "³", 4: "⁴" };
@@ -43,7 +44,7 @@ export default function KcLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">⚖️ حاسبة ثابت الاتزان Kc</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="note" size={18} /> حاسبة ثابت الاتزان Kc</h3>
       <p className="text-xs text-[var(--text-dim)] mb-4">غيّر تركيزات الاتزان وشوف قيمة Kc وموضع الاتزان فورًا</p>
 
       <div className="flex gap-2 mb-4 overflow-x-auto">

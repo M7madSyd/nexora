@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "../Icon";
 import Tube, { type TubeState } from "./Tube";
 import { cations, none } from "../CationAnalysisLab";
 import { anions, no } from "../AnionAnalysisLab";
@@ -85,7 +86,7 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
   const noun = mode === "cation" ? "كاتيون" : "أنيون";
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">{mode === "cation" ? "🔬 تحليل الكاتيونات: عينة مجهولة" : "🧪 تحليل الأنيونات: عينة مجهولة"}</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name={mode === "cation" ? "search" : "labs"} size={18} /> {mode === "cation" ? "تحليل الكاتيونات: عينة مجهولة" : "تحليل الأنيونات: عينة مجهولة"}</h3>
       <p className="text-xs text-[var(--text-dim)] mb-4">
         {mode === "cation" ? "أضف الكواشف بالترتيب وراقب الأنبوبة، ثم استنتج المجموعة وحدد الكاتيون." : "الكاشف الأساسي يحدد المجموعة والكواشف التأكيدية تفرّق بين أفرادها."} كل ده محاكاة آمنة على الشاشة.
       </p>
@@ -94,10 +95,10 @@ export default function AnalysisLab({ mode }: { mode: Mode }) {
         <div className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] text-center">
           <Tube s={tube} />
           <p className="font-black mt-2 text-sm">
-            {target === null ? "اضغط «عينة جديدة» للبدء" : done ? `${target.name} (${target.sym}) المجموعة ${target.group} ✅` : `${noun} X مجهول ❓`}
+            {target === null ? "اضغط «عينة جديدة» للبدء" : done ? `${target.name} (${target.sym}) المجموعة ${target.group} ✓` : `${noun} X مجهول ؟`}
           </p>
           {target === null || done ? (
-            <button onClick={start} className="btn btn-primary mt-3 text-sm">{target === null ? "عينة جديدة 🧫" : "عينة جديدة 🔁"}</button>
+            <button onClick={start} className="btn btn-primary mt-3 text-sm">{target === null ? "عينة جديدة" : "عينة جديدة"}</button>
           ) : null}
         </div>
 

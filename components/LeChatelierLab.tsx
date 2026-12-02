@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon";
 import { recordChemEvent } from "@/lib/chem/progress";
 
 type Stress = "none" | "addN2" | "addH2" | "removeNH3" | "heat" | "cool" | "pressure" | "catalyst";
@@ -67,7 +68,7 @@ export default function LeChatelierLab() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🧪 معمل الاتزان الكيميائي (تفاعل هابر)</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="labs" size={18} /> معمل الاتزان الكيميائي (تفاعل هابر)</h3>
       <p className="text-xs text-[var(--text-dim)] mb-3"><span dir="ltr" className="font-mono">N₂ + 3H₂ ⇌ 2NH₃  ΔH = −92 kJ</span> جرّب كل إجهاد وشوف الجزيئات بتتحرك والاتزان بيزيح قدامك. (الرسم نوعي مش كميات دقيقة)</p>
 
       <div className="flex flex-wrap gap-2 mb-4">
