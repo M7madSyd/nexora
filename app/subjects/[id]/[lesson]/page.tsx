@@ -1,4 +1,5 @@
 import Link from "@/components/HardLink";
+import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { notFound } from "next/navigation";
 import { getSubject, getLesson, subjects } from "@/lib/content";
 import LessonView from "@/components/LessonView";
@@ -11,7 +12,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   if (!subject || !les) return notFound();
   return (
     <div>
-      <Link href={`/subjects/${subject.id}`} className="text-sm text-[var(--text-dim)]">→ {subject.icon} {subject.title}</Link>
+      <Link href={`/subjects/${subject.id}`} className="text-sm text-[var(--text-dim)] inline-flex items-center gap-1">→ <Icon name={SUBJECT_ICONS[subject.id] ?? "book"} size={16} /> {subject.title}</Link>
       <h1 className="text-2xl font-black mt-2 mb-4">{les.title}</h1>
       <LessonView subjectId={subject.id} lesson={les} />
     </div>
