@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Icon from "./Icon";
 import { LAWS, type LawDef } from "../lib/lawSolvers";
 
 export default function LawSolver({ lawIds }: { lawIds: string[] }) {
@@ -20,7 +21,7 @@ export default function LawSolver({ lawIds }: { lawIds: string[] }) {
 
   return (
     <div className="card p-5" id="solver">
-      <h3 className="font-black mb-1">🧮 حل المسألة خطوة بخطوة</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="exams" size={18} /> حل المسألة خطوة بخطوة</h3>
       <p className="text-xs text-[var(--text-dim)] mb-4">اختار القانون، دخّل الأرقام، وشوف الحل خطوة خطوة زي ورقة الامتحان.</p>
 
       <div className="flex flex-wrap gap-2 mb-4">
@@ -51,7 +52,7 @@ export default function LawSolver({ lawIds }: { lawIds: string[] }) {
         ))}
       </div>
 
-      <button onClick={() => setOut(law.solve(vals))} className="chip text-sm font-black px-6 py-2 border-[var(--accent)] text-[var(--accent)]">احسب ✅</button>
+      <button onClick={() => setOut(law.solve(vals))} className="chip text-sm font-black px-6 py-2 border-[var(--accent)] text-[var(--accent)]">احسب</button>
 
       {out && (
         <div className="mt-4 space-y-3">

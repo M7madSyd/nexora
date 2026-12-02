@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 import type { QuizQuestion } from "../lib/content/types";
 
 export default function LabPractice({ questions, labTitle }: { questions: QuizQuestion[]; labTitle: string }) {
@@ -12,7 +13,7 @@ export default function LabPractice({ questions, labTitle }: { questions: QuizQu
   return (
     <div className="bg-[var(--bg-soft)] rounded-xl p-4 border border-[var(--border)] mt-4">
       <button onClick={() => setOpen(!open)} className="flex items-center justify-between w-full text-right">
-        <span className="font-bold text-sm">✏️ اتمرن على التجربة ({questions.length} أسئلة من امتحان درس الكتاب)</span>
+        <span className="font-bold text-sm inline-flex items-center gap-1.5"><Icon name="exams" size={16} /> اتمرن على التجربة ({questions.length} أسئلة من امتحان درس الكتاب)</span>
         <span className="chip text-xs">{open ? "إخفاء ▲" : "ابدأ ▼"}</span>
       </button>
       {open && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "../Icon";
 import { recordChemEvent } from "@/lib/chem/progress";
 
 // Book experiment (Ch.3, Fig 3-4): 2NO2 (brown) ⇌ N2O4 (colourless) + heat.
@@ -16,7 +17,7 @@ export default function No2Lab() {
   const st = STATES[t];
   return (
     <div className="card p-5">
-      <h3 className="font-black mb-1">🧊🔥 اتزان NO₂ / N₂O₄ (تجربة الكتاب)</h3>
+      <h3 className="font-black mb-1 inline-flex items-center gap-1.5"><Icon name="bolt" size={18} /> اتزان NO₂ / N₂O₄ (تجربة الكتاب)</h3>
       <p dir="ltr" className="font-mono text-xs text-[var(--accent)] mb-2 text-left">2NO₂(g) ⇌ N₂O₄(g) + Heat</p>
       <p className="text-xs text-[var(--text-dim)] mb-3">NO₂ بني محمر، و N₂O₄ عديم اللون. غيّر درجة الحرارة وشوف لون الدورق.</p>
       <div className="flex gap-2 mb-3 flex-wrap">
