@@ -56,7 +56,8 @@ function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
   const seen = new Set<string>();
   return pool.filter((q) => {
     if (q.paperEligible === false) return false;
-    const k = q.question.trim();
+    // الأسئلة اللي نصها جوه صورة (البنك العربي) ملهاش نص، فالمفتاح بيبقى المعرّف
+    const k = q.question.trim() || `id:${q.id}`;
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
