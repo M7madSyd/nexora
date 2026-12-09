@@ -11,7 +11,7 @@ const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://hazakerm3ak.vercel.app"),
   alternates: { canonical: "./" },
-  verification: { google: "AGmnpBglOQaPtfKvXOxwTjOjQJoKqQpupILhxVCuia4" },
+  verification: { google: ["AGmnpBglOQaPtfKvXOxwTjOjQJoKqQpupILhxVCuia4", "SqDn7yPisAPKIFaxTLxTjyEce0vicPoxlGw5CapIiT0"] },
   title: {
     default: "هذاكر معاك | منصة تالتة ثانوي رياضة",
     template: "%s | هذاكر معاك",
