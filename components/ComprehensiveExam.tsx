@@ -7,6 +7,7 @@ import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
+import AppealStatus from "./AppealStatus";
 
 export default function ComprehensiveExam({
   spec,
@@ -110,6 +111,7 @@ export default function ComprehensiveExam({
             <a href={newDrawHref} className="btn btn-primary flex-1">أسئلة جديدة بنفس الفصول</a>
           </div>
         </div>
+        <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
         <div className="space-y-3">
           {questions.map((m, i) => {
