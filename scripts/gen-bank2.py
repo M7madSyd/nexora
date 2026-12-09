@@ -29,6 +29,11 @@ DIFF = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}
 LETTERS = ["أ", "ب", "ج", "د"]
 SUBJ_AR = {"physics": "فيزياء", "chemistry": "كيمياء"}
 
+# تصحيح وسوم المصدر اللي تخالف الكتاب نفسه.
+# إشعاع الجسم الأسود ومنحنى بلانك: الباب الخامس (ازدواجية الموجة والجسيم) ص١٠٨-١١٠،
+# مش الباب السادس (الأطياف الذرية) اللي بيبدأ من ص١٢٢ بنموذج بور.
+TAG_CHAPTER_FIX = {"إشعاع الجسم الأسود": "ch5"}
+
 existing = json.load(open("/tmp/bank.json", encoding="utf-8"))
 old_rows = {q["id"]: q for l in existing for q in l["quiz"]}
 old_lesson_of = {q["id"]: l["id"] for l in existing for q in l["quiz"]}
@@ -65,6 +70,7 @@ for subject, path in POOLS.items():
     section_index = {}
     for r in pool:
         ch = r["chapter"].split("-")[-1]           # ch2
+        ch = TAG_CHAPTER_FIX.get((r.get("lesson_tag") or "").strip(), ch)
         sec_raw = sec_of(r)
         key = (subject, ch, sec_raw)
         if key not in section_index:
@@ -127,6 +133,19 @@ for q in orphans:
     target = next((l for l in lessons if l["id"].startswith(f"{PREFIX[subject]}-{ch}-")), None)
     if target:
         target["quiz"].append(q)
+
+# اسم القسم اللي بيتكرر جوه نفس الباب بيتاخد رقمه عشان يبقى مميز في القائمة
+AR = "٠١٢٣٤٥٦٧٨٩"
+def arnum(n):
+    return "".join(AR[int(c)] if c.isdigit() else c for c in str(n))
+seen = {}
+for l in lessons:
+    key = (l["group"], l["title"])
+    seen.setdefault(key, []).append(l)
+for (group, title), group_lessons in seen.items():
+    if len(group_lessons) > 1:
+        for i, l in enumerate(group_lessons, 1):
+            l["title"] = f"{title} ({arnum(i)})"
 
 def js(v):
     return json.dumps(v, ensure_ascii=False)

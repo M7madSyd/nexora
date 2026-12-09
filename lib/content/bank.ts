@@ -503,7 +503,7 @@ export const bankLessons: Lesson[] = [
   },
   {
     id: "phys-ch4-s1",
-    title: "دوائر التيار المتردد",
+    title: "دوائر التيار المتردد (١)",
     group: "⚡ الباب الرابع: دوائر التيار المتردد",
     status: "مكتمل",
     review: [],
@@ -535,7 +535,7 @@ export const bankLessons: Lesson[] = [
   },
   {
     id: "phys-ch4-s2",
-    title: "دوائر التيار المتردد",
+    title: "دوائر التيار المتردد (٢)",
     group: "⚡ الباب الرابع: دوائر التيار المتردد",
     status: "مكتمل",
     review: [],
@@ -563,7 +563,7 @@ export const bankLessons: Lesson[] = [
   },
   {
     id: "phys-ch4-s3",
-    title: "دوائر التيار المتردد",
+    title: "دوائر التيار المتردد (٣)",
     group: "⚡ الباب الرابع: دوائر التيار المتردد",
     status: "مكتمل",
     review: [],
@@ -688,9 +688,9 @@ export const bankLessons: Lesson[] = [
     ],
   },
   {
-    id: "phys-ch6-s1",
+    id: "phys-ch5-s2",
     title: "إشعاع الجسم الأسود",
-    group: "⚡ الباب السادس: الأطياف الذرية",
+    group: "⚡ الباب الخامس: ازدواجية الموجة والجسيم",
     status: "مكتمل",
     review: [],
     quiz: [
@@ -717,7 +717,7 @@ export const bankLessons: Lesson[] = [
     ],
   },
   {
-    id: "phys-ch6-s2",
+    id: "phys-ch6-s1",
     title: "الأطياف الذرية",
     group: "⚡ الباب السادس: الأطياف الذرية",
     status: "مكتمل",
@@ -1436,7 +1436,7 @@ export const bankLessons: Lesson[] = [
   },
   {
     id: "chem-ch4-s2",
-    title: "الخلايا الإلكتروليتية",
+    title: "الخلايا الإلكتروليتية (١)",
     group: "🔬 الباب الرابع: الكيمياء الكهربية",
     status: "مكتمل",
     review: [],
@@ -1463,7 +1463,7 @@ export const bankLessons: Lesson[] = [
   },
   {
     id: "chem-ch4-s3",
-    title: "الخلايا الإلكتروليتية",
+    title: "الخلايا الإلكتروليتية (٢)",
     group: "🔬 الباب الرابع: الكيمياء الكهربية",
     status: "مكتمل",
     review: [],
