@@ -39,6 +39,9 @@ old_rows = {q["id"]: q for l in existing for q in l["quiz"]}
 old_lesson_of = {q["id"]: l["id"] for l in existing for q in l["quiz"]}
 figs_present = set(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "public/qbank/figs/*")))
 keys_present = set(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "public/qbank/keys/*")))
+# صور شرح/حل لكل سؤال من وكيل المصدر: public/qbank/expl/<question_id>.png
+# دي بتتقدم على صورة مفتاح الامتحان كله، وبتتحط بس لو الصورة موجودة فعلًا.
+expl_present = set(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "public/qbank/expl/*.png")))
 
 lessons = []          # list of dicts: id,title,group,quiz[]
 by_lesson = {}
@@ -111,8 +114,12 @@ for subject, path in POOLS.items():
             q["note"] = "الشكل الأصلي للسؤال مش متاح على المنصة، فالسؤال للتدريب بس ومش بينزل في ورقة بتتصحح."
         elif r.get("syllabus_risk"):
             q["note"] = "موسوم باحتمال إنه خارج نطاق المنهج المقرر — محتاج مراجعة قبل ما يتحسب في ورقة."
-        if r["id"] in keys_present:
+        if r["id"] in expl_present:
+            q["answerKey"] = f"/qbank/expl/{r['id']}.png"
+            q["answerKeyLabel"] = f"شوف صورة حل السؤال ده في ملف الوزارة — سؤال {r.get('number_in_exam','')}"
+        elif r["id"] in keys_present:
             q["answerKey"] = f"/qbank/keys/{r['id']}.jpg"
+            q["answerKeyLabel"] = f"مفتاح إجابة الامتحان كله — دور على سؤال {r.get('number_in_exam','')}"
         les["quiz"].append(q)
         stats.setdefault(subject, {"new": 0, "no_key": 0, "missing_fig": 0})
         stats[subject]["new"] += 1

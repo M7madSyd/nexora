@@ -59,11 +59,11 @@ export function AnswerKeyBlock({ q }: { q: QuizQuestion }) {
       {q.note ? <p className="text-[11px] text-[var(--text-dim)] mt-1">ملاحظة: {q.note}</p> : null}
       {q.answerKey ? (
         <details className="mt-2">
-          <summary className="text-xs text-[var(--accent)] cursor-pointer">شوف صورة مفتاح الإجابة من ملف الوزارة</summary>
+          <summary className="text-xs text-[var(--accent)] cursor-pointer">{q.answerKeyLabel || "شوف صورة مفتاح الإجابة من ملف الوزارة"}</summary>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={q.answerKey}
-            alt="مفتاح الإجابة من ملف الوزارة"
+            alt={q.answerKeyLabel || "مفتاح الإجابة من ملف الوزارة"}
             loading="lazy"
             className="mt-2 w-full rounded-xl border border-[var(--border)] bg-white"
           />

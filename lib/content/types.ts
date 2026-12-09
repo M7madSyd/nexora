@@ -10,6 +10,8 @@ export type QuizQuestion = {
   figures?: string[];
   /** صورة مفتاح الإجابة المطبوعة في ملف الوزارة */
   answerKey?: string;
+  /** نص اللينك اللي بيفتح صورة المفتاح — بيقول إن كانت صورة السؤال نفسه ولا مفتاح الامتحان كله. */
+  answerKeyLabel?: string;
   /** سطر المصدر الظاهر تحت السؤال */
   source?: string;
   sourceUrl?: string;
