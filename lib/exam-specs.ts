@@ -1,5 +1,6 @@
 import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
+import { mathPure2025 } from "./content/math-2025";
 import type { Lesson, QuizQuestion } from "./content/types";
 
 /**
@@ -9,7 +10,7 @@ import type { Lesson, QuizQuestion } from "./content/types";
  * مأخوذة من تغطية صحفية لمواصفات وزارة التربية والتعليم، لأن ملفات المواصفات على موقع الوزارة بترجع 403.
  * المقالي مش مبني لحد ما تتوفر أسئلة مقالية وتشتغل مراجعة الـ AI.
  */
-export type ExamSubjectId = "chemistry" | "physics" | "arabic" | "english";
+export type ExamSubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied";
 
 export type PaperSpec = {
   subjectId: ExamSubjectId;
@@ -25,6 +26,13 @@ export type PaperSpec = {
   /** درجة الاختيار من متعدد ودرجة المقالي، لو المنشور فصلهم */
   marksSplit?: { mcq: number; essay: number };
   specSource?: string;
+  /**
+   * ministry = الورقة ماشية على مواصفة الوزارة وبتعرض سطر المواصفة.
+   * practice_mcq = ورقة تدريب اختيار من متعدد على المنصة، مش نسخة من ورقة الوزارة (الرياضيات).
+   */
+  paperKind?: "ministry" | "practice_mcq";
+  /** النص اللي بيظهر مكان سطر المواصفة في أوراق التدريب */
+  practiceNote?: string;
 };
 
 export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
@@ -77,6 +85,35 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     difficultyNote: "توزيع الصعوبة للغة الإنجليزية مش منشور في المصدر المتاح، فمفيش نسبة مستهدفة هنا.",
     specSource: "https://www.youm7.com/story/2026/6/27/عدد-الأسئلة-وتوزيع-درجات-مواد-المجموع-بالثانوية-العامة-استعدادا-لأمتحان/7462563",
   },
+  mathpure: {
+    subjectId: "mathpure",
+    label: "الرياضيات البحتة",
+    mcqCount: 18,
+    essayCount: 0,
+    totalMarks: 30,
+    marksSplit: { mcq: 26, essay: 4 },
+    difficulty: null,
+    paperKind: "practice_mcq",
+    specNote: "",
+    difficultyNote: "التصنيف (سهل/متوسط/صعب) في ورقة ٢٠٢٥ جاي من قراءة السؤال نفسه، مش مراجَع من مدرس.",
+    practiceNote:
+      "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الورقة بتتسحب من أسئلة امتحانات الوزارة اللي إجاباتها مؤكدة بس، وعددها بيتكتب فوق كل ورقة.",
+  },
+  mathapplied: {
+    subjectId: "mathapplied",
+    label: "الرياضيات التطبيقية",
+    mcqCount: 18,
+    essayCount: 0,
+    totalMarks: 30,
+    marksSplit: { mcq: 26, essay: 4 },
+    difficulty: null,
+    paperKind: "practice_mcq",
+    specNote: "",
+    difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
+    practiceNote:
+      "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الورقة بتتسحب من أسئلة امتحانات الوزارة اللي إجاباتها مؤكدة بس، وعددها بيتكتب فوق كل ورقة.",
+    specSource: "https://www.youm7.com/story/2026/4/6/مواصفة-امتحان-مادة-الرياضيات-التطبيقية-20-سؤالا-منها-2-مقالى/7349931",
+  },
 };
 
 export type Chapter = {
@@ -97,8 +134,18 @@ function chapterOf(l: Lesson): { id: string; title: string } {
 
 /** فصول الكتاب اللي عندها أسئلة وزارة حقيقية في البنك، مقسّمة على أقسام الكتاب. */
 export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
-  const prefix = subjectId === "chemistry" ? "chem-" : subjectId === "physics" ? "phys-" : subjectId === "arabic" ? "ar-" : "eng-";
-  const source = subjectId === "arabic" ? arLessons : bankLessons;
+  const prefix =
+    subjectId === "chemistry" ? "chem-"
+    : subjectId === "physics" ? "phys-"
+    : subjectId === "arabic" ? "ar-"
+    : subjectId === "mathpure" ? "mathpure-"
+    : subjectId === "mathapplied" ? "mathapplied-"
+    : "eng-";
+  const source =
+    subjectId === "arabic" ? arLessons
+    : subjectId === "mathpure" ? [mathPure2025]
+    : subjectId === "mathapplied" ? []
+    : bankLessons;
   const out: Chapter[] = [];
   for (const l of source) {
     if (!l.id.startsWith(prefix)) continue;

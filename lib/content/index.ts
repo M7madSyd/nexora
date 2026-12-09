@@ -49,6 +49,7 @@ import { physBookCh8 } from "./ph-book8";
 import { physBookReview } from "./ph-bookr";
 import { bankLessons } from "./bank";
 import { arLessons } from "./ar-bank";
+import { mathPure2025 } from "./math-2025";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -73,7 +74,7 @@ const MATH_GROUPS: Record<string, string> = {
 // دروس قديمة اتدمجت في دروس الكتاب (differentiation/integration) أو بقت درس 3-1 الرسمي (geometry-3d)
 const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d", "permutations-binomial", "limits-continuity", "complex-numbers", "mechanics"]);
 const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id))];
-const math: Subject = { ...mathBase, lessons: mathLessons.map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
+const math: Subject = { ...mathBase, lessons: [mathPure2025, ...mathLessons].map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [

@@ -22,6 +22,8 @@ export type QuizQuestion = {
   ministry?: boolean;
   /** ينفع يدخل الامتحان الشامل (الأسئلة المشكوك في إجابتها لأ) */
   paperEligible?: boolean;
+  /** نوع الورقة اللي السؤال ده بيتبني فيها: ورقة على مواصفة الوزارة، ولا تدريب اختيار من متعدد */
+  paperKind?: "ministry" | "practice_mcq";
 };
 
 export type ReviewSection = { heading: string; points: string[] };

@@ -49,10 +49,17 @@ export default function ComprehensiveExam({
       <summary className="font-black cursor-pointer">إعدادات الورقة والمواصفة</summary>
       <div className="mt-3 space-y-3 text-[var(--text-dim)]">
         <p><b className="text-[var(--text)]">الفصول المختارة:</b> {chaptersLabel}</p>
-        <p>
-          <b className="text-[var(--text)]">المواصفة:</b> {spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا،
-          الدرجة الكلية {spec.totalMarks}. الورقة دلوقتي على الـ{questions.length} اختيار من متعدد فقط، والمقالي مش مضاف.
-        </p>
+        {spec.paperKind === "practice_mcq" ? (
+          <p>
+            <b className="text-[var(--text)]">نوع الورقة:</b> {spec.practiceNote} الورقة الحالية فيها {questions.length} سؤال
+            اختيار من متعدد.
+          </p>
+        ) : (
+          <p>
+            <b className="text-[var(--text)]">المواصفة:</b> {spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا،
+            الدرجة الكلية {spec.totalMarks}. الورقة دلوقتي على الـ{questions.length} اختيار من متعدد فقط، والمقالي مش مضاف.
+          </p>
+        )}
         <p>
           <b className="text-[var(--text)]">توزيع الصعوبة المستهدف:</b>{" "}
           {spec.difficulty ? `${spec.difficulty.simpleMedium}% بسيط ومتوسط / ${spec.difficulty.higher}% أعلى` : "غير محدد"} —{" "}
@@ -60,7 +67,7 @@ export default function ComprehensiveExam({
           (المستهدف من الأعلى: {draw.hardQuota} سؤالًا من {questions.length}).
         </p>
         <p className="text-xs">{spec.difficultyNote}</p>
-        <p className="text-xs">{spec.specNote}</p>
+        {spec.specNote ? <p className="text-xs">{spec.specNote}</p> : null}
         {draw.notes.map((n) => (
           <p key={n} className="text-xs text-[var(--bad)]">⚠️ {n}</p>
         ))}

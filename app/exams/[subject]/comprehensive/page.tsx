@@ -7,13 +7,24 @@ import ComprehensiveExam from "@/components/ComprehensiveExam";
 
 export const dynamic = "force-dynamic";
 
-type SubjectId = "chemistry" | "physics" | "arabic" | "english";
-const LABEL: Record<SubjectId, string> = { chemistry: "الكيمياء", physics: "الفيزياء", arabic: "اللغة العربية", english: "اللغة الإنجليزية" };
+type SubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure";
+const LABEL: Record<SubjectId, string> = {
+  chemistry: "الكيمياء",
+  physics: "الفيزياء",
+  arabic: "اللغة العربية",
+  english: "اللغة الإنجليزية",
+  mathpure: "الرياضيات البحتة",
+};
+// الرياضيات التطبيقية لسه مفيش لها بنك امتحانات على المنصة، فمسارها مقفول لحد ما يوصل.
+const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure"];
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
   const label = LABEL[subject as SubjectId] ?? "";
-  const desc = `امتحان شامل في ${label} على مواصفات الوزارة: تختار الفصول، والورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية بمراجعة كاملة بعد التسليم.`;
+  const practice = PAPER_SPECS[subject as SubjectId]?.paperKind === "practice_mcq";
+  const desc = practice
+    ? `امتحان شامل في ${label}: ورقة تدريب اختيار من متعدد على المنصة من أسئلة امتحانات الوزارة الحقيقية، بمراجعة كاملة بعد التسليم.`
+    : `امتحان شامل في ${label} على مواصفات الوزارة: تختار الفصول، والورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية بمراجعة كاملة بعد التسليم.`;
   return {
     title: `امتحان شامل — ${label}`,
     description: desc,
@@ -29,7 +40,7 @@ export default async function ComprehensivePage({
   searchParams: Promise<{ chapters?: string | string[]; r?: string }>;
 }) {
   const { subject: rawSubject } = await params;
-  if (!["chemistry", "physics", "arabic", "english"].includes(rawSubject)) return notFound();
+  if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
   const chapters = chaptersFor(subject);
@@ -61,9 +72,15 @@ export default async function ComprehensivePage({
           <button type="submit" className="btn btn-primary w-full mt-2">ابدأ الامتحان الشامل</button>
         </form>
         <div className="card p-4 mt-4 text-xs text-[var(--text-dim)] space-y-2">
-          <p className="font-black text-[var(--text)]">المواصفة اللي الورقة بتتمشي عليها</p>
-          <p>{spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا، {spec.totalMarks} درجة.</p>
-          <p>{spec.specNote}</p>
+          <p className="font-black text-[var(--text)]">
+            {spec.paperKind === "practice_mcq" ? "نوع الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}
+          </p>
+          {spec.paperKind === "practice_mcq" ? (
+            <p>{spec.practiceNote}</p>
+          ) : (
+            <p>{spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا، {spec.totalMarks} درجة.</p>
+          )}
+          {spec.specNote ? <p>{spec.specNote}</p> : null}
           <p>{spec.difficultyNote}</p>
           <p>
             لو الفصول اللي اختارتها مش كفاية لتغطية عدد أسئلة المواصفة، هنقولك عدد الأسئلة المتاح فعلًا وتقدر تبدأ بيه — من غير
