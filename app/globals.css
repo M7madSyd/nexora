@@ -190,3 +190,12 @@ input[type="range"]::-moz-range-thumb {
   overflow-x: auto;
   overflow-y: hidden;
 }
+/* A formula wider than a phone screen scrolls inside its own box instead of
+   being clipped by the card edge. */
+.katex-wrap {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: bottom;
+}

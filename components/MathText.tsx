@@ -31,6 +31,7 @@ function mathNode(src: string, key: number) {
       <bdi
         key={"m" + key}
         dir="ltr"
+        className="katex-wrap"
         style={{ unicodeBidi: "isolate" }}
         dangerouslySetInnerHTML={{ __html: html }}
       />
