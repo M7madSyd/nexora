@@ -206,5 +206,9 @@ input[type="range"]::-moz-range-thumb {
 .katex-wrap.is-wide {
   display: block;
   text-align: center;
-  margin: 0.4rem 0;
+  /* a formula on its own line can use the card padding too, so fewer of them
+     need to scroll at all */
+  margin: 0.4rem -0.75rem;
+  padding: 0 0.25rem;
+  font-size: 0.8em;
 }
