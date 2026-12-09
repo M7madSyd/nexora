@@ -125,7 +125,8 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
   const hardCaps = sections.map((s, i) => Math.min(drawnAlloc[i], s.pool.filter((q) => q.difficulty === "صعب").length));
   const hardAlloc = allocate(hardCaps, hardQuota);
   const hardTotal = hardAlloc.reduce((a, b) => a + b, 0);
-  if (hardTotal < hardQuota) {
+  const anyDifficulty = sections.some((s) => s.pool.some((q) => q.difficulty));
+  if (hardTotal < hardQuota && anyDifficulty) {
     notes.push(
       `أسئلة المستوى الأعلى المتاحة في الفصول المختارة ${hardTotal} سؤالًا، والمستهدف ${hardQuota} (${higherPct}%). الورقة اتبنت بالمتاح، والباقي أسئلة بسيطة ومتوسطة.`
     );
@@ -152,11 +153,15 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
       });
       return;
     }
-    const hardPool = s.pool.filter((q) => q.difficulty === "صعب");
-    const restPool = s.pool.filter((q) => q.difficulty !== "صعب");
-    const hardPicked = shuffle(hardPool, rand).slice(0, hardAlloc[i]);
-    const restPicked = shuffle(restPool, rand).slice(0, need - hardPicked.length);
-    const picked = [...hardPicked, ...restPicked];
+    const shuffled = shuffle(s.pool, rand);
+    const hardFirst = shuffled.filter((q) => q.difficulty === "صعب");
+    const restPool = shuffled.filter((q) => q.difficulty !== "صعب");
+    const hardPicked = hardFirst.slice(0, hardAlloc[i]);
+    const restPicked = restPool.slice(0, need - hardPicked.length);
+    // لو نصيب الصعب صفر أو أقل من المتاح، الباقي بيتكمّل من الصعب اللي فضل عشان الورقة متبقاش ناقصة
+    const shortfall = need - hardPicked.length - restPicked.length;
+    const extraHard = shortfall > 0 ? hardFirst.slice(hardAlloc[i], hardAlloc[i] + shortfall) : [];
+    const picked = [...hardPicked, ...restPicked, ...extraHard];
     picked.forEach((q) => {
       questions.push(q);
       counts[q.difficulty ?? "متوسط"] += 1;

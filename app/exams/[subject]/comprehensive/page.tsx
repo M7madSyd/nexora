@@ -65,6 +65,7 @@ export default async function ComprehensivePage({
                 <span className="font-bold block">{c.title}</span>
                 <span className="text-xs text-[var(--text-dim)]">
                   {c.total} سؤال وزارة في {c.sections.length} أقسام: {c.sections.map((s) => s.title.replace(/\s*\(ص[^)]+\)\s*$/, "")).join("، ")}
+                  {c.eligible < c.total ? ` — القابل للتقييم ${c.eligible} سؤال` : ""}
                 </span>
               </span>
             </label>
@@ -113,6 +114,11 @@ export default async function ComprehensivePage({
         <h1 className="text-xl font-black">امتحان شامل — {spec.label}</h1>
         <a href={`${base}&r=${newSeed}`} className="chip text-xs whitespace-nowrap">أسئلة جديدة</a>
       </div>
+      {spec.paperKind === "practice_mcq" ? (
+        <div className="card p-3 mb-3 text-xs text-[var(--text-dim)]">
+          <b className="text-[var(--text)]">نوع الورقة:</b> {spec.practiceNote}
+        </div>
+      ) : null}
       <ComprehensiveExam
         key={seed}
         spec={spec}
