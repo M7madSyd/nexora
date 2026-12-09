@@ -5,6 +5,7 @@
 
 import { fetchUserData, pushUserData } from "./sync";
 import { mergeStudyProgress, STUDY_KEY } from "./progress";
+import { writeIfChanged } from "./canonical";
 
 const AY = "nexora:al-ayyam-progress";
 const MC = "nexora:monte-cristo-progress";
@@ -23,7 +24,7 @@ function lget(k: string): unknown {
   try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; }
 }
 function lset(k: string, v: unknown) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ }
+  writeIfChanged(k, v);
 }
 
 function mergeBest(a: unknown, b: unknown, scoreField: string): Obj {

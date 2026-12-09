@@ -1,6 +1,7 @@
 "use client";
 
 import { syncAttempt, syncFavorite, fetchServerAttempts, fetchServerFavorites } from "./sync";
+import { writeIfChanged } from "./canonical";
 
 export type LocalUser = { name: string };
 
@@ -22,7 +23,8 @@ function read<T>(k: string, fallback: T): T {
 
 function write(k: string, v: unknown) {
   if (typeof window === "undefined") return;
-  localStorage.setItem(k, JSON.stringify(v));
+  // skip the write (and the reload it can trigger) when the value did not change
+  writeIfChanged(k, v);
 }
 
 export function getUser(): LocalUser | null {
