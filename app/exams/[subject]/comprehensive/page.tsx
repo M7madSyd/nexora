@@ -67,7 +67,12 @@ export default async function ComprehensivePage({
                 <span className="font-bold block">{c.title}</span>
                 <span className="text-xs text-[var(--text-dim)]">
                   {(() => {
-                    const names = c.sections.map((s) => s.title.replace(/\s*\(ص[^)]+\)\s*$/, ""));
+                    const names = c.sections.map((s) =>
+                      s.title
+                        .replace(/\s*\(ص[^)]+\)\s*$/, "")
+                        .replace(/^الكتاب\s*\([^)]*\)\s*:\s*/, "")
+                        .trim()
+                    );
                     const sameAsChapter = names.length === 1 && names[0] === c.title;
                     const head = `${c.total} ${spec.questionLabel ?? "سؤال وزارة"}`;
                     const body = sameAsChapter
