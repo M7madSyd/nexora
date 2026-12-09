@@ -20,6 +20,20 @@ const subjects = ["رياضيات", "فيزياء", "كيمياء", "عربي", 
 
 const BUCKET = "documents";
 
+// كتب الوزارة الرسمية — الترم الأول 2026/2027، من موقع الوزارة نفسه
+// (elearnningcontent.blob.core.windows.net) زي ما محمد بعتها 29 نوفمبر.
+const MINISTRY_BASE = "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/";
+const MINISTRY_BOOKS: { file: string; subject: string; title: string }[] = [
+  { file: "pure_Mathematics_ARABIC_Sec3.pdf", subject: "رياضيات", title: "الرياضيات البحتة" },
+  { file: "applied_Mathematics_ARABIC_Sec3.pdf", subject: "رياضيات", title: "الرياضيات التطبيقية" },
+  { file: "Physics_Arabic_Sec3.pdf", subject: "فيزياء", title: "الفيزياء" },
+  { file: "Chemistry_Arabic_Sec3.pdf", subject: "كيمياء", title: "الكيمياء" },
+  { file: "Arabic_language_Sec3.pdf", subject: "عربي", title: "اللغة العربية" },
+  { file: "Arabic_language_Story_Sec3.pdf", subject: "عربي", title: "قصة الأيام" },
+  { file: "English_language_Sec3_tr1.pdf", subject: "إنجليزي", title: "اللغة الإنجليزية" },
+  { file: "Italiano_language_Sec3.pdf", subject: "إيطالي", title: "اللغة الإيطالية" },
+];
+
 export default function LibraryPage() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("الكل");
@@ -93,28 +107,45 @@ export default function LibraryPage() {
         ))}
       </div>
 
+      <section className="card p-4 mb-5">
+        <h2 className="font-black mb-1">كتب الوزارة — الترم الأول 2026/2027</h2>
+        <p className="text-xs text-[var(--text-dim)] mb-3">نسخة PDF رسمية من موقع وزارة التربية والتعليم، لكل مادة. بتفتح في تاب جديد.</p>
+        <div className="grid sm:grid-cols-2 gap-2">
+          {MINISTRY_BOOKS.map((b) => (
+            <a key={b.file} href={MINISTRY_BASE + b.file} target="_blank" rel="noreferrer"
+              className="bg-[var(--bg-soft)] rounded-xl p-3 border border-[var(--border)] hover:border-[var(--accent)] transition-colors flex items-center gap-3">
+              <Icon name="book" size={20} className="text-[var(--accent)] shrink-0" />
+              <span className="flex-1 min-w-0">
+                <span className="block font-bold text-sm truncate">{b.title}</span>
+                <span className="block text-[11px] text-[var(--text-dim)]">{b.subject} · PDF</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <div className="space-y-2 mb-6">
         {loading && <p className="text-center text-[var(--text-dim)] text-sm py-6">بنحمّل الملفات...</p>}
         {!loading && results.map((d) => (
           <div key={d.id} className="card p-3 flex items-center gap-3">
-            <span className="text-2xl">📄</span>
+            <span className="text-[var(--accent)]"><Icon name="book" size={20} /></span>
             <div className="flex-1 min-w-0">
               <p className="font-bold text-sm truncate">{d.title}</p>
               <p className="text-xs text-[var(--text-dim)]">{d.subject} • {d.kind}</p>
             </div>
             <a href={publicUrl(d.storage_path)} target="_blank" rel="noreferrer" className="chip hover:border-[var(--accent)]">
-              تحميل ⬇️
+              تحميل
             </a>
             {userId && d.owner === userId && (
               <button onClick={() => removeDoc(d)} className="chip hover:border-red-400" title="امسح الملف">
-                🗑️
+                ×
               </button>
             )}
           </div>
         ))}
         {!loading && results.length === 0 && (
           <p className="text-center text-[var(--text-dim)] text-sm py-6">
-            {docs.length === 0 ? "المكتبة لسه فاضية — ارفع أول ملف تحت 👇" : `مفيش نتايج لـ «${query}»`}
+            {docs.length === 0 ? "المكتبة لسه فاضية — ارفع أول ملف تحت" : `مفيش نتايج لـ «${query}»`}
           </p>
         )}
       </div>
@@ -123,7 +154,7 @@ export default function LibraryPage() {
         <Uploader userId={userId} onUploaded={(d) => setDocs((prev) => [d, ...prev])} setMsg={setMsg} />
       ) : (
         <div className="card p-5">
-          <h2 className="font-black mb-1">⬆️ ارفع ملفك</h2>
+          <h2 className="font-black mb-1">ارفع ملفك</h2>
           <p className="text-sm text-[var(--text-dim)]">
             رفع الملفات بيشتغل لما توصّل بيانات Supabase بالمشروع.
           </p>
@@ -148,6 +179,7 @@ function Uploader({
   const [subject, setSubject] = useState(subjects[0]);
   const [kind, setKind] = useState(uploadKinds[0]);
   const [busy, setBusy] = useState(false);
+  const [fileName, setFileName] = useState("");
 
   async function upload() {
     const sb = getSupabase();
@@ -191,7 +223,7 @@ function Uploader({
       onUploaded(data as Doc);
       setTitle("");
       if (fileRef.current) fileRef.current.value = "";
-      setMsg("اترفع ✅ بقى متاح ليك ولأصحابك");
+      setMsg("اترفع، بقى متاح ليك ولأصحابك");
     } finally {
       setBusy(false);
     }
@@ -200,7 +232,7 @@ function Uploader({
   if (!userId) {
     return (
       <div className="card p-5">
-        <h2 className="font-black mb-1">⬆️ ارفع ملفك</h2>
+        <h2 className="font-black mb-1">ارفع ملفك</h2>
         <p className="text-sm text-[var(--text-dim)]">
           سجّل دخولك الأول من صفحة «دخول» عشان تقدر ترفع ملفات وتشاركها مع أصحابك.
         </p>
@@ -210,7 +242,7 @@ function Uploader({
 
   return (
     <div className="card p-5">
-      <h2 className="font-black mb-3">⬆️ ارفع ملفك</h2>
+      <h2 className="font-black mb-3">ارفع ملفك</h2>
       <div className="space-y-3">
         <input
           value={title}
@@ -226,14 +258,19 @@ function Uploader({
             {uploadKinds.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
         </div>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/pdf,.pdf"
-          className="w-full text-sm text-[var(--text-dim)] file:btn file:btn-ghost file:ml-3 file:text-xs"
-        />
+        <label className="btn btn-ghost w-full cursor-pointer inline-flex items-center justify-center gap-2 text-sm">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/pdf,.pdf"
+            className="hidden"
+            onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")}
+          />
+          <Icon name="library" size={16} />
+          {fileName ? fileName : "اختار ملف PDF من جهازك"}
+        </label>
         <button onClick={upload} disabled={busy} className="btn btn-primary w-full disabled:opacity-40">
-          {busy ? "بنرفع..." : "ارفع الـPDF ⬆️"}
+          {busy ? "بنرفع..." : "ارفع الـPDF"}
         </button>
       </div>
     </div>
