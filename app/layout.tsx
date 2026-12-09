@@ -1,4 +1,5 @@
 import AuthGate from "@/components/AuthGate";
+import "katex/dist/katex.min.css";
 import AccountSync from "@/components/AccountSync";
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";

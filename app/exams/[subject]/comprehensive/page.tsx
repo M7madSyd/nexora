@@ -1,0 +1,111 @@
+import Link from "@/components/HardLink";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { chaptersFor, PAPER_SPECS } from "@/lib/exam-specs";
+import { drawPaper } from "@/lib/exam-draw";
+import ComprehensiveExam from "@/components/ComprehensiveExam";
+
+export const dynamic = "force-dynamic";
+
+type SubjectId = "chemistry" | "physics";
+const LABEL: Record<SubjectId, string> = { chemistry: "الكيمياء", physics: "الفيزياء" };
+
+export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
+  const { subject } = await params;
+  const label = LABEL[subject as SubjectId] ?? "";
+  const desc = `امتحان شامل في ${label} على مواصفات الوزارة: تختار الفصول، والورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية بمراجعة كاملة بعد التسليم.`;
+  return {
+    title: `امتحان شامل — ${label}`,
+    description: desc,
+    alternates: { canonical: `/exams/${subject}/comprehensive` },
+  };
+}
+
+export default async function ComprehensivePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ subject: string }>;
+  searchParams: Promise<{ chapters?: string | string[]; r?: string }>;
+}) {
+  const { subject } = await params;
+  if (subject !== "chemistry" && subject !== "physics") return notFound();
+  const spec = PAPER_SPECS[subject];
+  const chapters = chaptersFor(subject);
+  const sp = await searchParams;
+  const raw = sp.chapters;
+  const wanted = Array.isArray(raw) ? raw : raw ? raw.split(",") : [];
+  const selected = chapters.filter((c) => wanted.includes(c.id));
+
+  if (!selected.length) {
+    return (
+      <div>
+        <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
+        <h1 className="text-xl font-black mt-2 mb-1">امتحان شامل — {spec.label}</h1>
+        <p className="text-sm text-[var(--text-dim)] mb-4">
+          اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس.
+        </p>
+        <form method="get" className="card p-5 space-y-3">
+          {chapters.map((c) => (
+            <label key={c.id} className="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" name="chapters" value={c.id} defaultChecked className="mt-1 w-4 h-4 accent-[var(--accent-solid)]" />
+              <span className="flex-1">
+                <span className="font-bold block">{c.title}</span>
+                <span className="text-xs text-[var(--text-dim)]">
+                  {c.total} سؤال وزارة في {c.sections.length} أقسام: {c.sections.map((s) => s.title.replace(/\s*\(ص[^)]+\)\s*$/, "")).join("، ")}
+                </span>
+              </span>
+            </label>
+          ))}
+          <button type="submit" className="btn btn-primary w-full mt-2">ابدأ الامتحان الشامل</button>
+        </form>
+        <div className="card p-4 mt-4 text-xs text-[var(--text-dim)] space-y-2">
+          <p className="font-black text-[var(--text)]">المواصفة اللي الورقة بتتمشي عليها</p>
+          <p>{spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا، {spec.totalMarks} درجة.</p>
+          <p>{spec.specNote}</p>
+          <p>{spec.difficultyNote}</p>
+          <p>
+            لو الفصول اللي اختارتها مش كفاية لتغطية عدد أسئلة المواصفة، هنقولك عدد الأسئلة المتاح فعلًا وتقدر تبدأ بيه — من غير
+            تكرار سؤال.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const seed = typeof sp.r === "string" && sp.r ? sp.r : Math.random().toString(36).slice(2, 8);
+  const draw = drawPaper(subject, selected.map((c) => c.id), seed);
+  const chaptersLabel = selected.map((c) => c.title).join(" + ");
+  const base = `/exams/${subject}/comprehensive?chapters=${selected.map((c) => c.id).join(",")}`;
+  const newSeed = Math.random().toString(36).slice(2, 8);
+
+  if (!draw.questions.length) {
+    return (
+      <div>
+        <Link href={base} className="text-sm text-[var(--text-dim)]">→ اختيار الفصول</Link>
+        <div className="card p-6 mt-3 text-center">الفصول المختارة مفيهاش أسئلة وزارة لحد الآن.</div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <Link href={`/exams/${subject}/comprehensive`} className="text-sm text-[var(--text-dim)]">→ اختيار الفصول</Link>
+      <div className="flex items-center justify-between gap-3 mt-2 mb-3">
+        <h1 className="text-xl font-black">امتحان شامل — {spec.label}</h1>
+        <a href={`${base}&r=${newSeed}`} className="chip text-xs whitespace-nowrap">أسئلة جديدة</a>
+      </div>
+      <ComprehensiveExam
+        key={seed}
+        spec={spec}
+        chaptersLabel={chaptersLabel}
+        draw={draw}
+        questions={draw.questions}
+        quizId={`comp/${subject}/${seed}`}
+        scoreId={`comp/${subject}`}
+        retakeHref={`${base}&r=${seed}`}
+        newDrawHref={`${base}&r=${newSeed}`}
+      />
+    </div>
+  );
+}

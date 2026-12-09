@@ -1,0 +1,177 @@
+import type { QuizQuestion } from "./content/types";
+import { chaptersFor, PAPER_SPECS } from "./exam-specs";
+
+export type PlanRow = {
+  sectionId: string;
+  sectionTitle: string;
+  page: string;
+  chapterId: string;
+  chapterTitle: string;
+  pool: number;
+  drawn: number;
+  hard: number;
+  note?: string;
+};
+
+export type DrawResult = {
+  questions: QuizQuestion[];
+  rows: PlanRow[];
+  target: number;
+  available: number;
+  notes: string[];
+  counts: { سهل: number; متوسط: number; صعب: number };
+  hardQuota: number;
+};
+
+function hashSeed(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(arr: T[], rand: () => number): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
+  const seen = new Set<string>();
+  return pool.filter((q) => {
+    if (q.paperEligible === false) return false;
+    const k = q.question.trim();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+/**
+ * توزيع صحيح بالكسر الأكبر: المجموع بيطلع قد `total` بالظبط، وكل خانة في حدود سعتها.
+ * لو مجموع السعات أقل من المطلوب، بياخد كل المتاح.
+ */
+function allocate(caps: number[], total: number): number[] {
+  const capSum = caps.reduce((a, b) => a + b, 0);
+  if (capSum <= total) return caps.slice();
+  const raw = caps.map((c) => (total * c) / capSum);
+  const out = raw.map((r) => Math.floor(r));
+  let left = total - out.reduce((a, b) => a + b, 0);
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+    .sort((a, b) => b.frac - a.frac || caps[b.i] - caps[a.i]);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    if (out[i] < caps[i]) {
+      out[i] += 1;
+      left -= 1;
+    }
+  }
+  return out;
+}
+
+/**
+ * سحب ورقة شاملة من الفصول المختارة فقط.
+ * - نصيب كل قسم بيتوزع بنسبة حجم بنكه، والمجموع لازم يساوي حجم الورقة بالظبط.
+ * - نصيب الأسئلة الأعلى (صعب) بيتحسب للورقة كلها الأول (٣٠٪ من حجم الورقة) وبعدين بيتوزع على الأقسام،
+ *   فإجمالي الورقة يلتزم بالنسبة حتى لو قسم بعينه أخد أكتر أو أقل.
+ * - أي نقص بيتكتب صريح في ملاحظات الإعدادات.
+ */
+export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string[], seed: string): DrawResult {
+  const spec = PAPER_SPECS[subjectId];
+  const chapters = chaptersFor(subjectId).filter((c) => chapterIds.includes(c.id));
+  const notes: string[] = [];
+
+  const sections = chapters.flatMap((c) =>
+    c.sections.map((s) => ({
+      chapterId: c.id,
+      chapterTitle: c.title,
+      sectionId: s.id,
+      sectionTitle: s.title,
+      page: s.page,
+      pool: dedupByStem(s.pool),
+    }))
+  );
+
+  const available = sections.reduce((n, s) => n + s.pool.length, 0);
+  const target = Math.min(spec.mcqCount, available);
+  if (available < spec.mcqCount) {
+    notes.push(
+      `الفصول المختارة فيها ${available} سؤال وزارة فقط، والمواصفة بتطلب ${spec.mcqCount} اختيار من متعدد. الورقة هتطلع بـ${available} سؤال بدل ${spec.mcqCount} — مش هنكرر سؤال ولا ننقص الورقة من غير ما ننبهك.`
+    );
+  }
+
+  const drawnAlloc = allocate(sections.map((s) => s.pool.length), target);
+
+  const higherPct = spec.difficulty ? spec.difficulty.higher : 0;
+  const hardQuota = Math.round((target * higherPct) / 100);
+  const hardCaps = sections.map((s, i) => Math.min(drawnAlloc[i], s.pool.filter((q) => q.difficulty === "صعب").length));
+  const hardAlloc = allocate(hardCaps, hardQuota);
+  const hardTotal = hardAlloc.reduce((a, b) => a + b, 0);
+  if (hardTotal < hardQuota) {
+    notes.push(
+      `أسئلة المستوى الأعلى المتاحة في الفصول المختارة ${hardTotal} سؤالًا، والمستهدف ${hardQuota} (${higherPct}%). الورقة اتبنت بالمتاح، والباقي أسئلة بسيطة ومتوسطة.`
+    );
+  }
+
+  const rand = mulberry32(hashSeed(`${subjectId}:${chapterIds.join(",")}:${seed}`));
+  const questions: QuizQuestion[] = [];
+  const rows: PlanRow[] = [];
+  const counts = { سهل: 0, متوسط: 0, صعب: 0 };
+
+  sections.forEach((s, i) => {
+    const need = drawnAlloc[i];
+    if (need === 0) {
+      rows.push({
+        sectionId: s.sectionId,
+        sectionTitle: s.sectionTitle,
+        page: s.page,
+        chapterId: s.chapterId,
+        chapterTitle: s.chapterTitle,
+        pool: s.pool.length,
+        drawn: 0,
+        hard: 0,
+        note: s.pool.length === 0 ? "مفيش أسئلة في البنك" : "نصيبه صفر بعد التوزيع",
+      });
+      return;
+    }
+    const hardPool = s.pool.filter((q) => q.difficulty === "صعب");
+    const restPool = s.pool.filter((q) => q.difficulty !== "صعب");
+    const hardPicked = shuffle(hardPool, rand).slice(0, hardAlloc[i]);
+    const restPicked = shuffle(restPool, rand).slice(0, need - hardPicked.length);
+    const picked = [...hardPicked, ...restPicked];
+    picked.forEach((q) => {
+      questions.push(q);
+      counts[q.difficulty ?? "متوسط"] += 1;
+    });
+    rows.push({
+      sectionId: s.sectionId,
+      sectionTitle: s.sectionTitle,
+      page: s.page,
+      chapterId: s.chapterId,
+      chapterTitle: s.chapterTitle,
+      pool: s.pool.length,
+      drawn: picked.length,
+      hard: hardPicked.length,
+    });
+  });
+
+  const shuffled = shuffle(questions, rand);
+  return { questions: shuffled, rows, target, available, notes, counts, hardQuota };
+}

@@ -4,6 +4,7 @@ import Icon from "./Icon";
 
 import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
+import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { recordActivity } from "@/lib/progress";
@@ -205,9 +206,12 @@ export default function QuizRunner({
             <ul className="space-y-3">
               {missed.map((m) => (
                 <li key={m.id} className="card p-3 text-sm">
-                  <p className="font-bold mb-1">{m.question}</p>
-                  <p className="text-[var(--good)]">✓ الإجابة: {m.options[m.correctIndex]}</p>
-                  <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p>
+                  <p className="font-bold mb-1"><Inline text={m.question} /></p>
+                  <QuestionFigures q={m} />
+                  <p className="text-[var(--good)]">✓ الإجابة: <Inline text={m.options[m.correctIndex]} /></p>
+                  {m.explanation ? <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p> : null}
+                  <AnswerKeyBlock q={m} />
+                  <SourceLine q={m} />
                 </li>
               ))}
             </ul>
@@ -229,7 +233,9 @@ export default function QuizRunner({
       </div>
       <div className="card p-5">
         {q.passage && <Passage text={q.passage} />}
-        <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
+        <p className="text-lg font-bold leading-relaxed mb-2" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
+        <QuestionFigures q={q} />
+        <SourceLine q={q} />
         <div className="space-y-3">
           {q.options.map((opt, i) => {
             let cls = "card p-4 w-full text-right font-bold transition hover:border-[var(--accent)]";
@@ -250,8 +256,9 @@ export default function QuizRunner({
         </div>
         {picked !== null && (
           <div className={`mt-4 p-4 rounded-xl text-sm leading-relaxed ${picked === q.correctIndex ? "bg-[rgba(52,211,153,.1)] border border-[var(--good)]" : "bg-[rgba(248,113,113,.08)] border border-[var(--bad)]"}`}>
-            <p className="font-black mb-1">{picked === q.correctIndex ? "✓ صح يا بطل!" : "✗ غلط، ركز في الشرح:"}</p>
-            <p className="whitespace-pre-line text-[var(--text)]" style={{ unicodeBidi: "plaintext" }}><Inline text={q.explanation} /></p>
+            <p className="font-black mb-1">{picked === q.correctIndex ? "✓ صح يا بطل!" : "✗ غلط، شوف الإجابة الصح:"}</p>
+            {q.explanation ? <p className="whitespace-pre-line text-[var(--text)]" style={{ unicodeBidi: "plaintext" }}><Inline text={q.explanation} /></p> : null}
+            <AnswerKeyBlock q={q} />
           </div>
         )}
       </div>
