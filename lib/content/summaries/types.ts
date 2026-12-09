@@ -10,6 +10,8 @@ export type SummaryKeyPoint = {
   text: string;
   steps?: string[];
   figure?: SummaryFigure;
+  /** أكتر من شكل لنفس العنصر؛ بيتعرضوا بعد الشكل الواحد */
+  figures?: SummaryFigure[];
   bookPage?: string;
 };
 
@@ -25,6 +27,7 @@ export type SummaryExercise = {
   difficulty?: "سهل" | "متوسط" | "صعب";
   bookPage?: string;
   figure?: SummaryFigure;
+  figures?: SummaryFigure[];
 };
 
 export type SummarySection = {
@@ -32,6 +35,8 @@ export type SummarySection = {
   title: string;
   bookPages?: string;
   figure?: SummaryFigure;
+  /** أكتر من شكل للقسم (مثلًا شكلين مطبوعين متجاورين)؛ بيتعرضوا بعد الشكل الواحد */
+  figures?: SummaryFigure[];
   keyPoints: SummaryKeyPoint[];
   definitions?: SummaryDefinition[];
   formulas?: SummaryFormula[];

@@ -11,6 +11,19 @@ const KIND_LABEL: Record<string, { label: string; icon: string; cls: string }> =
   warning: { label: "خد بالك", icon: "⚠️", cls: "border-amber-500/50" },
 };
 
+/** الشكل الواحد (figure) وأي أشكال إضافية (figures) بيتعرضوا بنفس الشكل. */
+function Figs({ one, many }: { one?: { src: string; alt?: string; caption?: string; bookPage?: string }; many?: { src: string; alt?: string; caption?: string; bookPage?: string }[] }) {
+  const list = [...(one ? [one] : []), ...(many ?? [])];
+  if (!list.length) return null;
+  return (
+    <>
+      {list.map((f, i) => (
+        <Fig key={`${f.src}-${i}`} {...f} />
+      ))}
+    </>
+  );
+}
+
 function Fig({ src, alt, caption, bookPage }: { src: string; alt?: string; caption?: string; bookPage?: string }) {
   return (
     <figure className="my-2">
@@ -77,7 +90,7 @@ export default function SummarySections({ sections }: { sections: SummarySection
                 </span>
               </summary>
               <div className="px-4 pb-4">
-                {s.figure && <Fig {...s.figure} />}
+                <Figs one={s.figure} many={s.figures} />
                 <div className="space-y-2">
                   {s.keyPoints.map((k, i) => {
                     const st = KIND_LABEL[k.kind] ?? KIND_LABEL.idea;
@@ -90,7 +103,7 @@ export default function SummarySections({ sections }: { sections: SummarySection
                             {k.steps.map((x, j) => (<li key={j}><Inline text={x} /></li>))}
                           </ol>
                         ) : null}
-                        {k.figure && <Fig {...k.figure} />}
+                        <Figs one={k.figure} many={k.figures} />
                         {k.bookPage ? <p className="text-[11px] text-[var(--text-dim)] mt-2">صفحة الكتاب: ص {k.bookPage}</p> : null}
                       </div>
                     );
@@ -136,7 +149,7 @@ export default function SummarySections({ sections }: { sections: SummarySection
                         <summary className="cursor-pointer font-bold">
                           <Inline text={x.question} />
                         </summary>
-                        {x.figure && <Fig {...x.figure} />}
+                        <Figs one={x.figure} many={x.figures} />
                         {x.steps?.length ? (
                           <ol className="list-decimal pr-5 mt-2 space-y-1 text-[var(--text-dim)]">
                             {x.steps.map((y, j) => (<li key={j}><Inline text={y} /></li>))}
