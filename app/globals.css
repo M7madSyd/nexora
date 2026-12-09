@@ -179,3 +179,14 @@ input[type="range"]::-moz-range-thumb {
   section[id^="lab-"] .p-5 { padding: 0.75rem; }
   section[id^="lab-"] .p-4 { padding: 0.625rem; }
 }
+
+/* An inline formula must never break across lines (a split "V = IR' + Ir" reads
+   as two expressions). A formula with a fraction gets its own centred block. */
+.katex { white-space: nowrap; }
+.katex-block {
+  display: block;
+  text-align: center;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

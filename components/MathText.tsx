@@ -69,13 +69,28 @@ function splitMath(text: string): { math: boolean; text: string }[] {
   return parts;
 }
 
+/** A formula with a stacked fraction is too tall to sit inside a sentence line. */
+function hasFraction(src: string): boolean {
+  return /\\(d|t)?frac\b/.test(src);
+}
+
 export function Inline({ text }: { text: string }) {
   const parts = splitMath(text ?? "");
   if (parts.length === 1 && !parts[0].math) return <>{bidiNodes(parts[0].text, "b")}</>;
   const out: React.ReactNode[] = [];
   parts.forEach((p, i) => {
-    if (p.math) out.push(mathNode(p.text, i));
-    else out.push(<React.Fragment key={"t" + i}>{bidiNodes(p.text, "b" + i)}</React.Fragment>);
+    if (p.math && hasFraction(p.text)) {
+      // own centred line, so the fraction is never squeezed into a sentence
+      out.push(
+        <span key={"kb" + i} className="katex-block" dir="ltr" style={{ unicodeBidi: "isolate" }}>
+          {mathNode(p.text, i)}
+        </span>
+      );
+    } else if (p.math) {
+      out.push(mathNode(p.text, i));
+    } else {
+      out.push(<React.Fragment key={"t" + i}>{bidiNodes(p.text, "b" + i)}</React.Fragment>);
+    }
   });
   return <>{out}</>;
 }
