@@ -180,6 +180,16 @@ for l in lessons:
     out.append("    ],")
     out.append("  },")
 out.append("];")
+# تمريرة أخيرة: أي صف (حتى الصفوف القديمة الملحوقة) عنده صورة حل ومش متسجّل لها مفتاح،
+# بنربطها هنا، عشان مفيش صف يفضل من غير مفتاح وهو موجود على المنصة.
+for l in lessons:
+    for q in l["quiz"]:
+        if "answerKey" in q:
+            continue
+        if q["id"] in expl_present:
+            q["answerKey"] = f"/qbank/expl/{q['id']}.png"
+            q["answerKeyLabel"] = "شوف صورة حل السؤال ده في ملف الوزارة"
+
 open(os.path.join(ROOT, "lib/content/bank.ts"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("lessons:", len(lessons), "questions:", sum(len(l['quiz']) for l in lessons), "orphans placed:", len(orphans))
 print("stats:", stats)

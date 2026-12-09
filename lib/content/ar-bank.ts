@@ -399,7 +399,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q17.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 17"
    },
    {
     "id": "arabic-2026-publisher-model9-q18",
@@ -420,7 +422,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q18.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 18"
    },
    {
     "id": "arabic-2026-publisher-model9-q19",
@@ -441,7 +445,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q19.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 19"
    },
    {
     "id": "arabic-2026-publisher-model9-q20",
@@ -462,7 +468,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q20.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 20"
    },
    {
     "id": "arabic-2026-publisher-model9-q21",
@@ -483,7 +491,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q21.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 21"
    },
    {
     "id": "arabic-2026-publisher-model9-q22",
@@ -504,7 +514,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q22.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 22"
    },
    {
     "id": "arabic-2026-publisher-model9-q23",
@@ -525,7 +537,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q23.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 23"
    },
    {
     "id": "arabic-2026-publisher-model9-q24",
@@ -546,7 +560,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q24.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 24"
    },
    {
     "id": "arabic-2026-publisher-model9-q25",
@@ -568,7 +584,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q25.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 25"
    },
    {
     "id": "arabic-2026-publisher-model9-q26",
@@ -590,7 +608,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q26.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 26"
    },
    {
     "id": "arabic-2026-publisher-model9-q27",
@@ -612,7 +632,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q27.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 27"
    },
    {
     "id": "arabic-2026-publisher-model9-q28",
@@ -634,7 +656,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q28.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 28"
    },
    {
     "id": "arabic-2026-publisher-model9-q29",
@@ -656,7 +680,9 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q29.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 29"
    },
    {
     "id": "arabic-2026-publisher-model9-q30",
