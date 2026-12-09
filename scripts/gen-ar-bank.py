@@ -9,11 +9,14 @@
 - الاختيارات مش نص (جوه الصورة)، فبنحط أربع خانات فاضية والواجهة بترسم الحروف.
 - paperEligible = false للصفوف اللي مفتاحها مش مؤكد، فمتخرجش في ورقة بتتحسب.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 
 src = sys.argv[1]
 rows = json.load(open(src, encoding="utf-8"))
 LETTER = {"أ": 0, "ب": 1, "ج": 2, "د": 3}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# صور مفتاح الإجابة المقصوصة من جدول الإجابات المطبوع في نسخة الناشر (ص ٢٦-٢٧)
+keys_ar = set(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "public/qbank/keys-ar/*.png")))
 
 def web(p: str) -> str:
     return "/qbank/ar/" + os.path.basename(p)
@@ -39,6 +42,14 @@ for r in rows:
         "ministry": False,
         "paperEligible": status == "ok",
         **({"note": note} if note else {}),
+        **(
+            {
+                "answerKey": f"/qbank/keys-ar/{r['id']}.png",
+                "answerKeyLabel": f"مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال {r['number']}",
+            }
+            if r["id"] in keys_ar
+            else {}
+        ),
     })
 
 lesson = {

@@ -30,7 +30,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 3",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q1.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 1"
    },
    {
     "id": "arabic-2026-publisher-model9-q2",
@@ -53,7 +54,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 4",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q2.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 2"
    },
    {
     "id": "arabic-2026-publisher-model9-q3",
@@ -76,7 +78,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 4",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q3.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 3"
    },
    {
     "id": "arabic-2026-publisher-model9-q4",
@@ -98,7 +101,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 4",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q4.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 4"
    },
    {
     "id": "arabic-2026-publisher-model9-q5",
@@ -120,7 +124,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 5",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q5.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 5"
    },
    {
     "id": "arabic-2026-publisher-model9-q6",
@@ -142,7 +147,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 5",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q6.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 6"
    },
    {
     "id": "arabic-2026-publisher-model9-q7",
@@ -164,7 +170,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 7",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q7.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 7"
    },
    {
     "id": "arabic-2026-publisher-model9-q8",
@@ -186,7 +193,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 7",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q8.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 8"
    },
    {
     "id": "arabic-2026-publisher-model9-q9",
@@ -208,7 +216,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 7",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q9.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 9"
    },
    {
     "id": "arabic-2026-publisher-model9-q10",
@@ -230,7 +239,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 7",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q10.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 10"
    },
    {
     "id": "arabic-2026-publisher-model9-q11",
@@ -252,7 +262,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 8",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q11.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 11"
    },
    {
     "id": "arabic-2026-publisher-model9-q12",
@@ -274,7 +285,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 8",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q12.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 12"
    },
    {
     "id": "arabic-2026-publisher-model9-q13",
@@ -296,7 +308,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 9",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q13.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 13"
    },
    {
     "id": "arabic-2026-publisher-model9-q14",
@@ -318,7 +331,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 9",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q14.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 14"
    },
    {
     "id": "arabic-2026-publisher-model9-q15",
@@ -340,7 +354,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 9",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q15.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 15"
    },
    {
     "id": "arabic-2026-publisher-model9-q16",
@@ -362,7 +377,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 10",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q16.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 16"
    },
    {
     "id": "arabic-2026-publisher-model9-q17",
@@ -383,8 +399,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q18",
@@ -405,8 +420,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q19",
@@ -427,8 +441,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q20",
@@ -449,8 +462,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q21",
@@ -471,8 +483,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q22",
@@ -493,8 +504,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q23",
@@ -515,8 +525,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q24",
@@ -537,8 +546,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q25",
@@ -560,8 +568,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q26",
@@ -583,8 +590,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q27",
@@ -606,8 +612,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q28",
@@ -629,8 +634,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q29",
@@ -652,8 +656,7 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "paperEligible": true
    },
    {
     "id": "arabic-2026-publisher-model9-q30",
@@ -676,7 +679,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 15",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q30.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 30"
    },
    {
     "id": "arabic-2026-publisher-model9-q31",
@@ -698,7 +702,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 16",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q31.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 31"
    },
    {
     "id": "arabic-2026-publisher-model9-q32",
@@ -720,7 +725,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 16",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q32.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 32"
    },
    {
     "id": "arabic-2026-publisher-model9-q33",
@@ -742,7 +748,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 17",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q33.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 33"
    },
    {
     "id": "arabic-2026-publisher-model9-q34",
@@ -764,7 +771,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 17",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q34.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 34"
    },
    {
     "id": "arabic-2026-publisher-model9-q35",
@@ -786,7 +794,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 17",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q35.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 35"
    },
    {
     "id": "arabic-2026-publisher-model9-q36",
@@ -808,7 +817,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 18",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q36.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 36"
    },
    {
     "id": "arabic-2026-publisher-model9-q37",
@@ -830,7 +840,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 18",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q37.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 37"
    },
    {
     "id": "arabic-2026-publisher-model9-q38",
@@ -852,7 +863,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 18",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q38.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 38"
    },
    {
     "id": "arabic-2026-publisher-model9-q39",
@@ -874,7 +886,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 18",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q39.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 39"
    },
    {
     "id": "arabic-2026-publisher-model9-q40",
@@ -896,7 +909,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 19",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q40.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 40"
    },
    {
     "id": "arabic-2026-publisher-model9-q41",
@@ -918,7 +932,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 19",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q41.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 41"
    },
    {
     "id": "arabic-2026-publisher-model9-q42",
@@ -940,7 +955,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 19",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q42.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 42"
    },
    {
     "id": "arabic-2026-publisher-model9-q43",
@@ -962,7 +978,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 19",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q43.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 43"
    },
    {
     "id": "arabic-2026-publisher-model9-q44",
@@ -984,8 +1001,9 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 20",
     "ministry": false,
     "paperEligible": false,
-    "optionMarkers": ["١", "٢", "٣", "٤"],
-    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
+    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب",
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q44.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 44"
    },
    {
     "id": "arabic-2026-publisher-model9-q45",
@@ -1007,7 +1025,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 20",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q45.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 45"
    },
    {
     "id": "arabic-2026-publisher-model9-q46",
@@ -1029,7 +1048,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 20",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q46.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 46"
    },
    {
     "id": "arabic-2026-publisher-model9-q47",
@@ -1051,7 +1071,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 21",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q47.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 47"
    },
    {
     "id": "arabic-2026-publisher-model9-q48",
@@ -1073,7 +1094,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 21",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q48.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 48"
    },
    {
     "id": "arabic-2026-publisher-model9-q49",
@@ -1095,8 +1117,9 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 21",
     "ministry": false,
     "paperEligible": false,
-    "optionMarkers": ["١", "٢", "٣", "٤"],
-    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
+    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب",
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q49.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 49"
    },
    {
     "id": "arabic-2026-publisher-model9-q50",
@@ -1118,8 +1141,9 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 22",
     "ministry": false,
     "paperEligible": false,
-    "optionMarkers": ["١", "٢", "٣", "٤"],
-    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
+    "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب",
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q50.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 50"
    },
    {
     "id": "arabic-2026-publisher-model9-q51",
@@ -1141,7 +1165,8 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 22",
     "ministry": false,
     "paperEligible": true,
-    "optionMarkers": ["١", "٢", "٣", "٤"]
+    "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q51.png",
+    "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 51"
    }
   ]
  }
