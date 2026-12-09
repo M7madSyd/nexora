@@ -55,7 +55,8 @@ export default function ComprehensiveExam({
         <p>
           <b className="text-[var(--text)]">توزيع الصعوبة المستهدف:</b>{" "}
           {spec.difficulty ? `${spec.difficulty.simpleMedium}% بسيط ومتوسط / ${spec.difficulty.higher}% أعلى` : "غير محدد"} —{" "}
-          اللي اتسحب فعلًا: {draw.counts.سهل} سهل، {draw.counts.متوسط} متوسط، {draw.counts.صعب} صعب.
+          اللي اتسحب فعلًا: {draw.counts.سهل} سهل، {draw.counts.متوسط} متوسط، {draw.counts.صعب} صعب
+          (المستهدف من الأعلى: {draw.hardQuota} سؤالًا من {questions.length}).
         </p>
         <p className="text-xs">{spec.difficultyNote}</p>
         <p className="text-xs">{spec.specNote}</p>

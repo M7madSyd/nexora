@@ -20,6 +20,7 @@ export type DrawResult = {
   available: number;
   notes: string[];
   counts: { سهل: number; متوسط: number; صعب: number };
+  hardQuota: number;
 };
 
 function hashSeed(str: string): number {
@@ -63,10 +64,34 @@ function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
 }
 
 /**
+ * توزيع صحيح بالكسر الأكبر: المجموع بيطلع قد `total` بالظبط، وكل خانة في حدود سعتها.
+ * لو مجموع السعات أقل من المطلوب، بياخد كل المتاح.
+ */
+function allocate(caps: number[], total: number): number[] {
+  const capSum = caps.reduce((a, b) => a + b, 0);
+  if (capSum <= total) return caps.slice();
+  const raw = caps.map((c) => (total * c) / capSum);
+  const out = raw.map((r) => Math.floor(r));
+  let left = total - out.reduce((a, b) => a + b, 0);
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+    .sort((a, b) => b.frac - a.frac || caps[b.i] - caps[a.i]);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    if (out[i] < caps[i]) {
+      out[i] += 1;
+      left -= 1;
+    }
+  }
+  return out;
+}
+
+/**
  * سحب ورقة شاملة من الفصول المختارة فقط.
- * - النصيب بيتوزع على أقسام الكتاب بنسبة حجم بنك كل قسم.
- * - أي قسم بنكه أقل من نصيبه بيتسجل في الخطة كملاحظة، والفارق بيتوزع على باقي أقسام الفصل.
- * - لو مجموع الفصول المختارة أقل من عدد أسئلة المواصفة، الورقة بتطلع بعدد المتاح وبيتقال ده صريح.
+ * - نصيب كل قسم بيتوزع بنسبة حجم بنكه، والمجموع لازم يساوي حجم الورقة بالظبط.
+ * - نصيب الأسئلة الأعلى (صعب) بيتحسب للورقة كلها الأول (٣٠٪ من حجم الورقة) وبعدين بيتوزع على الأقسام،
+ *   فإجمالي الورقة يلتزم بالنسبة حتى لو قسم بعينه أخد أكتر أو أقل.
+ * - أي نقص بيتكتب صريح في ملاحظات الإعدادات.
  */
 export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string[], seed: string): DrawResult {
   const spec = PAPER_SPECS[subjectId];
@@ -74,10 +99,14 @@ export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string
   const notes: string[] = [];
 
   const sections = chapters.flatMap((c) =>
-    c.sections.map((s) => {
-      const pool = dedupByStem(s.pool);
-      return { chapterId: c.id, chapterTitle: c.title, sectionId: s.id, sectionTitle: s.title, page: s.page, pool };
-    })
+    c.sections.map((s) => ({
+      chapterId: c.id,
+      chapterTitle: c.title,
+      sectionId: s.id,
+      sectionTitle: s.title,
+      page: s.page,
+      pool: dedupByStem(s.pool),
+    }))
   );
 
   const available = sections.reduce((n, s) => n + s.pool.length, 0);
@@ -88,60 +117,27 @@ export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string
     );
   }
 
-  // توزيع بالنصيب مع مراعاة سقف بنك كل قسم
-  const alloc = new Array(sections.length).fill(0) as number[];
-  let remaining = target;
-  let active = sections.map((s, i) => i).filter((i) => sections[i].pool.length > 0);
-  let guard = 0;
-  while (remaining > 0 && active.length && guard++ < 100) {
-    const totalPool = active.reduce((n, i) => n + sections[i].pool.length, 0);
-    if (totalPool === 0) break;
-    const raw = active.map((i) => (remaining * sections[i].pool.length) / totalPool);
-    let assigned = 0;
-    active.forEach((i, k) => {
-      const add = Math.floor(raw[k]);
-      alloc[i] += add;
-      assigned += add;
-    });
-    let left = remaining - assigned;
-    const byFrac = active
-      .map((i, k) => ({ i, frac: raw[k] - Math.floor(raw[k]) }))
-      .sort((a, b) => b.frac - a.frac || sections[b.i].pool.length - sections[a.i].pool.length);
-    for (const { i } of byFrac) {
-      if (left <= 0) break;
-      if (alloc[i] < sections[i].pool.length) {
-        alloc[i] += 1;
-        left -= 1;
-      }
-    }
-    // سقف البنك
-    let excess = 0;
-    active.forEach((i) => {
-      if (alloc[i] > sections[i].pool.length) {
-        excess += alloc[i] - sections[i].pool.length;
-        alloc[i] = sections[i].pool.length;
-      }
-    });
-    if (excess === 0 && left > 0) {
-      // مفيش سعة زيادة
-      break;
-    }
-    remaining = excess;
-    active = active.filter((i) => alloc[i] < sections[i].pool.length);
+  const drawnAlloc = allocate(sections.map((s) => s.pool.length), target);
+
+  const higherPct = spec.difficulty ? spec.difficulty.higher : 0;
+  const hardQuota = Math.round((target * higherPct) / 100);
+  const hardCaps = sections.map((s, i) => Math.min(drawnAlloc[i], s.pool.filter((q) => q.difficulty === "صعب").length));
+  const hardAlloc = allocate(hardCaps, hardQuota);
+  const hardTotal = hardAlloc.reduce((a, b) => a + b, 0);
+  if (hardTotal < hardQuota) {
+    notes.push(
+      `أسئلة المستوى الأعلى المتاحة في الفصول المختارة ${hardTotal} سؤالًا، والمستهدف ${hardQuota} (${higherPct}%). الورقة اتبنت بالمتاح، والباقي أسئلة بسيطة ومتوسطة.`
+    );
   }
 
   const rand = mulberry32(hashSeed(`${subjectId}:${chapterIds.join(",")}:${seed}`));
   const questions: QuizQuestion[] = [];
   const rows: PlanRow[] = [];
   const counts = { سهل: 0, متوسط: 0, صعب: 0 };
-  const higherPct = spec.difficulty ? spec.difficulty.higher : 0;
 
   sections.forEach((s, i) => {
-    const need = alloc[i];
+    const need = drawnAlloc[i];
     if (need === 0) {
-      if (s.pool.length === 0) {
-        notes.push(`قسم «${s.sectionTitle}» مفيهوش أسئلة وزارة، فمش داخل الورقة.`);
-      }
       rows.push({
         sectionId: s.sectionId,
         sectionTitle: s.sectionTitle,
@@ -157,11 +153,9 @@ export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string
     }
     const hardPool = s.pool.filter((q) => q.difficulty === "صعب");
     const restPool = s.pool.filter((q) => q.difficulty !== "صعب");
-    const hardWanted = Math.min(hardPool.length, Math.round((need * higherPct) / 100));
-    const hardPicked = shuffle(hardPool, rand).slice(0, hardWanted);
+    const hardPicked = shuffle(hardPool, rand).slice(0, hardAlloc[i]);
     const restPicked = shuffle(restPool, rand).slice(0, need - hardPicked.length);
     const picked = [...hardPicked, ...restPicked];
-    const shortBy = need - picked.length;
     picked.forEach((q) => {
       questions.push(q);
       counts[q.difficulty ?? "متوسط"] += 1;
@@ -175,15 +169,9 @@ export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string
       pool: s.pool.length,
       drawn: picked.length,
       hard: hardPicked.length,
-      note:
-        shortBy > 0
-          ? `بنك القسم ${s.pool.length} سؤال فقط، فاتسحب ${picked.length} ونقص ${shortBy} اتحول على باقي أقسام الفصل`
-          : hardPicked.length < Math.round((need * higherPct) / 100)
-            ? `أسئلة المستوى الأعلى في القسم ${hardPool.length} فقط`
-            : undefined,
     });
   });
 
   const shuffled = shuffle(questions, rand);
-  return { questions: shuffled, rows, target, available, notes, counts };
+  return { questions: shuffled, rows, target, available, notes, counts, hardQuota };
 }
