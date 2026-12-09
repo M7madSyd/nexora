@@ -112,7 +112,7 @@ export default function AlAyyamChapter({
   }
 
   const [nightRead, setNightRead] = useState(false);
-  const [fs, setFs] = useState(15);
+  const [fs, setFs] = useState(17); // comfortable default for phone reading
   useEffect(() => {
     try { setNightRead(localStorage.getItem("nexora:al-ayyam-night") === "1"); } catch {}
     try { const v = Number(localStorage.getItem("nexora:al-ayyam-fs")); if (v >= 13 && v <= 21) setFs(v); } catch {}

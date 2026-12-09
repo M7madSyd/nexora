@@ -3,6 +3,7 @@ import { subjects } from "@/lib/content";
 
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
+import { summaryBooks } from "@/lib/content/summaries";
 
 export const metadata: Metadata = {
   title: "ملخصات",
@@ -17,6 +18,27 @@ export default function SummariesPage() {
     <div>
       <h1 className="text-2xl font-black mb-1"><Icon name="summaries" size={22} className="inline-block ml-1" /> الشروحات والملخصات</h1>
       <p className="text-[var(--text-dim)] text-sm mb-5">مراجعة مركزة لكل درس — القوانين والأفكار اللي بتيجي في الامتحان</p>
+      <section className="mb-8">
+        <h2 className="font-black mb-1">ملخصات الكتب</h2>
+        <p className="text-xs text-[var(--text-dim)] mb-3">ملخص كل باب: النقط المهمة، القوانين، والتمارين بإجاباتها — باب واحد لكل مرة.</p>
+        {summaryBooks().length === 0 ? (
+          <div className="card p-4 text-sm text-[var(--text-dim)]">أول ملخص (الفيزياء) قيد الإعداد، وهيظهر هنا أول ما يوصل.</div>
+        ) : (
+          <div className="space-y-2">
+            {summaryBooks().map((b) => (
+              <Link key={b.id} href={`/summaries/book/${b.id}`} className="card p-4 flex items-center justify-between hover:border-[var(--accent)] transition">
+                <span>
+                  <span className="font-bold block">{b.title}</span>
+                  <span className="text-xs text-[var(--text-dim)]">
+                    {b.subtitle ? `${b.subtitle} • ` : ""}{b.chapters.length} بابًا
+                  </span>
+                </span>
+                <span className="chip">افتح</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
       <div className="space-y-6">
         {subjects.map((s) => (
           <div key={s.id}>
