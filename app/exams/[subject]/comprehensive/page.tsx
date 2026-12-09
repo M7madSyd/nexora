@@ -16,7 +16,9 @@ const LABEL: Record<SubjectId, string> = {
   mathpure: "الرياضيات البحتة",
   mathapplied: "الرياضيات التطبيقية",
 };
-const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure", "mathapplied"];
+// الإنجليزي مستبعد مؤقتًا: البنك مفيهوش ولا سؤال وزارة، فالورقة تطلع فاضية.
+// يرجع للسطر ده أول ما بنك الإنجليزي يوصل.
+const SUBJECTS = ["chemistry", "physics", "arabic", "mathpure", "mathapplied"];
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
