@@ -118,7 +118,7 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
         ? `وحجم الورقة ${spec.mcqCount} اختيار من متعدد`
         : `والمواصفة بتطلب ${spec.mcqCount} اختيار من متعدد`;
     notes.push(
-      `الفصول المختارة فيها ${available} سؤال وزارة فقط، ${want}. الورقة هتطلع بـ${available} سؤال بدل ${spec.mcqCount} — مش هنكرر سؤال ولا ننقص الورقة من غير ما ننبهك.`
+      `الفصول المختارة فيها ${available} ${spec.questionLabel ?? "سؤال وزارة"} فقط، ${want}. الورقة هتطلع بـ${available} سؤال بدل ${spec.mcqCount} — مش هنكرر سؤال ولا ننقص الورقة من غير ما ننبهك.`
     );
   }
 

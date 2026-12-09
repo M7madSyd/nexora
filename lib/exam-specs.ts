@@ -34,6 +34,8 @@ export type PaperSpec = {
   paperKind?: "ministry" | "practice_mcq";
   /** النص اللي بيظهر مكان سطر المواصفة في أوراق التدريب */
   practiceNote?: string;
+  /** إزاي نسمي السؤال في العدّ والملاحظات (افتراضي: سؤال وزارة) */
+  questionLabel?: string;
 };
 
 export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
@@ -113,6 +115,7 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
     practiceNote:
       "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الأسئلة دلوقتي من أقسام كتاب الرياضيات التطبيقية (الاستاتيكا والديناميكا) اللي على المنصة؛ ولما توصل ورقة وزارة بمفتاح إجاباتها، هي اللي تبقى ورقة التطبيقية الأساسية.",
+    questionLabel: "سؤال من كتاب الرياضيات التطبيقية",
     specSource: "https://www.youm7.com/story/2026/4/6/مواصفة-امتحان-مادة-الرياضيات-التطبيقية-20-سؤالا-منها-2-مقالى/7349931",
   },
 };
@@ -132,7 +135,10 @@ function chapterOf(l: Lesson): { id: string; title: string } {
   const m = l.id.match(/^(chem|phys)-(ch\d+)-/);
   const raw = (l.group ?? "").replace(/^[^\u0600-\u06FF]+/, "").trim();
   // دروس الرياضيات من الكتاب بتتجمّع على الوحدة (الجبر، الهندسة، التفاضل، الميكانيكا، الديناميكا)
-  if (/^(app|math)-book-/.test(l.id)) return { id: `unit:${raw || l.title}`, title: raw || l.title };
+  if (/^(app|math)-book-/.test(l.id)) {
+    const title = (raw || l.title).replace(/^الكتاب\s*\([^)]*\)\s*:\s*/, "").trim();
+    return { id: l.id, title: title || raw || l.title };
+  }
   const id = m ? `${m[1]}-${m[2]}` : l.id;
   return { id, title: raw || l.title };
 }

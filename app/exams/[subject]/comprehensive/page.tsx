@@ -55,7 +55,9 @@ export default async function ComprehensivePage({
         <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
         <h1 className="text-xl font-black mt-2 mb-1">امتحان شامل — {spec.label}</h1>
         <p className="text-sm text-[var(--text-dim)] mb-4">
-          اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس.
+          {spec.paperKind === "practice_mcq"
+            ? "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة الفصول دي بس، من غير تكرار سؤال."
+            : "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس."}
         </p>
         <form method="get" className="card p-5 space-y-3">
           {chapters.map((c) => (
@@ -64,8 +66,15 @@ export default async function ComprehensivePage({
               <span className="flex-1">
                 <span className="font-bold block">{c.title}</span>
                 <span className="text-xs text-[var(--text-dim)]">
-                  {c.total} سؤال وزارة في {c.sections.length} أقسام: {c.sections.map((s) => s.title.replace(/\s*\(ص[^)]+\)\s*$/, "")).join("، ")}
-                  {c.eligible < c.total ? ` — القابل للتقييم ${c.eligible} سؤال` : ""}
+                  {(() => {
+                    const names = c.sections.map((s) => s.title.replace(/\s*\(ص[^)]+\)\s*$/, ""));
+                    const sameAsChapter = names.length === 1 && names[0] === c.title;
+                    const head = `${c.total} ${spec.questionLabel ?? "سؤال وزارة"}`;
+                    const body = sameAsChapter
+                      ? head
+                      : `${head} في ${c.sections.length} أقسام: ${names.join("، ")}`;
+                    return c.eligible < c.total ? `${body} — القابل للتقييم ${c.eligible} سؤال` : body;
+                  })()}
                 </span>
               </span>
             </label>
