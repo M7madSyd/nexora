@@ -4,7 +4,7 @@ import Icon from "./Icon";
 
 import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel } from "./QuestionMedia";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { recordActivity } from "@/lib/progress";
@@ -208,7 +208,7 @@ export default function QuizRunner({
                 <li key={m.id} className="card p-3 text-sm">
                   <p className="font-bold mb-1"><Inline text={m.question} /></p>
                   <QuestionFigures q={m} />
-                  <p className="text-[var(--good)]">✓ الإجابة: <Inline text={m.options[m.correctIndex]} /></p>
+                  <p className="text-[var(--good)]">✓ الإجابة: <Inline text={optionLabel(m.options, m.correctIndex)} /></p>
                   {m.explanation ? <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p> : null}
                   <AnswerKeyBlock q={m} />
                   <SourceLine q={m} />

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel } from "./QuestionMedia";
 
 type TimedSession = { picked: (number | null)[]; idx: number; left: number; savedAt: number };
 
@@ -148,7 +148,7 @@ export default function TimedExam({
                     إجابتك: {p === null ? "سيبتها من غير إجابة" : m.options[p]}
                   </p>
                 )}
-                <p className="text-[var(--good)]">✓ الصح: <Inline text={m.options[m.correctIndex]} /></p>
+                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m.options, m.correctIndex)} /></p>
                 {m.explanation ? <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p> : null}
                 <AnswerKeyBlock q={m} />
                 <SourceLine q={m} />

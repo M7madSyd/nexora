@@ -6,7 +6,7 @@ import type { PaperSpec } from "@/lib/exam-specs";
 import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel } from "./QuestionMedia";
 import AppealStatus from "./AppealStatus";
 
 export default function ComprehensiveExam({
@@ -124,9 +124,9 @@ export default function ComprehensiveExam({
                 </p>
                 <QuestionFigures q={m} />
                 {!ok && (
-                  <p className="text-[var(--bad)] mb-1">إجابتك: {p === null ? "سيبتها من غير إجابة" : <Inline text={m.options[p]} />}</p>
+                  <p className="text-[var(--bad)] mb-1">إجابتك: {p === null ? "سيبتها من غير إجابة" : <Inline text={optionLabel(m.options, p)} />}</p>
                 )}
-                <p className="text-[var(--good)]">✓ الصح: <Inline text={m.options[m.correctIndex]} /></p>
+                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m.options, m.correctIndex)} /></p>
                 <AnswerKeyBlock q={m} />
                 <SourceLine q={m} />
               </div>

@@ -2,6 +2,13 @@
 
 import type { QuizQuestion } from "@/lib/content/types";
 
+/** نص الاختيار زي ما هو، ولو الاختيار جوه صورة السؤال (البنك العربي) بنعرض حرفه. */
+export function optionLabel(options: string[], i: number | null): string {
+  if (i === null || i === undefined) return "";
+  const t = (options[i] ?? "").trim();
+  return t || ["أ", "ب", "ج", "د"][i] || "";
+}
+
 /** صور الأشكال المرافقة للسؤال (سؤال الوزارة الأصلي). */
 export function QuestionFigures({ q }: { q: QuizQuestion }) {
   const figs = q.figures ?? [];
