@@ -36,6 +36,20 @@ export type PaperSpec = {
   practiceNote?: string;
   /** إزاي نسمي السؤال في العدّ والملاحظات (افتراضي: سؤال وزارة) */
   questionLabel?: string;
+  /** أقسام الورقة بالترتيب الرسمي، بدرجة كل سؤال وعدد أسئلته */
+  sections?: PaperSectionSpec[];
+  /** الوقت المسموح، بالنص اللي بيتطبع على الورقة */
+  timeAllowed?: string;
+  /** ملاحظة على تقسيمة الدرجات جوه الأقسام، لو مش مطبوعة في مصدر رسمي */
+  sectionsNote?: string;
+};
+
+export type PaperSectionSpec = {
+  key: string;
+  label: string;
+  count: number;
+  marksPerQuestion: number;
+  kind: "objective" | "essay";
 };
 
 export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
@@ -49,6 +63,14 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     specNote:
       "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة دلوقتي على الـ٤٤ اختيار فقط؛ المقالي بيتضاف لما تتوفر أسئلته.",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
+    sections: [
+      { key: "s1", label: "أولًا: أسئلة موضوعية (اختيار من متعدد)", count: 32, marksPerQuestion: 1, kind: "objective" },
+      { key: "s2", label: "ثانيًا: أسئلة موضوعية (اختيار من متعدد)", count: 12, marksPerQuestion: 2, kind: "objective" },
+      { key: "s3", label: "ثالثًا: أسئلة مقالية", count: 2, marksPerQuestion: 2, kind: "essay" },
+    ],
+    timeAllowed: "لم يُطبع على نموذج الوزارة",
+    sectionsNote: "تقسيمة الدرجات جوه الاختيار من متعدد (٣٢ سؤال بدرجة و١٢ بدرجتين) مش مطبوعة في نموذج الوزارة؛ معمولة على قياس الفيزياء لحد ما الوزارة تنشر رقمها.",
+
   },
   physics: {
     subjectId: "physics",
@@ -60,6 +82,13 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     specNote:
       "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة دلوقتي على الـ٤٤ اختيار فقط؛ المقالي بيتضاف لما تتوفر أسئلته.",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
+    sections: [
+      { key: "s1", label: "أولًا: أسئلة موضوعية (اختيار من متعدد)", count: 32, marksPerQuestion: 1, kind: "objective" },
+      { key: "s2", label: "ثانيًا: أسئلة موضوعية (اختيار من متعدد)", count: 12, marksPerQuestion: 2, kind: "objective" },
+      { key: "s3", label: "ثالثًا: أسئلة مقالية", count: 2, marksPerQuestion: 2, kind: "essay" },
+    ],
+    timeAllowed: "لم يُطبع على نموذج الوزارة",
+
   },
   arabic: {
     subjectId: "arabic",
@@ -87,6 +116,14 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
       "المواصفة: ٤٢ سؤالًا (٣٩ اختيار من متعدد + ٣ أسئلة مقالية)، ٦٠ درجة (٥١ للاختيار و٩ للمقالي). المصدر: نفس تغطية مواصفات الوزارة بتاريخ ٢٧ يونيو ٢٠٢٦. الورقة دلوقتي على الـ٣٩ اختيار فقط.",
     difficultyNote: "توزيع الصعوبة للغة الإنجليزية مش منشور في المصدر المتاح، فمفيش نسبة مستهدفة هنا.",
     specSource: "https://www.youm7.com/story/2026/6/27/عدد-الأسئلة-وتوزيع-درجات-مواد-المجموع-بالثانوية-العامة-استعدادا-لأمتحان/7462563",
+    sections: [
+      { key: "s1", label: "Section 1 — objective (1 mark)", count: 27, marksPerQuestion: 1, kind: "objective" },
+      { key: "s2", label: "Section 2 — objective (2 marks)", count: 12, marksPerQuestion: 2, kind: "objective" },
+      { key: "s3", label: "Section 3 — essay (2 marks)", count: 2, marksPerQuestion: 2, kind: "essay" },
+      { key: "s4", label: "Section 4 — essay (5 marks)", count: 1, marksPerQuestion: 5, kind: "essay" },
+    ],
+    timeAllowed: "لم يُطبع على نموذج الوزارة",
+
   },
   mathpure: {
     subjectId: "mathpure",
@@ -101,6 +138,13 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     difficultyNote: "التصنيف (سهل/متوسط/صعب) في ورقة ٢٠٢٥ جاي من قراءة السؤال نفسه، مش مراجَع من مدرس.",
     practiceNote:
       "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الورقة بتتسحب من أسئلة امتحانات الوزارة اللي إجاباتها مؤكدة بس، وعددها بيتكتب فوق كل ورقة.",
+    sections: [
+      { key: "s1", label: "أولًا: أسئلة موضوعية (درجة لكل سؤال)", count: 10, marksPerQuestion: 1, kind: "objective" },
+      { key: "s2", label: "ثانيًا: أسئلة موضوعية (درجتان لكل سؤال)", count: 8, marksPerQuestion: 2, kind: "objective" },
+      { key: "s3", label: "ثالثًا: أسئلة مقالية (درجتان لكل سؤال)", count: 2, marksPerQuestion: 2, kind: "essay" },
+    ],
+    timeAllowed: "ساعتان",
+
   },
   mathapplied: {
     subjectId: "mathapplied",

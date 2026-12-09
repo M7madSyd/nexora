@@ -36,6 +36,31 @@ export default function ComprehensiveExam({
     () => picked.filter((p, i) => p !== null && p === questions[i].correctIndex).length,
     [picked, questions]
   );
+
+  /** درجة كل سؤال حسب قسمه الرسمي، وترتيب الأقسام زي ما هي على الورقة */
+  const meta = useMemo(() => {
+    if (!draw.sections.length) return questions.map(() => ({ label: "", marks: 1, key: "" }));
+    const out: { label: string; marks: number; key: string }[] = [];
+    for (const sec of draw.sections) {
+      for (let i = 0; i < sec.questions.length; i++) {
+        out.push({ label: sec.label, marks: sec.marksPerQuestion, key: sec.key });
+      }
+    }
+    return out;
+  }, [draw.sections, questions]);
+
+  const marksScore = useMemo(
+    () =>
+      picked.reduce<number>(
+        (n, p, i) => (p !== null && p === questions[i].correctIndex ? n + (meta[i]?.marks ?? 1) : n),
+        0
+      ),
+    [picked, questions, meta]
+  );
+  const marksFilled = useMemo(
+    () => meta.reduce<number>((n, m) => n + (m?.marks ?? 1), 0),
+    [meta]
+  );
   const answered = picked.filter((p) => p !== null).length;
 
   function submit() {
@@ -43,6 +68,48 @@ export default function ComprehensiveExam({
     recordScore(scoreId, score, questions.length);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  const paperStructure = draw.sections.length ? (
+    <div className="card p-4 mb-4 text-sm">
+      <p className="font-black mb-2">
+        شكل الورقة: {questions.length} سؤال اختياري • الدرجة الكلية {draw.marksTotal} •{" "}
+        {spec.timeAllowed ? `الوقت: ${spec.timeAllowed}` : "الوقت مش مطبوع في المصدر"}
+      </p>
+      <table className="w-full text-xs">
+        <thead>
+          <tr className="text-[var(--text)]">
+            <th className="text-right p-1">القسم</th>
+            <th className="p-1">مطلوب</th>
+            <th className="p-1">موجود</th>
+            <th className="p-1">درجة/سؤال</th>
+            <th className="p-1">درجات القسم</th>
+          </tr>
+        </thead>
+        <tbody>
+          {draw.sections.map((sec) => (
+            <tr key={sec.key} className={sec.filled < sec.required ? "text-[var(--bad)]" : ""}>
+              <td className="text-right p-1">
+                {sec.label}
+                {sec.kind === "essay" && sec.filled === 0 ? (
+                  <span className="block text-[10px]">مش متاح لحد الآن — القسم ده مش داخل في الدرجة</span>
+                ) : null}
+              </td>
+              <td className="p-1 text-center">{sec.required}</td>
+              <td className="p-1 text-center font-bold">{sec.filled}</td>
+              <td className="p-1 text-center">{sec.marksPerQuestion}</td>
+              <td className="p-1 text-center">
+                {sec.filled * sec.marksPerQuestion} من {sec.required * sec.marksPerQuestion}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-[11px] text-[var(--text-dim)] mt-2">
+        الأسئلة اللي بدرجتين هي أصعب أسئلة الورقة، وبتتحط في القسم الثاني زي ما المواصفة بتطلب.
+      </p>
+      {spec.sectionsNote ? <p className="text-[11px] text-[var(--text-dim)] mt-1">{spec.sectionsNote}</p> : null}
+    </div>
+  ) : null;
 
   const settings = (
     <details className="card p-4 mb-4 text-sm">
@@ -56,8 +123,9 @@ export default function ComprehensiveExam({
           </p>
         ) : (
           <p>
-            <b className="text-[var(--text)]">المواصفة:</b> {spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا،
-            الدرجة الكلية {spec.totalMarks}. الورقة دلوقتي على الـ{questions.length} اختيار من متعدد فقط، والمقالي مش مضاف.
+            <b className="text-[var(--text)]">المواصفة:</b> {spec.totalMarks} درجة على{" "}
+            {spec.sections ? `${spec.sections.length} أقسام بالترتيب الرسمي` : `${spec.mcqCount + spec.essayCount} سؤالًا`}. الورقة دلوقتي
+            فيها {questions.length} سؤال اختياري ({marksFilled} درجة)، والأقسام الفاضية مكتوبة فوق إنها مش متاحة.
           </p>
         )}
         <p>
@@ -105,9 +173,11 @@ export default function ComprehensiveExam({
     const pct = questions.length ? Math.round((score / questions.length) * 100) : 0;
     return (
       <div>
+        {paperStructure}
         {settings}
         <div className="card p-6 text-center mb-4">
-          <h2 className="text-2xl font-black mb-1">نتيجتك: {score} من {questions.length}</h2>
+          <h2 className="text-2xl font-black mb-1">نتيجتك: {marksScore} من {marksFilled} درجة</h2>
+          <p className="text-sm font-bold mb-1">({score} سؤال صح من {questions.length})</p>
           <p className="grad-text text-xl font-black mb-1">{pct}%</p>
           <p className="text-sm text-[var(--text-dim)]">الفصول: {chaptersLabel}</p>
           <p className="text-xs text-[var(--text-dim)] mt-1">
@@ -160,7 +230,17 @@ export default function ComprehensiveExam({
   return (
     <div>
       {drawNotes}
+      {paperStructure}
       {settings}
+      {meta[idx] && (idx === 0 || meta[idx].key !== meta[idx - 1]?.key) ? (
+        <div className="card p-3 mb-3 border !border-[var(--accent)]">
+          <p className="font-black text-sm">{meta[idx].label}</p>
+          <p className="text-xs text-[var(--text-dim)]">
+            كل سؤال في القسم ده بدرجة {meta[idx].marks}. عدد أسئلته:{" "}
+            {draw.sections.find((sec) => sec.key === meta[idx].key)?.filled ?? 0}.
+          </p>
+        </div>
+      ) : null}
       <div className="flex items-center justify-between mb-3 text-sm text-[var(--text-dim)]">
         <span>سؤال {idx + 1} من {questions.length} • جاوبت {answered}</span>
         <span className="chip">✓ {score} صح</span>

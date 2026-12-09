@@ -13,8 +13,22 @@ export type PlanRow = {
   note?: string;
 };
 
+export type PaperSection = {
+  key: string;
+  label: string;
+  marksPerQuestion: number;
+  kind: "objective" | "essay";
+  required: number;
+  filled: number;
+  questions: QuizQuestion[];
+};
+
 export type DrawResult = {
   questions: QuizQuestion[];
+  /** أقسام الورقة بالترتيب الرسمي — القسم الفاضي بيتعرض على الورقة إنه فاضي، مش بيختفي */
+  sections: PaperSection[];
+  marksTotal: number;
+  marksFilled: number;
   rows: PlanRow[];
   target: number;
   available: number;
@@ -183,5 +197,78 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
   });
 
   const shuffled = shuffle(questions, rand);
-  return { questions: shuffled, rows, target, available, notes, counts, hardQuota };
+  const marksTotal = spec.totalMarks;
+  const specSections = spec.sections ?? [];
+  if (!specSections.length) {
+    return {
+      questions: shuffled,
+      sections: [],
+      marksTotal,
+      marksFilled: shuffled.length,
+      rows,
+      target,
+      available,
+      notes,
+      counts,
+      hardQuota,
+    };
+  }
+
+  // ترتيب الأقسام الموضوعية الرسمي: القسم الأخير هو اللي بدرجة أعلى، فبياخد أصعب الأسئلة،
+  // والقسم الأول بياخد الأسهل. الترتيب اللي بيتعرض على الورقة هو ترتيب المواصفة.
+  const objSections = specSections.filter((x) => x.kind === "objective");
+  const rank = (q: QuizQuestion) => (q.difficulty === "صعب" ? 0 : q.difficulty === "متوسط" ? 1 : 2);
+  const byRank = [...shuffled].sort((a, b) => rank(a) - rank(b));
+  const bucket: Record<string, QuizQuestion[]> = {};
+  let restPool = byRank;
+  if (objSections.length > 1) {
+    const high = objSections[objSections.length - 1];
+    const takeHigh = Math.min(high.count, restPool.length);
+    bucket[high.key] = restPool.slice(0, takeHigh);
+    restPool = restPool.slice(takeHigh);
+  }
+  for (const sec of objSections) {
+    if (bucket[sec.key]) continue;
+    const take = Math.min(sec.count, restPool.length);
+    bucket[sec.key] = restPool.slice(0, take);
+    restPool = restPool.slice(take);
+  }
+
+  const paperSections: PaperSection[] = specSections.map((sec) => {
+    const qs = sec.kind === "objective" ? shuffle(bucket[sec.key] ?? [], rand) : [];
+    return {
+      key: sec.key,
+      label: sec.label,
+      marksPerQuestion: sec.marksPerQuestion,
+      kind: sec.kind,
+      required: sec.count,
+      filled: qs.length,
+      questions: qs,
+    };
+  });
+
+  for (const sec of paperSections) {
+    if (sec.filled >= sec.required) continue;
+    const short = sec.required - sec.filled;
+    notes.push(
+      sec.kind === "essay"
+        ? `القسم «${sec.label}» لسه فاضي: المواصفة بتطلب ${sec.required} سؤال مقالي (${sec.required * sec.marksPerQuestion} درجة)، ومفيش أسئلة مقالية في المصدر لحد الآن. القسم مكتوب على الورقة إنه مش متاح ومش داخل في الدرجة.`
+        : `القسم «${sec.label}» ناقص ${short} سؤال (${short * sec.marksPerQuestion} درجة) لأن البنك مفيهوش كفاية في الفصول المختارة.`
+    );
+  }
+
+  const ordered = paperSections.flatMap((sec) => sec.questions);
+  const marksFilled = paperSections.reduce((n, sec) => n + sec.filled * sec.marksPerQuestion, 0);
+  return {
+    questions: ordered,
+    sections: paperSections,
+    marksTotal,
+    marksFilled,
+    rows,
+    target,
+    available,
+    notes,
+    counts,
+    hardQuota,
+  };
 }
