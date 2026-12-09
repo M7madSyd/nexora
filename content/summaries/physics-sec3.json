@@ -240,11 +240,6 @@
           "id": "ch1-s4",
           "title": "قانون أوم للدائرة المغلقة",
           "bookPages": "٨-١٢",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch1-fig-1-5.png",
-            "caption": "شكل (1-5): علاقة جهد البطارية بالقوة الدافعة الكهربية لها",
-            "bookPage": "٩"
-          },
           "keyPoints": [
             {
               "kind": "rule",
@@ -360,6 +355,13 @@
               "answer": "شدة التيار ٠٫٥ أمبير (0.5 A).",
               "difficulty": "سهل",
               "bookPage": "١٢"
+            }
+          ],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch1-fig-1-5.png",
+              "caption": "شكل (1-5): علاقة جهد البطارية بالقوة الدافعة الكهربية لها",
+              "bookPage": "٩"
             }
           ]
         },
@@ -631,11 +633,6 @@
           "id": "ch2-s1",
           "title": "المجال المغناطيسي لتيار كهربي في سلك مستقيم",
           "bookPages": "٢٦-٢٨",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch2-fig-2-1.png",
-            "caption": "شكل (٢-١): توزيع برادة حديد حول سلك يمر به تيار",
-            "bookPage": "٢٦"
-          },
           "keyPoints": [
             {
               "kind": "idea",
@@ -720,7 +717,14 @@
               "bookPage": "٢٧"
             }
           ],
-          "exercises": []
+          "exercises": [],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch2-fig-2-1.png",
+              "caption": "شكل (٢-١): توزيع برادة حديد حول سلك يمر به تيار",
+              "bookPage": "٢٦"
+            }
+          ]
         },
         {
           "id": "ch2-s2",
@@ -848,11 +852,6 @@
           "id": "ch2-s4",
           "title": "القوة المؤثرة على سلك يمر به تيار وقاعدة فلمنج لليد اليسرى",
           "bookPages": "٣٣-٣٥",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch2-fig-2-7-2-8.png",
-            "caption": "شكل (٢-٧) القوة الناشئة عن مجال مغناطيسي على سلك يمر به تيار، وشكل (٢-٨) قاعدة فلمنج لليد اليسرى",
-            "bookPage": "٣٣"
-          },
           "keyPoints": [
             {
               "kind": "idea",
@@ -917,7 +916,19 @@
               "bookPage": "٣٤"
             }
           ],
-          "exercises": []
+          "exercises": [],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch2-fig-2-7.png",
+              "caption": "شكل (٢-٧): القوة الناشئة عن مجال مغناطيسي على سلك يمر به تيار",
+              "bookPage": "٣٣"
+            },
+            {
+              "src": "/summaries/figs/physics-sec3/ch2-fig-2-8.png",
+              "caption": "شكل (٢-٨): قاعدة فلمنج لليد اليسرى",
+              "bookPage": "٣٣"
+            }
+          ]
         },
         {
           "id": "ch2-s5",
@@ -1046,11 +1057,6 @@
           "id": "ch2-s7",
           "title": "الجلفانومتر ذو الملف المتحرك",
           "bookPages": "٣٩-٤٠",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch2-fig-2-12.png",
-            "caption": "شكل (٢-١٢): أشكال توضيحية للجلفانومتر",
-            "bookPage": "٣٩"
-          },
           "keyPoints": [
             {
               "kind": "idea",
@@ -1103,17 +1109,19 @@
               "bookPage": "٤٠"
             }
           ],
-          "exercises": []
+          "exercises": [],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch2-fig-2-12.png",
+              "caption": "شكل (٢-١٢): أشكال توضيحية للجلفانومتر",
+              "bookPage": "٣٩"
+            }
+          ]
         },
         {
           "id": "ch2-s8",
           "title": "تحويل الجلفانومتر إلى أميتر وإلى فولتميتر",
           "bookPages": "٤١-٤٣",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch2-fig-2-13.png",
-            "caption": "شكل (٢-١٣): تحويل الجلفانومتر إلى أميتر",
-            "bookPage": "٤١"
-          },
           "keyPoints": [
             {
               "kind": "idea",
@@ -1178,7 +1186,14 @@
               "bookPage": "٤٣"
             }
           ],
-          "exercises": []
+          "exercises": [],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch2-fig-2-13.png",
+              "caption": "شكل (٢-١٣): تحويل الجلفانومتر إلى أميتر",
+              "bookPage": "٤١"
+            }
+          ]
         },
         {
           "id": "ch2-s9",
@@ -1437,11 +1452,6 @@
           "id": "ch3-s1",
           "title": "الظاهرة الكهرومغناطيسية وتجربة فاراداي",
           "bookPages": "٥٤-٥٦",
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-1.png",
-            "caption": "شكل (٣-١أ) و(٣-١ب): تجربة فاراداي، اتجاه التيار المستحث عند إدخال المغناطيس في الملف وعند إخراجه منه",
-            "bookPage": "٥٥"
-          },
           "keyPoints": [
             {
               "kind": "idea",
@@ -1499,7 +1509,14 @@
               "bookPage": "٥٦"
             }
           ],
-          "exercises": []
+          "exercises": [],
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-1.png",
+              "caption": "شكل (٣-١أ) و(٣-١ب): تجربة فاراداي، اتجاه التيار المستحث عند إدخال المغناطيس في الملف وعند إخراجه منه",
+              "bookPage": "٥٥"
+            }
+          ]
         },
         {
           "id": "ch3-s2",
@@ -1546,11 +1563,18 @@
           ],
           "formulas": [],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-2.png",
-            "caption": "شكل (٣-٢): قاعدة لنز",
-            "bookPage": "٥٧"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-2.png",
+              "caption": "شكل (٣-٢): قاعدة لنز",
+              "bookPage": "٥٧"
+            },
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-3.png",
+              "caption": "شكل (٣-٣): قاعدة اليد اليمنى لفلمنج",
+              "bookPage": "٥٨"
+            }
+          ]
         },
         {
           "id": "ch3-s3",
@@ -1763,11 +1787,13 @@
             }
           ],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-7.png",
-            "caption": "شكل (٣-٧): توليد قوة دافعة مستحثة في سلك مستقيم",
-            "bookPage": "٦٥"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-7.png",
+              "caption": "شكل (٣-٧): توليد قوة دافعة مستحثة في سلك مستقيم",
+              "bookPage": "٦٥"
+            }
+          ]
         },
         {
           "id": "ch3-s7",
@@ -1860,11 +1886,13 @@
             }
           ],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-10a.png",
-            "caption": "شكل (٣-١٠أ): مولد التيار المتردد",
-            "bookPage": "٦٨"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-10a.png",
+              "caption": "شكل (٣-١٠أ): مولد التيار المتردد",
+              "bookPage": "٦٨"
+            }
+          ]
         },
         {
           "id": "ch3-s8",
@@ -2037,11 +2065,13 @@
             }
           ],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-14.png",
-            "caption": "شكل (٣-١٤): رمز المحول",
-            "bookPage": "٧٣"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-14.png",
+              "caption": "شكل (٣-١٤): رمز المحول",
+              "bookPage": "٧٣"
+            }
+          ]
         },
         {
           "id": "ch3-s11",
@@ -2088,11 +2118,13 @@
           ],
           "formulas": [],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch3-fig-3-18.png",
-            "caption": "شكل (٣-١٨): عمل المحرك (الموتور) المستمر",
-            "bookPage": "٧٨"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch3-fig-3-18.png",
+              "caption": "شكل (٣-١٨): عمل المحرك (الموتور) المستمر",
+              "bookPage": "٧٨"
+            }
+          ]
         },
         {
           "id": "ch3-s12",
@@ -2578,11 +2610,13 @@
             }
           ],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch4-reactance-curve.png",
-            "caption": "العلاقة بين التردد وكلا من (X_L , X_C , R , Z)",
-            "bookPage": "٩٩"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch4-reactance-curve.png",
+              "caption": "العلاقة بين التردد وكلا من (X_L , X_C , R , Z)",
+              "bookPage": "٩٩"
+            }
+          ]
         },
         {
           "id": "ch4-s7",
@@ -2647,11 +2681,13 @@
             }
           ],
           "exercises": [],
-          "figure": {
-            "src": "/summaries/figs/physics-sec3/ch4-osc-states.png",
-            "caption": "أوضاع الدائرة المهتزة خلال دورة كاملة من (a) إلى (d)",
-            "bookPage": "١٠٠"
-          }
+          "figures": [
+            {
+              "src": "/summaries/figs/physics-sec3/ch4-osc-states.png",
+              "caption": "أوضاع الدائرة المهتزة خلال دورة كاملة من (a) إلى (d)",
+              "bookPage": "١٠٠"
+            }
+          ]
         },
         {
           "id": "ch4-s8",
