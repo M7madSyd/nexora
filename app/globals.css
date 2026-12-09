@@ -199,3 +199,12 @@ input[type="range"]::-moz-range-thumb {
   overflow-y: hidden;
   vertical-align: bottom;
 }
+/* A formula that does not fit on the line: first shrink it a little so it stays
+   in the sentence, and if it still does not fit give it its own centred line
+   instead of leaving half of it behind a scrollbar. */
+.katex-wrap.is-tight { font-size: 0.85em; }
+.katex-wrap.is-wide {
+  display: block;
+  text-align: center;
+  margin: 0.4rem 0;
+}

@@ -52,6 +52,30 @@ export default function SummarySections({ sections }: { sections: SummarySection
     }, {})
   );
 
+  // A formula wider than the line reads as a broken expression on a phone:
+  // shrink it first, then give it its own centred line if it still overflows.
+  useEffect(() => {
+    const overflowing = () =>
+      Array.from(document.querySelectorAll<HTMLElement>(".katex-wrap")).filter(
+        (el) => el.scrollWidth > el.clientWidth + 1
+      );
+    const fit = () => {
+      overflowing().forEach((el) => {
+        if (!el.classList.contains("is-wide")) el.classList.add("is-tight");
+      });
+      requestAnimationFrame(() => {
+        overflowing().forEach((el) => el.classList.add("is-wide"));
+      });
+    };
+    fit();
+    const t1 = window.setTimeout(fit, 350);
+    window.addEventListener("resize", fit);
+    return () => {
+      window.clearTimeout(t1);
+      window.removeEventListener("resize", fit);
+    };
+  }, [open, sections]);
+
   useEffect(() => {
     const applyHash = () => {
       const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
