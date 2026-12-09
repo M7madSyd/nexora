@@ -33,7 +33,10 @@ export default function ExamsPage() {
                 <Link href={`/exams/${s.id}/comprehensive`} className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل</Link>
               )}
               {s.id === "math" && (
-                <Link href="/exams/mathpure/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — بحتة</Link>
+                <>
+                  <Link href="/exams/mathpure/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — بحتة</Link>
+                  <Link href="/exams/mathapplied/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — تطبيقية</Link>
+                </>
               )}
               <Link href={`/exams/${s.id}?mode=timed`} className={`btn text-xs px-3 py-2 text-center ${["chemistry", "physics", "arabic", "english"].includes(s.id) ? "btn-ghost" : "btn-primary"}`}>⏱ امتحان مؤقت</Link>
               <Link href={`/exams/${s.id}`} className="btn btn-ghost text-xs px-3 py-2 text-center">تدريب</Link>

@@ -6,7 +6,7 @@ import type { PaperSpec } from "@/lib/exam-specs";
 import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
 import AppealStatus from "./AppealStatus";
 
 export default function ComprehensiveExam({
@@ -131,9 +131,9 @@ export default function ComprehensiveExam({
                 </p>
                 <QuestionFigures q={m} />
                 {!ok && (
-                  <p className="text-[var(--bad)] mb-1">إجابتك: {p === null ? "سيبتها من غير إجابة" : <Inline text={optionLabel(m.options, p)} />}</p>
+                  <p className="text-[var(--bad)] mb-1">إجابتك: {p === null ? "سيبتها من غير إجابة" : <Inline text={optionLabel(m, p)} />}</p>
                 )}
-                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m.options, m.correctIndex)} /></p>
+                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m, m.correctIndex)} /></p>
                 <AnswerKeyBlock q={m} />
                 <SourceLine q={m} />
               </div>
@@ -181,7 +181,7 @@ export default function ComprehensiveExam({
                 onClick={() => setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)))}
                 className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)]" : ""}`}
               >
-                <span className="ml-2 text-[var(--text-dim)]">{["أ", "ب", "ج", "د"][i]}.</span>
+                <span className="ml-2 text-[var(--text-dim)]">{markerOf(q, i)}.</span>
                 <Inline text={opt} />
               </button>
             );

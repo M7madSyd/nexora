@@ -29,7 +29,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 3",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q2",
@@ -51,7 +52,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 4",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q3",
@@ -73,7 +75,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 4",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q4",
@@ -94,7 +97,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 4",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q5",
@@ -115,7 +119,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 5",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q6",
@@ -136,7 +141,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 5",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q7",
@@ -157,7 +163,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 7",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q8",
@@ -178,7 +185,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 7",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q9",
@@ -199,7 +207,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 7",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q10",
@@ -220,7 +229,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 7",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q11",
@@ -241,7 +251,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 8",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q12",
@@ -262,7 +273,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 8",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q13",
@@ -283,7 +295,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 9",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q14",
@@ -304,7 +317,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 9",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q15",
@@ -325,7 +339,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 9",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q16",
@@ -346,7 +361,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q17",
@@ -367,7 +383,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q18",
@@ -388,7 +405,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q19",
@@ -409,7 +427,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 10",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q20",
@@ -430,7 +449,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q21",
@@ -451,7 +471,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q22",
@@ -472,7 +493,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 11",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q23",
@@ -493,7 +515,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q24",
@@ -514,7 +537,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 12",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q25",
@@ -536,7 +560,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q26",
@@ -558,7 +583,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q27",
@@ -580,7 +606,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 14",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q28",
@@ -602,7 +629,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q29",
@@ -624,7 +652,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q30",
@@ -646,7 +675,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 15",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q31",
@@ -667,7 +697,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 16",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q32",
@@ -688,7 +719,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 16",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q33",
@@ -709,7 +741,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 17",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q34",
@@ -730,7 +763,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 17",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q35",
@@ -751,7 +785,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 17",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q36",
@@ -772,7 +807,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 18",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q37",
@@ -793,7 +829,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 18",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q38",
@@ -814,7 +851,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 18",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q39",
@@ -835,7 +873,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 18",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q40",
@@ -856,7 +895,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 19",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q41",
@@ -877,7 +917,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 19",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q42",
@@ -898,7 +939,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 19",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q43",
@@ -919,7 +961,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 19",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q44",
@@ -941,6 +984,7 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 20",
     "ministry": false,
     "paperEligible": false,
+    "optionMarkers": ["١", "٢", "٣", "٤"],
     "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
    },
    {
@@ -962,7 +1006,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 20",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q46",
@@ -983,7 +1028,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 20",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q47",
@@ -1004,7 +1050,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 21",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q48",
@@ -1025,7 +1072,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 21",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    },
    {
     "id": "arabic-2026-publisher-model9-q49",
@@ -1047,6 +1095,7 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 21",
     "ministry": false,
     "paperEligible": false,
+    "optionMarkers": ["١", "٢", "٣", "٤"],
     "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
    },
    {
@@ -1069,6 +1118,7 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص 22",
     "ministry": false,
     "paperEligible": false,
+    "optionMarkers": ["١", "٢", "٣", "٤"],
     "note": "مفتاح الإجابة غير مؤكد في نسخة الناشر — للتدريب فقط، مش بيدخل ورقة بتتحسب"
    },
    {
@@ -1090,7 +1140,8 @@ export const arLessons: Lesson[] = [
     "sourceUrl": "https://drive.google.com/file/d/1hr1GMEH5gz1Wpo7nLU3c4PWdfFN3a1f7/view",
     "bookPage": "ص 22",
     "ministry": false,
-    "paperEligible": true
+    "paperEligible": true,
+    "optionMarkers": ["١", "٢", "٣", "٤"]
    }
   ]
  }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
 
 type TimedSession = { picked: (number | null)[]; idx: number; left: number; savedAt: number };
 
@@ -148,7 +148,7 @@ export default function TimedExam({
                     إجابتك: {p === null ? "سيبتها من غير إجابة" : m.options[p]}
                   </p>
                 )}
-                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m.options, m.correctIndex)} /></p>
+                <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m, m.correctIndex)} /></p>
                 {m.explanation ? <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p> : null}
                 <AnswerKeyBlock q={m} />
                 <SourceLine q={m} />
@@ -200,7 +200,7 @@ export default function TimedExam({
                 }}
                 className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)] text-[var(--text)]" : ""}`}
               >
-                <span className="ml-2 text-[var(--text-dim)]">{["أ", "ب", "ج", "د"][i]}.</span>
+                <span className="ml-2 text-[var(--text-dim)]">{markerOf(q, i)}.</span>
                 <Inline text={opt} />
               </button>
             );

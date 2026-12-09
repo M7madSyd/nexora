@@ -1,6 +1,7 @@
 import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
+import { mathAppliedLessons } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
 /**
@@ -111,7 +112,7 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     specNote: "",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
     practiceNote:
-      "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الورقة بتتسحب من أسئلة امتحانات الوزارة اللي إجاباتها مؤكدة بس، وعددها بيتكتب فوق كل ورقة.",
+      "دي ورقة تدريب اختيار من متعدد على المنصة، مش نسخة مطابقة لورقة الوزارة. أسئلة الرياضيات المقالية بتتحل بالرسم، ومربع الكتابة على الموبايل مش بياخد رسم، فمفيش أسئلة مقالية هنا. الأسئلة دلوقتي من أقسام كتاب الرياضيات التطبيقية (الاستاتيكا والديناميكا) اللي على المنصة؛ ولما توصل ورقة وزارة بمفتاح إجاباتها، هي اللي تبقى ورقة التطبيقية الأساسية.",
     specSource: "https://www.youm7.com/story/2026/4/6/مواصفة-امتحان-مادة-الرياضيات-التطبيقية-20-سؤالا-منها-2-مقالى/7349931",
   },
 };
@@ -129,8 +130,10 @@ export type Chapter = {
 function chapterOf(l: Lesson): { id: string; title: string } {
   // معرّفات البنك على شكل chem-ch2-s1 / phys-ch4-s5
   const m = l.id.match(/^(chem|phys)-(ch\d+)-/);
-  const id = m ? `${m[1]}-${m[2]}` : l.id;
   const raw = (l.group ?? "").replace(/^[^\u0600-\u06FF]+/, "").trim();
+  // دروس الرياضيات من الكتاب بتتجمّع على الوحدة (الجبر، الهندسة، التفاضل، الميكانيكا، الديناميكا)
+  if (/^(app|math)-book-/.test(l.id)) return { id: `unit:${raw || l.title}`, title: raw || l.title };
+  const id = m ? `${m[1]}-${m[2]}` : l.id;
   return { id, title: raw || l.title };
 }
 
@@ -141,12 +144,12 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     : subjectId === "physics" ? "phys-"
     : subjectId === "arabic" ? "ar-"
     : subjectId === "mathpure" ? "mathpure-"
-    : subjectId === "mathapplied" ? "mathapplied-"
+    : subjectId === "mathapplied" ? "app-book-"
     : "eng-";
   const source =
     subjectId === "arabic" ? arLessons
     : subjectId === "mathpure" ? [mathPure2025]
-    : subjectId === "mathapplied" ? []
+    : subjectId === "mathapplied" ? mathAppliedLessons
     : bankLessons;
   const out: Chapter[] = [];
   for (const l of source) {

@@ -2,11 +2,16 @@
 
 import type { QuizQuestion } from "@/lib/content/types";
 
-/** نص الاختيار زي ما هو، ولو الاختيار جوه صورة السؤال (البنك العربي) بنعرض حرفه. */
-export function optionLabel(options: string[], i: number | null): string {
+/** العلامة اللي بتتعرض جنب الاختيار: نفس العلامة المطبوعة في صورة السؤال لو معروفة. */
+export function markerOf(q: { optionMarkers?: string[] }, i: number): string {
+  return q.optionMarkers?.[i] ?? ["أ", "ب", "ج", "د"][i] ?? "";
+}
+
+/** نص الاختيار زي ما هو، ولو الاختيار جوه صورة السؤال بنعرض علامته المطبوعة. */
+export function optionLabel(q: { options: string[]; optionMarkers?: string[] }, i: number | null): string {
   if (i === null || i === undefined) return "";
-  const t = (options[i] ?? "").trim();
-  return t || ["أ", "ب", "ج", "د"][i] || "";
+  const t = (q.options[i] ?? "").trim();
+  return t || markerOf(q, i);
 }
 
 /** صور الأشكال المرافقة للسؤال (سؤال الوزارة الأصلي). */

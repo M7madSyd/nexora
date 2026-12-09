@@ -7,16 +7,16 @@ import ComprehensiveExam from "@/components/ComprehensiveExam";
 
 export const dynamic = "force-dynamic";
 
-type SubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure";
+type SubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied";
 const LABEL: Record<SubjectId, string> = {
   chemistry: "الكيمياء",
   physics: "الفيزياء",
   arabic: "اللغة العربية",
   english: "اللغة الإنجليزية",
   mathpure: "الرياضيات البحتة",
+  mathapplied: "الرياضيات التطبيقية",
 };
-// الرياضيات التطبيقية لسه مفيش لها بنك امتحانات على المنصة، فمسارها مقفول لحد ما يوصل.
-const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure"];
+const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure", "mathapplied"];
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
