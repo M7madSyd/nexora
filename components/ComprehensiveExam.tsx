@@ -44,7 +44,7 @@ export default function ComprehensiveExam({
   }
 
   const settings = (
-    <details className="card p-4 mb-4 text-sm" open={!done}>
+    <details className="card p-4 mb-4 text-sm">
       <summary className="font-black cursor-pointer">إعدادات الورقة والمواصفة</summary>
       <div className="mt-3 space-y-3 text-[var(--text-dim)]">
         <p><b className="text-[var(--text)]">الفصول المختارة:</b> {chaptersLabel}</p>
@@ -137,8 +137,20 @@ export default function ComprehensiveExam({
 
   const q = questions[idx];
 
+  // Draw caveats (a section that could not fill its share, a hard-quota shortfall)
+  // stay visible without opening the settings panel, and the first question is
+  // never pushed below a long table.
+  const drawNotes = draw.notes.length ? (
+    <div className="card p-3 mb-3 text-xs space-y-1">
+      {draw.notes.map((n) => (
+        <p key={n} className="text-[var(--bad)]">⚠️ {n}</p>
+      ))}
+    </div>
+  ) : null;
+
   return (
     <div>
+      {drawNotes}
       {settings}
       <div className="flex items-center justify-between mb-3 text-sm text-[var(--text-dim)]">
         <span>سؤال {idx + 1} من {questions.length} • جاوبت {answered}</span>
