@@ -7,8 +7,8 @@ import ComprehensiveExam from "@/components/ComprehensiveExam";
 
 export const dynamic = "force-dynamic";
 
-type SubjectId = "chemistry" | "physics";
-const LABEL: Record<SubjectId, string> = { chemistry: "الكيمياء", physics: "الفيزياء" };
+type SubjectId = "chemistry" | "physics" | "arabic" | "english";
+const LABEL: Record<SubjectId, string> = { chemistry: "الكيمياء", physics: "الفيزياء", arabic: "اللغة العربية", english: "اللغة الإنجليزية" };
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
@@ -28,8 +28,9 @@ export default async function ComprehensivePage({
   params: Promise<{ subject: string }>;
   searchParams: Promise<{ chapters?: string | string[]; r?: string }>;
 }) {
-  const { subject } = await params;
-  if (subject !== "chemistry" && subject !== "physics") return notFound();
+  const { subject: rawSubject } = await params;
+  if (!["chemistry", "physics", "arabic", "english"].includes(rawSubject)) return notFound();
+  const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
   const chapters = chaptersFor(subject);
   const sp = await searchParams;

@@ -1,5 +1,5 @@
 import type { QuizQuestion } from "./content/types";
-import { chaptersFor, PAPER_SPECS } from "./exam-specs";
+import { chaptersFor, PAPER_SPECS, type ExamSubjectId } from "./exam-specs";
 
 export type PlanRow = {
   sectionId: string;
@@ -93,7 +93,7 @@ function allocate(caps: number[], total: number): number[] {
  *   فإجمالي الورقة يلتزم بالنسبة حتى لو قسم بعينه أخد أكتر أو أقل.
  * - أي نقص بيتكتب صريح في ملاحظات الإعدادات.
  */
-export function drawPaper(subjectId: "chemistry" | "physics", chapterIds: string[], seed: string): DrawResult {
+export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: string): DrawResult {
   const spec = PAPER_SPECS[subjectId];
   const chapters = chaptersFor(subjectId).filter((c) => chapterIds.includes(c.id));
   const notes: string[] = [];

@@ -48,6 +48,7 @@ import { physBookCh7 } from "./ph-book7";
 import { physBookCh8 } from "./ph-book8";
 import { physBookReview } from "./ph-bookr";
 import { bankLessons } from "./bank";
+import { arLessons } from "./ar-bank";
 
 const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
@@ -131,7 +132,7 @@ const chemistry = {
     ...(l.id === "organic-alkanes-alkenes" ? [orgPolyAlkynes, orgCyclicBenzene, orgAlcohols, orgPhenols, orgAcids] : []),
   ]),
 };
-export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic(arabic), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
+export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic({ ...arabic, lessons: [...arLessons, ...arabic.lessons] }), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
 
 export function getSubject(id: string) {
   return subjects.find((s) => s.id === id);
