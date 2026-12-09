@@ -53,25 +53,32 @@ export default function SummarySections({ sections }: { sections: SummarySection
   );
 
   // A formula wider than the line reads as a broken expression on a phone:
-  // shrink it first, then give it its own centred line if it still overflows.
+  // shrink it a little, and if it still does not fit give it its own centred
+  // line. Measured from scratch each run (and only after the KaTeX fonts have
+  // loaded, otherwise fallback metrics mark short formulas as wide).
   useEffect(() => {
-    const overflowing = () =>
-      Array.from(document.querySelectorAll<HTMLElement>(".katex-wrap")).filter(
-        (el) => el.scrollWidth > el.clientWidth + 1
-      );
+    let cancelled = false;
     const fit = () => {
-      overflowing().forEach((el) => {
-        if (!el.classList.contains("is-wide")) el.classList.add("is-tight");
-      });
-      requestAnimationFrame(() => {
-        overflowing().forEach((el) => el.classList.add("is-wide"));
+      if (cancelled) return;
+      document.querySelectorAll<HTMLElement>(".katex-wrap").forEach((el) => {
+        el.classList.remove("is-tight", "is-wide");
+        if (el.scrollWidth > el.clientWidth + 1) {
+          el.classList.add("is-tight");
+          if (el.scrollWidth > el.clientWidth + 1) el.classList.add("is-wide");
+        }
       });
     };
-    fit();
-    const t1 = window.setTimeout(fit, 350);
+    const run = () => {
+      fit();
+      window.setTimeout(fit, 150);
+    };
+    if (typeof document !== "undefined" && document.fonts?.ready) document.fonts.ready.then(run);
+    else run();
+    const t = window.setTimeout(fit, 900);
     window.addEventListener("resize", fit);
     return () => {
-      window.clearTimeout(t1);
+      cancelled = true;
+      window.clearTimeout(t);
       window.removeEventListener("resize", fit);
     };
   }, [open, sections]);
