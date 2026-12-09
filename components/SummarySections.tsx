@@ -62,6 +62,8 @@ export default function SummarySections({ sections }: { sections: SummarySection
       if (cancelled) return;
       document.querySelectorAll<HTMLElement>(".katex-wrap").forEach((el) => {
         el.classList.remove("is-tight", "is-wide");
+        // a closed section has no layout width yet; it gets measured when it opens
+        if (el.clientWidth === 0) return;
         if (el.scrollWidth > el.clientWidth + 1) {
           el.classList.add("is-tight");
           if (el.scrollWidth > el.clientWidth + 1) el.classList.add("is-wide");
