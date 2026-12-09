@@ -15,10 +15,10 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
   }, [subjectId, lesson.id]);
   return (
     <div>
-      <div className="flex gap-2 mb-4">
-        {lesson.quiz.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {lesson.quiz.length > 20 ? `امتحان الدرس (سحب عشوائي من ${lesson.quiz.length} سؤال)` : `امتحان الدرس (${lesson.quiz.length})`}</button>}
+      <div className="flex flex-col sm:flex-row gap-2 mb-4">
+        {lesson.quiz.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {lesson.quiz.length > 20 ? `امتحان الدرس (${lesson.quiz.length} سؤال)` : `امتحان الدرس (${lesson.quiz.length})`}</button>}
         <button onClick={() => setTab("review")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "review" ? "btn-primary" : "btn-ghost"}`}><Icon name="note" size={18} /> مراجعة</button>
-        <FavoriteButton id={`${subjectId}/${lesson.id}`} />
+        <div className="sm:shrink-0"><FavoriteButton id={`${subjectId}/${lesson.id}`} /></div>
       </div>
       {tab === "quiz" ? (
         lesson.quiz.length > 0 ? (

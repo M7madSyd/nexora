@@ -1,5 +1,7 @@
 "use client";
 
+import Icon from "./Icon";
+
 import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
 import { QuizQuestion } from "@/lib/content/types";
@@ -81,21 +83,31 @@ export default function QuizRunner({
   const sessionKey = `nexora:quiz:${quizId}`;
 
   // كل الهوكس فوق قبل أي return مشروط
-  const [saved] = useState(() => loadSession(sessionKey));
+  // الحالة كلها بتبدأ فاضية على السيرفر والعميل مع بعض، والجلسة المحفوظة
+  // بتترجع بعد التركيب في effect. لو قرينا sessionStorage وقت أول رسم
+  // بيحصل اختلاف بين HTML السيرفر والعميل (React hydration error #418).
+  const [examSet, setExamSet] = useState<QuizQuestion[] | null>(null);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [done, setDone] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
   // الجلسة المحفوظة (الريفريش يرجعك لنفس الأسئلة) — غير كده نسحب أسئلة عشوائية جديدة كل محاولة
-  const [examSet, setExamSet] = useState<QuizQuestion[] | null>(() => {
+  useEffect(() => {
+    const saved = loadSession(sessionKey);
     if (saved) {
       const byId = new Map(pool.map((q) => [q.id, q]));
       const restored = saved.ids.map((id) => byId.get(id)).filter(Boolean) as QuizQuestion[];
-      if (restored.length > 0 && restored.length === saved.ids.length) return restored;
+      if (restored.length > 0 && restored.length === saved.ids.length) {
+        setExamSet(restored);
+        setIdx(Math.min(saved.idx, Math.max(0, restored.length - 1)));
+        setAnswers(saved.answers);
+      }
     }
-    return null;
-  });
-  const sessionValid = saved != null && examSet !== null;
-  const [idx, setIdx] = useState(() => (sessionValid ? Math.min(saved!.idx, Math.max(0, saved!.ids.length - 1)) : 0));
-  const [picked, setPicked] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<Answer[]>(() => (sessionValid ? saved!.answers : []));
-  const [done, setDone] = useState(false);
+    setHydrated(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // حفظ الجلسة أثناء الحل — الريفريش يرجعك لنفس المكان
   useEffect(() => {
@@ -122,20 +134,21 @@ export default function QuizRunner({
 
   // لو البنك صغير (20 أو أقل) نبدأ على طول بترتيب عشوائي بعد التحميل (عشان ميحصلش اختلاف مع السيرفر)
   useEffect(() => {
-    if (examSet === null && pool.length > 0 && pool.length <= EXAM_SIZE) begin();
+    if (hydrated && examSet === null && pool.length > 0 && pool.length <= EXAM_SIZE) begin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  if (!hydrated) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
   if (examSet === null) {
-    if (pool.length <= EXAM_SIZE) return <div className="card p-6 text-center text-[var(--text-dim)]">⏳</div>;
+    if (pool.length <= EXAM_SIZE) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
     return (
       <div className="card p-6 text-center">
-        <div className="text-4xl mb-2">📝</div>
+        <div className="mb-2 flex justify-center text-[var(--accent)]"><Icon name="exams" size={36} /></div>
         <h2 className="text-xl font-black mb-1">بنك الدرس: {pool.length} سؤال</h2>
         <p className="text-[var(--text-dim)] text-sm mb-5">
           كل محاولة بتسحب {EXAM_SIZE} سؤال عشوائي من البنك، ولو أعدتها هتلاقي أسئلة مختلفة
         </p>
-        <button onClick={begin} className="btn btn-primary w-full">🎯 ابدأ امتحان جديد ({EXAM_SIZE} سؤال)</button>
+        <button onClick={begin} className="btn btn-primary w-full">ابدأ امتحان جديد ({EXAM_SIZE} سؤال)</button>
       </div>
     );
   }
@@ -182,7 +195,7 @@ export default function QuizRunner({
     const missed = active.filter((_, i) => !answers[i]?.correct);
     return (
       <div className="card p-6 text-center">
-        <div className="text-5xl mb-2">{pct >= 60 ? "🏆" : "📖"}</div>
+        <div className="mb-2 flex justify-center text-[var(--accent)]"><Icon name={pct >= 60 ? "check" : "book"} size={44} /></div>
         <h2 className="text-2xl font-black mb-1">نتيجتك: {score} من {active.length}</h2>
         <p className="grad-text text-xl font-black mb-1">{pct}%</p>
         <p className="text-[var(--text-dim)] mb-5">{cheer}</p>
@@ -200,7 +213,7 @@ export default function QuizRunner({
             </ul>
           </div>
         )}
-        <button onClick={restart} className="btn btn-primary w-full">{pool.length > EXAM_SIZE ? "🎯 امتحان جديد بأسئلة مختلفة" : "🔄 أعد الامتحان (ترتيب جديد)"}</button>
+        <button onClick={restart} className="btn btn-primary w-full">{pool.length > EXAM_SIZE ? "امتحان جديد بأسئلة مختلفة" : "أعد الامتحان (ترتيب جديد)"}</button>
       </div>
     );
   }
@@ -209,7 +222,7 @@ export default function QuizRunner({
     <div>
       <div className="flex items-center justify-between mb-3 text-sm text-[var(--text-dim)]">
         <span>سؤال {idx + 1} من {active.length}</span>
-        <span className="chip">✅ {score} صح</span>
+        <span className="chip">✓ {score} صح</span>
       </div>
       <div className="h-1.5 rounded-full bg-[var(--bg-soft)] mb-5 overflow-hidden">
         <div className="h-full rounded-full" style={{ width: `${((idx + (picked !== null ? 1 : 0)) / active.length) * 100}%`, background: "var(--accent-solid)", transition: "width .3s" }} />
@@ -237,7 +250,7 @@ export default function QuizRunner({
         </div>
         {picked !== null && (
           <div className={`mt-4 p-4 rounded-xl text-sm leading-relaxed ${picked === q.correctIndex ? "bg-[rgba(52,211,153,.1)] border border-[var(--good)]" : "bg-[rgba(248,113,113,.08)] border border-[var(--bad)]"}`}>
-            <p className="font-black mb-1">{picked === q.correctIndex ? "✅ صح يا بطل!" : "❌ غلط، ركز في الشرح:"}</p>
+            <p className="font-black mb-1">{picked === q.correctIndex ? "✓ صح يا بطل!" : "✗ غلط، ركز في الشرح:"}</p>
             <p className="whitespace-pre-line text-[var(--text)]" style={{ unicodeBidi: "plaintext" }}><Inline text={q.explanation} /></p>
           </div>
         )}
@@ -250,7 +263,7 @@ export default function QuizRunner({
         )}
         {picked !== null && (
           <button onClick={next} className="btn btn-primary flex-1">
-            {idx + 1 >= active.length ? "شوف نتيجتك 🏁" : "السؤال اللي بعده ⬅"}
+            {idx + 1 >= active.length ? "شوف نتيجتك" : "السؤال اللي بعده"}
           </button>
         )}
       </div>

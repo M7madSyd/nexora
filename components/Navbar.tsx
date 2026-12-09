@@ -18,9 +18,14 @@ const items: { href: string; label: string; icon: IconName }[] = [
   { href: "/favorites", label: "المفضلة", icon: "favorites" },
 ];
 
+const primary = items.slice(0, 4);
+const secondary = items.slice(4);
+
 export default function Navbar() {
   const pathname = usePathname();
   const [isAdmin, setIsAdmin] = useState(false);
+  const [more, setMore] = useState(false);
+  useEffect(() => { setMore(false); }, [pathname]);
   useEffect(() => {
     const sb = getSupabase();
     if (!sb) return;
@@ -65,26 +70,49 @@ export default function Navbar() {
         </div>
       </nav>
       <div className="hidden md:block h-14" />
-      {/* Bottom nav (mobile) */}
+      {/* Bottom nav (mobile): four primary tabs + a "more" sheet, so labels never collide at 390px */}
+      {more && (
+        <button type="button" aria-label="إغلاق القائمة" onClick={() => setMore(false)} className="md:hidden fixed inset-0 z-40 bg-black/40" />
+      )}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-[var(--border)] backdrop-blur" style={{ background: "var(--nav-bg)" }}>
-        <div className={`grid ${isAdmin ? "grid-cols-10" : "grid-cols-9"}`}>
-          {items.map((it) => (
+        <div className="grid grid-cols-5">
+          {primary.map((it) => (
             <Link key={it.href} href={it.href}
-              className={`flex flex-col items-center py-2 text-[10px] ${pathname === it.href ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] leading-tight ${pathname === it.href ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
               <Icon name={it.icon} size={20} />
-              {it.label}
+              <span>{it.label}</span>
             </Link>
           ))}
-          {isAdmin && (
-            <Link href="/admin" className={`flex flex-col items-center py-2 text-[10px] ${pathname === "/admin" ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
-              <Icon name="admin" size={20} />
-              المدير
-            </Link>
-          )}
-          <div className="flex flex-col items-center py-2 text-[10px] text-[var(--text-dim)]">
-            <ThemeToggle />
-          </div>
+          <button type="button" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-label="المزيد من الأقسام"
+            className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] leading-tight ${more ? "text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+            <Icon name="arrow" size={20} className={more ? "rotate-90" : "-rotate-90"} />
+            <span>المزيد</span>
+          </button>
         </div>
+        {more && (
+          <div className="absolute bottom-full inset-x-0 mb-2 mx-2 rounded-2xl border border-[var(--border)] shadow-xl p-2 grid grid-cols-3 gap-1" style={{ background: "var(--nav-bg)" }}>
+            {secondary.map((it) => (
+              <Link key={it.href} href={it.href}
+                className={`flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-[11px] leading-tight ${pathname === it.href ? "bg-[var(--card-hover)] text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+                <Icon name={it.icon} size={20} />
+                <span>{it.label}</span>
+              </Link>
+            ))}
+            <Link href="/login" className={`flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-[11px] leading-tight ${pathname === "/login" ? "bg-[var(--card-hover)] text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+              <Icon name="account" size={20} />
+              <span>حسابي</span>
+            </Link>
+            {isAdmin && (
+              <Link href="/admin" className={`flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-[11px] leading-tight ${pathname === "/admin" ? "bg-[var(--card-hover)] text-[var(--accent)]" : "text-[var(--text-dim)]"}`}>
+                <Icon name="admin" size={20} />
+                <span>المدير</span>
+              </Link>
+            )}
+            <div className="flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-3 text-[11px] text-[var(--text-dim)]">
+              <ThemeToggle />
+            </div>
+          </div>
+        )}
       </nav>
     </>
   );
