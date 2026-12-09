@@ -11,12 +11,17 @@ const KIND_LABEL: Record<string, { label: string; icon: string; cls: string }> =
   warning: { label: "خد بالك", icon: "⚠️", cls: "border-amber-500/50" },
 };
 
-function Fig({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+function Fig({ src, alt, caption, bookPage }: { src: string; alt?: string; caption?: string; bookPage?: string }) {
   return (
     <figure className="my-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" className="w-full rounded-lg border border-[var(--border)] bg-white" />
-      {caption && <figcaption className="text-xs text-[var(--text-dim)] mt-1">{caption}</figcaption>}
+      <img src={src} alt={alt ?? caption ?? ""} loading="lazy" className="w-full rounded-lg border border-[var(--border)] bg-white" />
+      {(caption || bookPage) && (
+        <figcaption className="text-xs text-[var(--text-dim)] mt-1">
+          {caption}
+          {bookPage ? <span className="whitespace-nowrap"> (ص {bookPage})</span> : null}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -72,12 +77,14 @@ export default function SummarySections({ sections }: { sections: SummarySection
                 </span>
               </summary>
               <div className="px-4 pb-4">
+                {s.figure && <Fig {...s.figure} />}
                 <div className="space-y-2">
                   {s.keyPoints.map((k, i) => {
                     const st = KIND_LABEL[k.kind] ?? KIND_LABEL.idea;
                     return (
                       <div key={i} className={`card p-3 !border ${st.cls}`}>
                         <span className="chip text-[10px] ml-1">{st.icon} {st.label}</span>
+                        {k.bookPage ? <span className="text-[10px] text-[var(--text-dim)]">ص {k.bookPage}</span> : null}
                         <span className="leading-loose"><Inline text={k.text} /></span>
                         {k.steps?.length ? (
                           <ol className="list-decimal pr-5 mt-2 space-y-1 text-[var(--text-dim)]">
@@ -95,7 +102,11 @@ export default function SummarySections({ sections }: { sections: SummarySection
                     <p className="font-bold mb-2">تعريفات</p>
                     <dl className="space-y-1">
                       {s.definitions.map((d, i) => (
-                        <div key={i}><dt className="inline font-bold">{d.term}: </dt><dd className="inline"><Inline text={d.text} /></dd></div>
+                        <div key={i}>
+                          <dt className="inline font-bold">{d.term}: </dt>
+                          <dd className="inline"><Inline text={d.text} /></dd>
+                          {d.bookPage ? <span className="text-[10px] text-[var(--text-dim)]"> (ص {d.bookPage})</span> : null}
+                        </div>
                       ))}
                     </dl>
                   </div>
@@ -110,6 +121,7 @@ export default function SummarySections({ sections }: { sections: SummarySection
                           <Inline text={f.text} />
                           {f.meaning ? <span className="text-[var(--text-dim)]"> — <Inline text={f.meaning} /></span> : null}
                           {f.unit ? <span className="text-[var(--text-dim)]"> ({f.unit})</span> : null}
+                          {f.bookPage ? <span className="text-[10px] text-[var(--text-dim)]"> — ص {f.bookPage}</span> : null}
                         </li>
                       ))}
                     </ul>

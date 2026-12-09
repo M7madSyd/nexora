@@ -16,6 +16,13 @@ export function validateSummary(b: unknown, file: string): string[] {
   if (!book.source?.book) push("missing source.book");
   if (!Array.isArray(book.chapters) || !book.chapters.length) push("chapters must be a non-empty array");
   const chapterIds = new Set<string>();
+  const badFigure = (where: string, f: unknown) => {
+    if (f === undefined || f === null) return;
+    const fig = f as Record<string, unknown>;
+    if (!fig || typeof fig !== "object") return push(`${where}: figure must be an object`);
+    if (typeof fig.src !== "string" || !fig.src) push(`${where}: figure needs a src`);
+    if (fig.src && !String(fig.src).startsWith("/")) push(`${where}: figure src must be an absolute path like /summaries/figs/...`);
+  };
   const exerciseIds = new Set<string>();
   for (const c of book.chapters ?? []) {
     if (!c.id || !c.title) push(`chapter without id/title`);
@@ -25,10 +32,13 @@ export function validateSummary(b: unknown, file: string): string[] {
     for (const s of c.sections ?? []) {
       if (!s.id || !s.title) push(`section without id/title in chapter ${c.id}`);
       if (!Array.isArray(s.keyPoints) || !s.keyPoints.length) push(`section ${s.id}: keyPoints must be non-empty`);
+      badFigure(`section ${s.id}`, (s as { figure?: unknown }).figure);
       for (const k of s.keyPoints ?? []) {
         if (!KINDS.has(k.kind)) push(`section ${s.id}: keyPoint kind must be idea|rule|step|warning (got ${String(k.kind)})`);
         if (!k.text) push(`section ${s.id}: keyPoint without text`);
-        if (k.kind === "step" && (!Array.isArray(k.steps) || !k.steps.length)) push(`section ${s.id}: step keyPoint needs steps[]`);
+        // a "step" key point may carry its steps as separate lines (steps[]) or as running text;
+        // both are allowed, so a missing steps[] is not an error
+        if (k.steps !== undefined && !Array.isArray(k.steps)) push(`section ${s.id}: keyPoint steps must be an array`);
       }
       if (!Array.isArray(s.exercises)) push(`section ${s.id}: exercises must be an array (may be empty)`);
       for (const x of s.exercises ?? []) {
@@ -37,6 +47,7 @@ export function validateSummary(b: unknown, file: string): string[] {
         exerciseIds.add(x.id);
         if (!x.question) push(`exercise ${x.id}: missing question`);
         if (!x.answer || !String(x.answer).trim()) push(`exercise ${x.id}: missing answer`);
+        badFigure(`exercise ${x.id}`, (x as { figure?: unknown }).figure);
       }
     }
   }

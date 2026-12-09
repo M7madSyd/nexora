@@ -3,18 +3,19 @@
 
 export type SummaryKeyPointKind = "idea" | "rule" | "step" | "warning";
 
-export type SummaryFigure = { src: string; alt: string; caption?: string };
+export type SummaryFigure = { src: string; alt?: string; caption?: string; bookPage?: string };
 
 export type SummaryKeyPoint = {
   kind: SummaryKeyPointKind;
   text: string;
   steps?: string[];
   figure?: SummaryFigure;
+  bookPage?: string;
 };
 
-export type SummaryDefinition = { term: string; text: string };
+export type SummaryDefinition = { term: string; text: string; bookPage?: string };
 
-export type SummaryFormula = { text: string; meaning?: string; unit?: string };
+export type SummaryFormula = { text: string; meaning?: string; unit?: string; bookPage?: string };
 
 export type SummaryExercise = {
   id: string;
@@ -30,6 +31,7 @@ export type SummarySection = {
   id: string;
   title: string;
   bookPages?: string;
+  figure?: SummaryFigure;
   keyPoints: SummaryKeyPoint[];
   definitions?: SummaryDefinition[];
   formulas?: SummaryFormula[];
