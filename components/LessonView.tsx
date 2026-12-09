@@ -9,18 +9,24 @@ import MathLine from "./MathText";
 import { markLessonRead } from "@/lib/progress";
 
 export default function LessonView({ subjectId, lesson }: { subjectId: string; lesson: Lesson }) {
-  const [tab, setTab] = useState<"quiz" | "review">(lesson.quiz.length > 0 ? "quiz" : "review");
+  const hasExplain = !!lesson.explain?.length;
+  const [tab, setTab] = useState<"explain" | "quiz" | "review">(
+    hasExplain ? "explain" : lesson.quiz.length > 0 ? "quiz" : "review"
+  );
   useEffect(() => {
     markLessonRead(subjectId, lesson.id);
   }, [subjectId, lesson.id]);
   return (
     <div>
       <div className="flex flex-col sm:flex-row gap-2 mb-4">
+        {hasExplain && <button onClick={() => setTab("explain")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "explain" ? "btn-primary" : "btn-ghost"}`}><Icon name="book" size={18} /> الشرح</button>}
         {lesson.quiz.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {lesson.quiz.length > 20 ? `امتحان الدرس (${lesson.quiz.length} سؤال)` : `امتحان الدرس (${lesson.quiz.length})`}</button>}
         <button onClick={() => setTab("review")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "review" ? "btn-primary" : "btn-ghost"}`}><Icon name="note" size={18} /> مراجعة</button>
         <div className="sm:shrink-0"><FavoriteButton id={`${subjectId}/${lesson.id}`} /></div>
       </div>
-      {tab === "quiz" ? (
+      {tab === "explain" && lesson.explain ? (
+        <ExplainView units={lesson.explain} />
+      ) : tab === "quiz" ? (
         lesson.quiz.length > 0 ? (
           <QuizRunner quizId={`${subjectId}/${lesson.id}`} questions={lesson.quiz} />
         ) : (
@@ -40,6 +46,45 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+function ExplainView({ units }: { units: NonNullable<Lesson["explain"]> }) {
+  return (
+    <div className="space-y-4">
+      {units.map((u, i) => (
+        <section key={i} className="card p-5">
+          <div className="flex items-baseline justify-between gap-2 mb-2">
+            <h3 className="font-black grad-text"><MathLine text={u.title} /></h3>
+            {u.source && <span className="text-[11px] text-[var(--text-dim)] whitespace-nowrap">{u.source}</span>}
+          </div>
+          {u.intro && <p className="text-sm leading-relaxed mb-3"><MathLine text={u.intro} /></p>}
+          <ol className="space-y-2 text-sm leading-relaxed list-none">
+            {u.steps.map((s, j) => (
+              <li key={j} className="flex gap-2">
+                <span className="text-[var(--accent)] font-black shrink-0">{j + 1}.</span>
+                <span><MathLine text={s} /></span>
+              </li>
+            ))}
+          </ol>
+          {u.example && (
+            <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-soft)] p-4">
+              <p className="text-xs font-black text-[var(--accent)] mb-2">مثال محلول</p>
+              <p className="text-sm font-bold mb-2"><MathLine text={u.example.question} /></p>
+              <ol className="space-y-1.5 text-sm leading-relaxed list-none">
+                {u.example.steps.map((s, j) => (
+                  <li key={j} className="flex gap-2">
+                    <span className="text-[var(--text-dim)] shrink-0">{j + 1}.</span>
+                    <span><MathLine text={s} /></span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-2 text-sm font-black"><span className="text-[var(--good)]">الإجابة: </span><MathLine text={u.example.answer} /></p>
+            </div>
+          )}
+        </section>
+      ))}
     </div>
   );
 }
