@@ -42,6 +42,10 @@ keys_present = set(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT
 # صور شرح/حل لكل سؤال من وكيل المصدر: public/qbank/expl/<question_id>.png
 # دي بتتقدم على صورة مفتاح الامتحان كله، وبتتحط بس لو الصورة موجودة فعلًا.
 expl_present = set(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(ROOT, "public/qbank/expl/*.png")))
+# مش كل صورة فيها الإجابة: 37 صورة طلعت قصاصة نص السؤال من غير شريط «الإجابة (س)».
+# القايمة دي بتتولد من فحص لون الشريط الأخضر، والصورة بتتحسب مفتاح إجابة بس لو الشريط موجود.
+if os.path.exists("/tmp/expl_ok.json"):
+    expl_present &= set(json.load(open("/tmp/expl_ok.json", encoding="utf-8")))
 
 lessons = []          # list of dicts: id,title,group,quiz[]
 by_lesson = {}
