@@ -83,15 +83,15 @@ export default function SummarySections({ sections }: { sections: SummarySection
                     const st = KIND_LABEL[k.kind] ?? KIND_LABEL.idea;
                     return (
                       <div key={i} className={`card p-3 !border ${st.cls}`}>
-                        <span className="chip text-[10px] ml-1">{st.icon} {st.label}</span>
-                        {k.bookPage ? <span className="text-[10px] text-[var(--text-dim)]">ص {k.bookPage}</span> : null}
-                        <span className="leading-loose"><Inline text={k.text} /></span>
+                        <div className="mb-1"><span className="chip text-[10px]">{st.icon} {st.label}</span></div>
+                        <p className="leading-loose"><Inline text={k.text} /></p>
                         {k.steps?.length ? (
                           <ol className="list-decimal pr-5 mt-2 space-y-1 text-[var(--text-dim)]">
                             {k.steps.map((x, j) => (<li key={j}><Inline text={x} /></li>))}
                           </ol>
                         ) : null}
                         {k.figure && <Fig {...k.figure} />}
+                        {k.bookPage ? <p className="text-[11px] text-[var(--text-dim)] mt-2">صفحة الكتاب: ص {k.bookPage}</p> : null}
                       </div>
                     );
                   })}
@@ -102,10 +102,10 @@ export default function SummarySections({ sections }: { sections: SummarySection
                     <p className="font-bold mb-2">تعريفات</p>
                     <dl className="space-y-1">
                       {s.definitions.map((d, i) => (
-                        <div key={i}>
+                        <div key={i} className="mb-1">
                           <dt className="inline font-bold">{d.term}: </dt>
                           <dd className="inline"><Inline text={d.text} /></dd>
-                          {d.bookPage ? <span className="text-[10px] text-[var(--text-dim)]"> (ص {d.bookPage})</span> : null}
+                          {d.bookPage ? <p className="text-[11px] text-[var(--text-dim)] mt-0.5">صفحة الكتاب: ص {d.bookPage}</p> : null}
                         </div>
                       ))}
                     </dl>
@@ -121,7 +121,7 @@ export default function SummarySections({ sections }: { sections: SummarySection
                           <Inline text={f.text} />
                           {f.meaning ? <span className="text-[var(--text-dim)]"> — <Inline text={f.meaning} /></span> : null}
                           {f.unit ? <span className="text-[var(--text-dim)]"> ({f.unit})</span> : null}
-                          {f.bookPage ? <span className="text-[10px] text-[var(--text-dim)]"> — ص {f.bookPage}</span> : null}
+                          {f.bookPage ? <p className="text-[11px] text-[var(--text-dim)] mt-0.5">صفحة الكتاب: ص {f.bookPage}</p> : null}
                         </li>
                       ))}
                     </ul>
@@ -143,8 +143,8 @@ export default function SummarySections({ sections }: { sections: SummarySection
                           </ol>
                         ) : null}
                         <p className="mt-2 text-[var(--good)]">الإجابة: <Inline text={x.answer} /></p>
-                        <p className="text-[10px] text-[var(--text-dim)] mt-1">
-                          {x.difficulty ? `${x.difficulty}` : ""}{x.bookPage ? ` • صفحة ${x.bookPage}` : ""}
+                        <p className="text-[11px] text-[var(--text-dim)] mt-2">
+                          {x.difficulty ? `${x.difficulty}` : ""}{x.bookPage ? ` • صفحة الكتاب: ص ${x.bookPage}` : ""}
                         </p>
                       </details>
                     ))}
