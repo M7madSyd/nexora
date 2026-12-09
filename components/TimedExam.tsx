@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
+import { Inline } from "./MathText";
+import { QuestionFigures, SourceLine, AnswerKeyBlock } from "./QuestionMedia";
 
 type TimedSession = { picked: (number | null)[]; idx: number; left: number; savedAt: number };
 
@@ -138,15 +140,18 @@ export default function TimedExam({
             return (
               <div key={m.id} className={`card p-4 text-sm ${ok ? "" : "border !border-[var(--bad)]"}`}>
                 <p className="font-bold mb-2" style={{ unicodeBidi: "plaintext" }}>
-                  {ok ? "✅" : "❌"} {i + 1}. {m.question}
+                  {ok ? "✓" : "✗"} {i + 1}. <Inline text={m.question} />
                 </p>
+                <QuestionFigures q={m} />
                 {!ok && (
                   <p className="text-[var(--bad)] mb-1">
                     إجابتك: {p === null ? "سيبتها من غير إجابة" : m.options[p]}
                   </p>
                 )}
-                <p className="text-[var(--good)]">✓ الصح: {m.options[m.correctIndex]}</p>
-                <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}>{m.explanation}</p>
+                <p className="text-[var(--good)]">✓ الصح: <Inline text={m.options[m.correctIndex]} /></p>
+                {m.explanation ? <p className="text-[var(--text-dim)] whitespace-pre-line mt-1" style={{ unicodeBidi: "plaintext" }}><Inline text={m.explanation} /></p> : null}
+                <AnswerKeyBlock q={m} />
+                <SourceLine q={m} />
               </div>
             );
           })}
@@ -180,7 +185,9 @@ export default function TimedExam({
         </div>
       )}
       <div className="card p-5">
-        <p className="text-lg font-bold leading-relaxed mb-5" style={{ unicodeBidi: "plaintext" }}>{q.question}</p>
+        <p className="text-lg font-bold leading-relaxed mb-2" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
+        <QuestionFigures q={q} />
+        <SourceLine q={q} />
         <div className="space-y-3">
           {q.options.map((opt, i) => {
             const sel = picked[idx] === i;
@@ -194,7 +201,7 @@ export default function TimedExam({
                 className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)] text-[var(--text)]" : ""}`}
               >
                 <span className="ml-2 text-[var(--text-dim)]">{["أ", "ب", "ج", "د"][i]}.</span>
-                {opt}
+                <Inline text={opt} />
               </button>
             );
           })}

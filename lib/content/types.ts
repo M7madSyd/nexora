@@ -6,6 +6,22 @@ export type QuizQuestion = {
   explanation: string;
   passage?: string;
   difficulty?: "سهل" | "متوسط" | "صعب";
+  /** صور الأشكال المرافقة للسؤال (مسارات تحت public) */
+  figures?: string[];
+  /** صورة مفتاح الإجابة المطبوعة في ملف الوزارة */
+  answerKey?: string;
+  /** سطر المصدر الظاهر تحت السؤال */
+  source?: string;
+  sourceUrl?: string;
+  /** عنوان قسم الكتاب الذي ينتمي إليه السؤال + صفحته */
+  bookHeading?: string;
+  bookPage?: string;
+  /** ملاحظة التوزيع: أقرب قسم اتحط فيه السؤال وليه */
+  note?: string;
+  /** سؤال وزارة حقيقي (مش من إعداد المنصة) */
+  ministry?: boolean;
+  /** ينفع يدخل الامتحان الشامل (الأسئلة المشكوك في إجابتها لأ) */
+  paperEligible?: boolean;
 };
 
 export type ReviewSection = { heading: string; points: string[] };

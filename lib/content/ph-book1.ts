@@ -14,7 +14,7 @@ const mk = (prefix: string, qs: Q[]) =>
 
 export const physBookCh1: Lesson = {
   id: "phys-book-ch1",
-  title: "الكتاب: التيار الكهربي وقانون أوم وقانونا كيرتشوف",
+  title: "الكتاب: التيار الكهربي وقانون أوم وقانونا كيرتشوف — مراجعة عامة",
   status: "مكتمل",
   review: [
     {

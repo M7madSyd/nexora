@@ -14,7 +14,7 @@ const mk = (prefix: string, qs: Q[]) =>
 
 export const physBookCh4: Lesson = {
   id: "phys-book-ch4",
-  title: "الكتاب: دوائر التيار المتردد",
+  title: "الكتاب: دوائر التيار المتردد — مراجعة عامة",
   status: "مكتمل",
   review: [
     {

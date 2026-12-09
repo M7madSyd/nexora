@@ -1,4 +1,5 @@
 import React from "react";
+import katex from "katex";
 
 // Wrap runs of Latin/digits/math symbols in an LTR isolate so formulas don't get reordered inside Arabic text.
 const RUN = /[A-Za-z0-9√ωπ∞|(\[][A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ₀-₉√ωπ∞≤≥≠±×÷=+−\-\/^_().!|:′'̄,\[\]\s]*[A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ₀-₉)!|′\]]|[A-Za-z0-9²³√ωπ∞|]/g;
@@ -22,17 +23,60 @@ function frac(s: string, key: string) {
   return parts;
 }
 
-export function Inline({ text }: { text: string }) {
-  if (!/[\u0600-\u06FF]/.test(text)) return <>{text}</>;
+/** LaTeX بين علامتي $...$ يترسم بـ KaTeX، والباقي بيتعزل اتجاهه لو عربي. */
+function mathNode(src: string, key: number) {
+  try {
+    const html = katex.renderToString(src, { throwOnError: false, strict: false, output: "html" });
+    return (
+      <bdi
+        key={"m" + key}
+        dir="ltr"
+        style={{ unicodeBidi: "isolate" }}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  } catch {
+    return <bdi key={"m" + key} dir="ltr">${src}$</bdi>;
+  }
+}
+
+function bidiNodes(text: string, keyBase: string): React.ReactNode[] {
+  if (!/[\u0600-\u06FF]/.test(text)) return [text];
   const out: React.ReactNode[] = [];
   let last = 0, m: RegExpExecArray | null, k = 0;
   const re = new RegExp(RUN.source, "g");
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(<bdi key={k++} dir="ltr" style={{ unicodeBidi: "isolate" }}>{m[0]}</bdi>);
+    out.push(<bdi key={keyBase + k++} dir="ltr" style={{ unicodeBidi: "isolate" }}>{m[0]}</bdi>);
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function splitMath(text: string): { math: boolean; text: string }[] {
+  const dollars = (text.match(/\$/g) || []).length;
+  if (dollars < 2 || dollars % 2 !== 0) return [{ math: false, text }];
+  const parts: { math: boolean; text: string }[] = [];
+  const re = /\$([^$]+)\$/g;
+  let last = 0, m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push({ math: false, text: text.slice(last, m.index) });
+    parts.push({ math: true, text: m[1] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ math: false, text: text.slice(last) });
+  return parts;
+}
+
+export function Inline({ text }: { text: string }) {
+  const parts = splitMath(text ?? "");
+  if (parts.length === 1 && !parts[0].math) return <>{bidiNodes(parts[0].text, "b")}</>;
+  const out: React.ReactNode[] = [];
+  parts.forEach((p, i) => {
+    if (p.math) out.push(mathNode(p.text, i));
+    else out.push(<React.Fragment key={"t" + i}>{bidiNodes(p.text, "b" + i)}</React.Fragment>);
+  });
   return <>{out}</>;
 }
 
