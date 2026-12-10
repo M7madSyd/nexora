@@ -169,19 +169,35 @@ export async function gradeEssay(input: {
     '{"mark": <رقم من 0 إلى الدرجة الكاملة>, "confidence": <رقم من 0 إلى 1>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>", "breakdown": [{"label": "<اسم البند>", "awarded": <الدرجة الممنوحة>, "max": <درجة البند>, "note": "<سطر واحد ليه>"}]}',
     "لو الإجابة فاضية أو مش متعلقة بالسؤال، mark = 0 و confidence عالية.",
   ].join("\n");
-  const raw = await callModel(
-    [
-      {
-        role: "system",
-        content:
-          "انت مصحح امتحانات ثانوية عامة مصرية. بتصحح على أساس علمي، وممنوع تزوّد درجة من غير سبب، وممنوع تأليف معلومة مش في المنهج. ردك JSON بس.",
-      },
-      { role: "user", content: user },
-    ],
-    700
-  );
-  const parsed = parseGrade(raw, input.maxMarks);
-  return { ...parsed, model: MODEL, stub: false };
+  const system: Message = {
+    role: "system",
+    content:
+      "انت مصحح امتحانات ثانوية عامة مصرية. بتصحح على أساس علمي، وممنوع تزوّد درجة من غير سبب، وممنوع تأليف معلومة مش في المنهج. ردك JSON بس، من غير أي شرح قبله أو بعده ومن غير ```.",
+  };
+  // ميزانية أكبر من الدرجة بكتير لأن الموديل بيفكر قبل ما يكتب
+  let raw = await callModel([system, { role: "user", content: user }], 1600);
+  try {
+    const parsed = parseGrade(raw, input.maxMarks);
+    return { ...parsed, model: MODEL, stub: false };
+  } catch (err) {
+    const code = err instanceof AiError ? err.code : "";
+    if (!code.startsWith("bad_grade")) throw err;
+    // محاولة تانية صريحة: JSON بس، بنفس الشكل
+    raw = await callModel(
+      [
+        system,
+        {
+          role: "user",
+          content:
+            user +
+            "\n\nمهم: الرد لازم يكون كائن JSON واحد صالح بس، زي الشكل اللي فوق بالظبط، من غير أي كلام تاني.",
+        },
+      ],
+      1600
+    );
+    const parsed = parseGrade(raw, input.maxMarks);
+    return { ...parsed, model: MODEL, stub: false };
+  }
 }
 
 function parseGrade(
