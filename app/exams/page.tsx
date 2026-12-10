@@ -2,6 +2,7 @@ import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { subjects, totalQuestions } from "@/lib/content";
 import { modelPapers } from "@/lib/content/model-papers";
+import { arabicReal2026 } from "@/lib/content/arabic-real-2026";
 
 import type { Metadata } from "next";
 
@@ -51,7 +52,7 @@ export default function ExamsPage() {
         أوراق كاملة بالأسئلة اللي في النموذج الوزاري نفسه، بترتيب الأقسام ودرجة كل سؤال، وبمفتاح إجابة لكل سؤال متاح.
       </p>
       <div className="space-y-2">
-        {modelPapers.map((p) => (
+        {[...modelPapers, arabicReal2026].sort((a, b) => (a.label === b.label ? 0 : a.label < b.label ? -1 : 1)).map((p) => (
           <Link key={p.id} href={`/exams/model/${p.id}`} className="card p-4 flex items-center gap-3">
             <div className="flex-1 min-w-0">
               <p className="font-black text-sm">{p.title}</p>
