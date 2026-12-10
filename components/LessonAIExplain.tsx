@@ -32,6 +32,7 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
   const [voice, setVoice] = useState<VoiceState>("idle");
   const [voiceMode, setVoiceMode] = useState<"neural" | "browser" | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
   const arVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
 
   const pickArabicVoice = useCallback(() => {
@@ -117,12 +118,9 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
     setVoice("speaking");
   }
 
-  async function play(text: string) {
-    if (voice === "speaking" || voice === "loading") {
-      stop();
-      return;
-    }
-    setVoice("loading");
+  /** ملف الصوت بيتجاب مرة واحدة، وبيتبعت طلب تجهيزه أول ما الشرح يظهر. */
+  const ensureAudio = useCallback(async (): Promise<string | null> => {
+    if (audioUrlRef.current) return audioUrlRef.current;
     try {
       const res = await fetch("/api/ai/speak", {
         method: "POST",
@@ -131,20 +129,52 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
       });
       const data = (await res.json()) as { ok?: boolean; url?: string | null; audio?: string };
       const src = data?.ok ? data.url || (data.audio ? `data:audio/mpeg;base64,${data.audio}` : null) : null;
-      if (src) {
-        const a = new Audio(src);
-        a.onended = () => setVoice("idle");
-        a.onerror = () => browserSpeak(text);
-        audioRef.current = a;
-        await a.play();
-        setVoiceMode("neural");
-        setVoice("speaking");
-        return;
-      }
+      if (src) audioUrlRef.current = src;
+      return src;
     } catch {
-      // بنكمل لصوت الجهاز
+      return null;
     }
-    browserSpeak(text);
+  }, [subjectId, lessonId]);
+
+  // أول ما الشرح يظهر: نجهّز الصوت في الخلفية، عشان أول ضغطة تشتغل على طول
+  useEffect(() => {
+    if (status !== "ok" || !reply?.text) return;
+    audioUrlRef.current = null;
+    void ensureAudio();
+  }, [status, reply?.text, ensureAudio]);
+
+  /** التشغيل نفسه: بيتنادى في الضغطة مباشرة من غير أي انتظار، عشان المتصفح
+   *  يعتبره تفاعل مستخدم ويسمح بالصوت من أول مرة. */
+  function startAudio(src: string, text: string) {
+    const a = new Audio(src);
+    a.onended = () => setVoice("idle");
+    a.onerror = () => browserSpeak(text);
+    audioRef.current = a;
+    setVoiceMode("neural");
+    setVoice("speaking");
+    const attempt = a.play();
+    attempt?.catch?.(() => {
+      // سياسة التشغيل في بعض المتصفحات بترفض أول نداء — محاولة تانية بعد لحظة
+      setTimeout(() => {
+        a.play()?.catch?.(() => browserSpeak(text));
+      }, 350);
+    });
+  }
+
+  async function play(text: string) {
+    if (voice === "speaking" || voice === "loading") {
+      stop();
+      return;
+    }
+    const ready = audioUrlRef.current;
+    if (ready) {
+      startAudio(ready, text);
+      return;
+    }
+    setVoice("loading");
+    const src = await ensureAudio();
+    if (src) startAudio(src, text);
+    else browserSpeak(text);
   }
 
   return (
