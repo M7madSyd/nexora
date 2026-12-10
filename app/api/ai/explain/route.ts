@@ -30,12 +30,23 @@ export async function POST(req: Request) {
   const mode = aiMode();
   let sb = null;
   let left: number | null = null;
+  const lessonKey = `${subjectId}:${lessonId}`;
 
   if (mode === "live") {
     sb = await getServerSupabase();
     const user = await getServerUser();
     if (!sb || !user) {
       return NextResponse.json({ ok: false, reason: "anon" }, { status: 401 });
+    }
+    // الشرح متولّد قبل كده لنفس الدرس؟ يترجع من الكاش من غير ما ياخد سْلوت من حد
+    try {
+      const hit = await sb.from("ai_explain_cache").select("text,model").eq("lesson_key", lessonKey).maybeSingle();
+      const cached = hit.data as { text?: string; model?: string } | null;
+      if (cached?.text) {
+        return NextResponse.json({ ok: true, text: cached.text, stub: false, cached: true, model: cached.model ?? null, left: null });
+      }
+    } catch {
+      // الكاش مش متاح (الجدول لسه مش موجود مثلًا) — نكمل عادي
     }
     const take = await takeSlot(sb, "explain");
     if (!take.ok) {
@@ -54,6 +65,19 @@ export async function POST(req: Request) {
 
   try {
     const out = await explainLesson({ subject: subject.title, lesson: lesson.title, points });
+    if (mode === "live" && sb && !out.stub) {
+      try {
+        await sb.from("ai_explain_cache").insert({
+          lesson_key: lessonKey,
+          subject_id: subjectId,
+          lesson_id: lessonId,
+          text: out.text,
+          model: out.model,
+        });
+      } catch {
+        // الشرح رجع للطالب؛ فشل الحفظ في الكاش مش خطأ يستاهل يظهر
+      }
+    }
     return NextResponse.json({ ok: true, text: out.text, stub: out.stub, model: out.model, left });
   } catch {
     // The slot was taken before the call; a failed call must not cost the student a slot.

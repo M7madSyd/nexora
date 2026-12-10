@@ -105,8 +105,10 @@ export async function POST(req: Request) {
       model: out.model,
       left,
     });
-  } catch {
+  } catch (err) {
     if (mode === "live" && sb) await refundSlot(sb, "grade");
-    return NextResponse.json({ ok: false, reason: "ai" }, { status: 502 });
+    // كود الخطأ بس (مفيش أي نص من السؤال أو الإجابة) عشان نقدر نشخّص
+    const detail = err instanceof Error && "code" in err ? String((err as { code: string }).code) : "unknown";
+    return NextResponse.json({ ok: false, reason: "ai", detail }, { status: 502 });
   }
 }

@@ -188,19 +188,24 @@ function parseGrade(
   raw: string,
   max: number
 ): { mark: number; max: number; feedback: string; breakdown: RubricRow[]; confidence: number | null } {
-  const start = raw.indexOf("{");
-  const end = raw.lastIndexOf("}");
-  if (start < 0 || end <= start) throw new AiError("bad_grade");
-  let data: { mark?: unknown; feedback?: unknown; breakdown?: unknown; confidence?: unknown };
+  // الموديل ساعات بيلف الـJSON في ``` أو بيسمي الحقول بأسماء تانية — بنستحمل ده كله
+  const cleaned = raw.replace(/```(?:json)?/gi, " ").trim();
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new AiError("bad_grade_shape");
+  let data: Record<string, unknown>;
   try {
-    data = JSON.parse(raw.slice(start, end + 1)) as typeof data;
+    data = JSON.parse(cleaned.slice(start, end + 1)) as Record<string, unknown>;
   } catch {
-    throw new AiError("bad_grade");
+    throw new AiError("bad_grade_json");
   }
+  if (data.breakdown === undefined) data.breakdown = data.rubric ?? data.items ?? data.criteria;
+  if (data.mark === undefined) data.mark = data.score ?? data.grade ?? data.total;
+  if (data.feedback === undefined) data.feedback = data.comment ?? data.comments ?? data.notes;
   const mark = Number(data.mark);
   if (!Number.isFinite(mark)) throw new AiError("bad_grade");
   const feedback = typeof data.feedback === "string" ? data.feedback.trim() : "";
-  if (!feedback) throw new AiError("bad_grade");
+  if (!feedback) throw new AiError("bad_grade_feedback");
 
   // البنود اختيارية: لو الموديل رجّعها مش مظبوطة، الدرجة والكلام يفضلوا معتمدين
   const breakdown: RubricRow[] = [];
