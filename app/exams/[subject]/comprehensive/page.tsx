@@ -1,6 +1,6 @@
 import Link from "@/components/HardLink";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { chaptersFor, PAPER_SPECS } from "@/lib/exam-specs";
 import { drawPaper } from "@/lib/exam-draw";
 import ComprehensiveExam from "@/components/ComprehensiveExam";
@@ -44,6 +44,9 @@ export default async function ComprehensivePage({
   searchParams: Promise<{ chapters?: string | string[]; r?: string }>;
 }) {
   const { subject: rawSubject } = await params;
+  // العربي: الورقة الأساسية هي ورقة المواصفة (v9)، وصفحة الشامل القديمة بتتحول عليها
+  // بدل ما تفضل ورقة تالتة مربكة للطالب. الداتا نفسها متلمستش.
+  if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
   if (rawSubject === "english") {
     const p = modelPaperById("english-2026-model1");
     if (!p) return notFound();

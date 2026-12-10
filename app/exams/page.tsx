@@ -30,7 +30,7 @@ export default function ExamsPage() {
               <p className="text-xs text-[var(--text-dim)] mt-1">{totalQuestions(s)} سؤال</p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
-              {["chemistry", "physics", "arabic"].includes(s.id) && (
+              {["chemistry", "physics"].includes(s.id) && (
                 <Link href={`/exams/${s.id}/comprehensive`} className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل</Link>
               )}
               {s.id === "math" && (
@@ -57,7 +57,7 @@ export default function ExamsPage() {
               <p className="font-black text-sm">{p.title}</p>
               <p className="text-xs text-[var(--text-dim)]">
                 {p.label} • {p.marksTotal} درجة • {p.sections.reduce((n, s) => n + s.items.length, 0)} سؤال
-                {p.kind === "practice" ? " • ورقة تدريب إضافية" : " • على مواصفة ٢٠٢٦"}
+                {p.reviewOnly ? " • مراجعة بلا تصحيح آلي" : p.kind === "practice" ? " • ورقة تدريب إضافية" : " • على مواصفة ٢٠٢٦"}
               </p>
             </div>
             <span className="chip text-xs whitespace-nowrap">افتح</span>
