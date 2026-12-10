@@ -5,7 +5,7 @@ import type { Lesson } from "./types";
 export const arLessons: Lesson[] = [
  {
   "id": "ar-m9",
-  "title": "نموذج وزارة ٩ — ٥١ سؤال اختيار من متعدد (ص ١-٢٦)",
+  "title": "نموذج وزارة ٩ — ٥١ سؤال اختيار من متعدد (ص ١-٢٦) + سؤالي امتحان ٢٠٢٦ الحقيقي",
   "group": "نموذج وزارة ٩",
   "review": [],
   "quiz": [
