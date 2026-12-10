@@ -15,24 +15,29 @@ type Reply = {
   source?: "lesson" | "chapter";
 };
 
+type VoiceState = "idle" | "loading" | "speaking" | "unavailable" | "unsupported";
+
 /**
  * «اشرحلي الدرس» — asks the server for a simplified explanation of this lesson.
  * The label under the answer is part of the deal: the student must know this is
- * the AI's wording, not the book's. The speaker button reads the same text aloud
- * with the device's own Arabic voice (speech synthesis, no extra cost).
+ * the AI's wording, not the book's.
+ *
+ * الصوت: بنجيب ملف mp3 بصوت عربي طبيعي من السيرفر (Edge neural TTS، بيتحفظ لكل
+ * درس مرة واحدة). ولو السيرفر وقع، بنرجع لصوت الجهاز المدمج، وبنقول للطالب
+ * أنهي واحد اشتغل بدل ما ندّعي.
  */
 export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: string; lessonId: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [reply, setReply] = useState<Reply | null>(null);
-  const [voice, setVoice] = useState<"idle" | "speaking" | "unsupported" | "unavailable">("idle");
-  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const [voice, setVoice] = useState<VoiceState>("idle");
+  const [voiceMode, setVoiceMode] = useState<"neural" | "browser" | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const arVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
 
-  /** نختار صوت عربي من أصوات الجهاز؛ الأصوات بتتحمل بشكل غير متزامن. */
   const pickArabicVoice = useCallback(() => {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
     const voices = window.speechSynthesis.getVoices();
-    voiceRef.current =
+    arVoiceRef.current =
       voices.find((v) => /^ar([-_]|$)/i.test(v.lang)) ??
       voices.find((v) => /arabic|عربي/i.test(v.name)) ??
       null;
@@ -48,6 +53,13 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
       window.speechSynthesis.cancel();
     };
   }, [pickArabicVoice]);
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+    };
+  }, []);
 
   async function ask() {
     stop();
@@ -74,42 +86,65 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
   }
 
   function stop() {
-    if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
-    utteranceRef.current = null;
+    audioRef.current?.pause();
+    audioRef.current = null;
+    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
     setVoice("idle");
   }
 
-  function speak(text: string) {
-    if (voice === "speaking") {
-      stop();
-      return;
-    }
+  /** الرجوع لصوت الجهاز لو السيرفر ما جابش الملف. */
+  function browserSpeak(text: string) {
     if (typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
       setVoice("unsupported");
       return;
     }
     pickArabicVoice();
-    const ar = voiceRef.current;
+    const ar = arVoiceRef.current;
     if (!ar) {
       setVoice("unavailable");
       return;
     }
-    // النطق مايقراش علامات الرياضة: بنشيل رموز المعادلات والماركداون الأول
-    const clean = text
-      .replace(/\$+/g, " ")
-      .replace(/[*_#`>|]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+    const clean = text.replace(/\$+/g, " ").replace(/[*_#`>|]/g, " ").replace(/\s+/g, " ").trim();
     const u = new SpeechSynthesisUtterance(clean);
     u.voice = ar;
     u.lang = ar.lang;
     u.rate = 0.95;
     u.onend = () => setVoice("idle");
     u.onerror = () => setVoice("idle");
-    utteranceRef.current = u;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
+    setVoiceMode("browser");
     setVoice("speaking");
+  }
+
+  async function play(text: string) {
+    if (voice === "speaking" || voice === "loading") {
+      stop();
+      return;
+    }
+    setVoice("loading");
+    try {
+      const res = await fetch("/api/ai/speak", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ subjectId, lessonId }),
+      });
+      const data = (await res.json()) as { ok?: boolean; url?: string | null; audio?: string };
+      const src = data?.ok ? data.url || (data.audio ? `data:audio/mpeg;base64,${data.audio}` : null) : null;
+      if (src) {
+        const a = new Audio(src);
+        a.onended = () => setVoice("idle");
+        a.onerror = () => browserSpeak(text);
+        audioRef.current = a;
+        await a.play();
+        setVoiceMode("neural");
+        setVoice("speaking");
+        return;
+      }
+    } catch {
+      // بنكمل لصوت الجهاز
+    }
+    browserSpeak(text);
   }
 
   return (
@@ -148,19 +183,29 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
           </div>
 
           <button
-            onClick={() => speak(reply.text ?? "")}
+            onClick={() => play(reply.text ?? "")}
             aria-pressed={voice === "speaking"}
-            className="btn btn-ghost w-full inline-flex items-center justify-center gap-2 mb-3"
+            disabled={voice === "loading"}
+            className="btn btn-ghost w-full inline-flex items-center justify-center gap-2 mb-2 disabled:opacity-60"
           >
             <span aria-hidden>{voice === "speaking" ? "⏹" : "🔊"}</span>
-            {voice === "speaking" ? "وقّف الشرح الصوتي" : "اسمع الشرح بصوت عربي"}
+            {voice === "loading"
+              ? "بنجهز الصوت…"
+              : voice === "speaking"
+                ? "وقّف الشرح الصوتي"
+                : "اسمع الشرح بصوت عربي"}
           </button>
+          {voice === "speaking" && voiceMode && (
+            <p className="text-[11px] text-[var(--text-dim)] mb-3">
+              {voiceMode === "neural" ? "بيتقرا بصوت عربي طبيعي." : "بيتقرا بصوت الجهاز."}
+            </p>
+          )}
 
           {(voice === "unavailable" || voice === "unsupported") && (
             <p className="text-[11px] text-[var(--text-dim)] mb-3">
               {voice === "unsupported"
-                ? "المتصفح ده مش بيدعم النطق الصوتي. الشرح مكتوب تحت وتقدر تقراه."
-                : "مفيش صوت عربي متسطب على الجهاز ده. من إعدادات الجهاز (أو من إعدادات الصوت في المتصفح) نزّل صوت عربي، وبعدها الزرار هيشتغل — والشرح مكتوب تحت عادي."}
+                ? "المتصفح ده مش بيدعم تشغيل الصوت. الشرح مكتوب تحت وتقدر تقراه."
+                : "الصوت مش اتشغل على الجهاز ده. الشرح مكتوب تحت عادي، وجرّب تاني بعد شوية."}
             </p>
           )}
 
