@@ -263,18 +263,24 @@ export default function ComprehensiveExam({
             {essayItems.map(({ q: eq, marks }, i) => (
               <div key={eq.id + i} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>
                 <p className="font-bold mb-1" style={{ unicodeBidi: "plaintext" }}>
-                  مقالي {i + 1}. <Inline text={eq.question} />
+                  مقالي {i + 1}. <Inline text={eq.essayText ?? eq.question} />
                 </p>
                 <QuestionFigures q={eq} />
                 {eq.note ? <p className="text-xs text-[var(--text-dim)] mt-1">{eq.note}</p> : null}
                 <SourceLine q={eq} />
-                <EssayGrader
-                  subjectId={subjectId}
-                  quizId={quizId}
-                  questionId={eq.id}
-                  questionText={eq.question}
-                  maxMarks={marks}
-                />
+                {eq.essayText ? (
+                  <EssayGrader
+                    subjectId={subjectId}
+                    quizId={quizId}
+                    questionId={eq.id}
+                    questionText={eq.essayText}
+                    maxMarks={marks}
+                  />
+                ) : (
+                  <p className="text-[11px] text-[var(--text-dim)] mt-2">
+                    السؤال ده صورة فيها رموز مش مضمونة في النص، فالتصحيح الذكي مش شغال عليه — يتصحح عند المستر.
+                  </p>
+                )}
               </div>
             ))}
           </div>
