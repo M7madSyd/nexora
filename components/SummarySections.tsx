@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { SummarySection } from "@/lib/content/summaries/types";
 import { Inline } from "./MathText";
+import EssayGrader from "./EssayGrader";
 
 const KIND_LABEL: Record<string, { label: string; icon: string; cls: string }> = {
   idea: { label: "فكرة", icon: "💡", cls: "border-[var(--accent)]/40" },
@@ -44,7 +45,16 @@ function Fig({ src, alt, caption, bookPage }: { src: string; alt?: string; capti
  * phone without scrolling past everything, and a direct link (#section-id) opens
  * that section instead.
  */
-export default function SummarySections({ sections }: { sections: SummarySection[] }) {
+export default function SummarySections({
+  sections,
+  quizId,
+  subjectId,
+}: {
+  sections: SummarySection[];
+  /** بند التظلم والتصحيح بيحتاجوا معرّف ثابت للسؤال */
+  quizId?: string;
+  subjectId?: string;
+}) {
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
     sections.reduce<Record<string, boolean>>((acc, s, i) => {
       acc[s.id] = i === 0;
@@ -192,6 +202,16 @@ export default function SummarySections({ sections }: { sections: SummarySection
                         <p className="text-[11px] text-[var(--text-dim)] mt-2">
                           {x.difficulty ? `${x.difficulty}` : ""}{x.bookPage ? ` • صفحة الكتاب: ص ${x.bookPage}` : ""}
                         </p>
+                        {x.difficulty === "مقالي" && quizId && subjectId ? (
+                          <EssayGrader
+                            subjectId={subjectId}
+                            quizId={quizId}
+                            questionId={x.id}
+                            questionText={x.question}
+                            maxMarks={100}
+                            percent
+                          />
+                        ) : null}
                       </details>
                     ))}
                   </div>

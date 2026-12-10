@@ -77,3 +77,37 @@ export async function regradeAppeal(
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+
+export type NewAppeal = {
+  quizId: string;
+  questionId: string;
+  questionText: string;
+  essayText: string;
+  aiGrade: number | null;
+  aiMax: number;
+  aiReason: string | null;
+  aiModel: string | null;
+};
+
+/** The student files an appeal on one essay answer. The AI mark travels with it
+ *  so the reviewer sees what the student is objecting to. No mark changes here. */
+export async function createAppeal(input: NewAppeal): Promise<{ ok: boolean; error?: string }> {
+  const sb = getSupabase();
+  if (!sb) return { ok: false, error: "no client" };
+  const { data: auth } = await sb.auth.getUser();
+  const uid = auth?.user?.id;
+  if (!uid) return { ok: false, error: "signin" };
+  const { error } = await sb.from("appeals").insert({
+    user_id: uid,
+    quiz_id: input.quizId,
+    question_id: input.questionId,
+    question_text: input.questionText,
+    essay_text: input.essayText,
+    ai_grade: input.aiGrade,
+    ai_max: input.aiMax,
+    ai_reason: input.aiReason,
+    ai_model: input.aiModel,
+  });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}

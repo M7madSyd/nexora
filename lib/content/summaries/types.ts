@@ -24,7 +24,8 @@ export type SummaryExercise = {
   question: string;
   answer: string;
   steps?: string[];
-  difficulty?: "سهل" | "متوسط" | "صعب";
+  /** «مقالي» = سؤال من أسئلة الكتاب المقالية اللي مفيش لها إجابة مطبوعة. */
+  difficulty?: "سهل" | "متوسط" | "صعب" | "مقالي";
   bookPage?: string;
   figure?: SummaryFigure;
   figures?: SummaryFigure[];

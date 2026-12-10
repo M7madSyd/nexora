@@ -1,0 +1,190 @@
+/**
+ * Server-only AI adapter. Provider: Cloudflare Workers AI (gpt-oss-120b).
+ *
+ * Rules this file keeps:
+ * - The token is read from the server environment and never leaves the server.
+ * - No prompt, answer or model reply is logged, cached or written to storage.
+ * - Without a key the adapter answers in an explicit stub mode, and the UI says
+ *   so; it never pretends a model answered.
+ */
+
+export type AiMode = "live" | "stub";
+
+const MODEL = process.env.CLOUDFLARE_AI_MODEL || "@cf/openai/gpt-oss-120b";
+
+export function aiMode(): AiMode {
+  const forced = (process.env.AI_STUB ?? "").toLowerCase();
+  if (forced === "1" || forced === "true") return "stub";
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_AI_API_TOKEN;
+  return account && token ? "live" : "stub";
+}
+
+/** Model name to show the student. Never contains the token. */
+export function aiModelName(): string {
+  return aiMode() === "live" ? MODEL : "stub";
+}
+
+/** An adapter failure. Carries a code only: never a prompt or a model answer. */
+export class AiError extends Error {
+  readonly code: string;
+  constructor(code: string) {
+    super(code);
+    this.code = code;
+    this.name = "AiError";
+  }
+}
+
+type Message = { role: "system" | "user"; content: string };
+
+async function callModel(messages: Message[], maxTokens: number): Promise<string> {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_AI_API_TOKEN;
+  if (!account || !token) throw new AiError("not_configured");
+
+  const url = `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`;
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ messages, max_tokens: maxTokens, temperature: 0.3 }),
+      cache: "no-store",
+    });
+  } catch {
+    throw new AiError("network");
+  }
+  if (!res.ok) throw new AiError(`upstream_${res.status}`);
+
+  let data: unknown;
+  try {
+    data = await res.json();
+  } catch {
+    throw new AiError("bad_response");
+  }
+  const text = extractText(data);
+  if (!text) throw new AiError("empty_response");
+  return text;
+}
+
+/** Workers AI answers under result.response; the OpenAI-compatible shape uses choices[]. */
+function extractText(data: unknown): string {
+  const root = data as Record<string, unknown> | null;
+  const result = (root?.result ?? root) as Record<string, unknown> | null;
+  const pick = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const fromChoices = (v: unknown): string => {
+    const list = Array.isArray(v) ? v : [];
+    const first = list[0] as { message?: { content?: unknown } } | undefined;
+    return pick(first?.message?.content);
+  };
+  return pick(result?.response) || fromChoices(result?.choices) || fromChoices(root?.choices);
+}
+
+const SYSTEM_TEACHER = [
+  "انت مدرس مصري للمرحلة الثانوية (فيزياء وكيمياء ورياضيات وعلوم) وبتشرح بالعربي الفصيح البسيط.",
+  "التزم حرفيًا بالنقط اللي هتوصلك في السؤال، وممنوع تأليف معلومة أو قانون أو رقم مش فيها.",
+  "لو النقط مش كفاية لتفسير حاجة، قول إنها محتاجة الرجوع للكتاب المدرسي بدل ما تخترع.",
+  "اكتب في فقرات قصيرة، وحط المعادلات بين علامتي $...$ بس لما تكون معادلة حقيقية.",
+  "ممنوع تذكر إنك موديل أو تتكلم عن نفسك، وممنوع تقترح لينكات أو مصادر خارجية.",
+].join(" ");
+
+export type Explanation = { text: string; model: string; stub: boolean };
+
+const STUB_EXPLAIN = [
+  "نسخة تجريبية: الموديل لسه مش متوصل، فالنص ده مش شرح حقيقي.",
+  "",
+  "لما المفتاح يتوصل، الزرار ده هيرجع: شرح مبسّط للدرس بالعربي، وبعده مثالين محلولين على نفس النقط.",
+  "الشرح المكتوب والمراجعة في الصفحة دي شغالين عادي ومش متأثرين بحاجة.",
+].join("\n");
+
+export async function explainLesson(input: {
+  subject: string;
+  lesson: string;
+  points: string[];
+}): Promise<Explanation> {
+  if (aiMode() === "stub") {
+    return { text: STUB_EXPLAIN, model: "stub", stub: true };
+  }
+  const points = input.points.filter(Boolean).slice(0, 14);
+  const user = [
+    `المادة: ${input.subject}`,
+    `الدرس: ${input.lesson}`,
+    "",
+    "النقط الأساسية من الكتاب المدرسي:",
+    ...points.map((p) => `- ${p}`),
+    "",
+    "اكتب الآتي بالعربي، من غير أي مقدمات:",
+    "١) «شرح مبسّط»: ٤ إلى ٦ فقرات قصيرة تشرح الدرس من النقط اللي فوق.",
+    "٢) «أمثلة»: مثالين محلولين خطوة بخطوة على نفس الدرس، والأرقام فيهم تكون من النقط أو من حسابات بسيطة عليها.",
+  ].join("\n");
+  const text = await callModel(
+    [
+      { role: "system", content: SYSTEM_TEACHER },
+      { role: "user", content: user },
+    ],
+    1400
+  );
+  return { text, model: MODEL, stub: false };
+}
+
+export type EssayGrade = { mark: number | null; max: number; feedback: string; model: string; stub: boolean };
+
+const STUB_GRADE = [
+  "نسخة تجريبية: الموديل لسه مش متوصل، فمفيش تقدير حقيقي للإجابة.",
+  "لما المفتاح يتوصل هتشوف هنا درجة من الدرجة الكاملة، وتغذية راجعة بتقول اللي ناقص في الإجابة.",
+].join(" ");
+
+export async function gradeEssay(input: {
+  subject: string;
+  question: string;
+  answer: string;
+  maxMarks: number;
+}): Promise<EssayGrade> {
+  if (aiMode() === "stub") {
+    return { mark: null, max: input.maxMarks, feedback: STUB_GRADE, model: "stub", stub: true };
+  }
+  const user = [
+    `المادة: ${input.subject}`,
+    `السؤال المقالي: ${input.question}`,
+    `الدرجة الكاملة: ${input.maxMarks}`,
+    "",
+    "إجابة الطالب:",
+    input.answer,
+    "",
+    "قيّم إجابة الطالب تقييم مصحح مصري في الثانوية العامة، بنفس الدرجة الكاملة اللي فوق.",
+    "رد بـ JSON بس، من غير أي كلام قبله أو بعده، بالشكل ده:",
+    '{"mark": <رقم من 0 إلى الدرجة الكاملة، ويقبل الأنصاف>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>"}',
+  ].join("\n");
+  const raw = await callModel(
+    [
+      {
+        role: "system",
+        content:
+          "انت مصحح امتحانات ثانوية عامة مصرية. بتصحح على أساس علمي، وممنوع تزوّد درجة من غير سبب، وممنوع تأليف معلومة مش في المنهج. ردك JSON بس.",
+      },
+      { role: "user", content: user },
+    ],
+    700
+  );
+  const parsed = parseGrade(raw, input.maxMarks);
+  return { ...parsed, model: MODEL, stub: false };
+}
+
+function parseGrade(raw: string, max: number): { mark: number; max: number; feedback: string } {
+  const start = raw.indexOf("{");
+  const end = raw.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new AiError("bad_grade");
+  let data: { mark?: unknown; feedback?: unknown };
+  try {
+    data = JSON.parse(raw.slice(start, end + 1)) as { mark?: unknown; feedback?: unknown };
+  } catch {
+    throw new AiError("bad_grade");
+  }
+  const mark = Number(data.mark);
+  if (!Number.isFinite(mark)) throw new AiError("bad_grade");
+  const feedback = typeof data.feedback === "string" ? data.feedback.trim() : "";
+  if (!feedback) throw new AiError("bad_grade");
+  const clamped = Math.min(Math.max(mark, 0), max);
+  const rounded = Math.round(clamped * 2) / 2;
+  return { mark: rounded, max, feedback };
+}

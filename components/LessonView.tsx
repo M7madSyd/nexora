@@ -7,6 +7,7 @@ import FavoriteButton from "./FavoriteButton";
 import Icon from "./Icon";
 import MathLine from "./MathText";
 import { markLessonRead } from "@/lib/progress";
+import LessonAIExplain from "./LessonAIExplain";
 
 export default function LessonView({ subjectId, lesson }: { subjectId: string; lesson: Lesson }) {
   const hasExplain = !!lesson.explain?.length;
@@ -24,6 +25,7 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
         <button onClick={() => setTab("review")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "review" ? "btn-primary" : "btn-ghost"}`}><Icon name="note" size={18} /> مراجعة</button>
         <div className="sm:shrink-0"><FavoriteButton id={`${subjectId}/${lesson.id}`} /></div>
       </div>
+      <LessonAIExplain subjectId={subjectId} lessonId={lesson.id} />
       {tab === "explain" && lesson.explain ? (
         <ExplainView units={lesson.explain} />
       ) : tab === "quiz" ? (

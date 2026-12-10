@@ -249,6 +249,10 @@ export default function ComprehensiveExam({
           <p className="text-xs text-[var(--text-dim)] mb-3">
             دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
           </p>
+          <p className="text-[11px] text-[var(--text-dim)] mb-3">
+            التصحيح بالذكاء الاصطناعي لسه مش متاح على الأسئلة دي: السؤال نفسه صورة من الوزارة، والموديل بيقرا نص بس.
+            التصحيح الذكي شغال دلوقتي على أسئلة الكتاب المقالية في قسم الملخصات.
+          </p>
           <div className="space-y-3">
             {essayQs.map((eq, i) => (
               <div key={eq.id + i} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>

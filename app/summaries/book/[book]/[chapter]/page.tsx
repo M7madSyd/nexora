@@ -37,7 +37,7 @@ export default async function SummaryChapterPage({ params }: { params: Promise<{
       </p>
       {chapter.intro && <p className="mb-4"><Inline text={chapter.intro} /></p>}
 
-      <SummarySections sections={chapter.sections} />
+      <SummarySections sections={chapter.sections} quizId={`summary/${book.id}/${chapter.id}`} subjectId={book.subject} />
     </div>
   );
 }
