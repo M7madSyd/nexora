@@ -3,6 +3,7 @@ import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { subjects, totalQuestions } from "@/lib/content";
 import { modelPapers } from "@/lib/content/model-papers";
 import { arabicReal2026 } from "@/lib/content/arabic-real-2026";
+import { PAPER_SPECS, type ExamSubjectId } from "@/lib/exam-specs";
 
 import type { Metadata } from "next";
 
@@ -13,6 +14,86 @@ export const metadata: Metadata = {
   openGraph: { title: "الامتحانات | هذاكر معاك", description: "امتحانات تدريبية بأسلوب الوزارة لكل مواد تالتة ثانوي، بأسئلة عشوائية من بنك أكبر في كل محاولة.", url: "/exams", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
 };
 
+
+type PaperRow = { href: string; title: string; meta: string; tag?: string };
+type PaperGroup = { subjectId: string; subjectLabel: string; papers: PaperRow[] };
+
+function modelRow(p: (typeof modelPapers)[number]): PaperRow {
+  const items = p.sections.reduce((n, s) => n + s.items.length, 0);
+  const auto = p.sections.reduce(
+    (n, s) => n + s.items.filter((it) => it.correctIndex >= 0).reduce((m, it) => m + it.marks, 0),
+    0,
+  );
+  return {
+    href: `/exams/model/${p.id}`,
+    title: p.title,
+    meta: `${items} سؤال • ${p.marksTotal} درجة • الآلي ${auto} درجة${p.reviewOnly ? " • مراجعة بلا تصحيح آلي" : ""}`,
+    tag: p.reviewOnly ? "مراجعة" : p.kind === "practice" ? "تدريب" : "افتح",
+  };
+}
+
+function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
+  const spec = PAPER_SPECS[subjectId];
+  const qs = spec.sections ? spec.sections.reduce((n, s) => n + s.count, 0) : spec.mcqCount + spec.essayCount;
+  const auto = spec.sections
+    ? spec.sections.filter((s) => s.kind === "objective").reduce((n, s) => n + s.count * s.marksPerQuestion, 0)
+    : spec.totalMarks;
+  return {
+    href: `/exams/${subjectId}/comprehensive`,
+    title,
+    meta: `${qs} سؤال • ${spec.totalMarks} درجة • الآلي ${auto} درجة`,
+  };
+}
+
+const byId = (id: string) => modelPapers.find((p) => p.id === id);
+
+const PAPER_GROUPS: PaperGroup[] = [
+  {
+    subjectId: "arabic",
+    subjectLabel: "اللغة العربية",
+    papers: [
+      byId("arabic-2026-model9") ? modelRow(byId("arabic-2026-model9")!) : null,
+      modelRow(arabicReal2026),
+    ].filter((r): r is PaperRow => Boolean(r)),
+  },
+  {
+    subjectId: "english",
+    subjectLabel: "اللغة الإنجليزية",
+    papers: [byId("english-2026-model1") ? modelRow(byId("english-2026-model1")!) : null].filter(
+      (r): r is PaperRow => Boolean(r),
+    ),
+  },
+  {
+    subjectId: "italian",
+    subjectLabel: "اللغة الإيطالية",
+    papers: [
+      byId("italian-2026-shape") ? modelRow(byId("italian-2026-shape")!) : null,
+      byId("italian-booklet-practice") ? modelRow(byId("italian-booklet-practice")!) : null,
+    ].filter((r): r is PaperRow => Boolean(r)),
+  },
+  {
+    subjectId: "physics",
+    subjectLabel: "الفيزياء",
+    papers: [drawRow("physics", "الفيزياء — امتحان شامل على مواصفة ٢٠٢٦")],
+  },
+  {
+    subjectId: "chemistry",
+    subjectLabel: "الكيمياء",
+    papers: [drawRow("chemistry", "الكيمياء — امتحان شامل على مواصفة ٢٠٢٦")],
+  },
+  {
+    subjectId: "mathpure",
+    subjectLabel: "الرياضيات البحتة",
+    papers: [drawRow("mathpure", "الرياضيات البحتة — امتحان شامل على مواصفة ٢٠٢٦")],
+  },
+  {
+    subjectId: "mathapplied",
+    subjectLabel: "الرياضيات التطبيقية",
+    papers: [
+      byId("applied-maths-2026-model1") ? modelRow(byId("applied-maths-2026-model1")!) : null,
+    ].filter((r): r is PaperRow => Boolean(r)),
+  },
+];
 
 export default function ExamsPage() {
   return (
@@ -47,22 +128,26 @@ export default function ExamsPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-black mt-8 mb-1">أوراق النماذج الوزارية</h2>
+      <h2 className="text-lg font-black mt-8 mb-1">أوراق كل مادة</h2>
       <p className="text-xs text-[var(--text-dim)] mb-3">
-        أوراق كاملة بالأسئلة اللي في النموذج الوزاري نفسه، بترتيب الأقسام ودرجة كل سؤال، وبمفتاح إجابة لكل سؤال متاح.
+        كل مادة وورقتها/ورقهاها: عدد الأسئلة، والدرجة، والدرجة اللي بتتصحح آلي.
       </p>
-      <div className="space-y-2">
-        {[...modelPapers, arabicReal2026].sort((a, b) => (a.label === b.label ? 0 : a.label < b.label ? -1 : 1)).map((p) => (
-          <Link key={p.id} href={`/exams/model/${p.id}`} className="card p-4 flex items-center gap-3">
-            <div className="flex-1 min-w-0">
-              <p className="font-black text-sm">{p.title}</p>
-              <p className="text-xs text-[var(--text-dim)]">
-                {p.label} • {p.marksTotal} درجة • {p.sections.reduce((n, s) => n + s.items.length, 0)} سؤال
-                {p.reviewOnly ? " • مراجعة بلا تصحيح آلي" : p.kind === "practice" ? " • ورقة تدريب إضافية" : " • على مواصفة ٢٠٢٦"}
-              </p>
+      <div className="space-y-5">
+        {PAPER_GROUPS.map((g) => (
+          <div key={g.subjectId}>
+            <h3 className="font-black text-sm mb-2">{g.subjectLabel}</h3>
+            <div className="space-y-2">
+              {g.papers.map((row) => (
+                <Link key={row.href} href={row.href} className="card p-4 flex items-center gap-3">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-black text-sm">{row.title}</p>
+                    <p className="text-xs text-[var(--text-dim)]">{row.meta}</p>
+                  </div>
+                  <span className="chip text-xs whitespace-nowrap">{row.tag ?? "افتح"}</span>
+                </Link>
+              ))}
             </div>
-            <span className="chip text-xs whitespace-nowrap">افتح</span>
-          </Link>
+          </div>
         ))}
       </div>
     </div>
