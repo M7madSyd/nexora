@@ -47,3 +47,7 @@ create policy "appeals admin select" on appeals
 drop policy if exists "appeals admin update" on appeals;
 create policy "appeals admin update" on appeals
   for update using (public.is_admin()) with check (public.is_admin());
+
+-- RLS بتحدد الصفوف، والـGRANT دي بتحدد الوصول للجدول نفسه (زي باقي الجداول في grants.sql)
+grant select, insert on public.appeals to authenticated;
+grant update on public.appeals to authenticated;
