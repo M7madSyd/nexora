@@ -60,7 +60,7 @@ def cp(src, sub):
     os.makedirs(os.path.join(PUB, sub), exist_ok=True)
     name = os.path.basename(src)
     dst = os.path.join(PUB, sub, name)
-    if not os.path.exists(dst):
+    if (not os.path.exists(dst)) or open(dst, "rb").read() != open(src, "rb").read():
         shutil.copy(src, dst)
     return f"/qbank/{sub}/{name}"
 
@@ -210,7 +210,7 @@ except Exception as e:  # noqa: BLE001
 
 # ---------------------------------------------------------------- Arabic v2
 try:
-    ar = json.load(open("/tmp/ar7/arabic_spec_paper_v5.json", encoding="utf-8"))
+    ar = json.load(open("/tmp/ar7/arabic_spec_paper_v7.json", encoding="utf-8"))
     sections = []
     for s in ar["sections"]:
         items = []
