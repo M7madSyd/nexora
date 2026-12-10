@@ -40,7 +40,11 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
         شكل الورقة: {flat.length} بندًا معروضًا • {scoredIdx.length} بتصحيح آلي • المجموع المطبوع على البنود{" "}
         {paper.marksTotal}
         {paper.specTotal && paper.specTotal !== paper.marksTotal ? ` • مجموع المواصفة ${paper.specTotal}` : ""} •{" "}
-        {paper.durationMinutes ? `الوقت ${paper.durationMinutes} دقيقة` : "الوقت مش مطبوع في المصدر"}
+        {paper.durationNote
+          ? paper.durationNote
+          : paper.durationMinutes
+            ? `الوقت ${paper.durationMinutes} دقيقة`
+            : "الوقت مش مطبوع في المصدر"}
       </p>
       <table className="w-full text-xs">
         <thead>
@@ -193,7 +197,7 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
       ) : null}
       <div className="flex items-center justify-between mb-3 text-sm text-[var(--text-dim)]">
         <span>
-          سؤال {idx + 1} من {flat.length} • جاوبت {answered}
+          سؤال {flat[idx].item.number} من الورقة • {idx + 1} من {flat.length} معروض • جاوبت {answered}
         </span>
         <span className="chip">✓ {earned} من {scoredMarks}</span>
       </div>

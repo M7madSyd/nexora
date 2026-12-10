@@ -40,6 +40,8 @@ export type ModelPaper = {
   /** comprehensive = ورقة على مواصفة ٢٠٢٦، practice = ورقة تدريب إضافية */
   kind: "comprehensive" | "practice";
   title: string;
+  // ملاحظة الوقت لما المدة نفسها مش مطبوعة في المصدر
+  durationNote?: string;
   durationMinutes?: number | null;
   marksTotal: number;
   // مجموع المواصفة لما يختلف عن مجموع البنود المطبوعة

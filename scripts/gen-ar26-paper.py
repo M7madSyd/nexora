@@ -67,6 +67,7 @@ paper = {
     "kind": "comprehensive",
     "title": "اللغة العربية — امتحان ٢٠٢٦ الحقيقي — مراجعة بلا تصحيح آلي",
     "durationMinutes": None,
+    "durationNote": "٣ ساعات حسب مواصفة الوزارة — الوقت مش مطبوع في المسح",
     "marksTotal": 72,
     "specTotal": 80,
     "caveats": [

@@ -10,6 +10,7 @@ export const arabicReal2026: ModelPaper = {
  "kind": "comprehensive",
  "title": "اللغة العربية — امتحان ٢٠٢٦ الحقيقي — مراجعة بلا تصحيح آلي",
  "durationMinutes": null,
+ "durationNote": "٣ ساعات حسب مواصفة الوزارة — الوقت مش مطبوع في المسح",
  "marksTotal": 72,
  "specTotal": 80,
  "caveats": [
