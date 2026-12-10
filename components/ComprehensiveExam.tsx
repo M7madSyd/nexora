@@ -8,6 +8,7 @@ import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
 import AppealStatus from "./AppealStatus";
+import EssayGrader from "./EssayGrader";
 
 export default function ComprehensiveExam({
   spec,
@@ -15,6 +16,7 @@ export default function ComprehensiveExam({
   draw,
   questions,
   quizId,
+  subjectId,
   scoreId,
   retakeHref,
   newDrawHref,
@@ -24,6 +26,7 @@ export default function ComprehensiveExam({
   draw: DrawResult;
   questions: QuizQuestion[];
   quizId: string;
+  subjectId: string;
   scoreId: string;
   retakeHref: string;
   newDrawHref: string;
@@ -73,6 +76,10 @@ export default function ComprehensiveExam({
   const essayQs = draw.sections
     .filter((sec) => sec.kind === "essay")
     .flatMap((sec) => sec.questions);
+  /** نفس الأسئلة، ومعاها درجة القسم عشان التصحيح الذكي والتظلم */
+  const essayItems = draw.sections
+    .filter((sec) => sec.kind === "essay")
+    .flatMap((sec) => sec.questions.map((q) => ({ q, marks: sec.marksPerQuestion })));
 
   const paperStructure = draw.sections.length ? (
     <div className="card p-4 mb-4 text-sm">
@@ -250,11 +257,10 @@ export default function ComprehensiveExam({
             دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
           </p>
           <p className="text-[11px] text-[var(--text-dim)] mb-3">
-            التصحيح بالذكاء الاصطناعي لسه مش متاح على الأسئلة دي: السؤال نفسه صورة من الوزارة، والموديل بيقرا نص بس.
-            التصحيح الذكي شغال دلوقتي على أسئلة الكتاب المقالية في قسم الملخصات.
+            اكتب إجابتك تحت السؤال وهتاخد تقدير مبدئي بالذكاء الاصطناعي وتغذية راجعة. التقدير مش درجة نهائية، ولو مش مقتنع بيه اضغط «تظلم» والمستر هو اللي يحدد الدرجة.
           </p>
           <div className="space-y-3">
-            {essayQs.map((eq, i) => (
+            {essayItems.map(({ q: eq, marks }, i) => (
               <div key={eq.id + i} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>
                 <p className="font-bold mb-1" style={{ unicodeBidi: "plaintext" }}>
                   مقالي {i + 1}. <Inline text={eq.question} />
@@ -262,6 +268,13 @@ export default function ComprehensiveExam({
                 <QuestionFigures q={eq} />
                 {eq.note ? <p className="text-xs text-[var(--text-dim)] mt-1">{eq.note}</p> : null}
                 <SourceLine q={eq} />
+                <EssayGrader
+                  subjectId={subjectId}
+                  quizId={quizId}
+                  questionId={eq.id}
+                  questionText={eq.question}
+                  maxMarks={marks}
+                />
               </div>
             ))}
           </div>

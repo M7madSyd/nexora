@@ -151,6 +151,7 @@ export default async function ComprehensivePage({
         draw={draw}
         questions={draw.questions}
         quizId={`comp/${subject}/${seed}`}
+        subjectId={subject}
         scoreId={`comp/${subject}`}
         retakeHref={`${base}&r=${seed}`}
         newDrawHref={`${base}&r=${newSeed}`}
