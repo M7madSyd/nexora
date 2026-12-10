@@ -368,6 +368,10 @@ export default function ComprehensiveExam({
     const essayMaxCounted = essaysOk.reduce((n, r) => n + (r.st?.max ?? r.marks), 0);
     const essayPending = essayRows.filter((r) => r.st?.status === "pending");
     const essayUnmarked = essayRows.filter((r) => r.st && (r.st.status === "failed" || r.st.status === "empty"));
+    /** مقالي درجتها مش محسوبة في المجموع (لسه / فشلت / صورة) — بنقول ليه المجموع أقل من المواصفة */
+    const notCountedEssays = essayRows.filter(
+      (r) => r.st && (r.st.status === "failed" || r.st.status === "empty" || r.st.status === "manual")
+    );
     const grandTotal = Math.round((marksScore + essayMarks) * 100) / 100;
     const grandMax = Math.round((marksFilled + essayMaxCounted) * 100) / 100;
     return (
@@ -385,9 +389,16 @@ export default function ComprehensiveExam({
             <p className="text-xs text-[var(--text-dim)] mb-1">
               الـ{grandMax} = {marksFilled} اختياري{essayMaxCounted ? ` + ${essayMaxCounted} مقالي متصحح` : ""}. الـ{spec.totalMarks} الكاملة ناقصة{" "}
               {Math.round((spec.totalMarks - grandMax) * 100) / 100}
-              {essayUnmarked.length
-                ? ` (${essayUnmarked.length} سؤال مقالي ${essayUnmarked.every((r) => r.st?.status === "manual") ? "صورته بتتصحح عند المستر" : "لسه مش متصحح"})`
-                : ""}.
+              {notCountedEssays.length
+                ? ` (${notCountedEssays.length === 1 ? "سؤال" : `${notCountedEssays.length} أسئلة`} ${
+                    notCountedEssays.every((r) => r.st?.status === "manual")
+                      ? "الصورة بيتصحح عند المستر"
+                      : notCountedEssays.some((r) => r.st?.status === "manual")
+                        ? "منهم سؤال صورة بيتصحح عند المستر"
+                        : "لسه مش متصححة"
+                  })`
+                : ""}
+              .
             </p>
           ) : null}
           <p className="text-sm font-bold mb-1">({score} سؤال صح من {questions.length})</p>
