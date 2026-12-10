@@ -43,5 +43,14 @@ export type ModelPaper = {
   caveats: string[];
   /** سطر واحد تحت جدول الأقسام، لو توزيع الدرجات مش جدول وزارة مطبوع */
   sectionsNote?: string;
+  /** جدول درجات الورقة الحقيقية لو متاح سؤالًا سؤالًا (مصدر مطبوع) */
+  realMarks?: {
+    source: string;
+    marksTotal: number;
+    marksReadable: number;
+    missingQuestions: number[];
+    missingMarks: number;
+    rows: { q: number; marks?: number | null; inScan: boolean; note?: string }[];
+  };
   sections: ModelSection[];
 };

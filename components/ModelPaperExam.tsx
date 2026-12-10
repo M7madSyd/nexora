@@ -73,6 +73,40 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
     </div>
   );
 
+  const realMarksCard = paper.realMarks ? (
+    <div className="card p-4 mb-4 text-sm">
+      <p className="font-black mb-1">درجات امتحان ٢٠٢٦ الحقيقي سؤالًا سؤالًا</p>
+      <p className="text-xs text-[var(--text-dim)] mb-2">
+        الورقة الحقيقية ٥٥ سؤالًا على ٨٠ درجة (٥١ موضوعي = ٧٠ + ٤ مقالي = ١٠). المقروء من المسح{" "}
+        {paper.realMarks.marksReadable} درجة؛ {" "}
+        {paper.realMarks.missingQuestions.length} أسئلة (س{paper.realMarks.missingQuestions.join("، س")}) مش موجودة في المسح أصلًا
+        = {paper.realMarks.missingMarks} درجات غير مقروءة، فمفيش ورقة تدّعي ٨٠ كاملة.
+      </p>
+      <details>
+        <summary className="cursor-pointer text-xs font-bold">افتح جدول الـ٥٥ سؤال</summary>
+        <table className="w-full text-[11px] mt-2">
+          <thead>
+            <tr className="text-[var(--text)]">
+              <th className="text-right p-1">س</th>
+              <th className="p-1">درجة</th>
+              <th className="text-right p-1">المحتوى</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paper.realMarks.rows.map((r) => (
+              <tr key={r.q} className={r.inScan ? "" : "text-[var(--bad)]"}>
+                <td className="text-right p-1">{r.q}</td>
+                <td className="p-1 text-center">{r.marks ?? "—"}</td>
+                <td className="text-right p-1">{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="text-[10px] text-[var(--text-dim)] mt-2">{paper.realMarks.source}</p>
+      </details>
+    </div>
+  ) : null;
+
   const caveats = paper.caveats.filter(Boolean).length ? (
     <div className="card p-3 mb-3 text-xs space-y-1">
       {paper.caveats.filter(Boolean).map((c) => (
@@ -85,6 +119,7 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
     return (
       <div>
         {caveats}
+        {realMarksCard}
         {structure}
         <div className="card p-6 text-center mb-4">
           <h2 className="text-2xl font-black mb-1">

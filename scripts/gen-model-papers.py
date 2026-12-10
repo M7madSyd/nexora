@@ -5,12 +5,38 @@
 بيتنسخ صور الأسئلة والمفاتيح لـ public/qbank/<dir>/ وبيتحفظ المسار في الورقة.
 """
 import glob
+import csv
 import json
 import os
 import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# جدول درجات امتحان ٢٠٢٦ الحقيقي (مقروء سؤالًا سؤالًا من مسح ٢٣ صفحة)
+def _load_real_marks():
+    rows = list(csv.DictReader(open(os.path.join(ROOT, "scripts/data/arabic2026_marks.csv"), encoding="utf-8-sig")))
+    out = []
+    for r in rows:
+        out.append({
+            "q": int(r["q"]),
+            "marks": int(r["marks"]) if r["marks"].strip() else None,
+            "inScan": r["in_scan"].strip() == "yes",
+            "note": r["content_note_ar"].strip(),
+        })
+    missing = [o["q"] for o in out if not o["inScan"]]
+    readable = sum(o["marks"] or 0 for o in out)
+    return {
+        "source": "مسح ٢٣ صفحة لورقة امتحان ٢٠٢٦ الحقيقية (ar2026.pdf) — الدرجات مقروءة بالعين سؤالًا سؤالًا من الصفحات، مش OCR.",
+        "marksTotal": 80,
+        "marksReadable": readable,
+        "missingQuestions": missing,
+        "missingMarks": 80 - readable,
+        "rows": out,
+    }
+
+REAL_MARKS = _load_real_marks()
+
 PUB = os.path.join(ROOT, "public/qbank")
 LETTERS = {"أ": 0, "ب": 1, "ج": 2, "د": 3, "a": 0, "b": 1, "c": 2, "d": 3}
 
@@ -310,9 +336,10 @@ try:
                 "ورقة ٢٠٢٦ الحقيقية فيها ٤ درجات قصة، والتوزيع المنشور بيقول ٥ — الفرق درجة واحدة، ومطبوع كخط نقص حقيقي.",
                 ar.get("written_items_note") or "",
             ],
+            "realMarks": REAL_MARKS,
             "sectionsNote": (
-                "توزيع درجات المواضيع اللي فوق مش جدول مطبوع من الوزارة — مصدره تغطية صحافية، والقراءة اتخفضت درجة واحدة (١٦ بدل ١٧) "
-                "عشان مجموع الدرجات يطابق الـ٨٠ المعلنة. جدول الدرجات الرسمي سؤالًا سؤالًا لسه مش متاح."
+                "توزيع المواضيع اللي فوق تصنيف لأسئلة الورقة، مش جدول درجات من الوزارة (مصدره تغطية صحافية، والقراءة اتخفضت درجة واحدة "
+                "عشان المجموع يطابق ٨٠). درجات امتحان ٢٠٢٦ الحقيقي سؤالًا سؤالًا موجودة في الجدول اللي تحت."
             ),
             "sections": sections,
         }
