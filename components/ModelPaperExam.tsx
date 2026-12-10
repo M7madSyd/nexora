@@ -183,6 +183,7 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
     <div>
       {caveats}
       {structure}
+      {realMarksCard}
       {idx === 0 || cur.sectionKey !== flat[idx - 1].sectionKey ? (
         <div className="card p-3 mb-3 border !border-[var(--accent)]">
           <p className="font-black text-sm">{cur.sectionLabel}</p>
