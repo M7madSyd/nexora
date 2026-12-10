@@ -24,10 +24,11 @@ function modelRow(p: (typeof modelPapers)[number]): PaperRow {
     (n, s) => n + s.items.filter((it) => it.correctIndex >= 0).reduce((m, it) => m + it.marks, 0),
     0,
   );
+  const autoQs = p.sections.reduce((n, s) => n + s.items.filter((it) => it.correctIndex >= 0).length, 0);
   return {
     href: `/exams/model/${p.id}`,
     title: p.title,
-    meta: `${items} سؤال • ${p.marksTotal} درجة • الآلي ${auto} درجة${p.reviewOnly ? " • مراجعة بلا تصحيح آلي" : ""}`,
+    meta: `${items} سؤال • ${p.marksTotal} درجة • الآلي ${autoQs} سؤال (${auto} درجة)${p.reviewOnly ? " • مراجعة بلا تصحيح آلي" : ""}`,
     tag: p.reviewOnly ? "مراجعة" : p.kind === "practice" ? "تدريب" : "افتح",
   };
 }
@@ -41,7 +42,8 @@ function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
   return {
     href: `/exams/${subjectId}/comprehensive`,
     title,
-    meta: `${qs} سؤال • ${spec.totalMarks} درجة • الآلي ${auto} درجة`,
+    meta: `على المواصفة ${qs} سؤالًا • ${spec.totalMarks} درجة • الآلي ${auto} درجة (السحب بيعرض المتاح من البنك وبيطبع الناقص)`,
+    tag: "سحب",
   };
 }
 
