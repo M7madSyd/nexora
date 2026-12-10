@@ -372,7 +372,7 @@ export default function ComprehensiveExam({
         {paperStructure}
         {settings}
         <div className="card p-6 text-center mb-4">
-          <h2 className="text-2xl font-black mb-1">نتيجتك: {grandTotal} من {grandMax} درجة</h2>
+          <h2 className="text-2xl font-black mb-1">درجة الورقة (تصحيح آلي): {grandTotal} من {grandMax}</h2>
           {essayRows.length ? (
             <p className="text-sm font-bold mb-1">
               ({marksScore} اختياري{essaysOk.length ? ` + ${essayMarks} مقالي` : ""})

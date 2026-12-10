@@ -46,7 +46,7 @@ export default function PaperScoreCard({
   return (
     <div className={`card p-4 ${compact ? "mb-3" : "mb-4"} text-sm`}>
       <p className="font-black mb-1">
-        درجتك المحفوظة في الورقة دي: {eff.total} من {eff.max}
+        النتيجة المحفوظة بعد التظلمات: {eff.total} من {eff.max}
       </p>
       {openPending.length ? (
         <p className="text-[11px] text-[var(--text-dim)]">مقالي لسه بيتصحح ({openPending.length}) — المجموع هيزيد لما يخلص.</p>
@@ -62,7 +62,13 @@ export default function PaperScoreCard({
           <ul className="text-[11px] text-[var(--text-dim)] list-disc pr-4">
             {eff.corrected.map((c) => (
               <li key={c.questionId}>
-                من {c.from ?? "—"} إلى <span className="font-bold text-[var(--text)]">{c.to}</span>
+                {c.from === null ? (
+                  <>بقت <span className="font-bold text-[var(--text)]">{c.to}</span></>
+                ) : (
+                  <>
+                    من {c.from} إلى <span className="font-bold text-[var(--text)]">{c.to}</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
