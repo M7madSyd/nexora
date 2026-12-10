@@ -13,13 +13,77 @@ async function getUserId(): Promise<string | null> {
   }
 }
 
-export async function syncAttempt(quizId: string, score: number, total: number): Promise<boolean> {
+export type AnswerRow = {
+  question_id: string;
+  chosen_index: number | null;
+  correct_index: number;
+  is_correct: boolean;
+  subject?: string | null;
+  lesson?: string | null;
+};
+
+/**
+ * بيسجّل المحاولة، وبعدين إجابات كل سؤال مربوطة بيها.
+ * المحاولة والدرجة بيتسجلوا الأول عشان لو جدول الإجابات لسه مش موجود الدرجة متضيعش.
+ */
+export async function syncAttempt(
+  quizId: string,
+  score: number,
+  total: number,
+  answers: AnswerRow[] = []
+): Promise<boolean> {
+  const sb = getSupabase();
+  const uid = await getUserId();
+  if (!sb || !uid) return false;
+  const ins = await sb
+    .from("quiz_attempts")
+    .insert({ user_id: uid, quiz_id: quizId, score, total })
+    .select("id")
+    .single();
+  if (ins.error || !ins.data) return false;
+  if (!answers.length) return true;
+  const attemptId = (ins.data as { id: string }).id;
+  const { error } = await sb
+    .from("attempt_answers")
+    .insert(answers.map((a) => ({ ...a, user_id: uid, attempt_id: attemptId })));
+  return !error;
+}
+
+export type ServerAnswer = {
+  question_id: string;
+  chosen_index: number | null;
+  correct_index: number;
+  is_correct: boolean;
+  subject: string | null;
+  lesson: string | null;
+  created_at: string;
+  queued_at: string | null;
+};
+
+/** إجابات المستخدم المسجّل (الأحدث الأول) — null يعني مش مسجّل دخول أو مفيش اتصال */
+export async function fetchAttemptAnswers(limit = 400): Promise<ServerAnswer[] | null> {
+  const sb = getSupabase();
+  const uid = await getUserId();
+  if (!sb || !uid) return null;
+  const { data, error } = await sb
+    .from("attempt_answers")
+    .select("question_id,chosen_index,correct_index,is_correct,subject,lesson,created_at,queued_at")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error || !data) return null;
+  return data as ServerAnswer[];
+}
+
+/** «اسألني على دول بعدين» — بيعلّم الإجابات دي إنها في طابور المراجعة */
+export async function queueAnswersForReview(questionIds: string[]): Promise<boolean> {
+  if (!questionIds.length) return true;
   const sb = getSupabase();
   const uid = await getUserId();
   if (!sb || !uid) return false;
   const { error } = await sb
-    .from("quiz_attempts")
-    .insert({ user_id: uid, quiz_id: quizId, score, total });
+    .from("attempt_answers")
+    .update({ queued_at: new Date().toISOString() })
+    .in("question_id", questionIds);
   return !error;
 }
 

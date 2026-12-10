@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
+import { questionMeta } from "@/lib/question-index";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
+import WrongAnswers from "./WrongAnswers";
 
 type TimedSession = { picked: (number | null)[]; idx: number; left: number; savedAt: number };
 
@@ -57,7 +59,19 @@ export default function TimedExam({
     submitted.current = true;
     setDone(true);
     clearSession();
-    recordScore(scoreId ?? quizId, score, questions.length);
+    recordScore(scoreId ?? quizId, score, questions.length, {
+      answers: questions.map((q, i) => {
+        const meta = questionMeta(q.id);
+        return {
+          question_id: q.id,
+          chosen_index: picked[i],
+          correct_index: q.correctIndex,
+          is_correct: picked[i] === q.correctIndex,
+          subject: meta?.subjectId ?? null,
+          lesson: meta?.lessonId ?? null,
+        };
+      }),
+    });
   }
 
   // تسليم بتأكيد لو فيه أسئلة من غير إجابة
@@ -132,6 +146,7 @@ export default function TimedExam({
             🔄 أعد نفس الامتحان
           </button>
         </div>
+        <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <h3 className="font-black mb-3">مراجعة الإجابات:</h3>
         <div className="space-y-3">
           {questions.map((m, i) => {

@@ -5,10 +5,12 @@ import type { QuizQuestion } from "@/lib/content/types";
 import { displayTotalMarks, essayMarksCounted, essayMarksOf, type PaperSpec } from "@/lib/exam-specs";
 import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
+import { questionMeta } from "@/lib/question-index";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
 import AppealStatus from "./AppealStatus";
 import EssayGrader from "./EssayGrader";
+import WrongAnswers from "./WrongAnswers";
 
 export default function ComprehensiveExam({
   spec,
@@ -68,7 +70,19 @@ export default function ComprehensiveExam({
 
   function submit() {
     setDone(true);
-    recordScore(scoreId, score, questions.length);
+    // كل سؤال بإجابته ودرجته الصح، عشان صفحة المراجعة تلاقيهم بعدين
+    const answers = questions.map((q, i) => {
+      const meta = questionMeta(q.id);
+      return {
+        question_id: q.id,
+        chosen_index: picked[i],
+        correct_index: q.correctIndex,
+        is_correct: picked[i] === q.correctIndex,
+        subject: meta?.subjectId ?? subjectId,
+        lesson: meta?.lessonId ?? null,
+      };
+    });
+    recordScore(scoreId, score, questions.length, { subject: subjectId, answers });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -210,6 +224,7 @@ export default function ComprehensiveExam({
             <a href={newDrawHref} className="btn btn-primary flex-1">أسئلة جديدة بنفس الفصول</a>
           </div>
         </div>
+        <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
         <div className="space-y-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import { syncAttempt, syncFavorite, fetchServerAttempts, fetchServerFavorites } from "./sync";
+import { syncAttempt, syncFavorite, fetchServerAttempts, fetchServerFavorites, type AnswerRow } from "./sync";
 import { writeIfChanged } from "./canonical";
 
 export type LocalUser = { name: string };
@@ -9,6 +9,7 @@ const KEY = {
   user: "nexora:user",
   scores: "nexora:scores",
   favorites: "nexora:favorites",
+  answers: "nexora:answers",
 };
 
 function read<T>(k: string, fallback: T): T {
@@ -41,7 +42,37 @@ export type Score = { best: number; total: number; attempts: number; lastAt: str
 export function getScores(): Record<string, Score> {
   return read(KEY.scores, {});
 }
-export function recordScore(quizId: string, score: number, total: number) {
+/** إجابة سؤال محفوظة محليًا، عشان صفحة المراجعة تشتغل حتى من غير تسجيل دخول */
+export type LocalAnswer = {
+  quiz_id: string;
+  question_id: string;
+  chosen_index: number | null;
+  correct_index: number;
+  is_correct: boolean;
+  subject?: string | null;
+  lesson?: string | null;
+  at: string;
+  queued?: boolean;
+};
+
+export function getLocalAnswers(): LocalAnswer[] {
+  return read<LocalAnswer[]>(KEY.answers, []);
+}
+
+export function queueLocalAnswers(questionIds: string[]) {
+  if (!questionIds.length) return;
+  const want = new Set(questionIds);
+  const all = getLocalAnswers();
+  for (const a of all) if (want.has(a.question_id)) a.queued = true;
+  write(KEY.answers, all);
+}
+
+export function recordScore(
+  quizId: string,
+  score: number,
+  total: number,
+  extra?: { subject?: string | null; answers?: AnswerRow[] }
+) {
   const all = getScores();
   const prev = all[quizId];
   const at = new Date().toISOString();
@@ -54,8 +85,25 @@ export function recordScore(quizId: string, score: number, total: number) {
     history,
   };
   write(KEY.scores, all);
+
+  // الإجابات: نسخة محلية دايمًا (بتشتغل من غير حساب)، ونسخة على السيرفر لو مسجّل دخول
+  const answers = extra?.answers ?? [];
+  if (answers.length) {
+    const rows: LocalAnswer[] = answers.map((a) => ({
+      quiz_id: quizId,
+      question_id: a.question_id,
+      chosen_index: a.chosen_index,
+      correct_index: a.correct_index,
+      is_correct: a.is_correct,
+      subject: a.subject ?? extra?.subject ?? null,
+      lesson: a.lesson ?? null,
+      at,
+    }));
+    write(KEY.answers, [...getLocalAnswers(), ...rows].slice(-400));
+  }
+
   // server sync (fire-and-forget): mark the local entry synced on success so merges never double-count
-  void syncAttempt(quizId, score, total).then((ok) => {
+  void syncAttempt(quizId, score, total, answers).then((ok) => {
     if (!ok) return;
     const cur = getScores();
     const h = cur[quizId]?.history?.find((a) => a.at === at);

@@ -15,6 +15,7 @@ const items: { href: string; label: string; icon: IconName }[] = [
   { href: "/summaries", label: "الملخصات", icon: "summaries" },
   { href: "/labs", label: "المعامل", icon: "labs" },
   { href: "/stories", label: "الحكايات", icon: "stories" },
+  { href: "/review", label: "المراجعة", icon: "exams" },
   { href: "/favorites", label: "المفضلة", icon: "favorites" },
 ];
 
