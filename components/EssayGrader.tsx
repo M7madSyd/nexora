@@ -79,6 +79,25 @@ export default function EssayGrader({
       const data = (await res.json()) as Reply;
       setReply(data);
       setStatus(res.ok && data.ok ? "ok" : "err");
+      // نحفظ التقدير عشان التسليم يستخدمه بدل ما يصرف سْلوت تصحيح تاني
+      if (res.ok && data.ok) {
+        try {
+          window.localStorage.setItem(
+            `nexora:essaygrade:${quizId}:${questionId}`,
+            JSON.stringify({
+              answer: answer.trim(),
+              mark: data.mark ?? null,
+              max: data.max ?? maxMarks,
+              breakdown: data.breakdown,
+              feedback: data.feedback,
+              confidence: data.confidence ?? null,
+              at: new Date().toISOString(),
+            })
+          );
+        } catch {
+          // التخزين مش متاح: التسليم هيصحح تاني، مش مشكلة
+        }
+      }
     } catch {
       setReply({ reason: "network" });
       setStatus("err");

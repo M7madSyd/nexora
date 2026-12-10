@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { QuizQuestion } from "@/lib/content/types";
 import { displayTotalMarks, essayMarksCounted, essayMarksOf, type PaperSpec } from "@/lib/exam-specs";
 import type { DrawResult } from "@/lib/exam-draw";
@@ -11,6 +11,54 @@ import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } fr
 import AppealStatus from "./AppealStatus";
 import EssayGrader from "./EssayGrader";
 import WrongAnswers from "./WrongAnswers";
+import PaperScoreCard from "./PaperScoreCard";
+import EssayAppealButton from "./EssayAppealButton";
+import { aiReasonText } from "@/lib/ai/messages";
+import { savePaperRecord, type EssayStatus } from "@/lib/paper-record";
+
+type RubricRow = { label: string; awarded: number; max: number; note?: string };
+
+/** حالة تصحيح سؤال مقالي على شاشة النتيجة */
+type EssayState = {
+  status: EssayStatus;
+  mark: number | null;
+  max: number;
+  breakdown?: RubricRow[];
+  feedback?: string;
+  confidence?: number | null;
+  reason?: string;
+};
+
+const draftKeyOf = (quizId: string, qid: string) => `nexora:essay:${quizId}:${qid}`;
+const savedGradeKeyOf = (quizId: string, qid: string) => `nexora:essaygrade:${quizId}:${qid}`;
+
+function readDraft(quizId: string, qid: string): string {
+  try {
+    return window.localStorage.getItem(draftKeyOf(quizId, qid)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+type SavedGrade = { answer: string; mark: number | null; max: number; breakdown?: RubricRow[]; feedback?: string; confidence?: number | null; at: string };
+
+/** تقدير اتحفظ من الضغط اليدوي على «صحّح إجابتي» — بنستخدمه بدل ما نصرف سْلوت تاني */
+function readSavedGrade(quizId: string, qid: string): SavedGrade | null {
+  try {
+    const raw = window.localStorage.getItem(savedGradeKeyOf(quizId, qid));
+    return raw ? (JSON.parse(raw) as SavedGrade) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** درجة السؤال المقالي = مجموع بنود التصحيح (مش رقم جنبها) */
+function markFromBreakdown(breakdown: RubricRow[] | undefined, fallback: number | null): number | null {
+  if (breakdown?.length) {
+    return Math.round(breakdown.reduce((n, b) => n + Number(b.awarded || 0), 0) * 100) / 100;
+  }
+  return typeof fallback === "number" ? fallback : null;
+}
 
 export default function ComprehensiveExam({
   spec,
@@ -36,6 +84,7 @@ export default function ComprehensiveExam({
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
   const [done, setDone] = useState(false);
+  const [essayState, setEssayState] = useState<Record<string, EssayState>>({});
 
   const score = useMemo(
     () => picked.filter((p, i) => p !== null && p === questions[i].correctIndex).length,
@@ -70,6 +119,87 @@ export default function ComprehensiveExam({
 
   function submit() {
     setDone(true);
+    // المقالي بتتصحح تلقائيًا مع التسليم: مفيش زرار تصحيح مطلوب من الطالب
+    const initial: Record<string, EssayState> = {};
+    const jobs: { q: QuizQuestion; marks: number; answer: string }[] = [];
+    for (const { q: eq, marks } of essayItems) {
+      if (!eq.essayText) {
+        initial[eq.id] = { status: "manual", mark: null, max: marks };
+        continue;
+      }
+      const answer = readDraft(quizId, eq.id);
+      const saved = readSavedGrade(quizId, eq.id);
+      if (saved && saved.answer === answer.trim() && Date.now() - Date.parse(saved.at) < 6 * 3600_000) {
+        initial[eq.id] = {
+          status: "ok",
+          mark: markFromBreakdown(saved.breakdown, saved.mark),
+          max: saved.max ?? marks,
+          breakdown: saved.breakdown,
+          feedback: saved.feedback,
+          confidence: saved.confidence,
+        };
+        continue;
+      }
+      if (answer.trim().length < 20) {
+        initial[eq.id] = { status: "empty", mark: null, max: marks, reason: "empty" };
+        continue;
+      }
+      initial[eq.id] = { status: "pending", mark: null, max: marks };
+      jobs.push({ q: eq, marks, answer });
+    }
+    setEssayState(initial);
+
+    for (const { q: eq, marks, answer } of jobs) {
+      void (async () => {
+        try {
+          const res = await fetch("/api/ai/grade-essay", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              subjectId,
+              quizId,
+              questionId: eq.id,
+              questionText: eq.essayText,
+              answer,
+              maxMarks: marks,
+            }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            mark?: number | null;
+            max?: number;
+            feedback?: string;
+            breakdown?: RubricRow[];
+            confidence?: number | null;
+            reason?: string;
+          };
+          if (!res.ok || !data.ok) {
+            setEssayState((prev) => ({
+              ...prev,
+              [eq.id]: { status: "failed", mark: null, max: marks, reason: data?.reason ?? "ai" },
+            }));
+            return;
+          }
+          const breakdown = data.breakdown;
+          setEssayState((prev) => ({
+            ...prev,
+            [eq.id]: {
+              status: "ok",
+              mark: markFromBreakdown(breakdown, typeof data.mark === "number" ? data.mark : null),
+              max: data.max ?? marks,
+              breakdown,
+              feedback: data.feedback,
+              confidence: data.confidence ?? null,
+            },
+          }));
+        } catch {
+          setEssayState((prev) => ({
+            ...prev,
+            [eq.id]: { status: "failed", mark: null, max: marks, reason: "network" },
+          }));
+        }
+      })();
+    }
     // كل سؤال بإجابته ودرجته الصح، عشان صفحة المراجعة تلاقيهم بعدين
     const answers = questions.map((q, i) => {
       const meta = questionMeta(q.id);
@@ -86,7 +216,28 @@ export default function ComprehensiveExam({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /** المقالي: معروض على الورقة، خارج مسار التصحيح الآلي */
+  /** نتيجة الورقة بتتحفظ أول ما التصحيح يخلص، عشان التظلم يحدّثها بعدين */
+  useEffect(() => {
+    if (!done) return;
+    savePaperRecord({
+      quizId,
+      at: new Date().toISOString(),
+      mcqMarks: marksScore,
+      mcqMax: marksFilled,
+      essays: essayItems.map(({ q: eq, marks }) => {
+        const st = essayState[eq.id];
+        return {
+          questionId: eq.id,
+          max: st?.max ?? marks,
+          mark: st?.status === "ok" ? st.mark : null,
+          status: st?.status ?? (eq.essayText ? "pending" : "manual"),
+        };
+      }),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, essayState, marksScore, marksFilled, quizId]);
+
+  /** المقالي: بتتصحح تلقائيًا مع التسليم */
   const essayQs = draw.sections
     .filter((sec) => sec.kind === "essay")
     .flatMap((sec) => sec.questions);
@@ -206,24 +357,105 @@ export default function ComprehensiveExam({
 
   if (done) {
     const pct = questions.length ? Math.round((score / questions.length) * 100) : 0;
+    const essayRows = essayItems.map(({ q: eq, marks }) => ({ eq, marks, st: essayState[eq.id] }));
+    const essaysOk = essayRows.filter((r) => r.st?.status === "ok");
+    const essayMarks = essaysOk.reduce((n, r) => n + (r.st?.mark ?? 0), 0);
+    const essayMaxCounted = essaysOk.reduce((n, r) => n + (r.st?.max ?? r.marks), 0);
+    const essayPending = essayRows.filter((r) => r.st?.status === "pending");
+    const essayUnmarked = essayRows.filter((r) => r.st && (r.st.status === "failed" || r.st.status === "empty"));
+    const grandTotal = Math.round((marksScore + essayMarks) * 100) / 100;
+    const grandMax = Math.round((marksFilled + essayMaxCounted) * 100) / 100;
     return (
       <div>
         {paperStructure}
         {settings}
         <div className="card p-6 text-center mb-4">
-          <h2 className="text-2xl font-black mb-1">نتيجتك: {marksScore} من {marksFilled} درجة</h2>
+          <h2 className="text-2xl font-black mb-1">نتيجتك: {grandTotal} من {grandMax} درجة</h2>
+          {essayRows.length ? (
+            <p className="text-sm font-bold mb-1">
+              ({marksScore} اختياري{essaysOk.length ? ` + ${essayMarks} مقالي` : ""})
+            </p>
+          ) : null}
           <p className="text-sm font-bold mb-1">({score} سؤال صح من {questions.length})</p>
           <p className="grad-text text-xl font-black mb-1">{pct}%</p>
           <p className="text-sm text-[var(--text-dim)]">الفصول: {chaptersLabel}</p>
+          {essayPending.length ? (
+            <p className="text-sm mt-1 text-[var(--accent)]">
+              ⏳ {essayPending.length} سؤال مقالي بيتصحح… المجموع هيتحدّث لوحده لما يخلص.
+            </p>
+          ) : null}
+          {essayUnmarked.length ? (
+            <p className="text-xs mt-1 text-[var(--bad)]">
+              {essayUnmarked.length} سؤال مقالي مش داخل في المجموع (مش متصحح) — مش محسوب صفر، وبيتصحح عند المستر.
+            </p>
+          ) : null}
           <p className="text-xs text-[var(--text-dim)] mt-1">
             جاوبت {answered} من {questions.length} — الدرجة من {displayTotalMarks(spec)} درجة.
-            {essayMarksCounted(spec) ? "" : " درجات المقالي مش محسوبة في المجموع ده."}
+            {essayMarksCounted(spec) ? "" : " درجات المقالي بتتضاف لما التصحيح يخلص."}
           </p>
           <div className="flex flex-col sm:flex-row gap-2 mt-4">
             <a href={retakeHref} className="btn btn-ghost flex-1">↻ أعد نفس الاختيار</a>
             <a href={newDrawHref} className="btn btn-primary flex-1">أسئلة جديدة بنفس الفصول</a>
           </div>
         </div>
+        {essayRows.length ? (
+          <div className="card p-4 mb-4 text-sm">
+            <p className="font-black mb-2">تصحيح الأسئلة المقالية (تلقائي)</p>
+            <div className="space-y-3">
+              {essayRows.map(({ eq, marks, st }, i) => (
+                <div key={eq.id + i} className="border-t pt-2" style={{ borderColor: "var(--bg-soft)" }}>
+                  <p className="font-bold mb-1">
+                    مقالي {i + 1}.{" "}
+                    {st?.status === "ok" ? (
+                      <span className="text-[var(--good)]">درجته {st.mark} من {st.max}</span>
+                    ) : st?.status === "pending" ? (
+                      <span className="text-[var(--accent)]">بيتصحح…</span>
+                    ) : st?.status === "failed" ? (
+                      <span className="text-[var(--bad)]">التصحيح فشل — الدرجة مش محسوبة (مش صفر)</span>
+                    ) : st?.status === "empty" ? (
+                      <span className="text-[var(--text-dim)]">مفيش إجابة كافية تتصحح</span>
+                    ) : (
+                      <span className="text-[var(--text-dim)]">سؤال صورة — بيتصحح عند المستر</span>
+                    )}
+                  </p>
+                  {st?.breakdown?.length ? (
+                    <table className="w-full text-xs mb-1">
+                      <tbody>
+                        {st.breakdown.map((row, j) => (
+                          <tr key={j}>
+                            <td className="text-right p-1">{row.label}</td>
+                            <td className="p-1 text-center font-bold">{row.awarded} من {row.max}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : null}
+                  {st?.status === "failed" && st.reason ? (
+                    <p className="text-[11px] text-[var(--text-dim)]">{aiReasonText(st.reason)}</p>
+                  ) : null}
+                  {st?.feedback ? (
+                    <p className="text-[11px] text-[var(--text-dim)] whitespace-pre-line"><Inline text={st.feedback} /></p>
+                  ) : null}
+                  {typeof st?.confidence === "number" ? (
+                    <p className="text-[11px] text-[var(--text-dim)]">ثقة الموديل: {Math.round(st.confidence * 100)}٪</p>
+                  ) : null}
+                  {st?.status === "ok" ? (
+                    <EssayAppealButton
+                      quizId={quizId}
+                      questionId={eq.id}
+                      questionText={eq.essayText ?? eq.question}
+                      essayText={readDraft(quizId, eq.id)}
+                      aiGrade={st.mark}
+                      aiMax={st.max}
+                      aiReason={[st.feedback ?? "", st.breakdown?.length ? "بنود التصحيح: " + st.breakdown.map((b) => `${b.label} ${b.awarded}/${b.max}`).join(" — ") : "", typeof st.confidence === "number" ? `ثقة الموديل: ${Math.round(st.confidence * 100)}٪` : ""].filter(Boolean).join("\n") || null}
+                    />
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+        <PaperScoreCard quizId={quizId} />
         <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
@@ -267,13 +499,14 @@ export default function ComprehensiveExam({
   return (
     <div>
       {drawNotes}
+      <PaperScoreCard quizId={quizId} compact />
       {paperStructure}
       {settings}
       {essayQs.length ? (
         <div className="card p-4 mb-4 text-sm">
-          <p className="font-black mb-1">الأسئلة المقالية (معروضة، مش بتتصحح آليًا)</p>
+          <p className="font-black mb-1">الأسئلة المقالية (بتتصحح تلقائيًا بعد التسليم)</p>
           <p className="text-xs text-[var(--text-dim)] mb-3">
-            دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
+            دي أسئلة مقالية من النماذج الوزارية بدرجاتها. اكتب إجابتك، وأول ما تسلّم الورقة بتتصحح لوحدها بالذكاء الاصطناعي ودرجتها بتتضاف على مجموعك في شاشة النتيجة.
             {essayMarksCounted(spec)
               ? ""
               : ` ودرجاتها (${essayMarksOf(spec)} درجات) مش محسوبة في مجموع الورقة المعروض (${displayTotalMarks(spec)}) لحد ما التصحيح الذكي يشتغل، وبعدها المجموع يرجع ${spec.totalMarks}.`}

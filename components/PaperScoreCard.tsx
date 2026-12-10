@@ -1,0 +1,61 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { myAppeals } from "@/lib/appeals";
+import { effectiveTotal, readPaperRecord, type AppealMark, type PaperRecord } from "@/lib/paper-record";
+
+/**
+ * كارت نتيجة الورقة المحفوظة: بيقرا نتيجة التسليم من الجهاز، وبيطبّق أي تظلم
+ * المستر عدّل درجته، فالمجموع اللي الطالب بيشوفه بيتحدّث لوحده.
+ */
+export default function PaperScoreCard({ quizId, compact = false }: { quizId: string; compact?: boolean }) {
+  const [record, setRecord] = useState<PaperRecord | null>(null);
+  const [appeals, setAppeals] = useState<AppealMark[]>([]);
+
+  useEffect(() => {
+    setRecord(readPaperRecord(quizId));
+    let alive = true;
+    void myAppeals(quizId).then((rows) => {
+      if (!alive) return;
+      setAppeals(
+        rows.map((a) => ({ questionId: a.question_id, finalMark: a.final_mark, status: a.status, createdAt: a.created_at }))
+      );
+    });
+    return () => {
+      alive = false;
+    };
+  }, [quizId]);
+
+  if (!record) return null;
+  const eff = effectiveTotal(record, appeals);
+  const openFailed = eff.open.filter((e) => e.status === "failed" || e.status === "empty");
+  const openPending = eff.open.filter((e) => e.status === "pending");
+
+  return (
+    <div className={`card p-4 ${compact ? "mb-3" : "mb-4"} text-sm`}>
+      <p className="font-black mb-1">
+        درجتك المحفوظة في الورقة دي: {eff.total} من {eff.max}
+      </p>
+      {openPending.length ? (
+        <p className="text-[11px] text-[var(--text-dim)]">مقالي لسه بيتصحح ({openPending.length}) — المجموع هيزيد لما يخلص.</p>
+      ) : null}
+      {openFailed.length ? (
+        <p className="text-[11px] text-[var(--bad)]">
+          {openFailed.length} مقالي مش داخل في المجموع (مش متصحح) — مش محسوب صفر، وبيتصحح عند المستر.
+        </p>
+      ) : null}
+      {eff.corrected.length ? (
+        <div className="mt-2">
+          <p className="text-[11px] text-[var(--good)]">اتعدلت درجة {eff.corrected.length} مقالي بعد التظلم، والمجموع فوق محدّث:</p>
+          <ul className="text-[11px] text-[var(--text-dim)] list-disc pr-4">
+            {eff.corrected.map((c) => (
+              <li key={c.questionId}>
+                من {c.from ?? "—"} إلى <span className="font-bold text-[var(--text)]">{c.to}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+  );
+}
