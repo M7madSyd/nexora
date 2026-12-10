@@ -1236,7 +1236,7 @@ export const arLessons: Lesson[] = [
     "bookPage": "ص ",
     "ministry": false,
     "paperEligible": true,
-    "note": "إجابة باجتهاد وكيل المصدر، ثقة منخفضة، والشرح معروض مع السؤال.",
+    "note": "إجابة باجتهاد وكيل المصدر، ثقة عالية، والشرح معروض مع السؤال.",
     "answerKey": "/qbank/keys-ar/record-cards-2.png",
     "answerKeyLabel": "كارت إجابة سؤال 22 — من تصحيح وكيل المصدر"
    }

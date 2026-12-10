@@ -53,7 +53,9 @@ for r in rows:
         **(
             {
                 "note": "إجابة باجتهاد وكيل المصدر، ثقة "
-                + ("متوسطة" if str(r.get("confidence")).lower() == "medium" else "منخفضة")
+                + {"high": "عالية", "medium": "متوسطة", "low": "منخفضة"}.get(
+                    str(r.get("confidence")).lower(), "غير محددة"
+                )
                 + "، والشرح معروض مع السؤال."
             }
             if r.get("real2026")
