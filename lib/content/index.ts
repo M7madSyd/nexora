@@ -118,7 +118,8 @@ const groupItalian = (id: string) => (id.startsWith("italian-book") || id === "i
 const bankOf = (ids: string[]) => bankLessons.filter((l) => ids.includes(l.id));
 const PHYS_BOOK: Subject["lessons"] = [
   physBookCh1, ...bankOf(["phys-ch1-s1", "phys-ch1-s2", "phys-ch1-s3", "phys-ch1-s4"]),
-  physBookCh2, physBookCh3,
+  physBookCh2, ...bankOf(["phys-ch2-s1", "phys-ch2-s2", "phys-ch2-s3", "phys-ch2-s4"]),
+  physBookCh3, ...bankOf(["phys-ch3-s1", "phys-ch3-s2", "phys-ch3-s3", "phys-ch3-s4"]),
   ...bankOf(["phys-ch4-s1", "phys-ch4-s2", "phys-ch4-s3", "phys-ch4-s4", "phys-ch4-s5"]), physBookCh4,
   physBookCh5, physBookCh6, physBookCh7, physBookCh8, physBookReview,
 ];

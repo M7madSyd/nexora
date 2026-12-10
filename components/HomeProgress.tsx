@@ -74,11 +74,11 @@ export default function HomeProgress({ subjects }: { subjects: SubjectRef[] }) {
 
       <div className="grid grid-cols-3 gap-3 mb-4 text-center">
         <div className="rounded-xl bg-[var(--bg-soft)] p-3">
-          <p className="text-xl font-black text-[var(--accent)]">{readTotal}<span className="text-xs font-normal text-[var(--text-dim)]"> / {lessonTotal}</span></p>
+          <p dir="ltr" className="text-xl font-black text-[var(--accent)]">{readTotal}<span className="text-xs font-normal text-[var(--text-dim)]"> / {lessonTotal}</span></p>
           <p className="text-xs text-[var(--text-dim)]">درس قريته</p>
         </div>
         <div className="rounded-xl bg-[var(--bg-soft)] p-3">
-          <p className="text-xl font-black text-[var(--accent)]">{activeDays}<span className="text-xs font-normal text-[var(--text-dim)]"> / 7</span></p>
+          <p dir="ltr" className="text-xl font-black text-[var(--accent)]">{activeDays}<span className="text-xs font-normal text-[var(--text-dim)]"> / 7</span></p>
           <p className="text-xs text-[var(--text-dim)]">يوم نشط الأسبوع ده</p>
         </div>
         <div className="rounded-xl bg-[var(--bg-soft)] p-3">

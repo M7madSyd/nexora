@@ -14,7 +14,7 @@ const mk = (prefix: string, qs: Q[]) =>
 
 export const physBookCh3: Lesson = {
   id: "phys-book-ch3",
-  title: "الكتاب: الحث الكهرومغناطيسي",
+  title: "الكتاب: الحث الكهرومغناطيسي — مراجعة عامة",
   status: "مكتمل",
   review: [
     {

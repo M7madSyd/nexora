@@ -14,7 +14,7 @@ const mk = (prefix: string, qs: Q[]) =>
 
 export const physBookCh2: Lesson = {
   id: "phys-book-ch2",
-  title: "الكتاب: التأثير المغناطيسي للتيار وأجهزة القياس الكهربية",
+  title: "الكتاب: التأثير المغناطيسي للتيار وأجهزة القياس الكهربية — مراجعة عامة",
   status: "مكتمل",
   review: [
     {
