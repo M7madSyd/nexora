@@ -257,7 +257,7 @@ export default function ComprehensiveExam({
             دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
           </p>
           <p className="text-[11px] text-[var(--text-dim)] mb-3">
-            اكتب إجابتك تحت السؤال وهتاخد تقدير مبدئي بالذكاء الاصطناعي وتغذية راجعة. التقدير مش درجة نهائية، ولو مش مقتنع بيه اضغط «تظلم» والمستر هو اللي يحدد الدرجة.
+            اكتب إجابتك تحت السؤال وهتاخد تقدير مبدئي بالذكاء الاصطناعي وتغذية راجعة. التقدير مش درجة نهائية، ولو مش مقتنع بيه اضغط «تظلم» والمستر هو اللي يحدد الدرجة. السؤال اللي لسه صورة مش عليه تصحيح ذكي، وبيتصحح عند المستر على طول.
           </p>
           <div className="space-y-3">
             {essayItems.map(({ q: eq, marks }, i) => (
@@ -266,7 +266,7 @@ export default function ComprehensiveExam({
                   مقالي {i + 1}. <Inline text={eq.essayText ?? eq.question} />
                 </p>
                 <QuestionFigures q={eq} />
-                {eq.note ? <p className="text-xs text-[var(--text-dim)] mt-1">{eq.note}</p> : null}
+                {eq.note && eq.essayText ? <p className="text-xs text-[var(--text-dim)] mt-1">{eq.note}</p> : null}
                 <SourceLine q={eq} />
                 {eq.essayText ? (
                   <EssayGrader
