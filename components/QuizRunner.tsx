@@ -137,7 +137,7 @@ export default function QuizRunner({
   useEffect(() => {
     if (hydrated && examSet === null && pool.length > 0 && pool.length <= EXAM_SIZE) begin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [hydrated]);
 
   if (!hydrated) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
   if (examSet === null) {
