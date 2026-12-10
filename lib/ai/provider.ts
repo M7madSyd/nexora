@@ -127,7 +127,19 @@ export async function explainLesson(input: {
   return { text, model: MODEL, stub: false };
 }
 
-export type EssayGrade = { mark: number | null; max: number; feedback: string; model: string; stub: boolean };
+export type RubricRow = { label: string; awarded: number; max: number; note?: string };
+
+export type EssayGrade = {
+  mark: number | null;
+  max: number;
+  feedback: string;
+  /** تفصيل الدرجة على بنود التصحيح — بيظهر للطالب جنب الدرجة */
+  breakdown: RubricRow[];
+  /** ثقة الموديل في تقديره من ٠ إلى ١ */
+  confidence: number | null;
+  model: string;
+  stub: boolean;
+};
 
 const STUB_GRADE = [
   "نسخة تجريبية: الموديل لسه مش متوصل، فمفيش تقدير حقيقي للإجابة.",
@@ -141,7 +153,7 @@ export async function gradeEssay(input: {
   maxMarks: number;
 }): Promise<EssayGrade> {
   if (aiMode() === "stub") {
-    return { mark: null, max: input.maxMarks, feedback: STUB_GRADE, model: "stub", stub: true };
+    return { mark: null, max: input.maxMarks, feedback: STUB_GRADE, breakdown: [], confidence: null, model: "stub", stub: true };
   }
   const user = [
     `المادة: ${input.subject}`,
@@ -152,8 +164,10 @@ export async function gradeEssay(input: {
     input.answer,
     "",
     "قيّم إجابة الطالب تقييم مصحح مصري في الثانوية العامة، بنفس الدرجة الكاملة اللي فوق.",
+    "قسّم الدرجة على بنود التصحيح اللي السؤال بيطلبها (كل مطلوب في السؤال = بند)، ومجموع درجات البنود لازم يساوي الدرجة الكاملة بالظبط.",
     "رد بـ JSON بس، من غير أي كلام قبله أو بعده، بالشكل ده:",
-    '{"mark": <رقم من 0 إلى الدرجة الكاملة، ويقبل الأنصاف>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>"}',
+    '{"mark": <رقم من 0 إلى الدرجة الكاملة>, "confidence": <رقم من 0 إلى 1>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>", "breakdown": [{"label": "<اسم البند>", "awarded": <الدرجة الممنوحة>, "max": <درجة البند>, "note": "<سطر واحد ليه>"}]}',
+    "لو الإجابة فاضية أو مش متعلقة بالسؤال، mark = 0 و confidence عالية.",
   ].join("\n");
   const raw = await callModel(
     [
@@ -170,13 +184,16 @@ export async function gradeEssay(input: {
   return { ...parsed, model: MODEL, stub: false };
 }
 
-function parseGrade(raw: string, max: number): { mark: number; max: number; feedback: string } {
+function parseGrade(
+  raw: string,
+  max: number
+): { mark: number; max: number; feedback: string; breakdown: RubricRow[]; confidence: number | null } {
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start < 0 || end <= start) throw new AiError("bad_grade");
-  let data: { mark?: unknown; feedback?: unknown };
+  let data: { mark?: unknown; feedback?: unknown; breakdown?: unknown; confidence?: unknown };
   try {
-    data = JSON.parse(raw.slice(start, end + 1)) as { mark?: unknown; feedback?: unknown };
+    data = JSON.parse(raw.slice(start, end + 1)) as typeof data;
   } catch {
     throw new AiError("bad_grade");
   }
@@ -184,7 +201,29 @@ function parseGrade(raw: string, max: number): { mark: number; max: number; feed
   if (!Number.isFinite(mark)) throw new AiError("bad_grade");
   const feedback = typeof data.feedback === "string" ? data.feedback.trim() : "";
   if (!feedback) throw new AiError("bad_grade");
+
+  // البنود اختيارية: لو الموديل رجّعها مش مظبوطة، الدرجة والكلام يفضلوا معتمدين
+  const breakdown: RubricRow[] = [];
+  if (Array.isArray(data.breakdown)) {
+    for (const row of data.breakdown.slice(0, 8)) {
+      const r = row as { label?: unknown; awarded?: unknown; max?: unknown; note?: unknown };
+      const label = typeof r.label === "string" ? r.label.trim().slice(0, 80) : "";
+      const awarded = Number(r.awarded);
+      const rowMax = Number(r.max);
+      if (!label || !Number.isFinite(awarded) || !Number.isFinite(rowMax) || rowMax <= 0) continue;
+      breakdown.push({
+        label,
+        awarded: Math.round(Math.min(Math.max(awarded, 0), rowMax) * 2) / 2,
+        max: Math.round(rowMax * 2) / 2,
+        note: typeof r.note === "string" ? r.note.trim().slice(0, 160) : undefined,
+      });
+    }
+  }
+
+  const rawConfidence = Number(data.confidence);
+  const confidence = Number.isFinite(rawConfidence) ? Math.min(Math.max(rawConfidence, 0), 1) : null;
+
   const clamped = Math.min(Math.max(mark, 0), max);
   const rounded = Math.round(clamped * 2) / 2;
-  return { mark: rounded, max, feedback };
+  return { mark: rounded, max, feedback, breakdown, confidence };
 }

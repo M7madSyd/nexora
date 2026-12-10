@@ -5,11 +5,15 @@ import { Inline } from "./MathText";
 import { aiReasonText } from "@/lib/ai/messages";
 import { createAppeal } from "@/lib/appeals";
 
+type RubricRow = { label: string; awarded: number; max: number; note?: string };
+
 type Reply = {
   ok?: boolean;
   mark?: number | null;
   max?: number;
   feedback?: string;
+  breakdown?: RubricRow[];
+  confidence?: number | null;
   stub?: boolean;
   left?: number | null;
   reason?: string;
@@ -90,7 +94,15 @@ export default function EssayGrader({
       essayText: answer,
       aiGrade: typeof reply?.mark === "number" ? reply.mark : null,
       aiMax: maxMarks,
-      aiReason: reply?.feedback ?? null,
+      aiReason: [
+        reply?.feedback ?? "",
+        reply?.breakdown?.length
+          ? "بنود التصحيح: " + reply.breakdown.map((b) => `${b.label} ${b.awarded}/${b.max}`).join(" — ")
+          : "",
+        typeof reply?.confidence === "number" ? `ثقة الموديل: ${Math.round(reply.confidence * 100)}٪` : "",
+      ]
+        .filter(Boolean)
+        .join("\n") || null,
       aiModel: reply?.stub ? "stub" : null,
     });
     if (!r.ok) {
@@ -140,11 +152,37 @@ export default function EssayGrader({
               <span className="font-black">{reply.mark} من {reply.max ?? maxMarks}</span>
             )}
           </div>
+          {reply.breakdown?.length ? (
+            <table className="w-full text-xs mb-2">
+              <thead>
+                <tr className="text-[var(--text)]">
+                  <th className="text-right p-1">بند التصحيح</th>
+                  <th className="p-1">الدرجة</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reply.breakdown.map((row, i) => (
+                  <tr key={i}>
+                    <td className="text-right p-1">
+                      {row.label}
+                      {row.note ? <span className="block text-[10px] text-[var(--text-dim)]">{row.note}</span> : null}
+                    </td>
+                    <td className="p-1 text-center font-bold">{row.awarded} من {row.max}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
           <div className="space-y-1 leading-loose text-[var(--text-dim)]">
             {(reply.feedback ?? "").split("\n").filter((l) => l.trim()).map((line, i) => (
               <p key={i}><Inline text={line} /></p>
             ))}
           </div>
+          {typeof reply.confidence === "number" ? (
+            <p className="text-[11px] text-[var(--text-dim)] mt-2">
+              ثقة الموديل في التقدير: {Math.round(reply.confidence * 100)}٪
+            </p>
+          ) : null}
           <p className="text-[11px] text-[var(--text-dim)] mt-2">
             ده تقدير مبدئي بالذكاء الاصطناعي، مش درجة نهائية، ومش داخل في درجة الورقة.
           </p>

@@ -99,6 +99,8 @@ export async function POST(req: Request) {
       mark: out.mark,
       max: out.max,
       feedback: out.feedback,
+      breakdown: out.breakdown,
+      confidence: out.confidence,
       stub: out.stub,
       model: out.model,
       left,
