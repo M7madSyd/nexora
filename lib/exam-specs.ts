@@ -56,7 +56,7 @@ export type PaperSectionSpec = {
  * درجات الأسئلة المقالية مش محسوبة في مجموع أي ورقة لحد ما تصحيحها وحلولها تبقى جوه المنصة.
  * عشان ترجّع كل المجاميع زي مواصفة الوزارة: خلّي القيمة true — مفيش أي مكان تاني محتاج تعديل.
  */
-export const ESSAY_MARKS_COUNTED = false;
+export const ESSAY_MARKS_COUNTED = true;
 
 /** مجموع درجات أقسام المقالي في المواصفة (ولو المواصفة فصلت الدرجات بدون أقسام، بناخدها من marksSplit) */
 export function essayMarksOf(spec: PaperSpec): number {
