@@ -2,6 +2,7 @@ import type { QuizQuestion } from "./types";
 
 // أسئلة مقالية من النماذج الوزارية الاسترشادية — عرض للتدريب بس.
 // correctIndex = -1 يعني مفيش تصحيح آلي، والدرجة مش بتتحسب. مفيش مفتاح منشور للمقالي.
+// اتشال من هنا: phys_model2_q46 و chem_model2_q46 — القصّة بتاعتهم ناقصة (السؤال مقطوع)، محتاجين إعادة قص من PDF الوزارة قبل ما يتركبوا.
 const mk = (
   id: string,
   subject: string,
@@ -27,12 +28,10 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mk("phys-model1-essay-q45", "فيزياء", "١", "٤٥", "/qbank/essays/phys_model1_q45.png", 2),
     mk("phys-model1-essay-q46", "فيزياء", "١", "٤٦", "/qbank/essays/phys_model1_q46.png", 2),
     mk("phys-model2-essay-q45", "فيزياء", "٢", "٤٥", "/qbank/essays/phys_model2_q45.png", 2),
-    mk("phys-model2-essay-q46", "فيزياء", "٢", "٤٦", "/qbank/essays/phys_model2_q46.png", 2),
   ],
   chemistry: [
     mk("chem-model1-essay-q45", "كيمياء", "١", "٤٥", "/qbank/essays/chem_model1_q45.png", 2),
     mk("chem-model1-essay-q46", "كيمياء", "١", "٤٦", "/qbank/essays/chem_model1_q46.png", 2),
     mk("chem-model2-essay-q45", "كيمياء", "٢", "٤٥", "/qbank/essays/chem_model2_q45.png", 2),
-    mk("chem-model2-essay-q46", "كيمياء", "٢", "٤٦", "/qbank/essays/chem_model2_q46.png", 2),
   ],
 };

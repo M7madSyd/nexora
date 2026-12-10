@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "./content/types";
+import { essayPool } from "./content/essays";
 import { chaptersFor, PAPER_SPECS, type ExamSubjectId } from "./exam-specs";
 
 export type PlanRow = {
@@ -235,7 +236,10 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
   }
 
   const paperSections: PaperSection[] = specSections.map((sec) => {
-    const qs = sec.kind === "objective" ? shuffle(bucket[sec.key] ?? [], rand) : [];
+    const qs =
+      sec.kind === "objective"
+        ? shuffle(bucket[sec.key] ?? [], rand)
+        : shuffle(essayPool[subjectId] ?? [], rand).slice(0, sec.count);
     return {
       key: sec.key,
       label: sec.label,
@@ -252,13 +256,19 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
     const short = sec.required - sec.filled;
     notes.push(
       sec.kind === "essay"
-        ? `القسم «${sec.label}» لسه فاضي: المواصفة بتطلب ${sec.required} سؤال مقالي (${sec.required * sec.marksPerQuestion} درجة)، ومفيش أسئلة مقالية في المصدر لحد الآن. القسم مكتوب على الورقة إنه مش متاح ومش داخل في الدرجة.`
+        ? sec.filled === 0
+          ? `القسم «${sec.label}» لسه فاضي: المواصفة بتطلب ${sec.required} سؤال مقالي (${sec.required * sec.marksPerQuestion} درجة)، ومفيش أسئلة مقالية في المصدر لحد الآن. القسم مكتوب على الورقة إنه مش متاح ومش داخل في الدرجة.`
+          : `القسم «${sec.label}»: معروض ${sec.filled} من ${sec.required} سؤال مقالي من النماذج الوزارية، ومش بيتصحح آليًا — ${short} سؤال ناقص عن المواصفة، ودرجاته (${sec.required * sec.marksPerQuestion}) مش محسوبة في الدرجة الآلية.`
         : `القسم «${sec.label}» ناقص ${short} سؤال (${short * sec.marksPerQuestion} درجة) لأن البنك مفيهوش كفاية في الفصول المختارة.`
     );
   }
 
-  const ordered = paperSections.flatMap((sec) => sec.questions);
-  const marksFilled = paperSections.reduce((n, sec) => n + sec.filled * sec.marksPerQuestion, 0);
+  // المقالي بيتعرض على الورقة لكن مش داخل في مسار التصحيح الآلي، فمش في questions ولا في marksFilled
+  const ordered = paperSections.filter((sec) => sec.kind === "objective").flatMap((sec) => sec.questions);
+  const marksFilled = paperSections.reduce(
+    (n, sec) => n + (sec.kind === "objective" ? sec.filled * sec.marksPerQuestion : 0),
+    0
+  );
   return {
     questions: ordered,
     sections: paperSections,

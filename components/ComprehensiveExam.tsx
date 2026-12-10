@@ -69,10 +69,17 @@ export default function ComprehensiveExam({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  /** المقالي: معروض على الورقة، خارج مسار التصحيح الآلي */
+  const essayQs = draw.sections
+    .filter((sec) => sec.kind === "essay")
+    .flatMap((sec) => sec.questions);
+
   const paperStructure = draw.sections.length ? (
     <div className="card p-4 mb-4 text-sm">
       <p className="font-black mb-2">
-        شكل الورقة: {questions.length} سؤال اختياري • الدرجة الكلية {draw.marksTotal} •{" "}
+        شكل الورقة: {questions.length} سؤال اختياري
+        {essayQs.length ? ` + ${essayQs.length} سؤال مقالي معروض` : ""} • الدرجة الآلية{" "}
+        {draw.marksFilled} من {draw.marksTotal} •{" "}
         {spec.timeAllowed ? `الوقت: ${spec.timeAllowed}` : "الوقت مش مطبوع في المصدر"}
       </p>
       <table className="w-full text-xs">
@@ -90,8 +97,12 @@ export default function ComprehensiveExam({
             <tr key={sec.key} className={sec.filled < sec.required ? "text-[var(--bad)]" : ""}>
               <td className="text-right p-1">
                 {sec.label}
-                {sec.kind === "essay" && sec.filled === 0 ? (
-                  <span className="block text-[10px]">مش متاح لحد الآن — القسم ده مش داخل في الدرجة</span>
+                {sec.kind === "essay" ? (
+                  <span className="block text-[10px]">
+                    {sec.filled === 0
+                      ? "مش متاح لحد الآن — القسم ده مش داخل في الدرجة"
+                      : "معروض للتدريب — مش بيتصحح آليًا ومش داخل في الدرجة"}
+                  </span>
                 ) : null}
               </td>
               <td className="p-1 text-center">{sec.required}</td>
@@ -232,6 +243,26 @@ export default function ComprehensiveExam({
       {drawNotes}
       {paperStructure}
       {settings}
+      {essayQs.length ? (
+        <div className="card p-4 mb-4 text-sm">
+          <p className="font-black mb-1">الأسئلة المقالية (معروضة، مش بتتصحح آليًا)</p>
+          <p className="text-xs text-[var(--text-dim)] mb-3">
+            دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
+          </p>
+          <div className="space-y-3">
+            {essayQs.map((eq, i) => (
+              <div key={eq.id + i} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>
+                <p className="font-bold mb-1" style={{ unicodeBidi: "plaintext" }}>
+                  مقالي {i + 1}. <Inline text={eq.question} />
+                </p>
+                <QuestionFigures q={eq} />
+                {eq.note ? <p className="text-xs text-[var(--text-dim)] mt-1">{eq.note}</p> : null}
+                <SourceLine q={eq} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {meta[idx] && (idx === 0 || meta[idx].key !== meta[idx - 1]?.key) ? (
         <div className="card p-3 mb-3 border !border-[var(--accent)]">
           <p className="font-black text-sm">{meta[idx].label}</p>
