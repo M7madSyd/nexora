@@ -85,6 +85,8 @@ export default function ComprehensiveExam({
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
   const [done, setDone] = useState(false);
   const [essayState, setEssayState] = useState<Record<string, EssayState>>({});
+  /** بيتزوّد بعد كل حفظ للنتيجة، عشان كارت النتيجة يقرا النسخة الجديدة مش القديمة */
+  const [recordVersion, setRecordVersion] = useState(0);
 
   const score = useMemo(
     () => picked.filter((p, i) => p !== null && p === questions[i].correctIndex).length,
@@ -236,6 +238,7 @@ export default function ComprehensiveExam({
         };
       }),
     });
+    setRecordVersion((v) => v + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, essayState, marksScore, marksFilled, quizId]);
 
@@ -457,7 +460,7 @@ export default function ComprehensiveExam({
             </div>
           </div>
         ) : null}
-        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} version={JSON.stringify(essayState)} />
+        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} version={String(recordVersion)} />
         <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
