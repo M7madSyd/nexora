@@ -9,6 +9,7 @@
  * وليه مفيش شرح، بدل ما الموديل يرد برد مش مفيد.
  */
 
+import { createHash } from "node:crypto";
 import type { Lesson } from "@/lib/content/types";
 import { getSubject } from "@/lib/content";
 
@@ -80,4 +81,13 @@ export function lessonMaterial(subjectId: string, lesson: Lesson): LessonMateria
   }
   if (!parts.length) return null;
   return { text: parts.join("\n\n"), source: "chapter", from };
+}
+
+/**
+ * مفتاح الكاش. فيه بصمة نص المحتوى، عشان أي شرح قديم اتولّد من غير محتوى
+ * (زي رد «مفيش نقط») مايتقدّمش للطالب تاني بعد ما المحتوى بقى موجود.
+ */
+export function explainCacheKey(subjectId: string, lessonId: string, materialText: string): string {
+  const h = createHash("sha1").update(materialText, "utf8").digest("hex").slice(0, 10);
+  return `${subjectId}:${lessonId}@${h}`;
 }

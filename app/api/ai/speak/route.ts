@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getLesson } from "@/lib/content";
 import { getServerSupabase, getServerUser } from "@/lib/supabase/server";
 import { TTS_VOICE, synthesize } from "@/lib/ai/tts";
+import { explainCacheKey, lessonMaterial } from "@/lib/ai/lesson-context";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -29,14 +30,16 @@ export async function POST(req: Request) {
   const user = await getServerUser();
   if (!sb || !user) return NextResponse.json({ ok: false, reason: "anon" }, { status: 401 });
 
-  const lessonKey = `${subjectId}:${lessonId}`;
+  const material = lessonMaterial(subjectId, lesson);
+  if (!material) return NextResponse.json({ ok: false, reason: "no_content" }, { status: 422 });
+  const lessonKey = explainCacheKey(subjectId, lessonId, material.text);
   const hit = await sb.from("ai_explain_cache").select("text").eq("lesson_key", lessonKey).maybeSingle();
   const text = (hit.data as { text?: string } | null)?.text ?? "";
   if (!text.trim()) {
     return NextResponse.json({ ok: false, reason: "no_explanation" }, { status: 409 });
   }
 
-  const path = `${subjectId}/${lessonId}.mp3`;
+  const path = `${lessonKey.replace(":", "/").replace("@", "-")}.mp3`;
   const bucket = sb.storage.from(BUCKET);
   const { data: existing } = await bucket.download(path);
   const publicUrl = bucket.getPublicUrl(path).data.publicUrl;

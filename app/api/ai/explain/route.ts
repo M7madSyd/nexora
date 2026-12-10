@@ -3,7 +3,7 @@ import { getSubject, getLesson } from "@/lib/content";
 import { getServerSupabase, getServerUser } from "@/lib/supabase/server";
 import { aiMode, explainLesson } from "@/lib/ai/provider";
 import { CAPS, refundSlot, takeSlot } from "@/lib/ai/limits";
-import { lessonMaterial } from "@/lib/ai/lesson-context";
+import { explainCacheKey, lessonMaterial } from "@/lib/ai/lesson-context";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   const mode = aiMode();
   let sb = null;
   let left: number | null = null;
-  const lessonKey = `${subjectId}:${lessonId}`;
+  const lessonKey = explainCacheKey(subjectId, lessonId, material.text);
 
   if (mode === "live") {
     sb = await getServerSupabase();
