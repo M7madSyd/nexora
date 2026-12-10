@@ -53,26 +53,28 @@ export type PaperSectionSpec = {
 };
 
 /**
- * درجات الأسئلة المقالية مش محسوبة في مجموع الورقة المعروض لحد ما التصحيح الآلي يشتغل.
- * عشان ترجّع المجموع الكامل (٦٠ في الفيزياء والكيمياء) فضّي القائمة دي — مفيش أي مكان تاني محتاج تعديل.
+ * درجات الأسئلة المقالية مش محسوبة في مجموع أي ورقة لحد ما تصحيحها وحلولها تبقى جوه المنصة.
+ * عشان ترجّع كل المجاميع زي مواصفة الوزارة: خلّي القيمة true — مفيش أي مكان تاني محتاج تعديل.
  */
-export const ESSAY_MARKS_EXCLUDED: ExamSubjectId[] = ["physics", "chemistry"];
+export const ESSAY_MARKS_COUNTED = false;
 
-/** مجموع درجات أقسام المقالي في المواصفة */
+/** مجموع درجات أقسام المقالي في المواصفة (ولو المواصفة فصلت الدرجات بدون أقسام، بناخدها من marksSplit) */
 export function essayMarksOf(spec: PaperSpec): number {
-  return (spec.sections ?? [])
+  const fromSections = (spec.sections ?? [])
     .filter((sec) => sec.kind === "essay")
     .reduce((n, sec) => n + sec.count * sec.marksPerQuestion, 0);
+  if (fromSections) return fromSections;
+  return spec.marksSplit?.essay ?? 0;
 }
 
 /** هل درجات المقالي محسوبة في المجموع المعروض؟ */
-export function essayMarksCounted(spec: PaperSpec): boolean {
-  return !ESSAY_MARKS_EXCLUDED.includes(spec.subjectId);
+export function essayMarksCounted(_spec: PaperSpec): boolean {
+  return ESSAY_MARKS_COUNTED;
 }
 
-/** المجموع المعروض للطالب: مجموع المواصفة، ناقص المقالي لو المادة مستثناة */
+/** المجموع المعروض للطالب: مجموع المواصفة، ناقص المقالي طول ما التصحيح مش شغال */
 export function displayTotalMarks(spec: PaperSpec): number {
-  return essayMarksCounted(spec) ? spec.totalMarks : spec.totalMarks - essayMarksOf(spec);
+  return ESSAY_MARKS_COUNTED ? spec.totalMarks : spec.totalMarks - essayMarksOf(spec);
 }
 
 export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
