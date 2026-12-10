@@ -96,6 +96,8 @@ export default function ComprehensiveExam({
     if (!draw.sections.length) return questions.map(() => ({ label: "", marks: 1, key: "" }));
     const out: { label: string; marks: number; key: string }[] = [];
     for (const sec of draw.sections) {
+      // أقسام المقالي درجاتها بتتضاف من التصحيح نفسه، مش من هنا
+      if (sec.kind === "essay") continue;
       for (let i = 0; i < sec.questions.length; i++) {
         out.push({ label: sec.label, marks: sec.marksPerQuestion, key: sec.key });
       }
