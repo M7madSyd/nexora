@@ -28,3 +28,6 @@ create policy "users record own answers" on attempt_answers for insert with chec
 drop policy if exists "users queue own answers" on attempt_answers;
 create policy "users queue own answers" on attempt_answers for update
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- RLS بتحدد الصفوف، والـGRANT دي بتحدد الوصول للجدول نفسه (زي باقي الجداول في grants.sql)
+grant select, insert, update on public.attempt_answers to authenticated;
