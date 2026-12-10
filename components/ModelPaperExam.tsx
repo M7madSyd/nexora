@@ -51,7 +51,7 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
         </thead>
         <tbody>
           {paper.sections.map((s) => {
-            const marks = s.items.reduce((n, it) => n + it.marks, 0);
+            const marks = s.marksStated ?? s.items.reduce((n, it) => n + it.marks, 0);
             const scored = s.items.filter((it) => it.correctIndex >= 0).length;
             return (
               <tr key={s.key} className={scored < s.items.length ? "text-[var(--bad)]" : ""}>

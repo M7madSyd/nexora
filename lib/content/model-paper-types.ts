@@ -24,6 +24,8 @@ export type ModelSection = {
   key: string;
   label: string;
   items: ModelItem[];
+  /** الدرجات اللي المصدر نفسه بيعلنها للقسم؛ لو موجودة بتتعرض بدل مجموع درجات الأسئلة */
+  marksStated?: number;
   /** سطر النقص المطبوع على الورقة، لو القسم ناقص */
   shortfall?: string;
 };

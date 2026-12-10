@@ -184,7 +184,7 @@ except Exception as e:  # noqa: BLE001
 
 # ---------------------------------------------------------------- Arabic v2
 try:
-    ar = json.load(open("/tmp/ar5/arabic_spec_paper_v3.json", encoding="utf-8"))
+    ar = json.load(open("/tmp/ar7/arabic_spec_paper_v5.json", encoding="utf-8"))
     sections = []
     for s in ar["sections"]:
         items = []
@@ -192,20 +192,26 @@ try:
             figs = []
             for p in (q.get("context_images") or []) + (q.get("question_images") or []):
                 base = os.path.basename(p)
-                found = find_in("/tmp/ar5", base)
+                found = find_in("/tmp/ar7", base)
                 figs.append(cp(found, "ar") if found else f"/qbank/ar/{base}")
             key = None
             if q.get("key_image"):
-                kf = find_in("/tmp/ar5", q["key_image"])
+                kf = find_in("/tmp/ar7", q["key_image"])
                 key = cp(kf, "keys-ar") if kf else None
                 key = key or f"/qbank/keys-ar/{q['id']}.png"
             ci = LETTERS.get(str(q.get("correct_answer") or ""), -1)
+            if q.get("gradeable") is False:
+                ci = -1
             conf = str(q.get("answer_confidence") or "").lower()
             note = None
             if q.get("answer_source") == "verified_by_agent":
                 note = "الإجابة باجتهاد وكيل المصدر مش من جدول إجابات مطبوع."
-                if conf in ("medium", "low"):
-                    note += " ثقة الإجابة " + ("متوسطة" if conf == "medium" else "منخفضة") + "، وفيه اختيار قريب، والشرح تحت بيقول ليه."
+            if conf in ("medium", "low"):
+                note = ((note + " ") if note else "") + (
+                    "ثقة الإجابة متوسطة" if conf == "medium" else "ثقة الإجابة منخفضة"
+                ) + "، وفيه اختيار قريب، والشرح تحت بيقول ليه."
+            if ci < 0:
+                note = ((q.get("gradeable_note") or q.get("answer_source_note") or "سؤال مش داخل الدرجة الآلية.") + (" — " + note if note else ""))
             items.append(
                 {
                     "id": q["id"],
@@ -225,14 +231,18 @@ try:
                     if key
                     else None,
                     "explanation": q.get("explanation_ar") or None,
-                    "source": f"اللغة العربية — النموذج الوزاري (٩) نسخة ناشر — سؤال {q.get('number')}",
+                    "source": (
+                        f"امتحان ٢٠٢٦ الحقيقي — اللغة العربية — سؤال {q.get('number')}"
+                        if "real-exam" in q["id"]
+                        else f"اللغة العربية — النموذج الوزاري (٩) نسخة ناشر — سؤال {q.get('number')}"
+                    ),
                     "note": note,
                 }
             )
         for n in ar.get("nassus_items") or []:
             if n.get("topic") != s.get("topic_name_ar"):
                 continue
-            figs = [cp(find_in("/tmp/ar5", p), "ar") for p in (n.get("question_images") or [])]
+            figs = [cp(find_in("/tmp/ar7", p), "ar") for p in (n.get("question_images") or [])]
             items.append(
                 {
                     "id": n["id"],
@@ -252,6 +262,7 @@ try:
             {
                 "key": s["topic"],
                 "label": f"{s.get('topic_name_ar')} — {s.get('marks_target')} درجة",
+                "marksStated": s.get("marks_filled"),
                 "items": items,
                 "shortfall": (short or {}).get("reason") if isinstance(short, dict) else None,
             }
@@ -259,7 +270,7 @@ try:
     # الأسئلة التحريرية (بدون مفتاح مطبوع)
     written = []
     for w in ar.get("written_items") or []:
-        figs = [cp(find_in("/tmp/ar5", p), "ar") for p in (w.get("images") or [])]
+        figs = [cp(find_in("/tmp/ar7", p), "ar") for p in (w.get("images") or [])]
         written.append(
             {
                 "id": w["id"],
@@ -275,7 +286,14 @@ try:
             }
         )
     if written:
-        sections.append({"key": "written", "label": "الأسئلة التحريرية (بدون مفتاح مطبوع)", "items": written})
+        sections.append(
+            {
+                "key": "written",
+                "label": "الأسئلة التحريرية من النموذج الوزاري (بدون مفتاح مطبوع)",
+                "marksStated": 0,
+                "items": written,
+            }
+        )
     papers.append(
         {
             "id": "arabic-2026-model9",
@@ -288,7 +306,8 @@ try:
             "caveats": [
                 f"الورقة مبنية على {ar['totals']['questions_filled']} سؤالًا و{ar['totals']['marks_filled']} درجة من {ar['spec']['total_marks']}، والنقص مطبوع تحت في القسم الناقص.",
                 "القصة ناقصة ٥ درجات: مفيش أي سؤال قصة في المصدر المتاح، والقسم ظاهر على الورقة إنه فاضي.",
-                "أسئلة النصوص من النموذج الوزاري إجاباتها باجتهاد وكيل المصدر، وكارت الإجابة بيطبع مستوى الثقة.",
+                "أسئلة النصوص والقصة من النموذج الوزاري وامتحان ٢٠٢٦ إجاباتها باجتهاد وكيل المصدر، وكارت الإجابة بيطبع مستوى الثقة.",
+                "ورقة ٢٠٢٦ الحقيقية فيها ٤ درجات قصة، والتوزيع المنشور بيقول ٥ — الفرق درجة واحدة، ومطبوع كخط نقص حقيقي.",
                 ar.get("written_items_note") or "",
             ],
             "sections": sections,
