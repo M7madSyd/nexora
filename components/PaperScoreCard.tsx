@@ -13,6 +13,7 @@ export default function PaperScoreCard({
   appealPrefix,
   compact = false,
   version,
+  specTotal,
 }: {
   /** مفتاح ثابت للورقة (زي comp/physics) — عشان النتيجة تفضل موجودة بعد أي سحبة جديدة */
   recordKey: string;
@@ -20,6 +21,8 @@ export default function PaperScoreCard({
   compact?: boolean;
   /** بيتغيّر لما النتيجة المحفوظة تتحدث (شاشة النتيجة بعد التسليم) */
   version?: string;
+  /** الدرجة الكاملة في المواصفة، عشان نقول ليه المجموع أقل منها */
+  specTotal?: number;
 }) {
   const [record, setRecord] = useState<PaperRecord | null>(null);
   const [appeals, setAppeals] = useState<AppealMark[]>([]);
@@ -48,6 +51,13 @@ export default function PaperScoreCard({
       <p className="font-black mb-1">
         النتيجة المحفوظة بعد التظلمات: {eff.total} من {eff.max}
       </p>
+      {typeof specTotal === "number" && Math.round(eff.max * 100) / 100 !== specTotal ? (
+        <p className="text-[11px] text-[var(--text-dim)]">
+          الـ{Math.round(eff.max * 100) / 100} = {record.mcqMax} اختياري +{" "}
+          {Math.round((eff.max - record.mcqMax) * 100) / 100} مقالي. الـ{specTotal} الكاملة ناقصة{" "}
+          {Math.round((specTotal - eff.max) * 100) / 100} مش متصححة لسه.
+        </p>
+      ) : null}
       {openPending.length ? (
         <p className="text-[11px] text-[var(--text-dim)]">مقالي لسه بيتصحح ({openPending.length}) — المجموع هيزيد لما يخلص.</p>
       ) : null}

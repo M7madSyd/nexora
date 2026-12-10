@@ -381,6 +381,15 @@ export default function ComprehensiveExam({
               ({marksScore} اختياري{essaysOk.length ? ` + ${essayMarks} مقالي` : ""})
             </p>
           ) : null}
+          {Math.round(grandMax * 100) / 100 !== spec.totalMarks ? (
+            <p className="text-xs text-[var(--text-dim)] mb-1">
+              الـ{grandMax} = {marksFilled} اختياري{essayMaxCounted ? ` + ${essayMaxCounted} مقالي متصحح` : ""}. الـ{spec.totalMarks} الكاملة ناقصة{" "}
+              {Math.round((spec.totalMarks - grandMax) * 100) / 100}
+              {essayUnmarked.length
+                ? ` (${essayUnmarked.length} سؤال مقالي ${essayUnmarked.every((r) => r.st?.status === "manual") ? "صورته بتتصحح عند المستر" : "لسه مش متصحح"})`
+                : ""}.
+            </p>
+          ) : null}
           <p className="text-sm font-bold mb-1">({score} سؤال صح من {questions.length})</p>
           <p className="grad-text text-xl font-black mb-1">{pct}%</p>
           <p className="text-sm text-[var(--text-dim)]">الفصول: {chaptersLabel}</p>
@@ -460,7 +469,7 @@ export default function ComprehensiveExam({
             </div>
           </div>
         ) : null}
-        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} version={String(recordVersion)} />
+        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} version={String(recordVersion)} specTotal={spec.totalMarks} />
         <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
