@@ -430,3 +430,10 @@ out.append("export const modelPapersForSubject = (subjectId: string) => modelPap
 out.append("")
 open(os.path.join(ROOT, "lib/content/model-papers.ts"), "w", encoding="utf-8").write("\n".join(out))
 print("papers written:", [p["id"] for p in papers])
+print()
+print("== إحصائية كل ورقة: عدد الأسئلة / اللي لها حرف إجابة / اللي لها صورة مفتاح ==")
+for p in papers:
+    items = [it for sec in p["sections"] for it in sec["items"]]
+    letter = sum(1 for it in items if it.get("correctIndex", -1) >= 0)
+    keyed = sum(1 for it in items if it.get("answerKey"))
+    print(f"  {p['id']:28s} items={len(items):3d} letter={letter:3d} key_image={keyed:3d}")

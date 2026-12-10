@@ -13,6 +13,10 @@ import glob, json, os, re, sys
 
 src = sys.argv[1]
 rows = json.load(open(src, encoding="utf-8"))
+# أسئلة امتحان ٢٠٢٦ الحقيقي: بتتحط في البنك (بتنزل في سحب التدريب) ومش جزء من الورقة الشاملة.
+extra_path = "/tmp/ar/arabic_real2026.json"
+if os.path.exists(extra_path):
+    rows = rows + json.load(open(extra_path, encoding="utf-8"))
 LETTER = {"أ": 0, "ب": 1, "ج": 2, "د": 3}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # صور مفتاح الإجابة المقصوصة من جدول الإجابات المطبوع في نسخة الناشر (ص ٢٦-٢٧)
@@ -36,7 +40,11 @@ for r in rows:
         "correctIndex": LETTER.get(r.get("correct_answer"), 0),
         "explanation": "",
         "figures": figs,
-        "source": f"نموذج وزارة ٩ — نسخة ناشر (إعادة صف)، سؤال {r['number']}، مفتاح إجابات مطبوع ص {r.get('answer_page')}",
+        "source": (
+            f"امتحان ٢٠٢٦ الحقيقي — اللغة العربية — سؤال {r['number']}"
+            if r.get("real2026")
+            else f"نموذج وزارة ٩ — نسخة ناشر (إعادة صف)، سؤال {r['number']}، مفتاح إجابات مطبوع ص {r.get('answer_page')}"
+        ),
         "sourceUrl": src_url,
         "bookPage": f"ص {r.get('question_page')}",
         "ministry": False,
@@ -44,10 +52,23 @@ for r in rows:
         **({"note": note} if note else {}),
         **(
             {
-                "answerKey": f"/qbank/keys-ar/{r['id']}.png",
-                "answerKeyLabel": f"مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال {r['number']}",
+                "note": "إجابة باجتهاد وكيل المصدر، ثقة "
+                + ("متوسطة" if str(r.get("confidence")).lower() == "medium" else "منخفضة")
+                + "، والشرح معروض مع السؤال."
             }
-            if r["id"] in keys_ar
+            if r.get("real2026")
+            else {}
+        ),
+        **(
+            {
+                "answerKey": f"/qbank/keys-ar/{r.get('key_card') or (r['id'] + '.png')}",
+                "answerKeyLabel": (
+                    f"كارت إجابة سؤال {r['number']} — من تصحيح وكيل المصدر"
+                    if r.get("real2026")
+                    else f"مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال {r['number']}"
+                ),
+            }
+            if (r["id"] in keys_ar or r.get("real2026"))
             else {}
         ),
     })

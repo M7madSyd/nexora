@@ -1193,6 +1193,52 @@ export const arLessons: Lesson[] = [
     "paperEligible": true,
     "answerKey": "/qbank/keys-ar/arabic-2026-publisher-model9-q51.png",
     "answerKeyLabel": "مفتاح إجابة السؤال من جدول الإجابات المطبوع — سؤال 51"
+   },
+   {
+    "id": "arabic-2026-real-exam-q21",
+    "question": "",
+    "options": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "correctIndex": 2,
+    "explanation": "",
+    "figures": [
+     "/qbank/ar/real2026-q21.png"
+    ],
+    "source": "امتحان ٢٠٢٦ الحقيقي — اللغة العربية — سؤال 21",
+    "sourceUrl": "https://drive.google.com/uc?export=download&id=1HCFPivNH8ypEa48dvQnyGCgqnhzGWxtA",
+    "bookPage": "ص ",
+    "ministry": false,
+    "paperEligible": true,
+    "note": "إجابة باجتهاد وكيل المصدر، ثقة متوسطة، والشرح معروض مع السؤال.",
+    "answerKey": "/qbank/keys-ar/record-cards-1.png",
+    "answerKeyLabel": "كارت إجابة سؤال 21 — من تصحيح وكيل المصدر"
+   },
+   {
+    "id": "arabic-2026-real-exam-q22",
+    "question": "",
+    "options": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "correctIndex": 0,
+    "explanation": "",
+    "figures": [
+     "/qbank/ar/real2026-q22.png"
+    ],
+    "source": "امتحان ٢٠٢٦ الحقيقي — اللغة العربية — سؤال 22",
+    "sourceUrl": "https://drive.google.com/uc?export=download&id=1HCFPivNH8ypEa48dvQnyGCgqnhzGWxtA",
+    "bookPage": "ص ",
+    "ministry": false,
+    "paperEligible": true,
+    "note": "إجابة باجتهاد وكيل المصدر، ثقة منخفضة، والشرح معروض مع السؤال.",
+    "answerKey": "/qbank/keys-ar/record-cards-2.png",
+    "answerKeyLabel": "كارت إجابة سؤال 22 — من تصحيح وكيل المصدر"
    }
   ]
  }
