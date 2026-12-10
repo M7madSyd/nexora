@@ -42,6 +42,19 @@ export async function myAppeals(quizId: string): Promise<Appeal[]> {
   return data as Appeal[];
 }
 
+/** كل تظلمات الطالب على ورقة معينة بكل سحباتها (comp/physics/xxxx). */
+export async function myAppealsFor(prefix: string): Promise<Appeal[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("appeals")
+    .select("*")
+    .like("quiz_id", `${prefix}/%`)
+    .order("created_at", { ascending: false });
+  if (error || !data) return [];
+  return data as Appeal[];
+}
+
 /** Pending queue for the reviewer. RLS only returns rows to an admin. */
 export async function pendingAppeals(): Promise<{ ok: boolean; rows: Appeal[]; error?: string }> {
   const sb = getSupabase();

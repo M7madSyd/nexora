@@ -222,7 +222,7 @@ export default function ComprehensiveExam({
   useEffect(() => {
     if (!done) return;
     savePaperRecord({
-      quizId,
+      quizId: scoreId,
       at: new Date().toISOString(),
       mcqMarks: marksScore,
       mcqMax: marksFilled,
@@ -457,7 +457,7 @@ export default function ComprehensiveExam({
             </div>
           </div>
         ) : null}
-        <PaperScoreCard quizId={quizId} />
+        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} />
         <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
@@ -501,7 +501,7 @@ export default function ComprehensiveExam({
   return (
     <div>
       {drawNotes}
-      <PaperScoreCard quizId={quizId} compact />
+      <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} compact />
       {paperStructure}
       {settings}
       {essayQs.length ? (

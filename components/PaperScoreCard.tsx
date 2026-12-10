@@ -1,21 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { myAppeals } from "@/lib/appeals";
+import { myAppealsFor } from "@/lib/appeals";
 import { effectiveTotal, readPaperRecord, type AppealMark, type PaperRecord } from "@/lib/paper-record";
 
 /**
  * كارت نتيجة الورقة المحفوظة: بيقرا نتيجة التسليم من الجهاز، وبيطبّق أي تظلم
  * المستر عدّل درجته، فالمجموع اللي الطالب بيشوفه بيتحدّث لوحده.
  */
-export default function PaperScoreCard({ quizId, compact = false }: { quizId: string; compact?: boolean }) {
+export default function PaperScoreCard({
+  recordKey,
+  appealPrefix,
+  compact = false,
+}: {
+  /** مفتاح ثابت للورقة (زي comp/physics) — عشان النتيجة تفضل موجودة بعد أي سحبة جديدة */
+  recordKey: string;
+  appealPrefix?: string;
+  compact?: boolean;
+}) {
   const [record, setRecord] = useState<PaperRecord | null>(null);
   const [appeals, setAppeals] = useState<AppealMark[]>([]);
 
   useEffect(() => {
-    setRecord(readPaperRecord(quizId));
+    setRecord(readPaperRecord(recordKey));
     let alive = true;
-    void myAppeals(quizId).then((rows) => {
+    void myAppealsFor(appealPrefix ?? recordKey).then((rows) => {
       if (!alive) return;
       setAppeals(
         rows.map((a) => ({ questionId: a.question_id, finalMark: a.final_mark, status: a.status, createdAt: a.created_at }))
@@ -24,7 +33,7 @@ export default function PaperScoreCard({ quizId, compact = false }: { quizId: st
     return () => {
       alive = false;
     };
-  }, [quizId]);
+  }, [recordKey, appealPrefix]);
 
   if (!record) return null;
   const eff = effectiveTotal(record, appeals);
