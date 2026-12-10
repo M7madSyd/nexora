@@ -47,27 +47,10 @@ export default async function ComprehensivePage({
   // العربي: الورقة الأساسية هي ورقة المواصفة (v9)، وصفحة الشامل القديمة بتتحول عليها
   // بدل ما تفضل ورقة تالتة مربكة للطالب. الداتا نفسها متلمستش.
   if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
-  if (rawSubject === "english") {
-    const p = modelPaperById("english-2026-model1");
-    if (!p) return notFound();
-    return (
-      <div>
-        <Link href="/exams/english" className="text-sm text-[var(--text-dim)]">→ امتحان اللغة الإنجليزية</Link>
-        <h1 className="text-xl font-black mt-2 mb-1">امتحان شامل — اللغة الإنجليزية</h1>
-        <p className="text-xs text-[var(--text-dim)] mb-4">
-          الورقة دي هي النموذج الوزاري الاسترشادي ٢٠٢٦ كامل (٤٢ بندًا على ٦٠ درجة). مفيش بنك أسئلة وزارة إنجليزي على المنصة لسه،
-          فمسار الشامل بيعرض النموذج الاسترشادي بنفس شكل الورقة بدل ما الصفحة تفضل فاضية.
-        </p>
-        <ModelPaperExam paper={p} />
-        <div className="mt-8">
-          <h2 className="font-black mb-2 text-sm">أوراق تانية</h2>
-          <Link href="/exams/model/english-2026-model1" className="card p-3 block text-sm">
-            إنجليزي — النموذج الوزاري الإرشادي ٢٠٢٦ (بالمواصفة الكاملة)
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  // الإنجليزي: الورقة الوحيدة هي النموذج الوزاري، فالمسار ده بيحوّل عليها بدل نسخة تانية.
+  if (rawSubject === "english") redirect("/exams/model/english-2026-model1");
+  // التطبيقية: ورقة النموذج الوزاري هي المدخل الوحيد للمادة.
+  if (rawSubject === "mathapplied") redirect("/exams/model/applied-maths-2026-model1");
   if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
