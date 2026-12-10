@@ -1885,8 +1885,8 @@ export const modelPapers: ModelPaper[] = [
   },
   {
    "key": "ar-balagha",
-   "label": "النصوص (يُملأ هنا بأسئلة البلاغة) — 24 درجة",
-   "marksStated": 24,
+   "label": "النصوص (يُملأ هنا بأسئلة البلاغة) — 20 من 24 درجة",
+   "marksStated": 20,
    "items": [
     {
      "id": "arabic-2026-publisher-model9-q30",
@@ -2533,7 +2533,7 @@ export const modelPapers: ModelPaper[] = [
   },
   {
    "key": "ar-qisas",
-   "label": "القصة — 5 درجة",
+   "label": "القصة — 4 من 5 درجة",
    "marksStated": 4,
    "items": [
     {
@@ -2586,8 +2586,8 @@ export const modelPapers: ModelPaper[] = [
   },
   {
    "key": "ar-tabir",
-   "label": "التعبير — 8 درجة",
-   "marksStated": 8,
+   "label": "التعبير — 16 درجة مطبوعة (المواصفة 8)",
+   "marksStated": 16,
    "items": [
     {
      "id": "arabic-2026-ministry-model1-q55",

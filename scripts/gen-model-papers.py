@@ -288,11 +288,20 @@ try:
                 }
             )
         short = s.get("shortfall")
+        # المجموع المعروض لازم يساوي مجموع درجات البنود فعلًا، مش رقم المواصفة
+        item_marks = sum((i.get("marks") or 0) for i in items)
+        tgt = s.get("marks_target")
+        if item_marks == tgt:
+            label = f"{s.get('topic_name_ar')} — {item_marks} درجة"
+        elif item_marks > tgt:
+            label = f"{s.get('topic_name_ar')} — {item_marks} درجة مطبوعة (المواصفة {tgt})"
+        else:
+            label = f"{s.get('topic_name_ar')} — {item_marks} من {tgt} درجة"
         sections.append(
             {
                 "key": s["topic"],
-                "label": f"{s.get('topic_name_ar')} — {s.get('marks_target')} درجة",
-                "marksStated": s.get("marks_filled"),
+                "label": label,
+                "marksStated": item_marks,
                 "items": items,
                 "shortfall": (short or {}).get("reason") if isinstance(short, dict) else None,
             }
