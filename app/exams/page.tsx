@@ -3,7 +3,8 @@ import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { subjects, totalQuestions } from "@/lib/content";
 import { modelPapers } from "@/lib/content/model-papers";
 import { arabicReal2026 } from "@/lib/content/arabic-real-2026";
-import { PAPER_SPECS, type ExamSubjectId } from "@/lib/exam-specs";
+import { PAPER_SPECS, chaptersFor, type ExamSubjectId } from "@/lib/exam-specs";
+import { drawPaper } from "@/lib/exam-draw";
 
 import type { Metadata } from "next";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 
-type PaperRow = { href: string; title: string; meta: string; tag?: string };
+type PaperRow = { href: string; title: string; meta: string; tag?: string; note?: string };
 type PaperGroup = { subjectId: string; subjectLabel: string; papers: PaperRow[] };
 
 function modelRow(p: (typeof modelPapers)[number]): PaperRow {
@@ -35,14 +36,24 @@ function modelRow(p: (typeof modelPapers)[number]): PaperRow {
 
 function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
   const spec = PAPER_SPECS[subjectId];
-  const qs = spec.sections ? spec.sections.reduce((n, s) => n + s.count, 0) : spec.mcqCount + spec.essayCount;
-  const auto = spec.sections
-    ? spec.sections.filter((s) => s.kind === "objective").reduce((n, s) => n + s.count * s.marksPerQuestion, 0)
-    : spec.totalMarks;
+  // الأرقام المعروضة هي اللي الطالب بيشوفها فعلًا من البنك، مش أرقام المواصفة.
+  const chapters = chaptersFor(subjectId).map((c) => c.id);
+  const draw = drawPaper(subjectId, chapters, "exams-index");
+  const items = draw.sections.reduce((n, sec) => n + sec.questions.length, 0);
+  const autoItems = draw.sections.reduce((n, sec) => n + sec.questions.filter((it) => it.correctIndex >= 0).length, 0);
+  const autoMarks = draw.sections.reduce(
+    (n, sec) => n + sec.marksPerQuestion * sec.questions.filter((it) => it.correctIndex >= 0).length,
+    0,
+  );
+  const specQs = spec.sections ? spec.sections.reduce((n, sec) => n + sec.count, 0) : spec.mcqCount + spec.essayCount;
   return {
     href: `/exams/${subjectId}/comprehensive`,
     title,
-    meta: `على المواصفة ${qs} سؤالًا • ${spec.totalMarks} درجة • الآلي ${auto} درجة (السحب بيعرض المتاح من البنك وبيطبع الناقص)`,
+    meta: `${items} سؤال • ${spec.totalMarks} درجة • الآلي ${autoItems} سؤال (${autoMarks} درجة)`,
+    note:
+      items < specQs
+        ? `على المواصفة ${specQs} سؤالًا • ${spec.totalMarks} درجة — الناقص مطبوع على الورقة نفسها`
+        : undefined,
     tag: "سحب",
   };
 }
@@ -144,6 +155,7 @@ export default function ExamsPage() {
                   <div className="flex-1 min-w-0">
                     <p className="font-black text-sm">{row.title}</p>
                     <p className="text-xs text-[var(--text-dim)]">{row.meta}</p>
+                    {row.note ? <p className="text-[11px] text-[var(--text-dim)] mt-1">{row.note}</p> : null}
                   </div>
                   <span className="chip text-xs whitespace-nowrap">{row.tag ?? "افتح"}</span>
                 </Link>
