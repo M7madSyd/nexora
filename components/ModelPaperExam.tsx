@@ -67,6 +67,9 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
           })}
         </tbody>
       </table>
+      {paper.sectionsNote ? (
+        <p className="text-[11px] text-[var(--text-dim)] mt-2">{paper.sectionsNote}</p>
+      ) : null}
     </div>
   );
 

@@ -41,5 +41,7 @@ export type ModelPaper = {
   marksTotal: number;
   /** ملاحظات لازم تفضل ظاهرة على الورقة */
   caveats: string[];
+  /** سطر واحد تحت جدول الأقسام، لو توزيع الدرجات مش جدول وزارة مطبوع */
+  sectionsNote?: string;
   sections: ModelSection[];
 };
