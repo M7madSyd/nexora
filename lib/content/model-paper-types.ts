@@ -39,6 +39,8 @@ export type ModelPaper = {
   title: string;
   durationMinutes?: number | null;
   marksTotal: number;
+  // مجموع المواصفة لما يختلف عن مجموع البنود المطبوعة
+  specTotal?: number;
   /** ملاحظات لازم تفضل ظاهرة على الورقة */
   caveats: string[];
   /** سطر واحد تحت جدول الأقسام، لو توزيع الدرجات مش جدول وزارة مطبوع */

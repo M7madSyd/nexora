@@ -37,7 +37,9 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
   const structure = (
     <div className="card p-4 mb-4 text-sm">
       <p className="font-black mb-2">
-        شكل الورقة: {flat.length} سؤالًا معروضًا • {scoredIdx.length} بتصحيح آلي • الدرجة الكلية {paper.marksTotal} •{" "}
+        شكل الورقة: {flat.length} بندًا معروضًا • {scoredIdx.length} بتصحيح آلي • المجموع المطبوع على البنود{" "}
+        {paper.marksTotal}
+        {paper.specTotal && paper.specTotal !== paper.marksTotal ? ` • مجموع المواصفة ${paper.specTotal}` : ""} •{" "}
         {paper.durationMinutes ? `الوقت ${paper.durationMinutes} دقيقة` : "الوقت مش مطبوع في المصدر"}
       </p>
       <table className="w-full text-xs">

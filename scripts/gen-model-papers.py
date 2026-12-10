@@ -208,9 +208,13 @@ try:
 except Exception as e:  # noqa: BLE001
     print("applied maths FAILED:", e)
 
+# صفحات ملحق تقدير درجات الأسئلة المقالية: rub-1=ص١١(س٥٥)، rub-2=ص٩(س٥٣)، rub-3=ص١٠(س٥٤)، rub-4=ص٨(س٥٢)
+RUBRIC_BY_Q = {52: "essay_rubric/rub-4.png", 53: "essay_rubric/rub-2.png",
+               54: "essay_rubric/rub-3.png", 55: "essay_rubric/rub-1.png"}
+
 # ---------------------------------------------------------------- Arabic v2
 try:
-    ar = json.load(open("/tmp/ar7/arabic_spec_paper_v5.json", encoding="utf-8"))
+    ar = json.load(open("/tmp/ar7/arabic_spec_paper_v9.json", encoding="utf-8"))
     sections = []
     for s in ar["sections"]:
         items = []
@@ -297,6 +301,8 @@ try:
     written = []
     for w in ar.get("written_items") or []:
         figs = [cp(find_in("/tmp/ar7", p), "ar") for p in (w.get("images") or [])]
+        rp = RUBRIC_BY_Q.get(w.get("number"))
+        rimg = cp(find_in("/tmp/ar7", rp), "keys-ar") if rp else None
         written.append(
             {
                 "id": w["id"],
@@ -307,8 +313,10 @@ try:
                 "options": [],
                 "correctIndex": -1,
                 "figures": [f for f in figs if f] or None,
-                "source": f"النموذج الوزاري (١) — سؤال {w.get('number')} — {w.get('model') or ''}",
-                "note": "سؤال تحريري: الوزارة مش بتطبع له إجابة، وبيتصحح بمعايير، فمش داخل الدرجة الآلية.",
+                "answerKey": rimg,
+                "answerKeyLabel": f"معايير تقدير الوزارة للسؤال المقالي — سؤال {w.get('number')}" if rimg else None,
+                "source": f"النموذج الوزاري — سؤال {w.get('number')}",
+                "note": "سؤال تحريري: بيتصحح بمعايير التقدير (الصورة المرفقة)، مش بمفتاح إجابة، فمش داخل الدرجة الآلية.",
             }
         )
     if written:
@@ -328,13 +336,14 @@ try:
             "kind": "comprehensive",
             "title": "اللغة العربية — ورقة على مواصفة ٢٠٢٦ (نموذج وزارة ٩ + النموذج الاسترشادي)",
             "durationMinutes": ar.get("duration_minutes") or 180,
-            "marksTotal": ar["spec"]["total_marks"],
+            "marksTotal": ar["totals"].get("marks_filled") or ar["spec"]["total_marks"],
+            "specTotal": ar["spec"]["total_marks"],
             "caveats": [
-                f"الورقة مبنية على {ar['totals']['questions_filled']} سؤالًا و{ar['totals']['marks_filled']} درجة من {ar['spec']['total_marks']}، والنقص مطبوع تحت في القسم الناقص.",
-                "القصة ناقصة ٥ درجات: مفيش أي سؤال قصة في المصدر المتاح، والقسم ظاهر على الورقة إنه فاضي.",
-                "أسئلة النصوص والقصة من النموذج الوزاري وامتحان ٢٠٢٦ إجاباتها باجتهاد وكيل المصدر، وكارت الإجابة بيطبع مستوى الثقة.",
-                "ورقة ٢٠٢٦ الحقيقية فيها ٤ درجات قصة، والتوزيع المنشور بيقول ٥ — الفرق درجة واحدة، ومطبوع كخط نقص حقيقي.",
-                ar.get("written_items_note") or "",
+                f"الورقة {ar['totals']['questions_filled']} بندًا: {ar['totals'].get('auto_gradeable')} قابل للتصحيح الآلي والباقي لأ، والمجموع المطبوع على البنود {ar['totals']['marks_filled']} مقابل {ar['spec']['total_marks']} في المواصفة.",
+                f"فرق الـ{ar['totals']['marks_filled'] - ar['spec']['total_marks']} درجات سببه سؤالا التعبير الوزاريان: كل واحد مطبوع عليه ٨ درجات، فصار التعبير ١٦ بدل ٨ في المواصفة. مفيش درجة مطبوعة اتغيّرت.",
+                "النصوص ٢٠ درجة من ٢٤ (نقص ٤)، والقصة ٤ من ٥ (نقص درجة) — النقص مطبوع على القسم الناقص، مش متغطي بأسئلة مولّفة.",
+                "الأسئلة المقالية معروضة على معايير تقدير الوزارة من نسخة مصورة متداولة من نموذج إجابة الدور الأول ٢٠٢٦ (الصفحات ٨–١١ من ١١)، مش منشورة على موقع الوزارة، والصفحات ١–٧ (الموضوعية) مش في النسخة.",
+                "إجابات أسئلة النصوص والقصة باجتهاد وكيل المصدر مع تحقق بالعين، وكارت الإجابة بيطبع مستوى الثقة.",
             ],
             "realMarks": REAL_MARKS,
             "sectionsNote": (
