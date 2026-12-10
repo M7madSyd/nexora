@@ -429,6 +429,18 @@ out.append("export const modelPaperById = (id: string) => modelPapers.find((p) =
 out.append("export const modelPapersForSubject = (subjectId: string) => modelPapers.filter((p) => p.subjectId === subjectId);")
 out.append("")
 open(os.path.join(ROOT, "lib/content/model-papers.ts"), "w", encoding="utf-8").write("\n".join(out))
+# منع تكرار نفس السؤال في أكتر من قسم (حصل في ورقة العربي: بندان مكتوبان ظهروا مرتين)
+for _p in papers:
+    _seen = set()
+    for _sec in _p["sections"]:
+        _keep = []
+        for _it in _sec["items"]:
+            if _it["id"] in _seen:
+                continue
+            _seen.add(_it["id"])
+            _keep.append(_it)
+        _sec["items"] = _keep
+
 print("papers written:", [p["id"] for p in papers])
 print()
 print("== إحصائية كل ورقة: عدد الأسئلة / اللي لها حرف إجابة / اللي لها صورة مفتاح ==")

@@ -263,7 +263,7 @@ export default function ComprehensiveExam({
           </div>
         </div>
       ) : null}
-      {meta[idx] && (idx === 0 || meta[idx].key !== meta[idx - 1]?.key) ? (
+      {draw.sections.length > 0 && meta[idx] && (idx === 0 || meta[idx].key !== meta[idx - 1]?.key) ? (
         <div className="card p-3 mb-3 border !border-[var(--accent)]">
           <p className="font-black text-sm">{meta[idx].label}</p>
           <p className="text-xs text-[var(--text-dim)]">
