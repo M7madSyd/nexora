@@ -17,6 +17,10 @@ type Reply = {
 
 type VoiceState = "idle" | "loading" | "speaking" | "unavailable" | "unsupported";
 
+/** ثانية صمت: بتفتح عنصر الصوت جوه ضغطة المستخدم قبل ما الملف الحقيقي يوصل. */
+const SILENT_AUDIO =
+  "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+
 /**
  * «اشرحلي الدرس» — asks the server for a simplified explanation of this lesson.
  * The label under the answer is part of the deal: the student must know this is
@@ -181,10 +185,26 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
       startAudio(ready, text);
       return;
     }
+    // الصوت لسه بيتجهز: بنفتح عنصر صوت ساكت جوه الضغطة نفسها، وبعدها بنبدّل
+    // مصدره للملف الحقيقي. كده المتصفح بيسمح بالتشغيل حتى لو الملف اتأخر،
+    // وأول ضغطة بتشتغل دايمًا.
+    const a = new Audio(SILENT_AUDIO);
+    audioRef.current = a;
+    void a.play().catch(() => {});
     setVoice("loading");
     const src = await ensureAudio();
-    if (src) startAudio(src, text);
-    else browserSpeak(text);
+    if (!src) {
+      browserSpeak(text);
+      return;
+    }
+    a.onended = () => setVoice("idle");
+    a.onerror = () => browserSpeak(text);
+    a.src = src;
+    setVoiceMode("neural");
+    setVoice("speaking");
+    a.play()?.catch?.(() => {
+      setTimeout(() => a.play()?.catch?.(() => browserSpeak(text)), 350);
+    });
   }
 
   return (
