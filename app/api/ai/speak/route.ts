@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getLesson } from "@/lib/content";
 import { getServerSupabase, getServerUser } from "@/lib/supabase/server";
-import { TTS_VOICE, synthesize } from "@/lib/ai/tts";
+import { TTS_VOICE, TtsError, synthesize } from "@/lib/ai/tts";
 import { explainCacheKey, lessonMaterial } from "@/lib/ai/lesson-context";
 
 export const dynamic = "force-dynamic";
@@ -50,8 +50,10 @@ export async function POST(req: Request) {
   let mp3: Buffer;
   try {
     mp3 = await synthesize(text);
-  } catch {
-    return NextResponse.json({ ok: false, reason: "tts" }, { status: 502 });
+  } catch (err) {
+    // الكود بس، من غير نص الشرح ولا أي سر — بيساعد في تشخيص فشل الصوت
+    const code = err instanceof TtsError ? err.code : "unknown";
+    return NextResponse.json({ ok: false, reason: "tts", code }, { status: 502 });
   }
 
   const up = await bucket.upload(path, mp3, { contentType: "audio/mpeg", upsert: true });
