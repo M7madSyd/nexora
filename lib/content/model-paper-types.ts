@@ -14,6 +14,9 @@ export type ModelItem = {
   figures?: string[];
   answerKey?: string;
   answerKeyLabel?: string;
+  // ورقة المراجعة (بلا تصحيح آلي): حالة إجابة السؤال كما هي في المصادر
+  keyStatus?: "single" | "conflict" | "hedged" | "none" | "essay";
+  keyText?: string | null;
   explanation?: string;
   source: string;
   note?: string;
