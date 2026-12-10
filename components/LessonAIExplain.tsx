@@ -33,6 +33,7 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
   const [voiceMode, setVoiceMode] = useState<"neural" | "browser" | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
+  const audioPromiseRef = useRef<Promise<string | null> | null>(null);
   const arVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
 
   const pickArabicVoice = useCallback(() => {
@@ -119,27 +120,36 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
   }
 
   /** ملف الصوت بيتجاب مرة واحدة، وبيتبعت طلب تجهيزه أول ما الشرح يظهر. */
-  const ensureAudio = useCallback(async (): Promise<string | null> => {
-    if (audioUrlRef.current) return audioUrlRef.current;
-    try {
-      const res = await fetch("/api/ai/speak", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ subjectId, lessonId }),
-      });
-      const data = (await res.json()) as { ok?: boolean; url?: string | null; audio?: string };
-      const src = data?.ok ? data.url || (data.audio ? `data:audio/mpeg;base64,${data.audio}` : null) : null;
-      if (src) audioUrlRef.current = src;
-      return src;
-    } catch {
-      return null;
-    }
+  const ensureAudio = useCallback((): Promise<string | null> => {
+    if (audioUrlRef.current) return Promise.resolve(audioUrlRef.current);
+    // طلب واحد بس في نفس الوقت: الضغطة بتستنى التجهيز اللي شغال بدل ما تطلب تاني
+    if (audioPromiseRef.current) return audioPromiseRef.current;
+    const run = (async () => {
+      try {
+        const res = await fetch("/api/ai/speak", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ subjectId, lessonId }),
+        });
+        const data = (await res.json()) as { ok?: boolean; url?: string | null; audio?: string };
+        const src = data?.ok ? data.url || (data.audio ? `data:audio/mpeg;base64,${data.audio}` : null) : null;
+        if (src) audioUrlRef.current = src;
+        return src;
+      } catch {
+        return null;
+      } finally {
+        audioPromiseRef.current = null;
+      }
+    })();
+    audioPromiseRef.current = run;
+    return run;
   }, [subjectId, lessonId]);
 
   // أول ما الشرح يظهر: نجهّز الصوت في الخلفية، عشان أول ضغطة تشتغل على طول
   useEffect(() => {
     if (status !== "ok" || !reply?.text) return;
     audioUrlRef.current = null;
+    audioPromiseRef.current = null;
     void ensureAudio();
   }, [status, reply?.text, ensureAudio]);
 
