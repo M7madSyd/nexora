@@ -62,7 +62,10 @@ export type EffectiveTotal = {
 export function effectiveTotal(record: PaperRecord, appeals: AppealMark[]): EffectiveTotal {
   const decided = new Map<string, number>();
   for (const a of appeals) {
-    if (a.status === "regraded" && typeof a.finalMark === "number") decided.set(a.questionId, a.finalMark);
+    // التظلمات بتيجي مرتّبة من الأحدث، فأول واحدة معدّلة هي المعتمدة
+    if (a.status === "regraded" && typeof a.finalMark === "number" && !decided.has(a.questionId)) {
+      decided.set(a.questionId, a.finalMark);
+    }
   }
   let total = record.mcqMarks;
   let max = record.mcqMax;
