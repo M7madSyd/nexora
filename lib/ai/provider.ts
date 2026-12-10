@@ -244,7 +244,10 @@ function parseGrade(
   const rawConfidence = Number(data.confidence);
   const confidence = Number.isFinite(rawConfidence) ? Math.min(Math.max(rawConfidence, 0), 1) : null;
 
-  const clamped = Math.min(Math.max(mark, 0), max);
+  // الدرجة المعروضة = مجموع البنود. لو الموديل رجّع مجموع مختلف عن درجته،
+  // بنعتمد مجموع البنود عشان الطالب ما يشوفش رقمين متضادين على نفس الشاشة.
+  const base = breakdown.length ? breakdown.reduce((n, row) => n + row.awarded, 0) : mark;
+  const clamped = Math.min(Math.max(base, 0), max);
   const rounded = Math.round(clamped * 2) / 2;
   return { mark: rounded, max, feedback, breakdown, confidence };
 }
