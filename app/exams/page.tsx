@@ -3,7 +3,7 @@ import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { subjects, totalQuestions } from "@/lib/content";
 import { modelPapers } from "@/lib/content/model-papers";
 import { arabicReal2026 } from "@/lib/content/arabic-real-2026";
-import { PAPER_SPECS, chaptersFor, type ExamSubjectId } from "@/lib/exam-specs";
+import { PAPER_SPECS, chaptersFor, displayTotalMarks, essayMarksOf, essayMarksCounted, type ExamSubjectId } from "@/lib/exam-specs";
 import { drawPaper } from "@/lib/exam-draw";
 
 import type { Metadata } from "next";
@@ -49,10 +49,12 @@ function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
   return {
     href: `/exams/${subjectId}/comprehensive`,
     title,
-    meta: `${items} سؤال • ${spec.totalMarks} درجة • الآلي ${autoItems} سؤال (${autoMarks} درجة)`,
+    meta: `${items} سؤال • ${displayTotalMarks(spec)} درجة${
+      essayMarksCounted(spec) ? "" : ` (المقالي ${essayMarksOf(spec)} مش محسوبة)`
+    } • الآلي ${autoItems} سؤال (${autoMarks} درجة)`,
     note:
       items < specQs
-        ? `على المواصفة ${specQs} سؤالًا • ${spec.totalMarks} درجة — الناقص مطبوع على الورقة نفسها`
+        ? `على المواصفة ${specQs} سؤالًا • ${displayTotalMarks(spec)} درجة — الناقص مطبوع على الورقة نفسها`
         : undefined,
     tag: "سحب",
   };

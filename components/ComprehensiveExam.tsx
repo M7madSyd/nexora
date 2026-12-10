@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { QuizQuestion } from "@/lib/content/types";
-import type { PaperSpec } from "@/lib/exam-specs";
+import { displayTotalMarks, essayMarksCounted, essayMarksOf, type PaperSpec } from "@/lib/exam-specs";
 import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
 import { Inline } from "./MathText";
@@ -141,9 +141,12 @@ export default function ComprehensiveExam({
           </p>
         ) : (
           <p>
-            <b className="text-[var(--text)]">المواصفة:</b> {spec.totalMarks} درجة على{" "}
+            <b className="text-[var(--text)]">المواصفة:</b> {displayTotalMarks(spec)} درجة على{" "}
             {spec.sections ? `${spec.sections.length} أقسام بالترتيب الرسمي` : `${spec.mcqCount + spec.essayCount} سؤالًا`}. الورقة دلوقتي
             فيها {questions.length} سؤال اختياري ({marksFilled} درجة)، والأقسام الفاضية مكتوبة فوق إنها مش متاحة.
+            {essayMarksCounted(spec)
+              ? ""
+              : ` المواصفة الكاملة ${spec.totalMarks} درجة، بس ${essayMarksOf(spec)} درجات المقالي مش محسوبة في المجموع لحد ما التصحيح يشتغل.`}
           </p>
         )}
         <p>
@@ -199,7 +202,8 @@ export default function ComprehensiveExam({
           <p className="grad-text text-xl font-black mb-1">{pct}%</p>
           <p className="text-sm text-[var(--text-dim)]">الفصول: {chaptersLabel}</p>
           <p className="text-xs text-[var(--text-dim)] mt-1">
-            جاوبت {answered} من {questions.length} — الدرجة من {spec.totalMarks} بعد إضافة المقالي.
+            جاوبت {answered} من {questions.length} — الدرجة من {displayTotalMarks(spec)} درجة.
+            {essayMarksCounted(spec) ? "" : " درجات المقالي مش محسوبة في المجموع ده."}
           </p>
           <div className="flex flex-col sm:flex-row gap-2 mt-4">
             <a href={retakeHref} className="btn btn-ghost flex-1">↻ أعد نفس الاختيار</a>
@@ -255,6 +259,9 @@ export default function ComprehensiveExam({
           <p className="font-black mb-1">الأسئلة المقالية (معروضة، مش بتتصحح آليًا)</p>
           <p className="text-xs text-[var(--text-dim)] mb-3">
             دي أسئلة مقالية من النماذج الوزارية بدرجاتها. بتتصحح يدويًا عند المدرس، فمش داخلة في الدرجة الآلية اللي بتشوفها فوق.
+            {essayMarksCounted(spec)
+              ? ""
+              : ` ودرجاتها (${essayMarksOf(spec)} درجات) مش محسوبة في مجموع الورقة المعروض (${displayTotalMarks(spec)}) لحد ما التصحيح الذكي يشتغل، وبعدها المجموع يرجع ${spec.totalMarks}.`}
           </p>
           <p className="text-[11px] text-[var(--text-dim)] mb-3">
             اكتب إجابتك تحت السؤال وهتاخد تقدير مبدئي بالذكاء الاصطناعي وتغذية راجعة. التقدير مش درجة نهائية، ولو مش مقتنع بيه اضغط «تظلم» والمستر هو اللي يحدد الدرجة. السؤال اللي لسه صورة مش عليه تصحيح ذكي، وبيتصحح عند المستر على طول.

@@ -1,7 +1,7 @@
 import Link from "@/components/HardLink";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { chaptersFor, PAPER_SPECS } from "@/lib/exam-specs";
+import { chaptersFor, displayTotalMarks, essayMarksCounted, essayMarksOf, PAPER_SPECS } from "@/lib/exam-specs";
 import { drawPaper } from "@/lib/exam-draw";
 import ComprehensiveExam from "@/components/ComprehensiveExam";
 import ModelPaperExam from "@/components/ModelPaperExam";
@@ -104,7 +104,12 @@ export default async function ComprehensivePage({
           {spec.paperKind === "practice_mcq" ? (
             <p>{spec.practiceNote}</p>
           ) : (
-            <p>{spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا، {spec.totalMarks} درجة.</p>
+            <p>
+              {spec.mcqCount} اختيار من متعدد من {spec.mcqCount + spec.essayCount} سؤالًا، {displayTotalMarks(spec)} درجة.
+              {essayMarksCounted(spec)
+                ? ""
+                : ` (المواصفة ${spec.totalMarks} درجة، بس ${essayMarksOf(spec)} درجات المقالي مش محسوبة في المجموع لحد ما تصحيحها يشتغل.)`}
+            </p>
           )}
           {spec.specNote ? <p>{spec.specNote}</p> : null}
           <p>{spec.difficultyNote}</p>

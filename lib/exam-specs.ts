@@ -52,6 +52,29 @@ export type PaperSectionSpec = {
   kind: "objective" | "essay";
 };
 
+/**
+ * درجات الأسئلة المقالية مش محسوبة في مجموع الورقة المعروض لحد ما التصحيح الآلي يشتغل.
+ * عشان ترجّع المجموع الكامل (٦٠ في الفيزياء والكيمياء) فضّي القائمة دي — مفيش أي مكان تاني محتاج تعديل.
+ */
+export const ESSAY_MARKS_EXCLUDED: ExamSubjectId[] = ["physics", "chemistry"];
+
+/** مجموع درجات أقسام المقالي في المواصفة */
+export function essayMarksOf(spec: PaperSpec): number {
+  return (spec.sections ?? [])
+    .filter((sec) => sec.kind === "essay")
+    .reduce((n, sec) => n + sec.count * sec.marksPerQuestion, 0);
+}
+
+/** هل درجات المقالي محسوبة في المجموع المعروض؟ */
+export function essayMarksCounted(spec: PaperSpec): boolean {
+  return !ESSAY_MARKS_EXCLUDED.includes(spec.subjectId);
+}
+
+/** المجموع المعروض للطالب: مجموع المواصفة، ناقص المقالي لو المادة مستثناة */
+export function displayTotalMarks(spec: PaperSpec): number {
+  return essayMarksCounted(spec) ? spec.totalMarks : spec.totalMarks - essayMarksOf(spec);
+}
+
 export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
   chemistry: {
     subjectId: "chemistry",
@@ -61,7 +84,7 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     totalMarks: 60,
     difficulty: { simpleMedium: 70, higher: 30 },
     specNote:
-      "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة بتتعرض بأقسامها بالترتيب: ٣٢ سؤالًا بدرجة + ١٢ سؤالًا بدرجتين + سؤالان مقاليان، والقسم المقالي مكتوب على الورقة إنه مش متاح لحد ما أسئلته توصل.",
+      "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة بتتعرض بأقسامها بالترتيب: ٣٢ سؤالًا بدرجة + ١٢ سؤالًا بدرجتين + سؤالان مقاليان، والقسم المقالي معروض بأسئلته، ودرجاته مش محسوبة في مجموع الورقة لحد ما التصحيح الذكي يشتغل.",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
     sections: [
       { key: "s1", label: "أولًا: أسئلة موضوعية (اختيار من متعدد)", count: 32, marksPerQuestion: 1, kind: "objective" },
@@ -80,7 +103,7 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     totalMarks: 60,
     difficulty: { simpleMedium: 70, higher: 30 },
     specNote:
-      "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة بتتعرض بأقسامها بالترتيب: ٣٢ سؤالًا بدرجة + ١٢ سؤالًا بدرجتين + سؤالان مقاليان، والقسم المقالي مكتوب على الورقة إنه مش متاح لحد ما أسئلته توصل.",
+      "المواصفة: ٤٦ سؤالًا (٤٤ اختيار من متعدد + سؤالان مقالي)، ٦٠ درجة، ٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر تغطية صحفية لمواصفات الوزارة لأن ملفات المواصفات على moe.gov.eg بترجع 403، فهي أفضل المتاح مش نص رسمي. الورقة بتتعرض بأقسامها بالترتيب: ٣٢ سؤالًا بدرجة + ١٢ سؤالًا بدرجتين + سؤالان مقاليان، والقسم المقالي معروض بأسئلته، ودرجاته مش محسوبة في مجموع الورقة لحد ما التصحيح الذكي يشتغل.",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
     sections: [
       { key: "s1", label: "أولًا: أسئلة موضوعية (اختيار من متعدد)", count: 32, marksPerQuestion: 1, kind: "objective" },

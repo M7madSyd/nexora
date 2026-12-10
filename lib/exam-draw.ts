@@ -1,6 +1,6 @@
 import type { QuizQuestion } from "./content/types";
 import { essayPool } from "./content/essays";
-import { chaptersFor, PAPER_SPECS, type ExamSubjectId } from "./exam-specs";
+import { chaptersFor, displayTotalMarks, PAPER_SPECS, type ExamSubjectId } from "./exam-specs";
 
 export type PlanRow = {
   sectionId: string;
@@ -198,7 +198,7 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
   });
 
   const shuffled = shuffle(questions, rand);
-  const marksTotal = spec.totalMarks;
+  const marksTotal = displayTotalMarks(spec);
   const specSections = spec.sections ?? [];
   if (!specSections.length) {
     return {
