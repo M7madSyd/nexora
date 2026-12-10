@@ -36,7 +36,12 @@ export function validateSummary(b: unknown, file: string): string[] {
     if (!Array.isArray(c.sections) || !c.sections.length) push(`chapter ${c.id}: sections must be a non-empty array`);
     for (const s of c.sections ?? []) {
       if (!s.id || !s.title) push(`section without id/title in chapter ${c.id}`);
-      if (!Array.isArray(s.keyPoints) || !s.keyPoints.length) push(`section ${s.id}: keyPoints must be non-empty`);
+      // A section that only carries the book's end-of-chapter questions has no key points of its
+      // own; it is still valid as long as it actually shows exercises.
+      const hasExercises = Array.isArray(s.exercises) && s.exercises.length > 0;
+      if (!Array.isArray(s.keyPoints) || (!s.keyPoints.length && !hasExercises)) {
+        push(`section ${s.id}: keyPoints must be non-empty (unless the section carries exercises)`);
+      }
       badFigure(`section ${s.id}`, (s as { figure?: unknown }).figure);
       badFigures(`section ${s.id}`, (s as { figures?: unknown }).figures);
       for (const k of s.keyPoints ?? []) {
