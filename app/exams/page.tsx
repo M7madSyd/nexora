@@ -1,6 +1,7 @@
 import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { subjects, totalQuestions } from "@/lib/content";
+import { modelPapers } from "@/lib/content/model-papers";
 
 import type { Metadata } from "next";
 
@@ -42,6 +43,25 @@ export default function ExamsPage() {
               <Link href={`/exams/${s.id}`} className="btn btn-ghost text-xs px-3 py-2 text-center">تدريب</Link>
             </div>
           </div>
+        ))}
+      </div>
+
+      <h2 className="text-lg font-black mt-8 mb-1">أوراق النماذج الوزارية</h2>
+      <p className="text-xs text-[var(--text-dim)] mb-3">
+        أوراق كاملة بالأسئلة اللي في النموذج الوزاري نفسه، بترتيب الأقسام ودرجة كل سؤال، وبمفتاح إجابة لكل سؤال متاح.
+      </p>
+      <div className="space-y-2">
+        {modelPapers.map((p) => (
+          <Link key={p.id} href={`/exams/model/${p.id}`} className="card p-4 flex items-center gap-3">
+            <div className="flex-1 min-w-0">
+              <p className="font-black text-sm">{p.title}</p>
+              <p className="text-xs text-[var(--text-dim)]">
+                {p.label} • {p.marksTotal} درجة • {p.sections.reduce((n, s) => n + s.items.length, 0)} سؤال
+                {p.kind === "practice" ? " • ورقة تدريب إضافية" : " • على مواصفة ٢٠٢٦"}
+              </p>
+            </div>
+            <span className="chip text-xs whitespace-nowrap">افتح</span>
+          </Link>
         ))}
       </div>
     </div>

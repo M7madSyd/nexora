@@ -1,0 +1,43 @@
+/** أنواع أوراق النماذج الوزارية الثابتة (مش سحب عشوائي). */
+
+export type ModelItem = {
+  id: string;
+  number: number;
+  marks: number;
+  /** نص السؤال لو متاح كنص؛ لو السؤال صورة بس يبقى فاضي والصورة في figures */
+  question: string;
+  /** علامات الاختيارات المطبوعة، مثل «١ ٢ ٣ ٤» أو «أ ب ج د» */
+  optionMarkers?: string;
+  options: string[];
+  /** -1 يعني مفيش إجابة متأكدة (سؤال مقالي أو مفتاح مش متاح): بيتعرض ومش داخل الدرجة */
+  correctIndex: number;
+  figures?: string[];
+  answerKey?: string;
+  answerKeyLabel?: string;
+  explanation?: string;
+  source: string;
+  note?: string;
+  bookHeading?: string;
+};
+
+export type ModelSection = {
+  key: string;
+  label: string;
+  items: ModelItem[];
+  /** سطر النقص المطبوع على الورقة، لو القسم ناقص */
+  shortfall?: string;
+};
+
+export type ModelPaper = {
+  id: string;
+  subjectId: string;
+  label: string;
+  /** comprehensive = ورقة على مواصفة ٢٠٢٦، practice = ورقة تدريب إضافية */
+  kind: "comprehensive" | "practice";
+  title: string;
+  durationMinutes?: number | null;
+  marksTotal: number;
+  /** ملاحظات لازم تفضل ظاهرة على الورقة */
+  caveats: string[];
+  sections: ModelSection[];
+};
