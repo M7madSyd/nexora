@@ -3,6 +3,7 @@ import { getSubject, getLesson } from "@/lib/content";
 import { getServerSupabase, getServerUser } from "@/lib/supabase/server";
 import { aiMode, explainLesson } from "@/lib/ai/provider";
 import { CAPS, refundSlot, takeSlot } from "@/lib/ai/limits";
+import { lessonMaterial } from "@/lib/ai/lesson-context";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, reason: "not_found" }, { status: 404 });
   }
 
+  // المحتوى الحقيقي للدرس لازم يكون موجود قبل أي نداء للموديل، وإلا الشرح بيبقى
+  // كلام عن «مفيش نقط» بدل شرح. الدرس الفاضي بياخد محتوى بابه من نفس المادة.
+  const material = lessonMaterial(subjectId, lesson);
+  if (!material) {
+    return NextResponse.json(
+      { ok: false, reason: "no_content", lesson: lesson.title },
+      { status: 422 }
+    );
+  }
+
   const mode = aiMode();
   let sb = null;
   let left: number | null = null;
@@ -43,7 +54,15 @@ export async function POST(req: Request) {
       const hit = await sb.from("ai_explain_cache").select("text,model").eq("lesson_key", lessonKey).maybeSingle();
       const cached = hit.data as { text?: string; model?: string } | null;
       if (cached?.text) {
-        return NextResponse.json({ ok: true, text: cached.text, stub: false, cached: true, model: cached.model ?? null, left: null });
+        return NextResponse.json({
+        ok: true,
+        text: cached.text,
+        stub: false,
+        cached: true,
+        model: cached.model ?? null,
+        left: null,
+        source: material.source,
+      });
       }
     } catch {
       // الكاش مش متاح (الجدول لسه مش موجود مثلًا) — نكمل عادي
@@ -61,10 +80,8 @@ export async function POST(req: Request) {
     left = take.left;
   }
 
-  const points = lesson.review.flatMap((sec) => sec.points).filter(Boolean).slice(0, 14);
-
   try {
-    const out = await explainLesson({ subject: subject.title, lesson: lesson.title, points });
+    const out = await explainLesson({ subject: subject.title, lesson: lesson.title, material: material.text });
     if (mode === "live" && sb && !out.stub) {
       try {
         await sb.from("ai_explain_cache").insert({
@@ -78,7 +95,14 @@ export async function POST(req: Request) {
         // الشرح رجع للطالب؛ فشل الحفظ في الكاش مش خطأ يستاهل يظهر
       }
     }
-    return NextResponse.json({ ok: true, text: out.text, stub: out.stub, model: out.model, left });
+    return NextResponse.json({
+      ok: true,
+      text: out.text,
+      stub: out.stub,
+      model: out.model,
+      left,
+      source: material.source,
+    });
   } catch {
     // The slot was taken before the call; a failed call must not cost the student a slot.
     if (mode === "live" && sb) await refundSlot(sb, "explain");
