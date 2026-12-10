@@ -12,11 +12,14 @@ export default function PaperScoreCard({
   recordKey,
   appealPrefix,
   compact = false,
+  version,
 }: {
   /** مفتاح ثابت للورقة (زي comp/physics) — عشان النتيجة تفضل موجودة بعد أي سحبة جديدة */
   recordKey: string;
   appealPrefix?: string;
   compact?: boolean;
+  /** بيتغيّر لما النتيجة المحفوظة تتحدث (شاشة النتيجة بعد التسليم) */
+  version?: string;
 }) {
   const [record, setRecord] = useState<PaperRecord | null>(null);
   const [appeals, setAppeals] = useState<AppealMark[]>([]);
@@ -33,7 +36,7 @@ export default function PaperScoreCard({
     return () => {
       alive = false;
     };
-  }, [recordKey, appealPrefix]);
+  }, [recordKey, appealPrefix, version]);
 
   if (!record) return null;
   const eff = effectiveTotal(record, appeals);

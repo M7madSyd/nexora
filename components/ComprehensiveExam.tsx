@@ -457,7 +457,7 @@ export default function ComprehensiveExam({
             </div>
           </div>
         ) : null}
-        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} />
+        <PaperScoreCard recordKey={scoreId} appealPrefix={scoreId} version={JSON.stringify(essayState)} />
         <WrongAnswers items={questions.map((q, i) => ({ q, chosen: picked[i] }))} />
         <AppealStatus quizId={quizId} />
         <h3 className="font-black mb-3">مراجعة كل الأسئلة:</h3>
