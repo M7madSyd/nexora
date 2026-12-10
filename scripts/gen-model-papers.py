@@ -414,6 +414,18 @@ def clean(o):
     return o
 
 
+# منع تكرار نفس السؤال في أكتر من قسم (حصل في ورقة العربي: بندان مكتوبان ظهروا مرتين)
+for _p in papers:
+    _seen = set()
+    for _sec in _p["sections"]:
+        _keep = []
+        for _it in _sec["items"]:
+            if _it["id"] in _seen:
+                continue
+            _seen.add(_it["id"])
+            _keep.append(_it)
+        _sec["items"] = _keep
+
 out = [
     'import type { ModelPaper } from "./model-paper-types";',
     "",
@@ -428,18 +440,6 @@ out.append("")
 out.append("export const modelPaperById = (id: string) => modelPapers.find((p) => p.id === id) ?? null;")
 out.append("export const modelPapersForSubject = (subjectId: string) => modelPapers.filter((p) => p.subjectId === subjectId);")
 out.append("")
-# منع تكرار نفس السؤال في أكتر من قسم (حصل في ورقة العربي: بندان مكتوبان ظهروا مرتين)
-for _p in papers:
-    _seen = set()
-    for _sec in _p["sections"]:
-        _keep = []
-        for _it in _sec["items"]:
-            if _it["id"] in _seen:
-                continue
-            _seen.add(_it["id"])
-            _keep.append(_it)
-        _sec["items"] = _keep
-
 open(os.path.join(ROOT, "lib/content/model-papers.ts"), "w", encoding="utf-8").write("\n".join(out))
 print("papers written:", [p["id"] for p in papers])
 print()
