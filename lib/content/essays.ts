@@ -1,0 +1,38 @@
+import type { QuizQuestion } from "./types";
+
+// أسئلة مقالية من النماذج الوزارية الاسترشادية — عرض للتدريب بس.
+// correctIndex = -1 يعني مفيش تصحيح آلي، والدرجة مش بتتحسب. مفيش مفتاح منشور للمقالي.
+const mk = (
+  id: string,
+  subject: string,
+  model: string,
+  qno: string,
+  figure: string,
+  marks: number
+): QuizQuestion => ({
+  id,
+  question: `سؤال مقالي ${qno} — النموذج الوزاري الاسترشادي (${model})`,
+  options: [],
+  correctIndex: -1,
+  explanation: "",
+  figures: [figure],
+  source: `وزارة التربية والتعليم — ${subject}، النموذج الاسترشادي (${model})، سؤال ${qno} (${marks} درجات)`,
+  note: "سؤال مقالي: بيتصحح بالتصحيح اليدوي عند المدرس، فدرجته مش داخلة في الدرجة الآلية للورقة.",
+  ministry: true,
+  paperEligible: false,
+});
+
+export const essayPool: Record<string, QuizQuestion[]> = {
+  physics: [
+    mk("phys-model1-essay-q45", "فيزياء", "١", "٤٥", "/qbank/essays/phys_model1_q45.png", 2),
+    mk("phys-model1-essay-q46", "فيزياء", "١", "٤٦", "/qbank/essays/phys_model1_q46.png", 2),
+    mk("phys-model2-essay-q45", "فيزياء", "٢", "٤٥", "/qbank/essays/phys_model2_q45.png", 2),
+    mk("phys-model2-essay-q46", "فيزياء", "٢", "٤٦", "/qbank/essays/phys_model2_q46.png", 2),
+  ],
+  chemistry: [
+    mk("chem-model1-essay-q45", "كيمياء", "١", "٤٥", "/qbank/essays/chem_model1_q45.png", 2),
+    mk("chem-model1-essay-q46", "كيمياء", "١", "٤٦", "/qbank/essays/chem_model1_q46.png", 2),
+    mk("chem-model2-essay-q45", "كيمياء", "٢", "٤٥", "/qbank/essays/chem_model2_q45.png", 2),
+    mk("chem-model2-essay-q46", "كيمياء", "٢", "٤٦", "/qbank/essays/chem_model2_q46.png", 2),
+  ],
+};
