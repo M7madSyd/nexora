@@ -123,7 +123,7 @@ export default function ReviewList() {
         <div className="card p-4 text-sm">
           {rows.length === 0 ? (
             <p className="text-[var(--text-dim)]">
-              لسه مفيش أسئلة غلط مسجّلة. سلّم أي امتحان شامل، والأسئلة اللي تغلط فيها هتظهر هنا.
+              لسه مفيش أسئلة غلط مسجّلة. اعمل كويز أي درس أو سلّم أي امتحان، والأسئلة اللي تغلط فيها هتظهر هنا.
             </p>
           ) : (
             <p className="text-[var(--text-dim)]">
