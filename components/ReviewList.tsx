@@ -29,7 +29,8 @@ export default function ReviewList() {
     (async () => {
       const server = await fetchAttemptAnswers();
       const raw: Raw[] = [];
-      if (server && server.length) {
+      // null يعني مفيش حساب مسجّل دخول (أو مفيش اتصال) — [] يعني مسجّل دخول ومعندوش أخطاء لسه
+      if (server) {
         setSource("server");
         for (const r of server) {
           raw.push({
