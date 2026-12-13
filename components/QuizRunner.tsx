@@ -8,6 +8,7 @@ import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } fr
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { recordActivity } from "@/lib/progress";
+import { questionMeta } from "@/lib/question-index";
 
 type Answer = { picked: number; correct: boolean };
 
@@ -173,7 +174,24 @@ export default function QuizRunner({
     if (idx + 1 >= active.length) {
       setDone(true);
       clearSession();
-      recordScore(scoreId ?? quizId, score, active.length);
+      // نفس اللي الامتحان المؤقت بيعمله: إجابة كل سؤال بتتسجل بمادتها ودرسها،
+      // عشان الأسئلة اللي بيغلط فيها تظهر في صفحة المراجعة.
+      recordScore(scoreId ?? quizId, score, active.length, {
+        answers: active
+          .map((q, i) => {
+            const meta = questionMeta(q.id);
+            const chosen = answers[i]?.picked ?? null;
+            return {
+              question_id: q.id,
+              chosen_index: chosen,
+              correct_index: q.correctIndex,
+              is_correct: chosen === q.correctIndex,
+              subject: meta?.subjectId ?? null,
+              lesson: meta?.lessonId ?? null,
+            };
+          })
+          .filter((a) => a.correct_index >= 0),
+      });
       recordActivity();
     } else {
       goTo(idx + 1);
