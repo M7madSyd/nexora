@@ -1416,7 +1416,7 @@ export const physics: Subject = {
     },
     {
       id: "lecture-3-rescue",
-      title: "محاضرة ٣ فصل أول — إنقاذ ما لا يمكن إنقاذه",
+      title: "ملاحظات مهمة",
       status: "مكتمل",
       review: [
         {
