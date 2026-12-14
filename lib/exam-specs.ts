@@ -159,6 +159,7 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     marksSplit: { mcq: 26, essay: 4 },
     difficulty: null,
     paperKind: "practice_mcq",
+    questionLabel: "سؤال من ورقة ٢٠٢٥ (الدور الأول)",
     specNote: "",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) في ورقة ٢٠٢٥ جاي من قراءة السؤال نفسه، مش مراجَع من مدرس.",
     practiceNote:
@@ -237,18 +238,16 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     : subjectId === "mathpure" ? "mathpure-"
     : subjectId === "mathapplied" ? "app-book-"
     : "eng-";
+  // البحتة: الورقة الموثقة الوحيدة لحد الآن هي ورقة ٢٠٢٥ الدور الأول (٢٥ سؤالًا).
+  // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
     subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025, ...mathPureBookLessons]
+    : subjectId === "mathpure" ? [mathPure2025]
     : subjectId === "mathapplied" ? mathAppliedLessons
     : bankLessons;
   const out: Chapter[] = [];
-  // البحتة بتضم كمان دروس كتاب الرياضيات (math-book-*) عشان الطالب يختار الدروس،
-  // مش ورقة ٢٠٢٥ بس.
-  const matchPrefix = (id: string) =>
-    subjectId === "mathpure" ? id.startsWith(prefix) || id.startsWith("math-book-") : id.startsWith(prefix);
   for (const l of source) {
-    if (!matchPrefix(l.id)) continue;
+    if (!l.id.startsWith(prefix)) continue;
     const { id, title } = chapterOf(l);
     const page = (l.title.match(/\((ص[^)]+)\)/) ?? [])[1] ?? "";
     let ch = out.find((c) => c.id === id);
