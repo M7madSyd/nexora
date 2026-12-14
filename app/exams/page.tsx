@@ -105,6 +105,7 @@ const PAPER_GROUPS: PaperGroup[] = [
     subjectId: "mathapplied",
     subjectLabel: "الرياضيات التطبيقية",
     papers: [
+      drawRow("mathapplied", "الرياضيات التطبيقية — امتحان شامل على مواصفة ٢٠٢٦"),
       byId("applied-maths-2026-model1") ? modelRow(byId("applied-maths-2026-model1")!) : null,
     ].filter((r): r is PaperRow => Boolean(r)),
   },
@@ -133,7 +134,7 @@ export default function ExamsPage() {
               {s.id === "math" && (
                 <>
                   <Link href="/exams/mathpure/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — بحتة</Link>
-                  <Link href="/exams/model/applied-maths-2026-model1" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — تطبيقية</Link>
+                  <Link href="/exams/mathapplied/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — تطبيقية</Link>
                 </>
               )}
               <Link href={`/exams/${s.id}?mode=timed`} className={`btn text-xs px-3 py-2 text-center ${["chemistry", "physics", "arabic"].includes(s.id) ? "btn-ghost" : "btn-primary"}`}>⏱ امتحان مؤقت</Link>

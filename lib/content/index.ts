@@ -51,7 +51,7 @@ import { bankLessons } from "./bank";
 import { arLessons } from "./ar-bank";
 import { mathPure2025 } from "./math-2025";
 
-const MATH_GROUPS: Record<string, string> = {
+export const MATH_GROUPS: Record<string, string> = {
   "math-book-binomial": "📐 الوحدة ١: الجبر", "permutations-binomial": "📐 الوحدة ١: الجبر", "complex-numbers": "📐 الوحدة ١: الجبر",
   "math-book-polar": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-coords3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-vectors": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-line": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "math-book-plane": "📏 الوحدة ٢: الهندسة وحساب المثلثات", "geometry-3d": "📏 الوحدة ٢: الهندسة وحساب المثلثات",
   "math-book-implicit": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-higher": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-rates": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-monotone": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-extrema": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-curves": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-apps": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-explog": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-methods": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-def-int": "📈 الوحدة ٣: التفاضل والتكامل", "math-book-int-apps": "📈 الوحدة ٣: التفاضل والتكامل", "limits-continuity": "📈 الوحدة ٣: التفاضل والتكامل", "differentiation": "📈 الوحدة ٣: التفاضل والتكامل", "integration": "📈 الوحدة ٣: التفاضل والتكامل",
@@ -76,6 +76,8 @@ const MATH_MERGED = new Set(["differentiation", "integration", "geometry-3d", "p
 const mathLessons = [mathBookBinomial, mathBookPolar, mathBookCoords3d, mathBookVectors, mathBookLine, mathBookPlane, mathBookImplicit, mathBookHigher, mathBookExpLog, mathBookRates, mathBookMonotone, mathBookExtrema, mathBookCurves, mathBookApps, mathBookIntExpLog, mathBookIntMethods, mathBookDefInt, mathBookIntApps, appBookMoments, appBookParallel, appBookEquilibrium, appBookCouples, appBookResultCouple, appBookRectilinear, appBookAccel, appBookEx11, appBookNewton, appBookLift, appBookImpulse, appBookWork, appBookEnergy, appBookPower, ...mathBase.lessons.filter((l) => !MATH_MERGED.has(l.id))];
 /** دروس الرياضيات التطبيقية من الكتاب (الاستاتيكا والديناميكا) — بتغذي ورقة التطبيقية. */
 export const mathAppliedLessons: Lesson[] = mathLessons.filter((l) => l.id.startsWith("app-book-"));
+/** دروس كتاب الرياضيات البحتة (الجبر والهندسة والتفاضل) — بتغذي اختيار فصول ورقة البحتة. */
+export const mathPureBookLessons: Lesson[] = mathLessons.filter((l) => l.id.startsWith("math-book-"));
 
 const math: Subject = { ...mathBase, lessons: [mathPure2025, ...mathLessons].map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";

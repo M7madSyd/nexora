@@ -49,8 +49,6 @@ export default async function ComprehensivePage({
   if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
   // الإنجليزي: الورقة الوحيدة هي النموذج الوزاري، فالمسار ده بيحوّل عليها بدل نسخة تانية.
   if (rawSubject === "english") redirect("/exams/model/english-2026-model1");
-  // التطبيقية: ورقة النموذج الوزاري هي المدخل الوحيد للمادة.
-  if (rawSubject === "mathapplied") redirect("/exams/model/applied-maths-2026-model1");
   if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];

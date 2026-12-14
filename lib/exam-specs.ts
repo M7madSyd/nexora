@@ -1,7 +1,7 @@
 import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
-import { mathAppliedLessons } from "./content";
+import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
 /**
@@ -208,14 +208,21 @@ export type Chapter = {
   eligible: number;
 };
 
-function chapterOf(l: Lesson): { id: string; title: string } {
+function chapterOf(l: Lesson): { id: string; title: string; group?: string } {
   // معرّفات البنك على شكل chem-ch2-s1 / phys-ch4-s5
   const m = l.id.match(/^(chem|phys)-(ch\d+)-/);
   const raw = (l.group ?? "").replace(/^[^\u0600-\u06FF]+/, "").trim();
-  // دروس الرياضيات من الكتاب بتتجمّع على الوحدة (الجبر، الهندسة، التفاضل، الميكانيكا، الديناميكا)
+  // دروس الرياضيات: كل درس بيتعرض في الاختيار باسمه، ومسبوق بالوحدة بتاعته
+  // (الجبر/الهندسة/التفاضل للبحتة، والميكانيكا/الديناميكا/الشغل والطاقة للتطبيقية)
+  // عشان الطالب يقدر يختار الدروس اللي عايز يتمتحن فيها بنفسه.
   if (/^(app|math)-book-/.test(l.id)) {
-    const title = (raw || l.title).replace(/^الكتاب\s*\([^)]*\)\s*:\s*/, "").trim();
-    return { id: l.id, title: title || raw || l.title };
+    const unit = (raw || MATH_GROUPS[l.id] || "").replace(/^[^\u0600-\u06FF]+/, "").trim();
+    const clean = l.title
+      .replace(/^الكتاب\s*\([^)]*\)\s*:\s*/, "")
+      .replace(/\s*\(ص[^)]+\)\s*$/, "")
+      .trim();
+    const title = unit && unit !== clean ? `${unit} — ${clean}` : clean || l.title;
+    return { id: l.id, title, group: unit };
   }
   const id = m ? `${m[1]}-${m[2]}` : l.id;
   return { id, title: raw || l.title };
@@ -232,12 +239,16 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     : "eng-";
   const source =
     subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025]
+    : subjectId === "mathpure" ? [mathPure2025, ...mathPureBookLessons]
     : subjectId === "mathapplied" ? mathAppliedLessons
     : bankLessons;
   const out: Chapter[] = [];
+  // البحتة بتضم كمان دروس كتاب الرياضيات (math-book-*) عشان الطالب يختار الدروس،
+  // مش ورقة ٢٠٢٥ بس.
+  const matchPrefix = (id: string) =>
+    subjectId === "mathpure" ? id.startsWith(prefix) || id.startsWith("math-book-") : id.startsWith(prefix);
   for (const l of source) {
-    if (!l.id.startsWith(prefix)) continue;
+    if (!matchPrefix(l.id)) continue;
     const { id, title } = chapterOf(l);
     const page = (l.title.match(/\((ص[^)]+)\)/) ?? [])[1] ?? "";
     let ch = out.find((c) => c.id === id);
