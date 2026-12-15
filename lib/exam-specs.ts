@@ -1,23 +1,7 @@
 import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
-import { mathPure2026First } from "./content/math-2026-first";
-import { mathPure2026Model1 } from "./content/math-2026-model1";
-import { mathPure2026Model2 } from "./content/math-2026-model2";
-import { mathPure2026Model3 } from "./content/math-2026-model3";
-import { mathPure2026Model4 } from "./content/math-2026-model4";
-import { mathPure2026Model5 } from "./content/math-2026-model5";
-import { mathPure2026Model6 } from "./content/math-2026-model6";
-import { mathPure2026Model7 } from "./content/math-2026-model7";
-import { mathApplied2026Model3 } from "./content/applied-2026-model3";
-import { mathApplied2026Model4 } from "./content/applied-2026-model4";
-import { mathApplied2026Model5 } from "./content/applied-2026-model5";
-import { mathApplied2026Model6 } from "./content/applied-2026-model6";
-import { mathApplied2026Model7 } from "./content/applied-2026-model7";
-import { mathApplied2026Model8 } from "./content/applied-2026-model8";
-import { mathApplied2026Model9 } from "./content/applied-2026-model9";
-import { mathApplied2026Model1 } from "./content/applied-2026-model1";
-import { mathApplied2026Model2 } from "./content/applied-2026-model2";
+import { MATH_VERIFIED_PAPERS } from "./content/math-verified-papers";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
@@ -259,8 +243,8 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
     subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025, mathPure2026First, mathPure2026Model1, mathPure2026Model2, mathPure2026Model3, mathPure2026Model4, mathPure2026Model5, mathPure2026Model6, mathPure2026Model7]
-    : subjectId === "mathapplied" ? [mathApplied2026Model1, mathApplied2026Model2, mathApplied2026Model3, mathApplied2026Model4, mathApplied2026Model5, mathApplied2026Model6, mathApplied2026Model7, mathApplied2026Model8, mathApplied2026Model9]
+    : subjectId === "mathpure" ? [mathPure2025, ...MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathpure-"))]
+    : subjectId === "mathapplied" ? MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathapplied-"))
     : bankLessons;
   const out: Chapter[] = [];
   for (const l of source) {
