@@ -82,7 +82,8 @@ export default async function ComprehensivePage({
                         .replace(/^الكتاب\s*\([^)]*\)\s*:\s*/, "")
                         .trim()
                     );
-                    const sameAsChapter = names.length === 1 && names[0] === c.title;
+                    // قسم واحد بس ⇒ العنوان نفسه هو اسم الورقة، فمش محتاج نكرره
+                    const sameAsChapter = names.length === 1;
                     const head = `${c.total} ${spec.questionLabel ?? "سؤال وزارة"}`;
                     const body = sameAsChapter
                       ? head
