@@ -226,6 +226,11 @@ function chapterOf(l: Lesson): { id: string; title: string; group?: string } {
     const title = unit && unit !== clean ? `${unit} — ${clean}` : clean || l.title;
     return { id: l.id, title, group: unit };
   }
+  // أوراق الرياضة الموثقة: اسم الورقة هو العنوان، والمجموعة بتفضل للمعلومة
+  if (/^math(pure|applied)-/.test(l.id)) {
+    const clean = l.title.replace(/\s*\(\d+\s*سؤالًا موثقًا\)\s*$/, "").trim();
+    return { id: l.id, title: clean || l.title, group: raw };
+  }
   const id = m ? `${m[1]}-${m[2]}` : l.id;
   return { id, title: raw || l.title };
 }
