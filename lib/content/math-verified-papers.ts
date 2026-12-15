@@ -1,6 +1,6 @@
 import type { Lesson } from "./types";
 
-// مولّد آليًا من math_bank_verified_v4-fb1c7f36.json — 387 سؤالًا موثقًا في 29 ورقة.
+// مولّد آليًا من math_bank_verified_v5-b7c0ca4e.json — 388 سؤالًا موثقًا في 30 ورقة.
 // أعد توليده بـ: node scripts/import-math-papers.mjs <bank.json>
 export const MATH_VERIFIED_PAPERS: Lesson[] = [
   {
@@ -4902,6 +4902,27 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
         explanation: "بعد ٢ ثانية يهبط ١٩٫٦ م ويتبقى ١٠٫٤ م؛ ك = ٥٠٩٫٦ ÷ (٩٫٨ × ١٠٫٤) = ٥ كجم (الخيار ج)، يطابق المفتاح الرسمي بالضبط.",
         source: "الرياضيات التطبيقية — الدور الأول 2024 (ديناميكا)، سؤال 16",
         sourceUrl: "https://www.ta3lemkonline.com/2024/07/2024_20.html",
+        ministry: true,
+        paperEligible: true,
+        paperKind: "ministry",
+      },
+    ],
+  },
+  {
+    id: "mathapplied-2022-22-html",
+    title: "الرياضيات التطبيقية — الدور الأول 2022 (استاتيكا) (1 سؤالًا موثقًا)",
+    group: "🧪 نماذج الوزارة الاسترشادية والامتحانات السابقة",
+    status: "مكتمل",
+    review: [],
+    quiz: [
+      {
+        id: "mathapplied-2022-22-html-q5",
+        question: "إذا كانت مجموعة القوى: $ق_{1} = 2س + ل ص$، $ق_{2} = م س + 4 ص$، $ق_{3} = 7س + 8 ص$ تكافئ ازدواجًا، فإن $ل + م = $ .........",
+        options: ["$$21$$", "$$-9$$", "$$-12$$", "$$-21$$"],
+        correctIndex: 3,
+        explanation: "الحل: تكافئ ازدواجًا ⇒ المحصلة = صفر. من مركبات س: ٢ + م + ٧ = ٠ ⇒ م = −٩. من مركبات ص: ل + ٤ + ٨ = ٠ ⇒ ل = −١٢. إذن ل + م = −٢١ (الخيار د، وهو المظلل في النسخة المحلولة). الخياران ب و ج هما م و ل منفردين — تأكيد إن الأرقام المطبوعة صح.",
+        source: "الرياضيات التطبيقية — الدور الأول 2022 (استاتيكا)، سؤال 5",
+        sourceUrl: "https://www.ta3lemkonline.com/2022/07/2022_22.html",
         ministry: true,
         paperEligible: true,
         paperKind: "ministry",
