@@ -4,6 +4,18 @@ import katex from "katex";
 // Wrap runs of Latin/digits/math symbols in an LTR isolate so formulas don't get reordered inside Arabic text.
 const RUN = /[A-Za-z0-9√ωπ∞|(\[][A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ₀-₉√ωπ∞≤≥≠±×÷=+−\-\/^_().!|:′'̄,\[\]\s]*[A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ₀-₉)!|′\]]|[A-Za-z0-9²³√ωπ∞|]/g;
 
+// الحروف العربية جوه المعادلة: بنلفّها في \text{} عشان كل كلمة تبقى وحدة واحدة
+// باتجاهها الصح. من غير كده محرك الاتجاه بيلمّ الكلمات والرموز اللي بينها في مقطع
+// واحد ويقلب ترتيب المعادلة كلها (علامة التكامل تطلع في الناحية التانية).
+const AR_LETTERS = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]+/g;
+function isolateArabic(src: string): string {
+  if (!/[\u0600-\u06FF]/.test(src)) return src;
+  return src
+    .split(/(\\text\{[^}]*\})/g)
+    .map((seg) => (seg.startsWith("\\text{") ? seg : seg.replace(AR_LETTERS, (m) => `\\text{${m}}`)))
+    .join("");
+}
+
 function frac(s: string, key: string) {
   // {num|den} => stacked fraction
   const parts: React.ReactNode[] = [];
@@ -26,7 +38,7 @@ function frac(s: string, key: string) {
 /** LaTeX بين علامتي $...$ يترسم بـ KaTeX، والباقي بيتعزل اتجاهه لو عربي. */
 function mathNode(src: string, key: number) {
   try {
-    const html = katex.renderToString(src, { throwOnError: false, strict: false, output: "html" });
+    const html = katex.renderToString(isolateArabic(src), { throwOnError: false, strict: false, output: "html" });
     return (
       <bdi
         key={"m" + key}
@@ -75,10 +87,19 @@ function hasFraction(src: string): boolean {
   return /\\(d|t)?frac\b/.test(src);
 }
 
+// المعادلة اللي السطر كله بتاعها (زي «∫ ... دس = ......... + ث»): العربي فيها
+// كلمة أو اتنين بس، فالسطر كله بيتعرض LTR — علامة التكامل تفضل في أول السطر
+// والنقط في آخرها زي الكتاب — بدل ما العربي يقلب ترتيبه.
+const ARABIC_LETTER = /[\u0621-\u063A\u0641-\u064A]/g;
+
 export function Inline({ text }: { text: string }) {
   // الأسئلة والخيارات بتيجي من الملفات بصيغة $$...$$ — Inline بيرسم جوّه السطر،
   // فبنوحّدها لـ $...$ عشان الكسور والرموز تترسم بدل ما تطلع علامات $ زيادة.
-  const parts = splitMath((text ?? "").replace(/\$\$/g, "$"));
+  const raw = (text ?? "").replace(/\$\$/g, "$");
+  const parts = splitMath(raw);
+  const startsWithMath = /^\s*\$/.test(raw) && parts.some((p) => p.math);
+  const plainArabic = (parts.filter((p) => !p.math).map((p) => p.text).join(" ").match(ARABIC_LETTER) || []).length;
+  const equationLine = startsWithMath && plainArabic <= 6;
   if (parts.length === 1 && !parts[0].math) return <>{bidiNodes(parts[0].text, "b")}</>;
   const out: React.ReactNode[] = [];
   parts.forEach((p, i) => {
@@ -95,6 +116,11 @@ export function Inline({ text }: { text: string }) {
       out.push(<React.Fragment key={"t" + i}>{bidiNodes(p.text, "b" + i)}</React.Fragment>);
     }
   });
+  if (equationLine) {
+    return (
+      <span dir="ltr" style={{ unicodeBidi: "isolate", display: "inline-block", maxWidth: "100%" }}>{out}</span>
+    );
+  }
   return <>{out}</>;
 }
 
