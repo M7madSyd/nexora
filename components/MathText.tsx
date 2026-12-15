@@ -11,9 +11,15 @@ const RUN = /[A-Za-z0-9√ωπ∞|(\[][A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ
 // وإلا الشرطة المائلة بتتاكل ويطلع مكانها كلمة text على الشاشة.
 const AR_TOKEN =
   /\\text\{[^}]*\}|\\[A-Za-z]+|\\[\u0600-\u06FF][^\s{}$\\]*|\\[^\s{}$\\]|[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]+/g;
+// أوامر LaTeX اللي اسمها حروف عربية (زي \جا و \ظتا) مش أوامر حقيقية، فكانت
+// بتطلع حروف مبعترة. بنحوّلها لـ \text{جا} — بيتعرض كاسم دالة عربي متصل،
+// والأمر بيتعزل اتجاهه زي أي كلمة عربية في معادلة.
+const AR_COMMAND = /\\([\u0600-\u06FF][^\s{}$\\]*)/g;
 function isolateArabic(src: string): string {
   if (!/[\u0600-\u06FF]/.test(src)) return src;
-  return src.replace(AR_TOKEN, (m) => (m.startsWith("\\") ? m : `\\text{${m}}`));
+  return src
+    .replace(AR_COMMAND, (_m, name: string) => `\\text{${name}}`)
+    .replace(AR_TOKEN, (m) => (m.startsWith("\\") ? m : `\\text{${m}}`));
 }
 
 function frac(s: string, key: string) {
