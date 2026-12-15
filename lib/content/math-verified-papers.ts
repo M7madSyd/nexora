@@ -1,6 +1,6 @@
 import type { Lesson } from "./types";
 
-// مولّد آليًا من math_bank_verified_v11-4b84eff3.json — 439 سؤالًا موثقًا في 34 ورقة.
+// مولّد آليًا من math_bank_verified_v11-48796ebc.json — 440 سؤالًا موثقًا في 34 ورقة.
 // أعد توليده بـ: node scripts/import-math-papers.mjs <bank.json>
 export const MATH_VERIFIED_PAPERS: Lesson[] = [
   {
@@ -374,7 +374,7 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
   },
   {
     id: "mathpure-2023-first",
-    title: "الرياضيات البحتة — الدور الأول 2023 (15 سؤالًا موثقًا)",
+    title: "الرياضيات البحتة — الدور الأول 2023 (16 سؤالًا موثقًا)",
     group: "🧪 نماذج الوزارة الاسترشادية والامتحانات السابقة",
     status: "مكتمل",
     review: [],
@@ -442,9 +442,9 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
       {
         id: "mathpure-2023-first-q5",
         question: "إذا كان المستويان $$\\overrightarrow{ر}\\cdot(١ ، ٢ ، -م) = ٥$$ ، $$م س + ٦ ص - ٩ ع = ١$$ متوازيين ، فإن $$م =$$ ..........",
-        options: ["$$-٤$$", "$$٣$$", "$$-٣$$", "$$٤$$"],
-        correctIndex: 1,
-        explanation: "",
+        options: ["$$-٤$$", "$$-٣$$", "$$٤$$", "$$٣$$"],
+        correctIndex: 3,
+        explanation: "حلّي: المتجهان العموديان (١، ٢، −م) و (م، ٦، −٩) متوازيان ⇒ ١/م = ٢/٦ = م/٩ ⇒ م = ٣ (د) — مطابق للمفتاح الرسمي. (ترتيب الخيارات اتظبط على الوزارة ١٥/١٢.)",
         source: "الرياضيات البحتة — الدور الأول 2023، سؤال 5",
         sourceUrl: "https://thanaweya.app/past-papers/eg-math-pure-math/2023-first",
         ministry: true,
@@ -478,9 +478,9 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
       {
         id: "mathpure-2023-first-q6",
         question: "إذا كانت $$م$$ هي نقطة منتصف $$\\overline{بج}$$ ، حيث $$أ(-٢ ، ٠ ، ٣)$$ ، $$ب(١ ، ٠ ، ٦)$$ ، $$ج(٥ ، ٤ ، ٢)$$ ، فإن معادلة الكرة التي مركزها $$م$$ وتمر بالنقطة $$أ$$ هي ..........",
-        options: ["$$(س - ٣)^{٢} + (ص - ٢)^{٢} + (ع - ٤)^{٢} = ٣٠$$", "$$(س - ٣)^{٢} + (ص - ٢)^{٢} + (ع - ٤)^{٢} = \\sqrt{٣٠}$$", "$$(س + ٢)^{٢} + ص^{٢} + (ع - ٣)^{٢} = ٣٠$$", "$$(س + ٢)^{٢} + ص^{٢} + (ع - ٣)^{٢} = \\sqrt{٣٠}$$"],
-        correctIndex: 0,
-        explanation: "",
+        options: ["$$(س - ٣)^{٢} + (ص - ٢)^{٢} + (ع - ٤)^{٢} = \\sqrt{٣٠}$$", "$$(س + ٢)^{٢} + ص^{٢} + (ع - ٣)^{٢} = ٣٠$$", "$$(س - ٣)^{٢} + (ص - ٢)^{٢} + (ع - ٤)^{٢} = ٣٠$$", "$$(س + ٢)^{٢} + ص^{٢} + (ع - ٣)^{٢} = \\sqrt{٣٠}$$"],
+        correctIndex: 2,
+        explanation: "حلّي: م منتصف ب ج = (٣، ٢، ٤) ونصف القطر = |أ م| = √٣٠ ⇒ (س−٣)²+(ص−٢)²+(ع−٤)² = ٣٠ (ج) — مطابق للمفتاح الرسمي. (ترتيب الخيارات اتظبط على الوزارة ١٥/١٢.)",
         source: "الرياضيات البحتة — الدور الأول 2023، سؤال 6",
         sourceUrl: "https://thanaweya.app/past-papers/eg-math-pure-math/2023-first",
         ministry: true,
@@ -526,9 +526,9 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
       {
         id: "mathpure-2023-first-q8",
         question: "معادلة المستوى الذي يحتوي المستقيم الذي معادلته: $$س = ص = \\frac{١}{٢}ع$$ ، ويمر بالنقطة $$(١ ، ٢ ، ٣)$$ هي ..........",
-        options: ["$$\\overrightarrow{ر}\\cdot(١ ، ١ ، -١) =$$ صفر", "$$\\overrightarrow{ر}\\cdot(١ ، -١ ، -١) =$$ صفر", "$$س + ٢ص + ٣ع =$$ صفر", "$$س - ص + ع =$$ صفر"],
-        correctIndex: 0,
-        explanation: "",
+        options: ["$$\\overrightarrow{ر}\\cdot(١ ، -١ ، -١) =$$ صفر", "$$س + ٢ص + ٣ع =$$ صفر", "$$س - ص + ع =$$ صفر", "$$\\overrightarrow{ر}\\cdot(١ ، ١ ، -١) =$$ صفر"],
+        correctIndex: 3,
+        explanation: "حلّي: المستقيم اتجاهه (٢، ٢، ١) والنقطة (١، ٢، ٣) ⇒ المستوى يحتوي المستقيم وعمودي على اتجاهه ⇒ ر·(١، ١، −١) = صفر (د) — مطابق للمفتاح الرسمي. (ترتيب الخيارات اتظبط على الوزارة ١٥/١٢.)",
         source: "الرياضيات البحتة — الدور الأول 2023، سؤال 8",
         sourceUrl: "https://thanaweya.app/past-papers/eg-math-pure-math/2023-first",
         ministry: true,
@@ -554,6 +554,18 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
         correctIndex: 2,
         explanation: "",
         source: "الرياضيات البحتة — الدور الأول 2023، سؤال 10",
+        sourceUrl: "https://thanaweya.app/past-papers/eg-math-pure-math/2023-first",
+        ministry: true,
+        paperEligible: true,
+        paperKind: "ministry",
+      },
+      {
+        id: "mathpure-2023-first-q3",
+        question: "إذا كان $\\begin{vmatrix} 3 & 0 & 0 \\\\ 0 & x & 0 \\\\ 0 & 0 & x \\end{vmatrix} = \\begin{vmatrix} 4 & a & 4 \\\\ 0 & -3 & b \\\\ 4 & a & 0 \\end{vmatrix}$ حيث $a\\in R^{*}$، $b\\in R^{*}$، فإن $x = \\pm$ ..........",
+        options: ["$$4$$", "$$16$$", "$$8$$", "$$2$$"],
+        correctIndex: 0,
+        explanation: "حلّي: الطرف الأيسر = ٣س²، والطرف الأيمن بفك المحدد بالنسبة للصف الأول = ٤(−ab) − a(−4b) + ٤(١٢) = ٤٨ ⇒ س² = ١٦ ⇒ س = ±٤ (أ) — مطابق للمفتاح الرسمي. (استُعيد السؤال ١٥/١٢ من الورقة الوزارية ص٥.)",
+        source: "الرياضيات البحتة — الدور الأول 2023، سؤال 3",
         sourceUrl: "https://thanaweya.app/past-papers/eg-math-pure-math/2023-first",
         ministry: true,
         paperEligible: true,
