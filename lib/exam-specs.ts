@@ -1,6 +1,7 @@
 import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
+import { mathPure2026Model1 } from "./content/math-2026-model1";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
@@ -242,7 +243,7 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
     subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025]
+    : subjectId === "mathpure" ? [mathPure2025, mathPure2026Model1]
     : subjectId === "mathapplied" ? mathAppliedLessons
     : bankLessons;
   const out: Chapter[] = [];
