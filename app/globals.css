@@ -222,3 +222,15 @@ input[type="range"]::-moz-range-thumb {
    عشان ترتيب الحدود والرموز حواليه ما يقلبش (ع³ + ع مش ع + ع³). */
 .katex-wrap .textup,
 .katex-block .textup { unicode-bidi: isolate; direction: ltr; }
+
+/* كل عنصر جوه المعادلة (رقم، حرف، علامة) بيتعزل لوحده. من غير كده الأرقام
+   العربية-الهندية اللي جنب حروف عربية كانت بتتلم معاها كـ«مقطع RTL» واحد جوه
+   معادلة LTR، فترتيب الحدود يتقلب: ١٠ س هـ تطلع هـ س ١٠ والأس يروح آخر السطر. */
+.katex-wrap .mord,
+.katex-wrap .mop,
+.katex-wrap .mbin,
+.katex-wrap .mrel,
+.katex-wrap .mopen,
+.katex-wrap .mclose,
+.katex-wrap .mpunct,
+.katex-wrap .minner { unicode-bidi: isolate; }
