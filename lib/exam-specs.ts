@@ -7,6 +7,11 @@ import { mathPure2026Model3 } from "./content/math-2026-model3";
 import { mathPure2026Model4 } from "./content/math-2026-model4";
 import { mathPure2026Model5 } from "./content/math-2026-model5";
 import { mathPure2026Model6 } from "./content/math-2026-model6";
+import { mathPure2026Model7 } from "./content/math-2026-model7";
+import { mathApplied2026Model3 } from "./content/applied-2026-model3";
+import { mathApplied2026Model4 } from "./content/applied-2026-model4";
+import { mathApplied2026Model5 } from "./content/applied-2026-model5";
+import { mathApplied2026Model6 } from "./content/applied-2026-model6";
 import { mathApplied2026Model1 } from "./content/applied-2026-model1";
 import { mathApplied2026Model2 } from "./content/applied-2026-model2";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
@@ -250,8 +255,8 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
     subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025, mathPure2026Model1, mathPure2026Model2, mathPure2026Model3, mathPure2026Model4, mathPure2026Model5, mathPure2026Model6]
-    : subjectId === "mathapplied" ? [mathApplied2026Model1, mathApplied2026Model2]
+    : subjectId === "mathpure" ? [mathPure2025, mathPure2026Model1, mathPure2026Model2, mathPure2026Model3, mathPure2026Model4, mathPure2026Model5, mathPure2026Model6, mathPure2026Model7]
+    : subjectId === "mathapplied" ? [mathApplied2026Model1, mathApplied2026Model2, mathApplied2026Model3, mathApplied2026Model4, mathApplied2026Model5, mathApplied2026Model6]
     : bankLessons;
   const out: Chapter[] = [];
   for (const l of source) {
