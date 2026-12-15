@@ -1,6 +1,6 @@
 import type { Lesson } from "./types";
 
-// مولّد آليًا من math_bank_verified_v12-881eaec8.json — 456 سؤالًا موثقًا في 35 ورقة.
+// مولّد آليًا من math_bank_verified_v13-a290ab36.json — 455 سؤالًا موثقًا في 34 ورقة.
 // أعد توليده بـ: node scripts/import-math-papers.mjs <bank.json>
 export const MATH_VERIFIED_PAPERS: Lesson[] = [
   {
@@ -3429,27 +3429,6 @@ export const MATH_VERIFIED_PAPERS: Lesson[] = [
         explanation: "",
         source: "الرياضيات التطبيقية — الدور الأول 2022 (ديناميكا)، سؤال 15",
         sourceUrl: "https://thanaweya.app/past-papers/eg-math-applied-math/2022-first-dynamics",
-        ministry: true,
-        paperEligible: true,
-        paperKind: "ministry",
-      },
-    ],
-  },
-  {
-    id: "mathapplied-2023-first-statics",
-    title: "الرياضيات التطبيقية — الدور الأول 2023 (استاتيكا) (1 سؤالًا موثقًا)",
-    group: "🧪 نماذج الوزارة الاسترشادية والامتحانات السابقة",
-    status: "مكتمل",
-    review: [],
-    quiz: [
-      {
-        id: "mathapplied-2023-first-statics-q4",
-        question: "إذا كانت القوى : $$\\overrightarrow{ق}_{١} = ٣\\overrightarrow{س} + \\overrightarrow{ص}$$ ، $$\\overrightarrow{ق}_{٢} = ٢\\overrightarrow{س} - ٣\\overrightarrow{ص}$$ ، $$\\overrightarrow{ق}_{٣} = -٥\\overrightarrow{س} + ٢\\overrightarrow{ص}$$ تؤثر في النقط : أ $$(١ ، ٢)$$ ، ب $$(٢ ، -٣)$$ ، ج $$(٣ ، -١)$$ على الترتيب ، وكانت المجموعة تكافئ ازدواجًا ، فإن عزم الازدواج = ..........",
-        options: ["$$١٢\\overrightarrow{ع}$$", "$$٦\\overrightarrow{ع}$$", "$$-٤\\overrightarrow{ع}$$", "$$-١٢\\overrightarrow{ع}$$"],
-        correctIndex: 2,
-        explanation: "",
-        source: "الرياضيات التطبيقية — الدور الأول 2023 (استاتيكا)، سؤال 4",
-        sourceUrl: "https://thanaweya.app/past-papers/eg-math-applied-math/2023-first-statics",
         ministry: true,
         paperEligible: true,
         paperKind: "ministry",
