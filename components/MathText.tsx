@@ -76,7 +76,9 @@ function hasFraction(src: string): boolean {
 }
 
 export function Inline({ text }: { text: string }) {
-  const parts = splitMath(text ?? "");
+  // الأسئلة والخيارات بتيجي من الملفات بصيغة $$...$$ — Inline بيرسم جوّه السطر،
+  // فبنوحّدها لـ $...$ عشان الكسور والرموز تترسم بدل ما تطلع علامات $ زيادة.
+  const parts = splitMath((text ?? "").replace(/\$\$/g, "$"));
   if (parts.length === 1 && !parts[0].math) return <>{bidiNodes(parts[0].text, "b")}</>;
   const out: React.ReactNode[] = [];
   parts.forEach((p, i) => {
