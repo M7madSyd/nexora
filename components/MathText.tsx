@@ -19,7 +19,13 @@ function isolateArabic(src: string): string {
   if (!/[\u0600-\u06FF]/.test(src)) return src;
   return src
     .replace(AR_COMMAND, (_m, name: string) => `\\text{${name}}`)
-    .replace(AR_TOKEN, (m) => (m.startsWith("\\") ? m : `\\text{${m}}`));
+    .replace(AR_TOKEN, (m) => {
+      if (m.startsWith("\\")) return m;
+      // حرف واحد (زي ع أو س) = رمز في معادلة: لازم ياخد اتجاه LTR عشان ما يقلبش
+      // ترتيب الحدود والرموز حواليه. كلمة من حرفين أو أكتر = اسم/كلمة عربية:
+      // تفضل RTL عشان حروفها تترسم متصلة صح.
+      return m.length === 1 ? `\\textup{${m}}` : `\\text{${m}}`;
+    });
 }
 
 function frac(s: string, key: string) {

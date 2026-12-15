@@ -217,3 +217,8 @@ input[type="range"]::-moz-range-thumb {
    حواليها معاها — من غير كده ترتيب المعادلة كلها بيتقلب. */
 .katex-wrap .text,
 .katex-block .text { unicode-bidi: isolate; }
+
+/* حرف عربي واحد جوه معادلة (زي ع أو س) بيتصرف كرمز رياضي: يتعزل باتجاه LTR
+   عشان ترتيب الحدود والرموز حواليه ما يقلبش (ع³ + ع مش ع + ع³). */
+.katex-wrap .textup,
+.katex-block .textup { unicode-bidi: isolate; direction: ltr; }
