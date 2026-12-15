@@ -49,23 +49,6 @@ export default async function ComprehensivePage({
   if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
   // الإنجليزي: الورقة الوحيدة هي النموذج الوزاري، فالمسار ده بيحوّل عليها بدل نسخة تانية.
   if (rawSubject === "english") redirect("/exams/model/english-2026-model1");
-  // التطبيقية: بنك أسئلتها لسه مش موثق (مش من الاسترشادي ولا امتحانات سابقة)،
-  // فمحمد طلب نقفل الشامل لحد ما يبقى فيه إجابات موثوقة. الرسالة بتقول كده صريح، مش خطأ.
-  if (rawSubject === "mathapplied") {
-    return (
-      <div>
-        <Link href="/exams" className="text-sm text-[var(--text-dim)]">→ الامتحانات</Link>
-        <h1 className="text-xl font-black mt-2 mb-3">امتحان شامل — الرياضيات التطبيقية</h1>
-        <div className="card p-5 text-sm leading-relaxed">
-          <p className="font-black mb-2">الامتحان ده تحت البناء.</p>
-          <p className="text-[var(--text-dim)]">
-            بنعيد بناء بنك أسئلة الرياضيات التطبيقية من نماذج الوزارة الاسترشادية والامتحانات السابقة بمفاتيح إجاباتها،
-            ولحد ما الأسئلة تبقى موثقة مش هنعرض امتحان بأسئلة مصدرها مش مكتوب. هيفتح أول ما يخلص.
-          </p>
-        </div>
-      </div>
-    );
-  }
   if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
