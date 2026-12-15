@@ -71,7 +71,8 @@ for (const p of papers.values()) {
     out.push(`        source: "${esc(p.paper)}، سؤال ${q.number}",`);
     if (p.sourceUrl) out.push(`        sourceUrl: "${esc(p.sourceUrl)}",`);
     out.push("        ministry: true,");
-    out.push("        paperEligible: true,");
+    // الأسئلة المعلّمة needs_review تفضل في المحتوى لكن ماتدخلش الامتحانات الشاملة.
+    out.push(`        paperEligible: ${q.needs_review ? "false" : "true"},`);
     out.push('        paperKind: "ministry",');
     out.push("      },");
   }
