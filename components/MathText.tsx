@@ -7,13 +7,13 @@ const RUN = /[A-Za-z0-9√ωπ∞|(\[][A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰ⁿʳˣ
 // الحروف العربية جوه المعادلة: بنلفّها في \text{} عشان كل كلمة تبقى وحدة واحدة
 // باتجاهها الصح. من غير كده محرك الاتجاه بيلمّ الكلمات والرموز اللي بينها في مقطع
 // واحد ويقلب ترتيب المعادلة كلها (علامة التكامل تطلع في الناحية التانية).
-const AR_LETTERS = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]+/g;
+// الأوامر نفسها (زي \frac أو \text) وأي أمر اسمه عربي زي \جا ما بتتلفّش،
+// وإلا الشرطة المائلة بتتاكل ويطلع مكانها كلمة text على الشاشة.
+const AR_TOKEN =
+  /\\text\{[^}]*\}|\\[A-Za-z]+|\\[\u0600-\u06FF][^\s{}$\\]*|\\[^\s{}$\\]|[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]+/g;
 function isolateArabic(src: string): string {
   if (!/[\u0600-\u06FF]/.test(src)) return src;
-  return src
-    .split(/(\\text\{[^}]*\})/g)
-    .map((seg) => (seg.startsWith("\\text{") ? seg : seg.replace(AR_LETTERS, (m) => `\\text{${m}}`)))
-    .join("");
+  return src.replace(AR_TOKEN, (m) => (m.startsWith("\\") ? m : `\\text{${m}}`));
 }
 
 function frac(s: string, key: string) {
