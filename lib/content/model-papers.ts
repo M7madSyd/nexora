@@ -1193,18 +1193,15 @@ export const modelPapers: ModelPaper[] = [
   "rows": [
    {
     "q": 1,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 2,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 3,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 4,
@@ -1274,18 +1271,15 @@ export const modelPapers: ModelPaper[] = [
    },
    {
     "q": 15,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 16,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 17,
-    "inScan": false,
-    "note": "غير موجود في المسح"
+    "inScan": false
    },
    {
     "q": 18,
@@ -1321,13 +1315,13 @@ export const modelPapers: ModelPaper[] = [
     "q": 23,
     "marks": 2,
     "inScan": true,
-    "note": "القصة - مقومات القصة القصيرة (صفحة خارج ترتيب المسح)"
+    "note": "القصة - مقومات القصة القصيرة"
    },
    {
     "q": 24,
     "marks": 1,
     "inScan": true,
-    "note": "القصة - السمة البارزة في القصة (صفحة خارج ترتيب المسح)"
+    "note": "القصة - السمة البارزة في القصة"
    },
    {
     "q": 25,
