@@ -54,12 +54,44 @@ export async function POST(req: Request) {
 
   // Prefer the question text we already hold; fall back to the client's copy for
   // papers that are not in the essay pool (it is only used to grade, never stored).
+  // للسؤال المقالي النص الحقيقي هو essayText، والـ question عنوان بس.
   const known = essayById(questionId);
   const fromClient = typeof body.questionText === "string" ? body.questionText.trim().slice(0, 700) : "";
-  const questionText = known?.question ?? fromClient;
+  const questionText = known?.essayText ?? known?.question ?? fromClient;
   if (!questionText) {
     return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 });
   }
+
+  // التصحيح لازم يمشي على نموذج إجابة وبنود معتمدة للسؤال نفسه. لو لسه مفيش،
+  // السؤال بيتحول لمراجعة المستر بدل ما الموديل يخترع بنود من عنده (ومن غير ما
+  // ناخد سْلوت تصحيح من حد).
+  const modelAnswer = known?.modelAnswer ?? "";
+  const approved = (known?.rubric ?? []).filter((r) => r && r.label && Number(r.max) > 0);
+  if (!modelAnswer.trim() || !approved.length) {
+    return NextResponse.json({
+      ok: true,
+      needsTeacher: true,
+      max: maxMarks,
+      reason: "no_model",
+      feedback:
+        "السؤال ده لسه من غير نموذج إجابة وبنود تصحيح معتمدة، فمش بيتصحح آليًا. " +
+        "اتكتب إجابتك ومحفوظة عندك، والتصحيح عند المستر.",
+    });
+  }
+  // البنود المعتمدة مجموعها = درجة السؤال في البنك. لو الورقة بتحسب الدرجة على
+  // مقياس تاني (زي النسبة المئوية في ورقة ملهاش درجة مطبوعة)، بنعيد توزيع نفس
+  // البنود على درجة الورقة بنفس النسب، وبكده المجموع دايمًا = الدرجة الكاملة.
+  const rubricSum = approved.reduce((n, r) => n + Number(r.max), 0);
+  const factor = rubricSum > 0 ? maxMarks / rubricSum : 1;
+  const rubric = approved.map((r, i) => {
+    if (i === approved.length - 1) {
+      const used = approved
+        .slice(0, i)
+        .reduce((n, x) => n + Math.round(Number(x.max) * factor * 2) / 2, 0);
+      return { label: r.label, max: Math.round((maxMarks - used) * 100) / 100 };
+    }
+    return { label: r.label, max: Math.round(Number(r.max) * factor * 2) / 2 };
+  });
 
   const subjectId = typeof body.subjectId === "string" ? body.subjectId : "";
   const subjectTitle = getSubject(subjectId)?.title ?? known?.source ?? "مادة ثانوية";
@@ -93,6 +125,8 @@ export async function POST(req: Request) {
       question: questionText,
       answer,
       maxMarks,
+      modelAnswer,
+      rubric,
     });
     return NextResponse.json({
       ok: true,

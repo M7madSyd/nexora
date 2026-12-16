@@ -170,6 +170,7 @@ export default function ComprehensiveExam({
           });
           const data = (await res.json()) as {
             ok?: boolean;
+            needsTeacher?: boolean;
             mark?: number | null;
             max?: number;
             feedback?: string;
@@ -177,6 +178,15 @@ export default function ComprehensiveExam({
             confidence?: number | null;
             reason?: string;
           };
+          // السؤال اللي لسه من غير نموذج إجابة معتمد بيتحول لمراجعة المستر،
+          // ومش بيتحسب صفر ولا بيتحسب في المجموع.
+          if (res.ok && data.ok && data.needsTeacher) {
+            setEssayState((prev) => ({
+              ...prev,
+              [eq.id]: { status: "manual", mark: null, max: marks, reason: data.reason ?? "no_model" },
+            }));
+            return;
+          }
           if (!res.ok || !data.ok) {
             setEssayState((prev) => ({
               ...prev,

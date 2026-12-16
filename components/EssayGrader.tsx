@@ -9,6 +9,8 @@ type RubricRow = { label: string; awarded: number; max: number; note?: string };
 
 type Reply = {
   ok?: boolean;
+  /** السؤال لسه من غير نموذج إجابة معتمد: بيتصحح عند المستر ومفيش درجة. */
+  needsTeacher?: boolean;
   mark?: number | null;
   max?: number;
   feedback?: string;
@@ -80,7 +82,7 @@ export default function EssayGrader({
       setReply(data);
       setStatus(res.ok && data.ok ? "ok" : "err");
       // نحفظ التقدير عشان التسليم يستخدمه بدل ما يصرف سْلوت تصحيح تاني
-      if (res.ok && data.ok) {
+      if (res.ok && data.ok && !data.needsTeacher) {
         try {
           window.localStorage.setItem(
             `nexora:essaygrade:${quizId}:${questionId}`,
@@ -159,7 +161,17 @@ export default function EssayGrader({
         <p className="text-sm text-[var(--text-dim)] mt-2">{aiReasonText(reply?.reason, reply?.cap)}</p>
       )}
 
-      {status === "ok" && reply && (
+      {status === "ok" && reply?.needsTeacher && (
+        <div className="card p-4 mt-3 text-sm">
+          <p className="font-bold mb-1">📝 محتاج مراجعة مدرس</p>
+          <p className="text-[var(--text-dim)] leading-loose">
+            {reply.feedback ??
+              "السؤال ده لسه من غير نموذج إجابة وبنود تصحيح معتمدة، فمش بيتصحح آليًا. إجابتك محفوظة، والتصحيح عند المستر."}
+          </p>
+        </div>
+      )}
+
+      {status === "ok" && reply && !reply.needsTeacher && (
         <div className="card p-4 mt-3 text-sm">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="chip text-[11px]">🤖 تقدير مبدئي</span>

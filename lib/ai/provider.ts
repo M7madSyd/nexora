@@ -134,6 +134,8 @@ export type RubricRow = { label: string; awarded: number; max: number; note?: st
 export type EssayGrade = {
   mark: number | null;
   max: number;
+  /** السؤال لسه من غير نموذج إجابة وبنود معتمدة: بيتحول لمراجعة المستر ومفيش درجة. */
+  needsTeacher?: boolean;
   feedback: string;
   /** تفصيل الدرجة على بنود التصحيح — بيظهر للطالب جنب الدرجة */
   breakdown: RubricRow[];
@@ -153,23 +155,38 @@ export async function gradeEssay(input: {
   question: string;
   answer: string;
   maxMarks: number;
+  /** نموذج الإجابة المكتوب من المنهج — التصحيح بيعتمد عليه. */
+  modelAnswer?: string;
+  /** بنود التصحيح المعتمدة للسؤال (مجموع درجاتها = الدرجة الكاملة). */
+  rubric?: { label: string; max: number }[];
 }): Promise<EssayGrade> {
   if (aiMode() === "stub") {
     return { mark: null, max: input.maxMarks, feedback: STUB_GRADE, breakdown: [], confidence: null, model: "stub", stub: true };
   }
+  const rubric = input.rubric ?? [];
+  const rubricText = rubric
+    .map((r, i) => `${i + 1}) ${r.label} — ${r.max} من ${input.maxMarks}`)
+    .join("\n");
   const user = [
     `المادة: ${input.subject}`,
     `السؤال المقالي: ${input.question}`,
     `الدرجة الكاملة: ${input.maxMarks}`,
     "",
+    "نموذج الإجابة المعتمد:",
+    input.modelAnswer ?? "",
+    "",
+    "بنود التصحيح المعتمدة (استخدمها زي ما هي، بنفس الأسماء والدرجات، من غير ما تزوّد أو تشيل بند):",
+    rubricText,
+    "",
     "إجابة الطالب:",
     input.answer,
     "",
-    "قيّم إجابة الطالب تقييم مصحح مصري في الثانوية العامة، بنفس الدرجة الكاملة اللي فوق.",
-    "قسّم الدرجة على بنود التصحيح اللي السؤال بيطلبها (كل مطلوب في السؤال = بند)، ومجموع درجات البنود لازم يساوي الدرجة الكاملة بالظبط.",
+    "صحّح إجابة الطالب على نموذج الإجابة ده وعلى البنود دي بالظبط.",
+    "ممنوع تطلب من الطالب أي حاجة مش مطلوبة في السؤال، وممنوع تضيف بنود من عندك.",
+    "كل بند بياخد درجة من صفر لحد درجته الكاملة، والدرجة النهائية = مجموع درجات البنود.",
     "رد بـ JSON بس، من غير أي كلام قبله أو بعده، بالشكل ده:",
-    '{"mark": <رقم من 0 إلى الدرجة الكاملة>, "confidence": <رقم من 0 إلى 1>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>", "breakdown": [{"label": "<اسم البند>", "awarded": <الدرجة الممنوحة>, "max": <درجة البند>, "note": "<سطر واحد ليه>"}]}',
-    "لو الإجابة فاضية أو مش متعلقة بالسؤال، mark = 0 و confidence عالية.",
+    '{"mark": <مجموع درجات البنود>, "confidence": <رقم من 0 إلى 1>, "feedback": "<٣ إلى ٥ جمل بالعربي: اللي صح، واللي ناقص، وإزاي يتصلح>", "breakdown": [{"label": "<اسم البند زي ما هو مكتوب فوق>", "awarded": <الدرجة الممنوحة>, "max": <درجة البند>}]}',
+    "لو الإجابة فاضية أو مش متعلقة بالسؤال، كل البنود = 0 و confidence عالية.",
   ].join("\n");
   const system: Message = {
     role: "system",
@@ -179,7 +196,7 @@ export async function gradeEssay(input: {
   // ميزانية أكبر من الدرجة بكتير لأن الموديل بيفكر قبل ما يكتب
   let raw = await callModel([system, { role: "user", content: user }], 1600);
   try {
-    const parsed = parseGrade(raw, input.maxMarks);
+    const parsed = parseGrade(raw, input.maxMarks, rubric);
     return { ...parsed, model: MODEL, stub: false };
   } catch (err) {
     const code = err instanceof AiError ? err.code : "";
@@ -197,14 +214,15 @@ export async function gradeEssay(input: {
       ],
       1600
     );
-    const parsed = parseGrade(raw, input.maxMarks);
+    const parsed = parseGrade(raw, input.maxMarks, rubric);
     return { ...parsed, model: MODEL, stub: false };
   }
 }
 
 function parseGrade(
   raw: string,
-  max: number
+  max: number,
+  approved: { label: string; max: number }[] = []
 ): { mark: number; max: number; feedback: string; breakdown: RubricRow[]; confidence: number | null } {
   // الموديل ساعات بيلف الـJSON في ``` أو بيسمي الحقول بأسماء تانية — بنستحمل ده كله
   const cleaned = raw.replace(/```(?:json)?/gi, " ").trim();
@@ -224,6 +242,28 @@ function parseGrade(
   if (!Number.isFinite(mark)) throw new AiError("bad_grade");
   const feedback = typeof data.feedback === "string" ? data.feedback.trim() : "";
   if (!feedback) throw new AiError("bad_grade_feedback");
+
+  // لو في بنود معتمدة للسؤال: البنود اللي بتتعرض للطالب هي المعتمدة بس، بأسمائها
+  // ودرجاتها. الموديل بيملا الدرجة جوه كل بند، وأي بند زيادة من عنده بيتشال.
+  if (approved.length) {
+    const said = Array.isArray(data.breakdown) ? (data.breakdown as Record<string, unknown>[]) : [];
+    const breakdown: RubricRow[] = approved.map((item, i) => {
+      const row = said[i] as { awarded?: unknown; note?: unknown } | undefined;
+      const awarded = Number(row?.awarded);
+      const value = Number.isFinite(awarded) ? awarded : 0;
+      return {
+        label: item.label,
+        awarded: Math.round(Math.min(Math.max(value, 0), item.max) * 2) / 2,
+        max: item.max,
+        note: typeof row?.note === "string" ? row.note.trim().slice(0, 160) : undefined,
+      };
+    });
+    const rawConfidence = Number(data.confidence);
+    const confidence = Number.isFinite(rawConfidence) ? Math.min(Math.max(rawConfidence, 0), 1) : null;
+    const sum = breakdown.reduce((n, row) => n + row.awarded, 0);
+    const rounded = Math.round(Math.min(Math.max(sum, 0), max) * 2) / 2;
+    return { mark: rounded, max, feedback, breakdown, confidence };
+  }
 
   // البنود اختيارية: لو الموديل رجّعها مش مظبوطة، الدرجة والكلام يفضلوا معتمدين
   const breakdown: RubricRow[] = [];
