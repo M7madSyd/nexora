@@ -74,6 +74,8 @@ export type ExplainUnit = {
 export type Lesson = {
   id: string;
   title: string;
+  /** سطر صغير بيتعرض تحت عنوان الورقة (مصدر النسخة/حالة مفتاح الإجابة) */
+  sourceNote?: string;
   status?: "مكتمل" | "لسه في النص" | "قريبًا";
   group?: string;
   review: ReviewSection[];

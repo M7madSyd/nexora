@@ -208,6 +208,8 @@ export type Chapter = {
   total: number;
   /** عدد الأسئلة اللي ينفع تتحسب في ورقة (بعد استبعاد اللي مفتاحها مش مؤكد) */
   eligible: number;
+  /** سطر صغير تحت عنوان الورقة (مصدر النسخة/حالة المفتاح) */
+  sourceNote?: string;
 };
 
 function chapterOf(l: Lesson): { id: string; title: string; group?: string } {
@@ -261,8 +263,10 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     const page = (l.title.match(/\((ص[^)]+)\)/) ?? [])[1] ?? "";
     let ch = out.find((c) => c.id === id);
     if (!ch) {
-      ch = { id, title, group: l.group ?? "", sections: [], total: 0, eligible: 0 };
+      ch = { id, title, group: l.group ?? "", sections: [], total: 0, eligible: 0, sourceNote: l.sourceNote };
       out.push(ch);
+    } else if (!ch.sourceNote && l.sourceNote) {
+      ch.sourceNote = l.sourceNote;
     }
     ch.sections.push({ id: l.id, title: l.title.replace(/\s*\(ص[^)]+\)\s*$/, ""), page, pool: l.quiz });
     ch.total += l.quiz.length;

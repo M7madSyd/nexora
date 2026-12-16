@@ -80,5 +80,61 @@ for (const p of papers.values()) {
   out.push("  },");
 }
 out.push("];");
-writeFileSync("lib/content/math-verified-papers.ts", out.join("\n") + "\n", "utf8");
+// ===== حارس ما بعد الاستيراد =====
+// السكربت بيبني الملف من البنك، والبنك مفيهوش أي حقل صور ولا سطر مصدر،
+// فالتوليد لوحده بيرمي حقل figures و sourceNote من الملف الحي. الحراسة دي بتمنع ده.
+const OUT_PATH = "lib/content/math-verified-papers.ts";
+let generated = out.join("\n") + "\n";
+
+const figuresOf = (text) => {
+  const rows = new Map();
+  for (const block of text.split('        id: "').slice(1)) {
+    const qid = block.split('"', 1)[0];
+    if (/figures:\s*\[/.test(block.split("\n      },")[0])) rows.set(qid, true);
+  }
+  return rows;
+};
+const sourceNotesOf = (text) => {
+  const notes = new Map();
+  for (const block of text.split("\n  {").slice(1)) {
+    const id = (block.match(/id: "([^"]+)"/) ?? [])[1];
+    const note = (block.match(/sourceNote: "((?:[^"\\]|\\.)*)"/) ?? [])[1];
+    if (id && note) notes.set(id, note);
+  }
+  return notes;
+};
+
+let previous = "";
+try {
+  previous = readFileSync(OUT_PATH, "utf8");
+} catch {
+  previous = "";
+}
+if (previous) {
+  const before = figuresOf(previous);
+  const after = figuresOf(generated);
+  const lost = [...before.keys()].filter((id) => !after.has(id));
+  if (lost.length) {
+    console.error(`رفضت الرفعة: ${lost.length} سؤال هيفقد رسمته لو الملف اتكتب بالبنك ده.`);
+    for (const id of lost.slice(0, 20)) console.error(`  - ${id}`);
+    console.error("الملف ما اتغيرش. ارجع البنك يحط حقل الصور، أو اربط الرسومات يدويًا بعد المراجعة.");
+    process.exit(1);
+  }
+  // سطور المصدر المكتوبة بإيد بتتنقل تلقائيًا لو البنك مش بيبعتها.
+  const notes = sourceNotesOf(previous);
+  for (const [paperId, note] of notes) {
+    const marker = `    id: "${paperId}",\n`;
+    const i = generated.indexOf(marker);
+    if (i === -1) continue;
+    const titleEnd = generated.indexOf("\n", generated.indexOf('    title: "', i)) + 1;
+    const blockEnd = generated.indexOf("\n  },", titleEnd);
+    if (generated.slice(titleEnd, blockEnd).includes("sourceNote:")) continue;
+    generated = generated.slice(0, titleEnd) + `    sourceNote: "${note}",\n` + generated.slice(titleEnd);
+  }
+  const figsBefore = figuresOf(previous).size;
+  const figsAfter = figuresOf(generated).size;
+  console.log(`حارس الرسومات: ${figsBefore} صف فيه رسمة قبل، ${figsAfter} بعده.`);
+}
+
+writeFileSync(OUT_PATH, generated, "utf8");
 console.log(`papers: ${papers.size}, questions: ${qs.length}`);

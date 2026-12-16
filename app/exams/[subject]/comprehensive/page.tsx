@@ -74,6 +74,9 @@ export default async function ComprehensivePage({
               <input type="checkbox" name="chapters" value={c.id} defaultChecked className="mt-1 w-4 h-4 accent-[var(--accent-solid)]" />
               <span className="flex-1">
                 <span className="font-bold block">{c.title}</span>
+                {c.sourceNote ? (
+                  <span className="block text-[11px] text-[var(--text-dim)] mt-0.5">{c.sourceNote}</span>
+                ) : null}
                 <span className="text-xs text-[var(--text-dim)]">
                   {(() => {
                     const names = c.sections.map((s) =>
