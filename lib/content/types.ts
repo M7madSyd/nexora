@@ -6,6 +6,11 @@ export type QuizQuestion = {
   explanation: string;
   passage?: string;
   difficulty?: "سهل" | "متوسط" | "صعب";
+  /**
+   * صورة الرسمة المرافقة للسؤال: مسار تحت public (زي /qbank/...png) أو لينك كامل.
+   * تتعرض تحت نص السؤال وفوق الخيارات، وبتتكبر بالدوس عليها.
+   */
+  image_path?: string;
   /** صور الأشكال المرافقة للسؤال (مسارات تحت public) */
   figures?: string[];
   /** صورة مفتاح الإجابة المطبوعة في ملف الوزارة */

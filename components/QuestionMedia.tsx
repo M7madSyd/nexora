@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { QuizQuestion } from "@/lib/content/types";
 
 /** العلامة اللي بتتعرض جنب الاختيار: نفس العلامة المطبوعة في صورة السؤال لو معروفة. */
@@ -14,22 +15,58 @@ export function optionLabel(q: { options: string[]; optionMarkers?: string[] }, 
   return t || markerOf(q, i);
 }
 
-/** صور الأشكال المرافقة للسؤال (سؤال الوزارة الأصلي). */
+/**
+ * صور الأشكال المرافقة للسؤال (سؤال الوزارة الأصلي): بتتعرض تحت نص السؤال وفوق
+ * الخيارات. الصورة بتاخد عرض الكارت كله على الموبايل (مفيش داعي للزوم)، والدوس
+ * عليها بيفتحها مكبّرة على الشاشة كلها — مفيش مكتبة جديدة، div ثابت فوق الصفحة.
+ */
 export function QuestionFigures({ q }: { q: QuizQuestion }) {
-  const figs = q.figures ?? [];
+  const figs = [...(q.image_path ? [q.image_path] : []), ...(q.figures ?? [])];
+  const [zoom, setZoom] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoom]);
+
   if (!figs.length) return null;
   return (
     <div className="space-y-2 my-3">
       {figs.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <button
           key={src + i}
-          src={src}
-          alt={`شكل السؤال ${i + 1}`}
-          loading="lazy"
-          className="w-full max-w-md mx-auto rounded-xl border border-[var(--border)] bg-white"
-        />
+          type="button"
+          onClick={() => setZoom(src)}
+          aria-label={`تكبير شكل السؤال ${i + 1}`}
+          className="block w-full max-w-md mx-auto cursor-zoom-in p-0 bg-transparent"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={`شكل السؤال ${i + 1}`}
+            loading="lazy"
+            className="w-full rounded-xl border border-[var(--border)] bg-white"
+          />
+        </button>
       ))}
+      {zoom ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setZoom(null)}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-2"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={zoom} alt="شكل السؤال مكبّر" className="max-h-full max-w-full rounded-lg bg-white object-contain" />
+          <span className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
+            دوس في أي مكان تقفل
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
