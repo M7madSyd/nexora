@@ -58,12 +58,30 @@ export function QuestionFigures({ q }: { q: QuizQuestion }) {
           role="dialog"
           aria-modal="true"
           onClick={() => setZoom(null)}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-2"
+          className="fixed inset-0 z-[90] overflow-auto bg-black/92 p-2"
         >
+          {/* الصورة بحجمها الأصلي جوه صندوق بيتسحب، فالطالب يقدر يكبّرها ويلمسها
+              بصوابعه بدل ما تفضل بنفس عرض الشاشة. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={zoom} alt="شكل السؤال مكبّر" className="max-h-full max-w-full rounded-lg bg-white object-contain" />
-          <span className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
-            دوس في أي مكان تقفل
+          <img
+            src={zoom}
+            alt="شكل السؤال مكبّر"
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: "none", maxHeight: "none", width: "auto", height: "auto" }}
+            className="mx-auto block rounded-lg bg-white"
+          />
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoom(null);
+            }}
+            className="fixed top-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white"
+          >
+            إغلاق ✕
+          </button>
+          <span className="fixed top-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
+            اسحب الصورة تشوف باقيها
           </span>
         </div>
       ) : null}
