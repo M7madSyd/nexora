@@ -83,10 +83,9 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
     <div className="card p-4 mb-4 text-sm">
       <p className="font-black mb-1">درجات امتحان ٢٠٢٦ الحقيقي سؤالًا سؤالًا</p>
       <p className="text-xs text-[var(--text-dim)] mb-2">
-        الورقة الحقيقية ٥٥ سؤالًا على ٨٠ درجة (٥١ موضوعي = ٧٠ + ٤ مقالي = ١٠). المقروء من المسح{" "}
-        {paper.realMarks.marksReadable} درجة؛ {" "}
-        {paper.realMarks.missingQuestions.length} أسئلة (س{paper.realMarks.missingQuestions.join("، س")}) مش موجودة في المسح أصلًا
-        = {paper.realMarks.missingMarks} درجات غير مقروءة، فمفيش ورقة تدّعي ٨٠ كاملة.
+        الورقة الحقيقية ٥٥ سؤالًا على ٨٠ درجة (٥١ موضوعي = ٧٠ + ٤ مقالي = ١٠). المضاف هنا {paper.realMarks.marksReadable} درجة؛{" "}
+        {paper.realMarks.missingQuestions.length} أسئلة (س{paper.realMarks.missingQuestions.join("، س")}) مش مضافة
+        = {paper.realMarks.missingMarks} درجات، فمفيش ورقة تدّعي ٨٠ كاملة.
       </p>
       <details>
         <summary className="cursor-pointer text-xs font-bold">افتح جدول الـ٥٥ سؤال</summary>
