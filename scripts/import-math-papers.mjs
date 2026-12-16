@@ -39,6 +39,25 @@ const cleanNote = (s) => {
   return t.trim();
 };
 
+// تصحيحات معتمدة من صاحب المنصة على أسئلة بعينها. البنك بيرجعها لحالتها القديمة
+// في كل رفعة، فبتتطبق هنا تلقائيًا عشان ما تضيعش مع الاستيراد.
+const QUESTION_OVERRIDES = {
+  "mathapplied-2026-01191455324-html-q7": {
+    options: ["٨٤", "٤٢", "١٤", "١٢٠"],
+    correctIndex: 2,
+    appendExplanation:
+      " بالتعويض في المعطيات المطبوعة (٤٢ جم، ٤٢ جم، ٣٦ ث.جم) الناتج ١٤. بعض مفاتيح الإجابة القديمة بتقول ١٢٠، وهي غير متسقة مع المعطيات.",
+  },
+  "mathapplied-2026-01191455324-html-q18": {
+    options: ["١٥", "١٢", "٥", "١٠"],
+    correctIndex: 3,
+    replaceInExplanation: [["(ج)", "(د)"]],
+  },
+  "mathapplied-2026-01191455324-html-q2": {
+    replaceInExplanation: [["الصيغة في المسح تبدو 1/ع؛ الحل يتطابق", "الصيغة قد تُقرأ 1/ع؛ لكن الحل يتطابق"]],
+  },
+};
+
 const papers = new Map();
 for (const q of qs) {
   const id = `${prefixOf(q)}-${slug(q)}`;
@@ -60,14 +79,20 @@ for (const p of papers.values()) {
   out.push('    status: "مكتمل",');
   out.push("    review: [],");
   out.push("    quiz: [");
-  for (const q of p.questions) {
+  for (const raw of p.questions) {
+    const qid = `${p.id}-q${raw.number}`;
+    const ov = QUESTION_OVERRIDES[qid] ?? {};
+    const q = { ...raw, options: ov.options ?? raw.options, correct_index: ov.correctIndex ?? raw.correct_index };
+    let noteText = cleanNote(raw.note);
+    for (const [from, to] of ov.replaceInExplanation ?? []) noteText = noteText.split(from).join(to);
+    if (ov.appendExplanation) noteText += ov.appendExplanation;
     const opts = q.options.map((o) => `"${esc(o)}"`).join(", ");
     out.push("      {");
-    out.push(`        id: "${p.id}-q${q.number}",`);
+    out.push(`        id: "${qid}",`);
     out.push(`        question: "${esc(q.question)}",`);
     out.push(`        options: [${opts}],`);
     out.push(`        correctIndex: ${Number(q.correct_index)},`);
-    out.push(`        explanation: "${esc(cleanNote(q.note))}",`);
+    out.push(`        explanation: "${esc(noteText)}",`);
     out.push(`        source: "${esc(p.paper)}، سؤال ${q.number}",`);
     if (p.sourceUrl) out.push(`        sourceUrl: "${esc(p.sourceUrl)}",`);
     out.push("        ministry: true,");
@@ -82,26 +107,33 @@ for (const p of papers.values()) {
 out.push("];");
 // ===== حارس ما بعد الاستيراد =====
 // السكربت بيبني الملف من البنك، والبنك مفيهوش أي حقل صور ولا سطر مصدر،
-// فالتوليد لوحده بيرمي حقل figures و sourceNote من الملف الحي. الحراسة دي بتمنع ده.
+// فالتوليد لوحده بيرمي figures و sourceNote من الملف الحي. الحراسة دي بتنقلهم وتمنع الفقد.
 const OUT_PATH = "lib/content/math-verified-papers.ts";
 let generated = out.join("\n") + "\n";
 
-const figuresOf = (text) => {
-  const rows = new Map();
+const rowBlocks = (text) => {
+  const map = new Map();
   for (const block of text.split('        id: "').slice(1)) {
-    const qid = block.split('"', 1)[0];
-    if (/figures:\s*\[/.test(block.split("\n      },")[0])) rows.set(qid, true);
+    map.set(block.split('"', 1)[0], block.split("\n      },")[0]);
   }
-  return rows;
+  return map;
+};
+const figuresLinesOf = (text) => {
+  const map = new Map();
+  for (const [qid, row] of rowBlocks(text)) {
+    const m = row.match(/\n\s*figures: \[[^\]]*\],/);
+    if (m) map.set(qid, m[0].trim());
+  }
+  return map;
 };
 const sourceNotesOf = (text) => {
-  const notes = new Map();
+  const map = new Map();
   for (const block of text.split("\n  {").slice(1)) {
     const id = (block.match(/id: "([^"]+)"/) ?? [])[1];
     const note = (block.match(/sourceNote: "((?:[^"\\]|\\.)*)"/) ?? [])[1];
-    if (id && note) notes.set(id, note);
+    if (id && note) map.set(id, note);
   }
-  return notes;
+  return map;
 };
 
 let previous = "";
@@ -110,19 +142,24 @@ try {
 } catch {
   previous = "";
 }
+
 if (previous) {
-  const before = figuresOf(previous);
-  const after = figuresOf(generated);
-  const lost = [...before.keys()].filter((id) => !after.has(id));
-  if (lost.length) {
-    console.error(`رفضت الرفعة: ${lost.length} سؤال هيفقد رسمته لو الملف اتكتب بالبنك ده.`);
-    for (const id of lost.slice(0, 20)) console.error(`  - ${id}`);
-    console.error("الملف ما اتغيرش. ارجع البنك يحط حقل الصور، أو اربط الرسومات يدويًا بعد المراجعة.");
-    process.exit(1);
+  // 1) نقل حقل figures لكل سؤال موجود في القديم والجديد
+  const oldFigs = figuresLinesOf(previous);
+  let carried = 0;
+  for (const [qid, line] of oldFigs) {
+    const marker = `        id: "${qid}",`;
+    const i = generated.indexOf(marker);
+    if (i === -1) continue;
+    const end = generated.indexOf("\n      },", i);
+    const row = generated.slice(i, end);
+    if (/\n\s*figures: \[/.test(row)) continue;
+    generated = generated.slice(0, end) + "\n        " + line + generated.slice(end);
+    carried += 1;
   }
-  // سطور المصدر المكتوبة بإيد بتتنقل تلقائيًا لو البنك مش بيبعتها.
-  const notes = sourceNotesOf(previous);
-  for (const [paperId, note] of notes) {
+
+  // 2) نقل سطور sourceNote المكتوبة بإيد
+  for (const [paperId, note] of sourceNotesOf(previous)) {
     const marker = `    id: "${paperId}",\n`;
     const i = generated.indexOf(marker);
     if (i === -1) continue;
@@ -131,9 +168,17 @@ if (previous) {
     if (generated.slice(titleEnd, blockEnd).includes("sourceNote:")) continue;
     generated = generated.slice(0, titleEnd) + `    sourceNote: "${note}",\n` + generated.slice(titleEnd);
   }
-  const figsBefore = figuresOf(previous).size;
-  const figsAfter = figuresOf(generated).size;
-  console.log(`حارس الرسومات: ${figsBefore} صف فيه رسمة قبل، ${figsAfter} بعده.`);
+
+  // 3) الفحص: أي سؤال كان ليه رسمة ولازم يفضل ليه رسمة
+  const after = figuresLinesOf(generated);
+  const lost = [...oldFigs.keys()].filter((id) => !after.has(id));
+  if (lost.length) {
+    console.error(`رفضت الرفعة: ${lost.length} سؤال هيفقد رسمته لو الملف اتكتب بالبنك ده.`);
+    for (const id of lost.slice(0, 20)) console.error(`  - ${id}`);
+    console.error("الملف ما اتغيرش.");
+    process.exit(1);
+  }
+  console.log(`حارس الرسومات: ${oldFigs.size} صف فيه رسمة قبل، ${after.size} بعده (اتنقل ${carried}).`);
 }
 
 // حقول بيانات مصدر ممنوع توصل للمحتوى اللي الطالب بيشوفه (أسماء ملفات PDF وحالة المفتاح).
