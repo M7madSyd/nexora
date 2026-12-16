@@ -136,5 +136,14 @@ if (previous) {
   console.log(`حارس الرسومات: ${figsBefore} صف فيه رسمة قبل، ${figsAfter} بعده.`);
 }
 
+// حقول بيانات مصدر ممنوع توصل للمحتوى اللي الطالب بيشوفه (أسماء ملفات PDF وحالة المفتاح).
+const FORBIDDEN_FIELDS = ["answer_key_status", "official_pdf", "image_path", "source_column", "question_en", "answer_key"];
+const leaked = FORBIDDEN_FIELDS.filter((f) => new RegExp(`\\b${f}\\s*:`).test(generated));
+if (leaked.length) {
+  console.error(`رفضت الرفعة: حقول مصدر هتتكتب في المحتوى: ${leaked.join(", ")}`);
+  console.error("الملف ما اتغيرش.");
+  process.exit(1);
+}
+
 writeFileSync(OUT_PATH, generated, "utf8");
 console.log(`papers: ${papers.size}, questions: ${qs.length}`);
