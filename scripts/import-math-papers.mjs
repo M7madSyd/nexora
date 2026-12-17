@@ -58,9 +58,15 @@ const QUESTION_OVERRIDES = {
   },
 };
 
+// نفس الورقة ممكن تيجي من أكتر من لينك مصدر في البنك، وساعتها التقسيم بالـslug
+// بيعمل ورقتين. الخريطة دي بتثبّت معرّف الورقة على المعرّف الحالي على المنصة.
+const PAPER_ID_OVERRIDES = {
+  "الرياضيات التطبيقية — الدور الأول 2023 (استاتيكا)": "mathapplied-2023-8-html",
+};
+
 const papers = new Map();
 for (const q of qs) {
-  const id = `${prefixOf(q)}-${slug(q)}`;
+  const id = PAPER_ID_OVERRIDES[q.paper] ?? `${prefixOf(q)}-${slug(q)}`;
   if (!papers.has(id)) papers.set(id, { id, subject: q.subject, paper: q.paper, sourceUrl: q.source_url, questions: [] });
   papers.get(id).questions.push(q);
 }
