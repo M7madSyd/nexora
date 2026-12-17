@@ -153,7 +153,7 @@ export default function TimedExam({
             const p = picked[i];
             const ok = p === m.correctIndex;
             return (
-              <div key={m.id} className={`card p-4 text-sm ${ok ? "" : "border !border-[var(--bad)]"}`}>
+              <div key={m.id + "#" + i} className={`card p-4 text-sm ${ok ? "" : "border !border-[var(--bad)]"}`}>
                 <p className="font-bold mb-2" style={{ unicodeBidi: "plaintext" }}>
                   {ok ? "✓" : "✗"} {i + 1}. <Inline text={m.question} />
                 </p>

@@ -137,8 +137,8 @@ export default function ReviewList() {
             <div key={subjectTitle}>
               <h2 className="font-black mb-2">{subjectTitle} ({list.length})</h2>
               <div className="space-y-3">
-                {list.map((r) => (
-                  <div key={r.question_id} className="card p-4 text-sm">
+                {list.map((r, i) => (
+                  <div key={r.question_id + "#" + i} className="card p-4 text-sm">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       {r.queued ? <span className="chip text-[11px]">في طابور المراجعة</span> : null}
                       <span className="text-[11px] text-[var(--text-dim)]">

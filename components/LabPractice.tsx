@@ -21,7 +21,7 @@ export default function LabPractice({ questions, labTitle }: { questions: QuizQu
           {questions.map((q, qi) => {
             const picked = answers[q.id];
             return (
-              <div key={q.id}>
+              <div key={q.id + "#" + qi}>
                 <p className="text-sm font-bold mb-2">{qi + 1}) {q.question}</p>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {q.options.map((opt, oi) => {

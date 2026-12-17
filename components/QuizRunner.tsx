@@ -222,8 +222,8 @@ export default function QuizRunner({
           <div className="text-right mb-5">
             <h3 className="font-bold mb-2 text-[var(--bad)]">الأسئلة اللي غلطت فيها:</h3>
             <ul className="space-y-3">
-              {missed.map((m) => (
-                <li key={m.id} className="card p-3 text-sm">
+              {missed.map((m, i) => (
+                <li key={m.id + "#" + i} className="card p-3 text-sm">
                   <p className="font-bold mb-1"><Inline text={m.question} /></p>
                   <QuestionFigures q={m} />
                   <p className="text-[var(--good)]">✓ الإجابة: <Inline text={optionLabel(m, m.correctIndex)} /></p>

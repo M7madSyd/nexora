@@ -44,8 +44,8 @@ export default function WrongAnswers({
         دي الأسئلة اللي إجابتها غلط أو سيبتها فاضية، ومعاها الإجابة الصح والشرح.
       </p>
       <div className="space-y-3">
-        {wrong.map(({ q, chosen }) => (
-          <div key={q.id} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>
+        {wrong.map(({ q, chosen }, i) => (
+          <div key={q.id + "#" + i} className="border-t pt-3" style={{ borderColor: "var(--bg-soft)" }}>
             <p className="font-bold mb-1" style={{ unicodeBidi: "plaintext" }}>
               <Inline text={q.question} />
             </p>
