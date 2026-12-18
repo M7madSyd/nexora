@@ -9,10 +9,10 @@ import { drawPaper } from "@/lib/exam-draw";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "الامتحانات",
+  title: { absolute: "الامتحانات | هذاكر معاك hazakerm3ak" },
   description: "امتحانات تدريبية بأسلوب الوزارة لكل مواد تالتة ثانوي، بأسئلة عشوائية من بنك أكبر في كل محاولة.",
   alternates: { canonical: "/exams" },
-  openGraph: { title: "الامتحانات | هذاكر معاك", description: "امتحانات تدريبية بأسلوب الوزارة لكل مواد تالتة ثانوي، بأسئلة عشوائية من بنك أكبر في كل محاولة.", url: "/exams", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
+  openGraph: { title: "الامتحانات | هذاكر معاك hazakerm3ak", description: "امتحانات تدريبية بأسلوب الوزارة لكل مواد تالتة ثانوي، بأسئلة عشوائية من بنك أكبر في كل محاولة.", url: "/exams", siteName: "هذاكر معاك", locale: "ar_EG", type: "website" },
 };
 
 

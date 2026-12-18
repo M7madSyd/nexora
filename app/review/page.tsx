@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ReviewList from "@/components/ReviewList";
 
 export const metadata: Metadata = {
-  title: "المراجعة",
+  title: { absolute: "المراجعة | هذاكر معاك hazakerm3ak" },
   description: "الأسئلة اللي غلطت فيها في الامتحانات، متجمعة بالموضوع عشان ترجع تسأل نفسك فيها.",
   alternates: { canonical: "/review" },
 };
