@@ -53,9 +53,6 @@ export default async function ComprehensivePage({
   searchParams: Promise<{ chapters?: string | string[]; r?: string }>;
 }) {
   const { subject: rawSubject } = await params;
-  // العربي: الورقة الأساسية هي ورقة المواصفة (v9)، وصفحة الشامل القديمة بتتحول عليها
-  // بدل ما تفضل ورقة تالتة مربكة للطالب. الداتا نفسها متلمستش.
-  if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
   if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
@@ -140,7 +137,7 @@ export default async function ComprehensivePage({
           <p className="font-black text-[var(--text)]">
             {training ? "ملاحظة على الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}
           </p>
-          {spec.paperKind === "practice_mcq" ? (
+          {training ? (
             <p>{spec.practiceNote}</p>
           ) : (
             <p>

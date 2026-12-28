@@ -72,6 +72,7 @@ const COMPREHENSIVE_LINKS: Record<string, { href: string; label: string }[]> = {
   chemistry: [{ href: "/exams/chemistry/comprehensive", label: "📝 امتحان شامل" }],
   physics: [{ href: "/exams/physics/comprehensive", label: "📝 امتحان شامل" }],
   english: [{ href: "/exams/english/comprehensive", label: "📝 امتحان شامل" }],
+  arabic: [{ href: "/exams/arabic/comprehensive", label: "📝 امتحان شامل" }],
   italian: [{ href: "/exams/italian/comprehensive", label: "📝 ورقة تدريب (٢٨ سؤال)" }],
   math: [
     { href: "/exams/mathpure/comprehensive", label: "📝 امتحان شامل — بحتة" },
