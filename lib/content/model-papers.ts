@@ -2678,6 +2678,7 @@ export const modelPapers: ModelPaper[] = [
  "label": "اللغة الإيطالية",
  "kind": "comprehensive",
  "title": "إيطالي — ورقة على شكل ٢٠٢٦ (٢٥ سؤالًا / ٢٥ درجة)",
+ "incomplete": true,
  "marksTotal": 25,
  "caveats": [
   "مفيش وقت مطبوع للورقة، لأن مفيش مصدر بيذكر مدة لشكل ٢٠٢٦.",

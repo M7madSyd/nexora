@@ -13,6 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ paper: st
     title: p ? p.title : "ورقة نموذج وزارة",
     description: p ? `${p.label} — ${p.marksTotal} درجة، أسئلة النموذج الوزاري بمراجعة كاملة بعد التسليم.` : "",
     alternates: { canonical: `/exams/model/${paper}` },
+    // ورقة ناقصة: متتسجّلش في محركات البحث
+    ...(p?.incomplete ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -20,7 +22,8 @@ export default async function ModelPaperPage({ params }: { params: Promise<{ pap
   const { paper } = await params;
   const p = modelPaperById(paper);
   if (!p) return notFound();
-  const others = modelPapers.filter((x) => x.id !== p.id);
+  // الورق الناقص مش بيتقترح في «أوراق تانية»
+  const others = modelPapers.filter((x) => x.id !== p.id && !x.incomplete);
 
   return (
     <div>
@@ -29,6 +32,15 @@ export default async function ModelPaperPage({ params }: { params: Promise<{ pap
       <p className="text-xs text-[var(--text-dim)] mb-4">
         {p.label} • {p.kind === "comprehensive" ? "ورقة شاملة على مواصفة ٢٠٢٦" : "ورقة تدريب إضافية"}
       </p>
+      {p.incomplete ? (
+        <div className="card p-3 mb-4 border !border-[var(--bad)]">
+          <p className="text-sm font-black text-[var(--bad)] mb-1">الورقة دي غير مكتملة — متذاكرش منها</p>
+          <p className="text-xs leading-relaxed">
+            فيها أسئلة قراءة من غير نص القطعة اللي بيتكلم عليها السؤال، يعني الطالب مش قادر يحلها من الورقة نفسها.
+            سايبينها مفتوحة بالرابط المباشر بس للمراجعة، ومش موجودة في قوائم الأوراق.
+          </p>
+        </div>
+      ) : null}
       <ModelPaperExam paper={p} />
       {others.length ? (
         <div className="mt-8">
