@@ -4,7 +4,7 @@ import Icon from "./Icon";
 
 import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf, optionsInsideImage } from "./QuestionMedia";
 import Passage from "./Passage";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
@@ -218,6 +218,12 @@ export default function QuizRunner({
         <QuestionFigures q={q} />
         <SourceLine q={q} />
         <div className="space-y-3">
+          {optionsInsideImage(q) && (
+            <p className="text-xs text-[var(--text-dim)] mb-1">
+              الخيارات جوه الصورة — اختار {/^\d/.test(markerOf(q, 0)) ? "الرقم" : "الحرف"} (
+              {q.options.map((_, i) => markerOf(q, i)).join("/")}) اللي جنب إجابتك.
+            </p>
+          )}
           {q.options.map((opt, i) => {
             let cls = "card p-4 w-full text-right font-bold transition hover:border-[var(--accent)]";
             if (picked !== null) {
@@ -227,8 +233,8 @@ export default function QuizRunner({
             }
             return (
               <button key={i} onClick={() => pick(i)} className={cls} disabled={picked !== null}>
-                <span className="ml-2 text-[var(--text-dim)]">{markerOf(q, i)}.</span>
-                <Inline text={opt} />
+                <span className="ml-2 font-black">{markerOf(q, i)}.</span>
+                {opt.trim() ? <Inline text={opt} /> : <span className="text-[var(--text-dim)] font-normal">الخيار ({markerOf(q, i)}) جوه الصورة</span>}
                 {picked !== null && i === q.correctIndex && " ✓"}
                 {picked !== null && i === picked && i !== q.correctIndex && " ✗"}
               </button>

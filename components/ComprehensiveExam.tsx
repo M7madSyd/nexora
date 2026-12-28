@@ -7,7 +7,7 @@ import type { DrawResult } from "@/lib/exam-draw";
 import { recordScore } from "@/lib/local";
 import { questionMeta } from "@/lib/question-index";
 import { Inline } from "./MathText";
-import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
+import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf, optionsInsideImage } from "./QuestionMedia";
 import Passage from "./Passage";
 import AppealStatus from "./AppealStatus";
 import EssayGrader from "./EssayGrader";
@@ -602,6 +602,12 @@ export default function ComprehensiveExam({
         <QuestionFigures q={q} />
         <SourceLine q={q} />
         <div className="space-y-3 mt-4">
+          {optionsInsideImage(q) && (
+            <p className="text-xs text-[var(--text-dim)] mb-1">
+              الخيارات جوه الصورة — اختار {/^\d/.test(markerOf(q, 0)) ? "الرقم" : "الحرف"} (
+              {q.options.map((_, i) => markerOf(q, i)).join("/")}) اللي جنب إجابتك.
+            </p>
+          )}
           {q.options.map((opt, i) => {
             const sel = picked[idx] === i;
             return (
@@ -610,7 +616,8 @@ export default function ComprehensiveExam({
                 onClick={() => setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)))}
                 className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)]" : ""}`}
               >
-                <span className="ml-2 text-[var(--text-dim)]">{markerOf(q, i)}.</span>
+                <span className="ml-2 font-black">{markerOf(q, i)}.</span>
+                {opt.trim() ? null : <span className="text-[var(--text-dim)] font-normal">الخيار ({markerOf(q, i)}) جوه الصورة</span>}
                 <Inline text={opt} />
               </button>
             );

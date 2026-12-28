@@ -8,6 +8,15 @@ export function markerOf(q: { optionMarkers?: string[] }, i: number): string {
   return q.optionMarkers?.[i] ?? ["أ", "ب", "ج", "د"][i] ?? "";
 }
 
+/**
+ * الخيارات جوه صورة السؤال؟ (نص الخيارات فاضي في الداتا، والاختيارات مطبوعة
+ * جوه الصورة نفسها). في الحالة دي الأزرار لازم تتعرض بعلامات الصورة نفسها
+ * (أ/ب/ج/د أو ①②③④) ومعاها كلام واضح إن الاختيار جوه الصورة — مش زرار فاضي.
+ */
+export function optionsInsideImage(q: { options: string[] }): boolean {
+  return q.options.length > 0 && q.options.every((o) => !o.trim());
+}
+
 /** نص الاختيار زي ما هو، ولو الاختيار جوه صورة السؤال بنعرض علامته المطبوعة. */
 export function optionLabel(q: { options: string[]; optionMarkers?: string[] }, i: number | null): string {
   if (i === null || i === undefined) return "";

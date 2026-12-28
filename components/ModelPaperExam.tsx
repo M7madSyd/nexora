@@ -210,6 +210,11 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
           </p>
         ) : null}
         <ItemFigures item={item} />
+        {item.options.length > 0 && item.options.every((o) => !o.trim()) ? (
+          <p className="text-xs text-[var(--text-dim)] mt-3 mb-1">
+            الخيارات جوه الصورة — اختار الحرف ({(item.optionMarkers || "أ ب ج د").trim().split(/\s+/).join("/")}) اللي جنب إجابتك.
+          </p>
+        ) : null}
         {scored ? (
           <div className="space-y-3 mt-4">
             {item.options.map((opt, i) => {
@@ -220,8 +225,14 @@ export default function ModelPaperExam({ paper }: { paper: ModelPaper }) {
                   onClick={() => setPicked((prev) => prev.map((v, vi) => (vi === idx ? i : v)))}
                   className={`card p-4 w-full text-right font-bold transition hover:border-[var(--accent)] ${sel ? "!border-[var(--accent)]" : ""}`}
                 >
-                  <span className="ml-2 text-[var(--text-dim)]">{(item.optionMarkers || "أ ب ج د").split(" ")[i] || i + 1}.</span>
-                  {opt ? <Inline text={opt} /> : null}
+                  <span className="ml-2 font-black">{(item.optionMarkers || "أ ب ج د").split(" ")[i] || i + 1}.</span>
+                  {opt ? (
+                    <Inline text={opt} />
+                  ) : (
+                    <span className="text-[var(--text-dim)] font-normal">
+                      الخيار ({(item.optionMarkers || "أ ب ج د").split(" ")[i] || i + 1}) جوه الصورة
+                    </span>
+                  )}
                 </button>
               );
             })}
