@@ -88,7 +88,7 @@ export default async function ComprehensivePage({
         <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
         <h1 className="text-xl font-black mt-2 mb-1">{paperName(training)} — {spec.label}</h1>
         <p className="text-sm text-[var(--text-dim)] mb-4">
-          {spec.paperKind === "practice_mcq"
+          {training
             ? "اختار الفصول اللي عايز تتدرب عليها. ورقة التدريب بتتسحب من أسئلة الفصول دي بس، من غير تكرار سؤال."
             : "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس."}
         </p>
@@ -138,9 +138,9 @@ export default async function ComprehensivePage({
         </div>
         <div className="card p-4 mt-4 text-xs text-[var(--text-dim)] space-y-2">
           <p className="font-black text-[var(--text)]">
-            {spec.paperKind === "practice_mcq" ? "نوع الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}
+            {training ? "ملاحظة على الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}
           </p>
-          {spec.paperKind === "practice_mcq" ? (
+          {training ? (
             <p>{spec.practiceNote}</p>
           ) : (
             <p>
@@ -183,9 +183,9 @@ export default async function ComprehensivePage({
         <h1 className="text-xl font-black">{paperName(training)} — {spec.label}</h1>
         <a href={`${base}&r=${newSeed}`} className="chip text-xs whitespace-nowrap">أسئلة جديدة</a>
       </div>
-      {spec.paperKind === "practice_mcq" ? (
+      {spec.practiceNote ? (
         <div className="card p-3 mb-3 text-xs text-[var(--text-dim)]">
-          <b className="text-[var(--text)]">نوع الورقة:</b> {spec.practiceNote}
+          <b className="text-[var(--text)]">ملاحظة على الورقة:</b> {spec.practiceNote}
         </div>
       ) : null}
       <ComprehensiveExam
