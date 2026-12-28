@@ -1,9 +1,9 @@
 import { bankLessons } from "./content/bank";
-import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
 import { MATH_VERIFIED_PAPERS } from "./content/math-verified-papers";
 import { EN_VERIFIED_PAPERS } from "./content/en-verified-papers";
 import { IT_VERIFIED_PAPERS } from "./content/it-verified-papers";
+import { AR_VERIFIED_PAPERS } from "./content/ar-verified-papers";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
@@ -287,10 +287,30 @@ export function isTrainingPaper(subjectId: ExamSubjectId): boolean {
 
 /** فصول الكتاب اللي عندها أسئلة وزارة حقيقية في البنك، مقسّمة على أقسام الكتاب. */
 export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
+  // العربي: الورقة الموثقة (نموذج ٩) بتتقسم على أقسام الورقة نفسها من bookHeading
+  // (قراءة/نصوص/أدب/بلاغة/نحو/تعبير)، مش ببادئة معرّفات الدروس.
+  if (subjectId === "arabic") {
+    const order = ["قراءة", "نصوص", "أدب", "بلاغة", "نحو", "تعبير"];
+    const out: Chapter[] = [];
+    for (const lesson of AR_VERIFIED_PAPERS) {
+      for (const heading of order) {
+        const pool = lesson.quiz.filter((q) => (q.bookHeading ?? "") === heading && q.paperEligible !== false);
+        if (!pool.length) continue;
+        out.push({
+          id: `ar-verified-${heading}`,
+          title: heading,
+          group: lesson.title,
+          sections: [{ id: `${lesson.id}-${heading}`, title: `${lesson.title} — ${heading}`, page: "", pool }],
+          total: pool.length,
+          eligible: pool.length,
+        });
+      }
+    }
+    return out;
+  }
   const prefix =
     subjectId === "chemistry" ? "chem-"
     : subjectId === "physics" ? "phys-"
-    : subjectId === "arabic" ? "ar-"
     : subjectId === "mathpure" ? "mathpure-"
     : subjectId === "mathapplied" ? "app-book-"
     : subjectId === "italian" ? "it-"
@@ -298,8 +318,7 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   // البحتة: الورقة الموثقة الوحيدة لحد الآن هي ورقة ٢٠٢٥ الدور الأول (٢٥ سؤالًا).
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
-    subjectId === "arabic" ? arLessons
-    : subjectId === "mathpure" ? [mathPure2025, ...MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathpure-"))]
+    subjectId === "mathpure" ? [mathPure2025, ...MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathpure-"))]
     : subjectId === "mathapplied" ? MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathapplied-"))
     : subjectId === "english" ? EN_VERIFIED_PAPERS
     : subjectId === "italian" ? IT_VERIFIED_PAPERS

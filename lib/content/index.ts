@@ -49,6 +49,7 @@ import { physBookCh8 } from "./ph-book8";
 import { physBookReview } from "./ph-bookr";
 import { bankLessons } from "./bank";
 import { arLessons } from "./ar-bank";
+import { AR_VERIFIED_PAPERS } from "./ar-verified-papers";
 import { mathPure2025 } from "./math-2025";
 
 export const MATH_GROUPS: Record<string, string> = {
@@ -139,7 +140,7 @@ const chemistry = {
     ...(l.id === "organic-alkanes-alkenes" ? [orgPolyAlkynes, orgCyclicBenzene, orgAlcohols, orgPhenols, orgAcids] : []),
   ]),
 };
-export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic({ ...arabic, lessons: [...arLessons, ...arabic.lessons] }), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
+export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic({ ...arabic, lessons: [...arLessons.filter((l) => l.id !== "ar-m9"), ...AR_VERIFIED_PAPERS, ...arabic.lessons] }), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
 
 export function getSubject(id: string) {
   return subjects.find((s) => s.id === id);
