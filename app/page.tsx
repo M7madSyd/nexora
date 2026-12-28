@@ -67,6 +67,16 @@ export default function Home() {
         </Link>
       </div>
 
+      <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="book" size={20} /> المدرّس الذكي</h2>
+      <Link href="/subjects" className="card p-4 block mb-8 hover:border-[var(--accent)] transition">
+        <div className="mb-1 text-[var(--accent)]"><Icon name="book" size={24} /></div>
+        <h3 className="font-bold">✨ اشرحلي الدرس</h3>
+        <p className="text-xs text-[var(--text-dim)]">
+          افتح أي درس واضغط «اشرحلي الدرس»: شرح مبسّط بالذكاء الاصطناعي على نقط الدرس، وتقدر تسمعه بصوت عربي.
+          الشرح من صياغة الذكاء الاصطناعي مش نص الكتاب — والكتاب هو المرجع.
+        </p>
+      </Link>
+
       <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="bolt" size={20} /> وصل لأي حتة بسرعة</h2>
       <div className="grid grid-cols-2 gap-3">
         <Link href="/exams" className="card p-4 block hover:border-[var(--accent)] transition">

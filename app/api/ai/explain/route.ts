@@ -109,3 +109,33 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, reason: "ai" }, { status: 502 });
   }
 }
+
+/**
+ * كم سؤال شرح فاضل للطالب النهاردة — من غير ما ياخد سْلوت.
+ * بيستخدمه زرار «اشرحلي الدرس» قبل الضغط. لو الدالة مش متاحة في الداتابيز
+ * أو الوضع stub، بيرجع left: null والواجهة بتخفي السطر بدل ما تخمّن رقم.
+ */
+export async function GET() {
+  const mode = aiMode();
+  if (mode !== "live") {
+    return NextResponse.json({ ok: true, left: null, cap: CAPS.explain.user, mode });
+  }
+  const sb = await getServerSupabase();
+  const user = await getServerUser();
+  if (!sb || !user) return NextResponse.json({ ok: false, reason: "anon" }, { status: 401 });
+  try {
+    const { data, error } = await sb.rpc("ai_usage_left", { p_kind: "explain" });
+    if (error) return NextResponse.json({ ok: true, left: null, cap: CAPS.explain.user });
+    const row = data as { ok?: boolean; used?: number } | null;
+    if (!row?.ok) return NextResponse.json({ ok: true, left: null, cap: CAPS.explain.user });
+    const used = Number(row.used ?? 0);
+    return NextResponse.json({
+      ok: true,
+      left: Math.max(CAPS.explain.user - used, 0),
+      cap: CAPS.explain.user,
+      used,
+    });
+  } catch {
+    return NextResponse.json({ ok: true, left: null, cap: CAPS.explain.user });
+  }
+}

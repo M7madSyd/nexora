@@ -5,7 +5,7 @@ export const chemistry: Subject = {
   title: "الكيمياء",
   icon: "🧪",
   color: "#34d399",
-  description: "الأبواب الخمسة: الانتقالية — التحليل — الاتزان — الكيمياء الكهربية — العضوية",
+  description: "الأبواب الخمسة: الانتقالية — التحليل — الاتزان — الكيمياء الكهربية — العضوية — الترم الأول 2026/2027",
   lessons: [
     {
       id: "transition-elements",

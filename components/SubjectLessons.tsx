@@ -10,7 +10,7 @@ import Icon from "@/components/Icon";
 import { getStudyProgress } from "@/lib/progress";
 
 export type LessonRow = { id: string; title: string; quiz: number; status?: string };
-export type LessonGroup = { name: string; items: LessonRow[] };
+export type LessonGroup = { name: string; items: LessonRow[]; branch?: string };
 
 export default function SubjectLessons({
   subjectId,
@@ -90,7 +90,11 @@ export default function SubjectLessons({
       ) : (
         <div className="space-y-3">
           {groups.map((g, gi) => (
-            <details key={g.name} className="card p-3" open={gi === 0}>
+            <div key={g.name}>
+              {g.branch && g.branch !== groups[gi - 1]?.branch && (
+                <h3 className="text-sm font-black text-[var(--accent)] mt-5 mb-2 first:mt-0">{g.branch}</h3>
+              )}
+            <details className="card p-3" open={gi === 0}>
               <summary className="cursor-pointer font-black flex items-center justify-between gap-2">
                 <span>{g.name}</span>
                 <span className="flex items-center gap-3">
@@ -100,6 +104,7 @@ export default function SubjectLessons({
               </summary>
               <div className="space-y-3 mt-3">{g.items.map((l, i) => row(l, i + 1))}</div>
             </details>
+            </div>
           ))}
           {flat.map((l, i) => row(l, i + 1))}
         </div>

@@ -32,6 +32,9 @@ const SILENT_AUDIO =
  */
 export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: string; lessonId: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  // الحصة اليومية بتتعرض قبل الضغط، مش بعد ما الشرح يخلص
+  const [quota, setQuota] = useState<{ left: number; cap: number } | null>(null);
+  const [elapsed, setElapsed] = useState(0);
   const [reply, setReply] = useState<Reply | null>(null);
   const [voice, setVoice] = useState<VoiceState>("idle");
   const [voiceMode, setVoiceMode] = useState<"neural" | "browser" | null>(null);
@@ -67,6 +70,32 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
     };
   }, []);
 
+  // الحصة المتبقية قبل أي ضغط — لو السيرفر مش عارف، منعرضش رقم مخمّن
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/ai/explain")
+      .then((r) => r.json())
+      .then((d: { left?: number | null; cap?: number | null }) => {
+        if (!alive) return;
+        if (typeof d?.left === "number") setQuota({ left: d.left, cap: Number(d.cap ?? 0) });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // عدّاد ثواني أثناء التجهيز بدل سبينر ساكت
+  useEffect(() => {
+    if (status !== "loading") {
+      setElapsed(0);
+      return;
+    }
+    const t0 = Date.now();
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - t0) / 1000)), 1000);
+    return () => clearInterval(id);
+  }, [status]);
+
   async function ask() {
     stop();
     setStatus("loading");
@@ -85,6 +114,7 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
       }
       setReply(data);
       setStatus("ok");
+      if (typeof data.left === "number") setQuota((q) => ({ left: data.left as number, cap: q?.cap ?? 0 }));
     } catch {
       setReply({ reason: "network" });
       setStatus("err");
@@ -215,8 +245,26 @@ export default function LessonAIExplain({ subjectId, lessonId }: { subjectId: st
         className="btn btn-ghost w-full inline-flex items-center justify-center gap-2 disabled:opacity-60"
       >
         <span aria-hidden>✨</span>
-        {status === "loading" ? "بنجهز الشرح…" : status === "ok" ? "اطلب شرح تاني" : "اشرحلي الدرس"}
+        {status === "loading"
+          ? `بنجهز الشرح… ${elapsed} ث`
+          : status === "ok"
+            ? "اطلب شرح تاني"
+            : "اشرحلي الدرس"}
       </button>
+
+      {status === "loading" && (
+        <p className="text-[11px] text-[var(--text-dim)] mt-2 text-center">
+          الشرح بياخد عادة من ٢٠ لـ٤٥ ثانية — سيب الصفحة مفتوحة وهو بيجهز.
+        </p>
+      )}
+
+      {status !== "loading" && quota && (
+        <p className="text-[11px] text-[var(--text-dim)] mt-2 text-center">
+          {quota.left > 0
+            ? `فاضل لك ${quota.left}${quota.cap ? ` من ${quota.cap}` : ""} شرح النهاردة`
+            : "خلصت شرحك النهاردة — الحصة بتتجدد بكرة الصبح."}
+        </p>
+      )}
 
       {status === "err" && (
         <div className="card p-4 mt-3 text-sm">

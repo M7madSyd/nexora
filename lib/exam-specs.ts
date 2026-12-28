@@ -2,6 +2,8 @@ import { bankLessons } from "./content/bank";
 import { arLessons } from "./content/ar-bank";
 import { mathPure2025 } from "./content/math-2025";
 import { MATH_VERIFIED_PAPERS } from "./content/math-verified-papers";
+import { EN_VERIFIED_PAPERS } from "./content/en-verified-papers";
+import { IT_VERIFIED_PAPERS } from "./content/it-verified-papers";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
@@ -12,7 +14,7 @@ import type { Lesson, QuizQuestion } from "./content/types";
  * مأخوذة من تغطية صحفية لمواصفات وزارة التربية والتعليم، لأن ملفات المواصفات على موقع الوزارة بترجع 403.
  * المقالي مش مبني لحد ما تتوفر أسئلة مقالية وتشتغل مراجعة الـ AI.
  */
-export type ExamSubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied";
+export type ExamSubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied" | "italian";
 
 export type PaperSpec = {
   subjectId: ExamSubjectId;
@@ -41,8 +43,15 @@ export type PaperSpec = {
   sections?: PaperSectionSpec[];
   /** الوقت المسموح، بالنص اللي بيتطبع على الورقة */
   timeAllowed?: string;
-  /** ملاحظة على تقسيمة الدرجات جوه الأقسام، لو مش مطبوعة في مصدر رسمي */
+  /** ملاحظة على تقسيمة الدرجات جوه الأقسام، لو مش مطبوع في مصدر رسمي */
   sectionsNote?: string;
+  /**
+   * المادة متسجلة في محرّك الشامل بس ورقتها لسه ما وصلتش. الصفحة بتقول
+   * «لسه بتتجهز» بدل ما تعرض اختيار فصول فاضي أو ترجع ٤٠٤. أول ما الورقة
+   * توصل: بتتشال الفلاج دي وبتتضاف أرقام المواصفة الحقيقية — من غير أي
+   * تغيير في شكل الصفحة.
+   */
+  pending?: boolean;
 };
 
 export type PaperSectionSpec = {
@@ -129,6 +138,26 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
       "المواصفة: ٥٥ سؤالًا (٥١ اختيار من متعدد + ٤ أسئلة مقالية)، ٨٠ درجة (٧٠ للاختيار و١٠ للمقالي)، ودرجة النجاح ٤٠، و٧٠٪ بسيط ومتوسط و٣٠٪ أعلى. المصدر: تغطية صحفية لمواصفات الوزارة بتاريخ ٢٧ يونيو ٢٠٢٦ (مصرواي، اليوم السابع، المصري اليوم). الورقة دلوقتي على الـ٥١ اختيار فقط؛ المقالي بيتضاف لما تتوفر أسئلته.",
     difficultyNote: "التصنيف (سهل/متوسط/صعب) بقواعد آلية على نص السؤال، مش مراجَع من مدرس.",
     specSource: "https://www.youm7.com/story/2026/6/27/عدد-الأسئلة-وتوزيع-درجات-مواد-المجموع-بالثانوية-العامة-استعدادا-لأمتحان/7462563",
+  },
+  italian: {
+    subjectId: "italian",
+    label: "اللغة الإيطالية (لغة ثانية)",
+    mcqCount: 28,
+    essayCount: 0,
+    totalMarks: 28,
+    difficulty: null,
+    // ورقة تدريب على المنصة، مش نسخة من ورقة الوزارة — ومكتوب كده على الورقة نفسها.
+    paperKind: "practice_mcq",
+    questionLabel: "سؤال تدريب",
+    practiceNote:
+      "ورقة تدريب مش نسخة من ورقة الوزارة — مواصفة الوزارة للإيطالي مش منشورة في مصدر متاح، والدرجة درجة لكل سؤال. ٧ أسئلة من امتحان ٢٠٢٦ بمفتاح منشور، و٢١ من كراسة منشورة راجعناها سؤالًا سؤالًا.",
+    specNote:
+      "الورقة دي تدريب، مش امتحان وزارة: مفيش مواصفة إيطالي منشورة في مصدر متاح، والدرجة درجة لكل سؤال. الأسئلة اللي محتاجة قطعة قراءة اتستبعدت لأن نصها مش متوفر.",
+    difficultyNote: "توزيع الصعوبة للإيطالي مش منشور في المصدر المتاح، فمفيش نسبة مستهدفة هنا.",
+    sections: [
+      { key: "s1", label: "أولًا: المواقف اليومية", count: 13, marksPerQuestion: 1, kind: "objective" },
+      { key: "s2", label: "ثانيًا: القواعد", count: 15, marksPerQuestion: 1, kind: "objective" },
+    ],
   },
   english: {
     subjectId: "english",
@@ -228,6 +257,16 @@ function chapterOf(l: Lesson): { id: string; title: string; group?: string } {
     const title = unit && unit !== clean ? `${unit} — ${clean}` : clean || l.title;
     return { id: l.id, title, group: unit };
   }
+  // ورقة الإيطالي: اسمها هو اللي بيتعرض، والمجموعة بتفضل للمعلومة
+  if (/^it-/.test(l.id)) {
+    const clean = l.title.replace(/\s*\(\d+\s*سؤالًا\)\s*/, " ").replace(/\s{2,}/g, " ").trim();
+    return { id: l.id, title: clean || l.title, group: raw };
+  }
+  // أوراق الإنجليزي الموثقة (نموذجَي الوزارة): كل ورقة تبقى فصل لوحدها باسمها
+  if (/^eng-model-/.test(l.id)) {
+    const clean = l.title.replace(/\s*—\s*\d+\s*سؤالًا موثقًا\s*$/, "").trim();
+    return { id: l.id, title: clean || l.title, group: raw };
+  }
   // أوراق الرياضة الموثقة: اسم الورقة هو العنوان، والمجموعة بتفضل للمعلومة
   if (/^math(pure|applied)-/.test(l.id)) {
     const clean = l.title.replace(/\s*\(\d+\s*سؤالًا موثقًا\)\s*$/, "").trim();
@@ -245,6 +284,7 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     : subjectId === "arabic" ? "ar-"
     : subjectId === "mathpure" ? "mathpure-"
     : subjectId === "mathapplied" ? "app-book-"
+    : subjectId === "italian" ? "it-"
     : "eng-";
   // البحتة: الورقة الموثقة الوحيدة لحد الآن هي ورقة ٢٠٢٥ الدور الأول (٢٥ سؤالًا).
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
@@ -252,6 +292,8 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     subjectId === "arabic" ? arLessons
     : subjectId === "mathpure" ? [mathPure2025, ...MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathpure-"))]
     : subjectId === "mathapplied" ? MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathapplied-"))
+    : subjectId === "english" ? EN_VERIFIED_PAPERS
+    : subjectId === "italian" ? IT_VERIFIED_PAPERS
     : bankLessons;
   const out: Chapter[] = [];
   // التطبيقية بقت أوراقها الموثقة بادئتها mathapplied- (نماذج الوزارة والامتحانات السابقة)

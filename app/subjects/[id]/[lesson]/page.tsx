@@ -10,11 +10,20 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const subject = getSubject(id);
   const les = getLesson(id, lesson);
   if (!subject || !les) return notFound();
+  // ترتيب الدروس زي ما هي في المادة نفسها (نفس ترتيب صفحة المادة)
+  const at = subject.lessons.findIndex((l) => l.id === les.id);
+  const prev = at > 0 ? subject.lessons[at - 1] : undefined;
+  const next = at >= 0 && at < subject.lessons.length - 1 ? subject.lessons[at + 1] : undefined;
   return (
     <div>
       <Link href={`/subjects/${subject.id}`} className="text-sm text-[var(--text-dim)] inline-flex items-center gap-1">→ <Icon name={SUBJECT_ICONS[subject.id] ?? "book"} size={16} /> {subject.title}</Link>
       <h1 className="text-2xl font-black mt-2 mb-4">{les.title}</h1>
-      <LessonView subjectId={subject.id} lesson={les} />
+      <LessonView
+        subjectId={subject.id}
+        lesson={les}
+        prev={prev ? { id: prev.id, title: prev.title } : undefined}
+        next={next ? { id: next.id, title: next.title } : undefined}
+      />
     </div>
   );
 }

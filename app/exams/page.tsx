@@ -62,6 +62,23 @@ function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
 
 const byId = (id: string) => modelPapers.find((p) => p.id === id);
 
+/**
+ * زراير «امتحان شامل» في كروت المواد. عربي/إنجليزي/إيطالي مستنيين أوراقهم
+ * اللي بتتبني من امتحانات الوزارة: أول ما توصل، كل مادة بتتضاف هنا بسطر واحد
+ * { href: `/exams/<id>/comprehensive`, label: "📝 امتحان شامل" } من غير أي
+ * تغيير في شكل الصفحة.
+ */
+const COMPREHENSIVE_LINKS: Record<string, { href: string; label: string }[]> = {
+  chemistry: [{ href: "/exams/chemistry/comprehensive", label: "📝 امتحان شامل" }],
+  physics: [{ href: "/exams/physics/comprehensive", label: "📝 امتحان شامل" }],
+  english: [{ href: "/exams/english/comprehensive", label: "📝 امتحان شامل" }],
+  italian: [{ href: "/exams/italian/comprehensive", label: "📝 ورقة تدريب (٢٨ سؤال)" }],
+  math: [
+    { href: "/exams/mathpure/comprehensive", label: "📝 امتحان شامل — بحتة" },
+    { href: "/exams/mathapplied/comprehensive", label: "📝 امتحان شامل — تطبيقية" },
+  ],
+};
+
 const PAPER_GROUPS: PaperGroup[] = [
   {
     subjectId: "arabic",
@@ -81,10 +98,11 @@ const PAPER_GROUPS: PaperGroup[] = [
   {
     subjectId: "italian",
     subjectLabel: "اللغة الإيطالية",
-    papers: [
-      byId("italian-2026-shape") ? modelRow(byId("italian-2026-shape")!) : null,
-      byId("italian-booklet-practice") ? modelRow(byId("italian-booklet-practice")!) : null,
-    ].filter((r): r is PaperRow => Boolean(r)),
+    // الورقتين القديمتين (italian-2026-shape و italian-booklet-practice) اتشالوا
+    // من القائمة ٢٨ ديسمبر: فيهم أسئلة قراءة من غير نص القطعة، يعني مش قابلة
+    // للحل. الداتا لسه موجودة في model-papers.ts زي ما هي، وبترجع هنا أول ما
+    // نصوص القطع توصل من مصدر الوزارة — مفيش نص اتألف مكانها.
+    papers: [],
   },
   {
     subjectId: "physics",
@@ -128,15 +146,9 @@ export default function ExamsPage() {
               <p className="text-xs text-[var(--text-dim)] mt-1">{totalQuestions(s)} سؤال</p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
-              {["chemistry", "physics"].includes(s.id) && (
-                <Link href={`/exams/${s.id}/comprehensive`} className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل</Link>
-              )}
-              {s.id === "math" && (
-                <>
-                  <Link href="/exams/mathpure/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — بحتة</Link>
-                  <Link href="/exams/mathapplied/comprehensive" className="btn btn-primary text-xs px-3 py-2 text-center">📝 امتحان شامل — تطبيقية</Link>
-                </>
-              )}
+              {(COMPREHENSIVE_LINKS[s.id] ?? []).map((l) => (
+                <Link key={l.href} href={l.href} className="btn btn-primary text-xs px-3 py-2 text-center">{l.label}</Link>
+              ))}
               <Link href={`/exams/${s.id}?mode=timed`} className={`btn text-xs px-3 py-2 text-center ${["chemistry", "physics", "arabic"].includes(s.id) ? "btn-ghost" : "btn-primary"}`}>⏱ امتحان مؤقت</Link>
               <Link href={`/exams/${s.id}`} className="btn btn-ghost text-xs px-3 py-2 text-center">تدريب</Link>
             </div>

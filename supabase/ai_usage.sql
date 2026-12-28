@@ -93,3 +93,29 @@ revoke all on function public.ai_usage_take(text, int, int) from public;
 revoke all on function public.ai_usage_refund(text) from public;
 grant execute on function public.ai_usage_take(text, int, int) to authenticated;
 grant execute on function public.ai_usage_refund(text) to authenticated;
+
+-- Peek at today's remaining slots without spending one. The lesson page calls
+-- this before the student presses «اشرحلي الدرس» so the number shows up front,
+-- not only after the explanation is done.
+create or replace function public.ai_usage_left(p_kind text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_user int;
+  v_day int;
+begin
+  if v_uid is null then
+    return jsonb_build_object('ok', false, 'reason', 'anon');
+  end if;
+  select coalesce(count, 0) into v_user
+    from ai_usage where user_id = v_uid and day = current_date and kind = p_kind;
+  select coalesce(sum(count), 0) into v_day
+    from ai_usage where day = current_date and kind = p_kind;
+  return jsonb_build_object('ok', true, 'used', v_user, 'day_used', v_day);
+end $$;
+
+grant execute on function public.ai_usage_left(text) to authenticated;

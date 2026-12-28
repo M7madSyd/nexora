@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Lesson } from "@/lib/content/types";
+import Link from "@/components/HardLink";
+import { lessonPool } from "@/lib/quiz-pool";
 import QuizRunner from "./QuizRunner";
 import FavoriteButton from "./FavoriteButton";
 import Icon from "./Icon";
@@ -9,10 +11,25 @@ import MathLine from "./MathText";
 import { markLessonRead } from "@/lib/progress";
 import LessonAIExplain from "./LessonAIExplain";
 
-export default function LessonView({ subjectId, lesson }: { subjectId: string; lesson: Lesson }) {
+export type LessonNeighbour = { id: string; title: string };
+
+export default function LessonView({
+  subjectId,
+  lesson,
+  prev,
+  next,
+}: {
+  subjectId: string;
+  lesson: Lesson;
+  prev?: LessonNeighbour;
+  next?: LessonNeighbour;
+}) {
   const hasExplain = !!lesson.explain?.length;
+  // البنك الفعلي بعد إزالة الأسئلة المتكررة — نفس الرقم اللي QuizRunner بيسحب منه
+  const bank = lessonPool(lesson.quiz);
+  // المراجعة الأول: الطالب بيفتح الدرس يذاكر، مش يدخل على سؤال على طول
   const [tab, setTab] = useState<"explain" | "quiz" | "review">(
-    hasExplain ? "explain" : lesson.quiz.length > 0 ? "quiz" : "review"
+    hasExplain ? "explain" : lesson.review.length > 0 ? "review" : lesson.quiz.length > 0 ? "quiz" : "review"
   );
   useEffect(() => {
     markLessonRead(subjectId, lesson.id);
@@ -21,7 +38,7 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
     <div>
       <div className="flex flex-col sm:flex-row gap-2 mb-4">
         {hasExplain && <button onClick={() => setTab("explain")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "explain" ? "btn-primary" : "btn-ghost"}`}><Icon name="book" size={18} /> الشرح</button>}
-        {lesson.quiz.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {lesson.quiz.length > 20 ? `امتحان الدرس (${lesson.quiz.length} سؤال)` : `امتحان الدرس (${lesson.quiz.length})`}</button>}
+        {bank.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {bank.length > 20 ? `امتحان الدرس (${bank.length} سؤال)` : `امتحان الدرس (${bank.length})`}</button>}
         <button onClick={() => setTab("review")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "review" ? "btn-primary" : "btn-ghost"}`}><Icon name="note" size={18} /> مراجعة</button>
         <div className="sm:shrink-0"><FavoriteButton id={`${subjectId}/${lesson.id}`} /></div>
       </div>
@@ -46,6 +63,32 @@ export default function LessonView({ subjectId, lesson }: { subjectId: string; l
               </ul>
             </div>
           ))}
+          {bank.length > 0 && (
+            <button onClick={() => setTab("quiz")} className="btn btn-primary w-full">
+              ابدأ امتحان الدرس ({Math.min(bank.length, 20)} سؤال)
+            </button>
+          )}
+        </div>
+      )}
+
+      {(prev || next) && (
+        <div className="flex gap-2 mt-6">
+          {prev ? (
+            <Link href={`/subjects/${subjectId}/${prev.id}`} className="card p-3 flex-1 min-w-0 hover:border-[var(--accent)] transition">
+              <span className="block text-[11px] text-[var(--text-dim)]">→ الدرس اللي قبله</span>
+              <span className="block font-bold text-sm truncate">{prev.title}</span>
+            </Link>
+          ) : (
+            <span className="flex-1" />
+          )}
+          {next ? (
+            <Link href={`/subjects/${subjectId}/${next.id}`} className="card p-3 flex-1 min-w-0 text-left hover:border-[var(--accent)] transition">
+              <span className="block text-[11px] text-[var(--text-dim)]">الدرس اللي بعده ←</span>
+              <span className="block font-bold text-sm truncate">{next.title}</span>
+            </Link>
+          ) : (
+            <span className="flex-1" />
+          )}
         </div>
       )}
     </div>

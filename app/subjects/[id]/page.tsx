@@ -25,6 +25,17 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
     g.items.push(toRow(l));
   }
 
+  // الرياضيات: الطالب بيدوّر على «البحتة» و«التطبيقية» بالاسم. المحتوى كان
+  // مفصول أصلًا في مجموعات، بس من غير أي عنوان يقول له ده إيه.
+  if (subject.id === "math") {
+    for (const g of groups) {
+      if (/(الميكانيكا|الديناميكا|الشغل والطاقة)/.test(g.name)) g.branch = "الرياضيات التطبيقية (الميكانيكا)";
+      else if (/(الوحدة|نماذج الوزارة)/.test(g.name)) g.branch = "الرياضيات البحتة";
+    }
+    const rank = (b?: string) => (b === "الرياضيات البحتة" ? 0 : b ? 1 : 2);
+    groups.sort((a, b) => rank(a.branch) - rank(b.branch));
+  }
+
   return (
     <div>
       <Link href="/subjects" className="text-sm text-[var(--text-dim)]">→ كل المواد</Link>

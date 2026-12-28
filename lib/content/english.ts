@@ -2787,7 +2787,7 @@ const englishAll: Subject = {
 
 export const english: Subject = {
   ...englishAll,
-  description: "كتاب الوزارة 2026/2027: Units 1-6 (الترم الأول) + القصة",
+  description: "كتاب الوزارة: Units 1-6 + القصة — الترم الأول 2026/2027",
   lessons: [
     ...bookTerm1Units,
     ...bookTerm2Units,
@@ -2801,7 +2801,7 @@ export const arabic: Subject = {
 title: "العربي",
   icon: "🖋️",
   color: "#f87171",
-  description: "النصوص، القراءة، البلاغة، قصة الأيام، النحو، الأدب",
+  description: "النصوص، القراءة، البلاغة، قصة الأيام، النحو، الأدب — الترم الأول 2026/2027",
   lessons: [
     ...arabicMinistry,
     ...arabicPractice,
@@ -8428,6 +8428,6 @@ const italianRaw: Subject = {
 const BOOK_ITALIAN = new Set(["italian-lezione9", "italian-book-u1-2", "italian-book-u3-4", "italian-book-u5-6", "italian-book-u1-2-dialogue", "italian-book-u3-4-dialogue", "italian-book-u5-dialogue", "italian-book-u6-shopping"]);
 export const italian: Subject = {
   ...italianRaw,
-  description: "كتاب الوزارة 3ث ترم 1 (Unità 1-6: شرح وحل) + دروس الأساسيات (شرح فقط)",
+  description: "كتاب الوزارة 3ث: Unità 1-6 (شرح وحل) + دروس الأساسيات (شرح فقط) — الترم الأول 2026/2027",
   lessons: italianRaw.lessons.map((l) => (BOOK_ITALIAN.has(l.id) ? l : { ...l, quiz: [] })),
 };

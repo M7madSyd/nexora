@@ -8,6 +8,7 @@ import { recordScore } from "@/lib/local";
 import { questionMeta } from "@/lib/question-index";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
+import Passage from "./Passage";
 import AppealStatus from "./AppealStatus";
 import EssayGrader from "./EssayGrader";
 import WrongAnswers from "./WrongAnswers";
@@ -593,6 +594,7 @@ export default function ComprehensiveExam({
         <div className="h-full rounded-full" style={{ width: `${((idx + (picked[idx] !== null ? 1 : 0)) / questions.length) * 100}%`, background: "var(--accent-solid)", transition: "width .3s" }} />
       </div>
       <div className="card p-5">
+        {q.passage && <Passage text={q.passage} />}
         <p className="text-lg font-bold leading-relaxed mb-2" style={{ unicodeBidi: "plaintext" }}><Inline text={q.question} /></p>
         <QuestionFigures q={q} />
         <SourceLine q={q} />

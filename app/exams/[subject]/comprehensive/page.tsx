@@ -9,7 +9,7 @@ import { modelPaperById } from "@/lib/content/model-papers";
 
 export const dynamic = "force-dynamic";
 
-type SubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied";
+type SubjectId = "chemistry" | "physics" | "arabic" | "english" | "mathpure" | "mathapplied" | "italian";
 const LABEL: Record<SubjectId, string> = {
   chemistry: "الكيمياء",
   physics: "الفيزياء",
@@ -17,10 +17,11 @@ const LABEL: Record<SubjectId, string> = {
   english: "اللغة الإنجليزية",
   mathpure: "الرياضيات البحتة",
   mathapplied: "الرياضيات التطبيقية",
+  italian: "اللغة الإيطالية",
 };
 // الإنجليزي: مفيش بنك أسئلة وزارة على المنصة، فمسار الشامل بيعرض النموذج الوزاري الاسترشادي ٢٠٢٦
 // كامل بنفس شكل الورقة (أقسام + درجات + وقت) بدل ما الصفحة ترجع ٤٠٤.
-const SUBJECTS = ["chemistry", "physics", "arabic", "mathpure", "mathapplied"];
+const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure", "mathapplied", "italian"];
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
@@ -47,12 +48,26 @@ export default async function ComprehensivePage({
   // العربي: الورقة الأساسية هي ورقة المواصفة (v9)، وصفحة الشامل القديمة بتتحول عليها
   // بدل ما تفضل ورقة تالتة مربكة للطالب. الداتا نفسها متلمستش.
   if (rawSubject === "arabic") redirect("/exams/model/arabic-2026-model9");
-  // الإنجليزي: الورقة الوحيدة هي النموذج الوزاري، فالمسار ده بيحوّل عليها بدل نسخة تانية.
-  if (rawSubject === "english") redirect("/exams/model/english-2026-model1");
   if (!SUBJECTS.includes(rawSubject)) return notFound();
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
   const chapters = chaptersFor(subject);
+  // مادة متسجلة بس ورقتها لسه ما وصلتش: بنقولها بصراحة بدل اختيار فصول فاضي
+  if (spec.pending || !chapters.length) {
+    return (
+      <div>
+        <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
+        <h1 className="text-xl font-black mt-2 mb-2">امتحان شامل — {spec.label}</h1>
+        <div className="card p-6 text-center text-sm">
+          <p className="font-bold mb-2">الورقة الشاملة لسه بتتجهز</p>
+          <p className="text-[var(--text-dim)]">
+            بنجهّز ورقة {spec.label} من امتحانات الوزارة بمفاتيحها. لحد ما تنزل، تقدر تتدرب على دروس المادة وامتحانها المؤقت.
+          </p>
+          <Link href={`/exams/${subject}`} className="btn btn-primary inline-block mt-4">امتحان {spec.label} المؤقت والتدريب</Link>
+        </div>
+      </div>
+    );
+  }
   const sp = await searchParams;
   const raw = sp.chapters;
   const wanted = Array.isArray(raw) ? raw : raw ? raw.split(",") : [];
@@ -60,7 +75,7 @@ export default async function ComprehensivePage({
 
   if (!selected.length) {
     return (
-      <div>
+      <div className="pb-20 sm:pb-0">
         <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
         <h1 className="text-xl font-black mt-2 mb-1">امتحان شامل — {spec.label}</h1>
         <p className="text-sm text-[var(--text-dim)] mb-4">
@@ -68,7 +83,10 @@ export default async function ComprehensivePage({
             ? "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة الفصول دي بس، من غير تكرار سؤال."
             : "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس."}
         </p>
-        <form method="get" className="card p-5 space-y-3">
+        <p className="text-[11px] text-[var(--text-dim)] mb-4">
+          «موثق» يعني سؤال من ورقة وزارة حقيقية وإجابته مؤكدة من المصدر — مش سؤال مكتوب على المنصة.
+        </p>
+        <form method="get" id="chapters-form" className="card p-5 space-y-3">
           {chapters.map((c) => (
             <label key={c.id} className="flex items-start gap-3 cursor-pointer">
               <input type="checkbox" name="chapters" value={c.id} defaultChecked className="mt-1 w-4 h-4 accent-[var(--accent-solid)]" />
@@ -97,8 +115,18 @@ export default async function ComprehensivePage({
               </span>
             </label>
           ))}
-          <button type="submit" className="btn btn-primary w-full mt-2">ابدأ الامتحان الشامل</button>
+          <button type="submit" className="btn btn-primary w-full mt-2 hidden sm:block">ابدأ الامتحان الشامل</button>
         </form>
+        {/* على الموبايل: زرار البداية ثابت تحت الشاشة، عشان الطالب ميمشيش لآخر
+            قائمة طويلة من الفصول كل مرة. فوق شريط التنقل السفلي (56px). */}
+        <div
+          className="sm:hidden fixed inset-x-0 bottom-14 z-40 px-4 pt-2 pb-3"
+          style={{ background: "linear-gradient(to top, var(--bg) 72%, transparent)" }}
+        >
+          <button type="submit" form="chapters-form" className="btn btn-primary w-full shadow-lg">
+            ابدأ الامتحان الشامل
+          </button>
+        </div>
         <div className="card p-4 mt-4 text-xs text-[var(--text-dim)] space-y-2">
           <p className="font-black text-[var(--text)]">
             {spec.paperKind === "practice_mcq" ? "نوع الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}

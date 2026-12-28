@@ -5,14 +5,15 @@ import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { Inline } from "./MathText";
 import { QuestionFigures, SourceLine, AnswerKeyBlock, optionLabel, markerOf } from "./QuestionMedia";
+import Passage from "./Passage";
 import { QuizQuestion } from "@/lib/content/types";
 import { recordScore } from "@/lib/local";
 import { recordActivity } from "@/lib/progress";
 import { questionMeta } from "@/lib/question-index";
+import { EXAM_SIZE, dedupByStem } from "@/lib/quiz-pool";
 
 type Answer = { picked: number; correct: boolean };
 
-const EXAM_SIZE = 20;
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -21,17 +22,6 @@ function shuffle<T>(arr: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
-}
-
-// أول ظهور بس لكل نص سؤال — عشان سؤال بنفس الصيغة متكررش في نفس السحبة
-function dedupByStem(pool: QuizQuestion[]): QuizQuestion[] {
-  const seen = new Set<string>();
-  return pool.filter((q) => {
-    const k = (q.passage ? q.passage.slice(0, 60) + "|" : "") + q.question.trim();
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
 }
 
 type Session = { ids: string[]; idx: number; answers: Answer[] };
@@ -43,33 +33,6 @@ function loadSession(key: string): Session | null {
   } catch {
     return null;
   }
-}
-
-function Passage({ text }: { text: string }) {
-  const ar = /[\u0600-\u06FF]/.test(text);
-  const lines = text.split("\n");
-  const isVerse = ar && lines.length >= 2 && lines.some((l, i) => i > 0 && /^\s+\S/.test(l) && !/^\s/.test(lines[i - 1]));
-  if (!isVerse) {
-    return <div dir={ar ? "rtl" : "ltr"} className={`text-sm leading-relaxed mb-4 p-3 rounded-xl bg-black/20 max-h-72 overflow-y-auto whitespace-pre-line ${ar ? "text-right" : "text-left"}`}>{text}</div>;
-  }
-  const rows: { a: string; b?: string }[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const cur = lines[i];
-    if (!cur.trim()) continue;
-    const next = lines[i + 1];
-    if (!/^\s/.test(cur) && next !== undefined && /^\s+\S/.test(next)) { rows.push({ a: cur.trim(), b: next.trim() }); i++; }
-    else rows.push({ a: cur.trim() });
-  }
-  return (
-    <div dir="rtl" className="text-[12.5px] sm:text-base leading-loose mb-4 px-1.5 py-2 sm:p-3 rounded-xl bg-black/20 max-h-80 overflow-y-auto">
-      {rows.map((r, i) => (
-        <div key={i} className="flex items-baseline justify-between gap-x-2 mb-1">
-          <span className="flex-1 basis-0 text-center">{r.a}</span>
-          {r.b !== undefined && <span className="flex-1 basis-0 text-center">{r.b}</span>}
-        </div>
-      ))}
-    </div>
-  );
 }
 
 export default function QuizRunner({
@@ -134,23 +97,23 @@ export default function QuizRunner({
     setDone(false);
   }
 
-  // لو البنك صغير (20 أو أقل) نبدأ على طول بترتيب عشوائي بعد التحميل (عشان ميحصلش اختلاف مع السيرفر)
-  useEffect(() => {
-    if (hydrated && examSet === null && pool.length > 0 && pool.length <= EXAM_SIZE) begin();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated]);
-
   if (!hydrated) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
   if (examSet === null) {
-    if (pool.length <= EXAM_SIZE) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
+    // شاشة بداية واحدة لكل الدروس: البنك الصغير كان بيدخل الطالب على سؤال ١
+    // فورًا قبل ما يقرأ المراجعة، والكبير كان بيعرض الشاشة دي. بقوا زي بعض.
+    const smallBank = pool.length <= EXAM_SIZE;
     return (
       <div className="card p-6 text-center">
         <div className="mb-2 flex justify-center text-[var(--accent)]"><Icon name="exams" size={36} /></div>
         <h2 className="text-xl font-black mb-1">بنك الدرس: {pool.length} سؤال</h2>
         <p className="text-[var(--text-dim)] text-sm mb-5">
-          كل محاولة بتسحب {EXAM_SIZE} سؤال عشوائي من البنك، ولو أعدتها هتلاقي أسئلة مختلفة
+          {smallBank
+            ? "كل أسئلة الدرس هتظهر في المحاولة، بترتيب عشوائي كل مرة"
+            : `كل محاولة بتسحب ${EXAM_SIZE} سؤال عشوائي من البنك، ولو أعدتها هتلاقي أسئلة مختلفة`}
         </p>
-        <button onClick={begin} className="btn btn-primary w-full">ابدأ امتحان جديد ({EXAM_SIZE} سؤال)</button>
+        <button onClick={begin} className="btn btn-primary w-full">
+          {smallBank ? `ابدأ الامتحان (${pool.length} سؤال)` : `ابدأ امتحان جديد (${EXAM_SIZE} سؤال)`}
+        </button>
       </div>
     );
   }
