@@ -276,6 +276,15 @@ function chapterOf(l: Lesson): { id: string; title: string; group?: string } {
   return { id, title: raw || l.title };
 }
 
+/**
+ * الورقة وزارة ولا ورقة تدريب؟ الحكم من مصدر الأسئلة نفسها: أي سؤال عليه
+ * ministry: false معناها ورقة تدريب (زي الإيطالي). كل الأوراق التانية أسئلتها
+ * ministry: true، فبترجع «امتحان شامل» من غير أي حالة خاصة لمادة.
+ */
+export function isTrainingPaper(subjectId: ExamSubjectId): boolean {
+  return chaptersFor(subjectId).some((c) => c.sections.some((s) => s.pool.some((q) => q.ministry === false)));
+}
+
 /** فصول الكتاب اللي عندها أسئلة وزارة حقيقية في البنك، مقسّمة على أقسام الكتاب. */
 export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   const prefix =

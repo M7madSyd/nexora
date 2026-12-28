@@ -1,7 +1,7 @@
 import Link from "@/components/HardLink";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { chaptersFor, displayTotalMarks, essayMarksCounted, essayMarksOf, PAPER_SPECS } from "@/lib/exam-specs";
+import { chaptersFor, displayTotalMarks, essayMarksCounted, essayMarksOf, isTrainingPaper, PAPER_SPECS } from "@/lib/exam-specs";
 import { drawPaper } from "@/lib/exam-draw";
 import ComprehensiveExam from "@/components/ComprehensiveExam";
 import ModelPaperExam from "@/components/ModelPaperExam";
@@ -23,15 +23,23 @@ const LABEL: Record<SubjectId, string> = {
 // كامل بنفس شكل الورقة (أقسام + درجات + وقت) بدل ما الصفحة ترجع ٤٠٤.
 const SUBJECTS = ["chemistry", "physics", "arabic", "english", "mathpure", "mathapplied", "italian"];
 
+/**
+ * اسم الورقة في العنوان والزرار بيتبع نوعها: ورقة التدريب (الرياضيات
+ * والإيطالي) مش امتحان وزارة، فمينفعش تقول للطالب «امتحان شامل» فوق ورقة
+ * مكتوب عليها «ورقة تدريب».
+ */
+const paperName = (training: boolean) => (training ? "ورقة تدريب" : "امتحان شامل");
+const startLabel = (training: boolean) => (training ? "ابدأ ورقة التدريب" : "ابدأ الامتحان الشامل");
+
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
   const label = LABEL[subject as SubjectId] ?? "";
-  const practice = PAPER_SPECS[subject as SubjectId]?.paperKind === "practice_mcq";
+  const practice = PAPER_SPECS[subject as SubjectId] ? isTrainingPaper(subject as SubjectId) : false;
   const desc = practice
-    ? `امتحان شامل في ${label}: ورقة تدريب اختيار من متعدد على المنصة من أسئلة امتحانات الوزارة الحقيقية، بمراجعة كاملة بعد التسليم.`
+    ? `ورقة تدريب في ${label}: اختيار من متعدد على المنصة، بمراجعة كاملة بعد التسليم. مش نسخة من ورقة الوزارة.`
     : `امتحان شامل في ${label} على مواصفات الوزارة: تختار الفصول، والورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية بمراجعة كاملة بعد التسليم.`;
   return {
-    title: `امتحان شامل — ${label}`,
+    title: `${practice ? "ورقة تدريب" : "امتحان شامل"} — ${label}`,
     description: desc,
     alternates: { canonical: `/exams/${subject}/comprehensive` },
   };
@@ -52,12 +60,13 @@ export default async function ComprehensivePage({
   const subject = rawSubject as SubjectId;
   const spec = PAPER_SPECS[subject];
   const chapters = chaptersFor(subject);
+  const training = chapters.some((c) => c.sections.some((s) => s.pool.some((q) => q.ministry === false)));
   // مادة متسجلة بس ورقتها لسه ما وصلتش: بنقولها بصراحة بدل اختيار فصول فاضي
   if (spec.pending || !chapters.length) {
     return (
       <div>
         <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
-        <h1 className="text-xl font-black mt-2 mb-2">امتحان شامل — {spec.label}</h1>
+        <h1 className="text-xl font-black mt-2 mb-2">{paperName(training)} — {spec.label}</h1>
         <div className="card p-6 text-center text-sm">
           <p className="font-bold mb-2">الورقة الشاملة لسه بتتجهز</p>
           <p className="text-[var(--text-dim)]">
@@ -77,10 +86,10 @@ export default async function ComprehensivePage({
     return (
       <div className="pb-20 sm:pb-0">
         <Link href={`/exams/${subject}`} className="text-sm text-[var(--text-dim)]">→ امتحان {spec.label}</Link>
-        <h1 className="text-xl font-black mt-2 mb-1">امتحان شامل — {spec.label}</h1>
+        <h1 className="text-xl font-black mt-2 mb-1">{paperName(training)} — {spec.label}</h1>
         <p className="text-sm text-[var(--text-dim)] mb-4">
           {spec.paperKind === "practice_mcq"
-            ? "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة الفصول دي بس، من غير تكرار سؤال."
+            ? "اختار الفصول اللي عايز تتدرب عليها. ورقة التدريب بتتسحب من أسئلة الفصول دي بس، من غير تكرار سؤال."
             : "اختار الفصول اللي عايز تتمتحن فيها. الورقة بتتسحب من أسئلة امتحانات الوزارة الحقيقية في الفصول دي بس."}
         </p>
         <p className="text-[11px] text-[var(--text-dim)] mb-4">
@@ -115,7 +124,7 @@ export default async function ComprehensivePage({
               </span>
             </label>
           ))}
-          <button type="submit" className="btn btn-primary w-full mt-2 hidden sm:block">ابدأ الامتحان الشامل</button>
+          <button type="submit" className="btn btn-primary w-full mt-2 hidden sm:block">{startLabel(training)}</button>
         </form>
         {/* على الموبايل: زرار البداية ثابت تحت الشاشة، عشان الطالب ميمشيش لآخر
             قائمة طويلة من الفصول كل مرة. فوق شريط التنقل السفلي (56px). */}
@@ -124,7 +133,7 @@ export default async function ComprehensivePage({
           style={{ background: "linear-gradient(to top, var(--bg) 72%, transparent)" }}
         >
           <button type="submit" form="chapters-form" className="btn btn-primary w-full shadow-lg">
-            ابدأ الامتحان الشامل
+            {startLabel(training)}
           </button>
         </div>
         <div className="card p-4 mt-4 text-xs text-[var(--text-dim)] space-y-2">
@@ -171,7 +180,7 @@ export default async function ComprehensivePage({
     <div>
       <Link href={`/exams/${subject}/comprehensive`} className="text-sm text-[var(--text-dim)]">→ اختيار الفصول</Link>
       <div className="flex items-center justify-between gap-3 mt-2 mb-3">
-        <h1 className="text-xl font-black">امتحان شامل — {spec.label}</h1>
+        <h1 className="text-xl font-black">{paperName(training)} — {spec.label}</h1>
         <a href={`${base}&r=${newSeed}`} className="chip text-xs whitespace-nowrap">أسئلة جديدة</a>
       </div>
       {spec.paperKind === "practice_mcq" ? (
