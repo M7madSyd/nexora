@@ -125,11 +125,13 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
     }))
   );
 
+  // نفس منطق الصفحة: ورقة تدريب = فيها سؤال ministry: false
+  const trainingPaper = sections.some((s) => s.pool.some((q) => q.ministry === false));
   const available = sections.reduce((n, s) => n + s.pool.length, 0);
   const target = Math.min(spec.mcqCount, available);
   if (available < spec.mcqCount) {
     const want =
-      spec.paperKind === "practice_mcq"
+      trainingPaper
         ? `وحجم الورقة ${spec.mcqCount} اختيار من متعدد`
         : `والمواصفة بتطلب ${spec.mcqCount} اختيار من متعدد`;
     notes.push(

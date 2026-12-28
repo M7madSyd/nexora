@@ -140,7 +140,7 @@ export default async function ComprehensivePage({
           <p className="font-black text-[var(--text)]">
             {training ? "ملاحظة على الورقة" : "المواصفة اللي الورقة بتتمشي عليها"}
           </p>
-          {spec.paperKind === "practice_mcq" ? (
+          {training ? (
             <p>{spec.practiceNote}</p>
           ) : (
             <p>

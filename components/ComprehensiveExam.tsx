@@ -262,6 +262,9 @@ export default function ComprehensiveExam({
     .filter((sec) => sec.kind === "essay")
     .flatMap((sec) => sec.questions.map((q) => ({ q, marks: sec.marksPerQuestion })));
 
+  // الورقة تدريب ولا وزارة؟ من الأسئلة نفسها (ministry: false) — نفس منطق الصفحة
+  const training = questions.some((q) => q.ministry === false);
+
   const paperStructure = draw.sections.length ? (
     <div className="card p-4 mb-4 text-sm">
       <p className="font-black mb-2">
@@ -315,9 +318,9 @@ export default function ComprehensiveExam({
       <summary className="font-black cursor-pointer">إعدادات الورقة والمواصفة</summary>
       <div className="mt-3 space-y-3 text-[var(--text-dim)]">
         <p><b className="text-[var(--text)]">الفصول المختارة:</b> {chaptersLabel}</p>
-        {spec.paperKind === "practice_mcq" ? (
+        {training ? (
           <p>
-            <b className="text-[var(--text)]">نوع الورقة:</b> {spec.practiceNote} الورقة الحالية فيها {questions.length} سؤال
+            <b className="text-[var(--text)]">ملاحظة على الورقة:</b> {spec.practiceNote} الورقة الحالية فيها {questions.length} سؤال
             اختيار من متعدد.
           </p>
         ) : (
