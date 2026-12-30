@@ -1,6 +1,7 @@
 import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import HomeProgress from "@/components/HomeProgress";
+import TutorEntry from "@/components/TutorEntry";
 import { subjects, totalQuestions } from "@/lib/content";
 
 export default function Home() {
@@ -76,6 +77,7 @@ export default function Home() {
           الشرح من صياغة الذكاء الاصطناعي مش نص الكتاب — والكتاب هو المرجع.
         </p>
       </Link>
+      <TutorEntry subjects={lightSubjects} />
 
       <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="bolt" size={20} /> وصل لأي حتة بسرعة</h2>
       <div className="grid grid-cols-2 gap-3">
