@@ -116,6 +116,9 @@ export default function QuizRunner({
         ) : (
           "جارٍ تجهيز الامتحان…"
         )}
+        <noscript>
+          <p className="mt-3">الصفحة محتاجة الجافاسكريبت. لو مفيش تحميل، <a className="underline" href="">حاول تاني</a>.</p>
+        </noscript>
       </div>
     );
   }
