@@ -2,6 +2,7 @@ import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import { notFound } from "next/navigation";
 import { getSubject, getLesson, subjects } from "@/lib/content";
+import { lessonNotes } from "@/lib/content/lesson-notes";
 import LessonView from "@/components/LessonView";
 import type { Metadata } from "next";
 
@@ -14,6 +15,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const at = subject.lessons.findIndex((l) => l.id === les.id);
   const prev = at > 0 ? subject.lessons[at - 1] : undefined;
   const next = at >= 0 && at < subject.lessons.length - 1 ? subject.lessons[at + 1] : undefined;
+  // دروس بنك الأسئلة مفيهاش ملخص مكتوب: بنعرض نقطها من مراجعة باب الكتاب من السيرفر
+  const notes = lessonNotes(subject.id, les.id);
   return (
     <div>
       <Link href={`/subjects/${subject.id}`} className="text-sm text-[var(--text-dim)] inline-flex items-center gap-1">→ <Icon name={SUBJECT_ICONS[subject.id] ?? "book"} size={16} /> {subject.title}</Link>
@@ -23,6 +26,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         lesson={les}
         prev={prev ? { id: prev.id, title: prev.title } : undefined}
         next={next ? { id: next.id, title: next.title } : undefined}
+        notes={notes ?? undefined}
       />
     </div>
   );

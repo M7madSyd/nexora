@@ -57,6 +57,14 @@ export default function QuizRunner({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [done, setDone] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  // لو الصفحة اتأخرت في التجهيز (نت بطيء أو الجافاسكريبت وقع) منسيبش الطالب
+  // قدام «جارٍ تجهيز الامتحان…» للأبد: بعد مهلة بنطلعله زرار «حاول تاني».
+  const [stalled, setStalled] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setStalled(true), 8000);
+    return () => window.clearTimeout(t);
+  }, []);
 
   // الجلسة المحفوظة (الريفريش يرجعك لنفس الأسئلة) — غير كده نسحب أسئلة عشوائية جديدة كل محاولة
   useEffect(() => {
@@ -97,7 +105,20 @@ export default function QuizRunner({
     setDone(false);
   }
 
-  if (!hydrated) return <div className="card p-6 text-center text-[var(--text-dim)] text-sm">جارٍ تجهيز الامتحان…</div>;
+  if (!hydrated) {
+    return (
+      <div className="card p-6 text-center text-[var(--text-dim)] text-sm">
+        {stalled ? (
+          <>
+            <p className="mb-3">الامتحان اتأخر في التحميل. جرّب تحديث الصفحة.</p>
+            <button onClick={() => window.location.reload()} className="btn btn-primary px-4 py-2">حاول تاني</button>
+          </>
+        ) : (
+          "جارٍ تجهيز الامتحان…"
+        )}
+      </div>
+    );
+  }
   if (examSet === null) {
     // شاشة بداية واحدة لكل الدروس: البنك الصغير كان بيدخل الطالب على سؤال ١
     // فورًا قبل ما يقرأ المراجعة، والكبير كان بيعرض الشاشة دي. بقوا زي بعض.

@@ -10,6 +10,7 @@ import Icon from "./Icon";
 import MathLine from "./MathText";
 import { markLessonRead } from "@/lib/progress";
 import LessonAIExplain from "./LessonAIExplain";
+import type { LessonNotes } from "@/lib/content/lesson-notes";
 
 export type LessonNeighbour = { id: string; title: string };
 
@@ -18,11 +19,14 @@ export default function LessonView({
   lesson,
   prev,
   next,
+  notes,
 }: {
   subjectId: string;
   lesson: Lesson;
   prev?: LessonNeighbour;
   next?: LessonNeighbour;
+  /** ملخص الدرس من مراجعة باب الكتاب — بيتعرض من السيرفر قبل أي حاجة تتحمل */
+  notes?: LessonNotes;
 }) {
   const hasExplain = !!lesson.explain?.length;
   // البنك الفعلي بعد إزالة الأسئلة المتكررة — نفس الرقم اللي QuizRunner بيسحب منه
@@ -36,6 +40,35 @@ export default function LessonView({
   }, [subjectId, lesson.id]);
   return (
     <div>
+      {notes && notes.sections.length > 0 && (
+        <section className="card p-5 mb-4">
+          <h2 className="font-black mb-1 flex items-center gap-2"><Icon name="summaries" size={18} /> ملخص الدرس ونقطه</h2>
+          <p className="text-[11px] text-[var(--text-dim)] mb-3">
+            الدرس ده أسئلة وزارة على «{lesson.title}» — والنقط دي من مراجعة باب الكتاب.
+          </p>
+          <div className="space-y-4">
+            {notes.sections.map((sec, i) => (
+              <div key={i}>
+                <h3 className="font-black text-sm grad-text mb-2"><MathLine text={sec.title} /></h3>
+                <ul className="space-y-1.5 text-sm leading-relaxed">
+                  {sec.points.map((p, j) =>
+                    p.startsWith("$$") ? (
+                      <li key={j}><MathLine text={p} /></li>
+                    ) : (
+                      <li key={j} className="flex gap-2"><span className="text-[var(--accent)]">◆</span><MathLine text={p} /></li>
+                    )
+                  )}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {notes.full && (
+            <Link href={`/subjects/${subjectId}/${notes.full.id}`} className="btn btn-ghost text-xs px-3 py-2 inline-block mt-4">
+              المراجعة الكاملة للباب
+            </Link>
+          )}
+        </section>
+      )}
       <div className="flex flex-col sm:flex-row gap-2 mb-4">
         {hasExplain && <button onClick={() => setTab("explain")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "explain" ? "btn-primary" : "btn-ghost"}`}><Icon name="book" size={18} /> الشرح</button>}
         {bank.length > 0 && <button onClick={() => setTab("quiz")} className={`btn flex-1 inline-flex items-center justify-center gap-1.5 ${tab === "quiz" ? "btn-primary" : "btn-ghost"}`}><Icon name="exams" size={18} /> {bank.length > 20 ? `امتحان الدرس (${bank.length} سؤال)` : `امتحان الدرس (${bank.length})`}</button>}
