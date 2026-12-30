@@ -84,10 +84,11 @@ const PAPER_GROUPS: PaperGroup[] = [
   {
     subjectId: "arabic",
     subjectLabel: "اللغة العربية",
-    papers: [
-      byId("arabic-2026-model9") ? modelRow(byId("arabic-2026-model9")!) : null,
-      modelRow(arabicReal2026),
-    ].filter((r): r is PaperRow => Boolean(r)),
+    // ورقة «نموذج وزارة ٩ + النموذج الاسترشادي» اتشالت من القايمة ٣٠ ديسمبر
+    // بطلب محمد: العربي يبقى فيه الامتحان الشامل والامتحان الحقيقي بس. الداتا
+    // والصفحة لسه موجودين في model-papers.ts والرابط المباشر شغال — بترجع هنا
+    // بسطر واحد وقت ما نحتاج، من غير ما نمسح أي سؤال.
+    papers: [modelRow(arabicReal2026)],
   },
   {
     subjectId: "english",
