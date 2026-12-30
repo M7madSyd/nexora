@@ -126,9 +126,55 @@ const PHYS_BOOK: Subject["lessons"] = [
   ...bankOf(["phys-ch4-s1", "phys-ch4-s2", "phys-ch4-s3", "phys-ch4-s4", "phys-ch4-s5"]), physBookCh4,
   physBookCh5, physBookCh6, physBookCh7, physBookCh8, physBookReview,
 ];
-const PHYS_BOOK_GROUP: Record<string, string> = { "phys-book-ch1": "⚡ الباب الأول: الكهربية التيارية", "phys-book-ch2": "🧲 الباب الثاني: التأثيرات المغناطيسية", "phys-book-ch3": "🔄 الباب الثالث: الحث الكهرومغناطيسي", "phys-book-ch4": "〰️ الباب الرابع: دوائر التيار المتردد", "phys-book-ch5": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch6": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch7": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-ch8": "⚛️ الأبواب ٥ إلى ٨: الفيزياء الحديثة", "phys-book-review": "📝 مراجعة عامة على الكتاب" };
+// باب واحد لكل فصل: دروس الكتاب ودروس بنك أسئلة الوزارة كانوا في مجموعتين
+// بعنوانين شبه بعض (واحد «الكهربية التيارية» والتاني «التيار الكهربي وقانون أوم»)،
+// فالطالب كان شايف كل باب مقسوم مرتين. بقى لكل باب مجموعة واحدة بعدّاد واحد.
+const PHYS_CHAPTER_GROUP: Record<string, string> = {
+  ch1: "⚡ الباب الأول: التيار الكهربي وقانون أوم وقانونا كيرشوف",
+  ch2: "🧲 الباب الثاني: التأثير المغناطيسي وأجهزة القياس",
+  ch3: "🔄 الباب الثالث: الحث الكهرومغناطيسي",
+  ch4: "〰️ الباب الرابع: دوائر التيار المتردد",
+  ch5: "⚛️ الباب الخامس: ازدواجية الموجة والجسيم",
+  ch6: "🌈 الباب السادس: الأطياف الذرية",
+  ch7: "🔦 الباب السابع: الليزر",
+  ch8: "💠 الباب الثامن: الإلكترونيات الحديثة",
+};
+const PHYS_REVIEW_GROUP = "📝 مراجعة عامة على الكتاب";
+// ترتيب الدروس داخل كل باب بالترتيب الدراسي، والمراجعة العامة آخر الباب.
+const PHYS_ORDER: string[] = [
+  "phys-ch1-s1", "phys-ch1-s2", "phys-ch1-s3", "phys-ch1-s4", "lecture-3-rescue", "phys-book-ch1",
+  "phys-ch2-s2", "phys-ch2-s4", "phys-ch2-s3", "phys-ch2-s1", "phys-book-ch2",
+  "phys-ch3-s4", "phys-ch3-s1", "phys-ch3-s2", "phys-ch3-s3", "phys-book-ch3",
+  "phys-ch4-s1", "phys-ch4-s2", "phys-ch4-s3", "phys-ch4-s4", "phys-ch4-s5", "phys-book-ch4",
+  "phys-ch5-s1", "phys-ch5-s2", "phys-book-ch5",
+  "phys-ch6-s1", "phys-book-ch6",
+  "phys-ch7-s1", "phys-book-ch7",
+  "phys-ch8-s1", "phys-ch8-s2", "phys-book-ch8",
+  "phys-book-review",
+];
+// عناوين اتصلحت: «فانون فاراداي» غلطة مطبعية، و«ملاحظات مهمة» كان عنوان مش بيقول حاجة.
+const PHYS_TITLE_FIX: Record<string, string> = {
+  "phys-ch3-s4": "قانون فاراداي",
+  "lecture-3-rescue": "ملاحظات مهمة: تأثير الريوستات والمفتاح على قراءة الأميتر وإضاءة المصباح",
+};
 const PHYS_OLD_EXPLAIN = new Set(["ohm-resistance", "series-parallel", "emf-internal", "power-energy", "kirchhoff", "magnetic-effects", "measuring-devices", "induction-emf", "ac-circuits", "modern-physics", "atomic-spectra-xray", "laser", "semiconductors"]);
-const physicsBook: Subject = { ...physics, lessons: [...PHYS_BOOK.map((l) => ({ ...l, group: PHYS_BOOK_GROUP[l.id] ?? l.group })), ...physics.lessons.filter((l) => !PHYS_OLD_EXPLAIN.has(l.id))] };
+const physChapterOf = (id: string): string => {
+  if (id === "lecture-3-rescue") return "ch1";
+  const m = /^phys-(?:book-)?ch(\d)/.exec(id);
+  return m ? `ch${m[1]}` : "";
+};
+const physicsBook: Subject = (() => {
+  const all = new Map<string, Lesson>();
+  for (const l of [...PHYS_BOOK, ...physics.lessons.filter((l) => !PHYS_OLD_EXPLAIN.has(l.id))]) all.set(l.id, l);
+  const ordered = [...PHYS_ORDER.filter((id) => all.has(id)), ...[...all.keys()].filter((id) => !PHYS_ORDER.includes(id))];
+  const lessons = ordered.map((id) => {
+    const l = all.get(id)!;
+    const ch = physChapterOf(id);
+    const group = id === "phys-book-review" ? PHYS_REVIEW_GROUP : ch ? (PHYS_CHAPTER_GROUP[ch] ?? l.group) : l.group;
+    return { ...l, title: PHYS_TITLE_FIX[id] ?? l.title, group };
+  });
+  return { ...physics, lessons };
+})();
 const CHEM_BANK_AFTER: Record<string, string[]> = {
   "chemical-analysis": ["chem-ch2-s1", "chem-ch2-s2", "chem-ch2-s3"],
   electrochemistry: ["chem-ch4-s1", "chem-ch4-s2", "chem-ch4-s3", "chem-ch4-s4"],

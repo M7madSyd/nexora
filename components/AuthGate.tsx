@@ -7,7 +7,7 @@ import Icon from "./Icon";
 
 // Reading is open to visitors (lessons, stories, library, summaries, search, home).
 // Account-only: exams, labs, favorites, profile, admin.
-const PUBLIC_EXACT = ["/", "/login", "/reset", "/privacy", "/terms", "/search"];
+const PUBLIC_EXACT = ["/", "/login", "/reset", "/privacy", "/terms", "/search", "/exams"];
 const PUBLIC_PREFIX = ["/subjects", "/stories", "/library", "/summaries"];
 
 export default function AuthGate({ children }: { children: React.ReactNode }) {
