@@ -163,7 +163,7 @@ export default function ExamsPage() {
         كل مادة وورقتها/ورقهاها: عدد الأسئلة، والدرجة، والدرجة اللي بتتصحح آلي.
       </p>
       <div className="space-y-5">
-        {PAPER_GROUPS.map((g) => (
+        {PAPER_GROUPS.filter((g) => g.papers.length > 0).map((g) => (
           <div key={g.subjectId}>
             <h3 className="font-black text-sm mb-2">{g.subjectLabel}</h3>
             <div className="space-y-2">
