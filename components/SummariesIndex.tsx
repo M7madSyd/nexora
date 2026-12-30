@@ -8,7 +8,7 @@ import Link from "@/components/HardLink";
 import Icon from "@/components/Icon";
 
 export type SumLesson = { id: string; title: string; group?: string; sub?: string };
-export type SumSubject = { id: string; title: string; icon: string; lessons: SumLesson[] };
+export type SumSubject = { id: string; title: string; icon: string; lessons: SumLesson[]; groupOrder?: string[] };
 
 const NO_GROUP = "دروس من غير باب";
 
@@ -27,7 +27,8 @@ export default function SummariesIndex({ subjects }: { subjects: SumSubject[] })
       .filter((s) => s.lessons.length > 0);
   }, [subjects, tab, query]);
 
-  // جوه كل مادة: قسم لكل باب/فرع، وبعده أي دروس من غير باب
+  // جوه كل مادة: قسم لكل باب/فرع، وبعده أي دروس من غير باب.
+  // العربي ليه ترتيب أقسام مقصود (قراءة ← نحو ← نصوص ← قصة ← الباقي).
   const sectionsOf = (s: SumSubject) => {
     const map = new Map<string, SumLesson[]>();
     for (const l of s.lessons) {
@@ -35,7 +36,16 @@ export default function SummariesIndex({ subjects }: { subjects: SumSubject[] })
       if (!map.has(k)) map.set(k, []);
       map.get(k)!.push(l);
     }
-    return [...map.entries()];
+    const entries = [...map.entries()];
+    if (!s.groupOrder?.length) return entries;
+    const rank = (g: string) => {
+      const i = s.groupOrder!.findIndex((x) => g.startsWith(x));
+      return i < 0 ? 999 : i;
+    };
+    return entries
+      .map((e, i) => ({ e, i }))
+      .sort((a, b) => rank(a.e[0]) - rank(b.e[0]) || a.i - b.i)
+      .map((x) => x.e);
   };
 
   const total = subjects.reduce((n, s) => n + s.lessons.length, 0);

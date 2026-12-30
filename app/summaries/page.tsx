@@ -34,10 +34,14 @@ function subLabel(subjectId: string, lessonId: string): string | undefined {
 
 export default function SummariesPage() {
   const books = summaryBooks();
+  const ARABIC_GROUP_ORDER = [
+    "📖 قراءة عامة", "📚 قراءة أدبية", "✏️ النحو", "📝 النصوص", "🎼 النصوص المقررة", "🎭 القصة", "✨ البلاغة", "📜 الأدب", "🧪 قصائد",
+  ];
   const sumSubjects: SumSubject[] = subjects.map((s) => ({
     id: s.id,
     title: s.title,
     icon: s.icon,
+    groupOrder: s.id === "arabic" ? ARABIC_GROUP_ORDER : undefined,
     lessons: s.lessons
       .filter((l) => l.review.length > 0)
       .map((l) => ({ id: l.id, title: l.title, group: l.group, sub: subLabel(s.id, l.id) })),
