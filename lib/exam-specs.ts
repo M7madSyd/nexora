@@ -353,14 +353,12 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     : subjectId === "physics" ? "phys-"
     : subjectId === "mathpure" ? "mathpure-"
     : subjectId === "mathapplied" ? "app-book-"
-    : subjectId === "italian" ? "it-"
-    : "eng-";
+    : "it-";
   // البحتة: الورقة الموثقة الوحيدة لحد الآن هي ورقة ٢٠٢٥ الدور الأول (٢٥ سؤالًا).
   // أسئلة كتاب المدرسة اتشالت من الشامل لحد ما تبقى موثقة بمصدر ورقة.
   const source =
     subjectId === "mathpure" ? [mathPure2025, ...MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathpure-"))]
     : subjectId === "mathapplied" ? MATH_VERIFIED_PAPERS.filter((p) => p.id.startsWith("mathapplied-"))
-    : subjectId === "english" ? EN_VERIFIED_PAPERS
     : subjectId === "italian" ? IT_VERIFIED_PAPERS
     : bankLessons;
   const out: Chapter[] = [];
