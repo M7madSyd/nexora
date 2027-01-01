@@ -109,7 +109,7 @@ function allocate(caps: number[], total: number): number[] {
  *   فإجمالي الورقة يلتزم بالنسبة حتى لو قسم بعينه أخد أكتر أو أقل.
  * - أي نقص بيتكتب صريح في ملاحظات الإعدادات.
  */
-export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: string): DrawResult {
+function drawProportional(subjectId: ExamSubjectId, chapterIds: string[], seed: string): DrawResult {
   const spec = PAPER_SPECS[subjectId];
   const chapters = chaptersFor(subjectId).filter((c) => chapterIds.includes(c.id));
   const notes: string[] = [];
@@ -237,6 +237,12 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
     restPool = restPool.slice(take);
   }
 
+  // لو المواصفة أقسامها موسومة بمهارات (الإنجليزي) والسحب رجع نسبي (فصول مش
+  // موسومة زي الوحدات أو القصة)، الأسماء الموسومة بتغيّر للاسم العام — عشان
+  // مانقولش على سؤال قواعد إنه في قسم المفردات.
+  const objIndex = (key: string) => specSections.filter((x) => x.kind === "objective").findIndex((x) => x.key === key);
+  const genericLabel = (sec: (typeof specSections)[number]) =>
+    `جزء ${objIndex(sec.key) + 1} — اختيار من متعدد (${sec.marksPerQuestion} درجة${sec.marksPerQuestion > 1 ? " لكل سؤال" : " لكل سؤال"})`;
   const paperSections: PaperSection[] = specSections.map((sec) => {
     // المقالي: لو أسئلة المادة معلّمة بمفتاح القسم (essaySectionKey) بيتسحب من قسمها هي بس،
     // عشان سؤال التعبير ميتكررش ولا يقع في القسم الغلط. المواد اللي مش معلّمة
@@ -252,7 +258,7 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
         : shuffle(essaySource, rand).slice(0, sec.count);
     return {
       key: sec.key,
-      label: sec.label,
+      label: sec.kind === "objective" && sec.tag ? genericLabel(sec) : sec.label,
       marksPerQuestion: sec.marksPerQuestion,
       kind: sec.kind,
       required: sec.count,
@@ -291,4 +297,150 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
     counts,
     hardQuota,
   };
+}
+
+/**
+ * سحب قسم بقسم: كل قسم في المواصفة بياخد أسئلته من بنك المهارة بتاعته
+ * (vocabulary / grammar / reading / rewriting / translation)، والأعداد والدرجات
+ * من مواصفة الوزارة. لو بنك أي مهارة مش كفاية، القسم بيطلع ناقص وبيتكتب في الملاحظات
+ * — مش بنكمّل من مهارة تانية عشان شكل الورقة يفضل زي ورقة الوزارة.
+ */
+function drawTagged(
+  subjectId: ExamSubjectId,
+  chapterIds: string[],
+  seed: string,
+  spec: (typeof PAPER_SPECS)[ExamSubjectId],
+  sections: { chapterId: string; chapterTitle: string; sectionId: string; sectionTitle: string; page: string; pool: QuizQuestion[] }[]
+): DrawResult {
+  const rand = mulberry32(hashSeed(`${subjectId}:${chapterIds.join(",")}:${seed}`));
+  const tagPool: Record<string, QuizQuestion[]> = {};
+  for (const sec of sections) {
+    for (const q of sec.pool) {
+      if (q.paperEligible === false) continue;
+      const tag = (q.bookHeading ?? "").trim();
+      if (!tag) continue;
+      (tagPool[tag] ??= []).push(q);
+    }
+  }
+  for (const tag of Object.keys(tagPool)) tagPool[tag] = dedupByStem(tagPool[tag]);
+
+  const notes: string[] = [];
+  const counts = { سهل: 0, متوسط: 0, صعب: 0 };
+  const used = new Set<string>();
+  const paperSections: PaperSection[] = [];
+
+  for (const sec of spec.sections ?? []) {
+    if (sec.kind === "essay") {
+      const essayAll = essayPool[subjectId] ?? [];
+      const bySection = essayAll.filter((q) => q.essaySectionKey === sec.key);
+      const inSelected = bySection.filter((q) => !q.essayPaperId || chapterIds.includes(q.essayPaperId));
+      const essaySource = inSelected.length ? inSelected : bySection.length ? bySection : essayAll;
+      const qs = shuffle(essaySource, rand).slice(0, sec.count);
+      paperSections.push({
+        key: sec.key,
+        label: sec.label,
+        marksPerQuestion: sec.marksPerQuestion,
+        kind: "essay",
+        required: sec.count,
+        filled: qs.length,
+        questions: qs,
+      });
+      if (qs.length < sec.count) {
+        notes.push(
+          qs.length === 0
+            ? `القسم «${sec.label}» لسه فاضي: المواصفة بتطلب ${sec.count} سؤال مقالي (${sec.count * sec.marksPerQuestion} درجة)، ومفيش أسئلة مقالية في المصدر لحد الآن.`
+            : `القسم «${sec.label}»: معروض ${qs.length} من ${sec.count} سؤال مقالي.`
+        );
+      }
+      continue;
+    }
+
+    const pool = (tagPool[sec.tag ?? ""] ?? []).filter((q) => !used.has(q.id));
+    const picked = shuffle(pool, rand).slice(0, sec.count);
+    picked.forEach((q) => {
+      used.add(q.id);
+      counts[q.difficulty ?? "متوسط"] += 1;
+    });
+    paperSections.push({
+      key: sec.key,
+      label: sec.label,
+      marksPerQuestion: sec.marksPerQuestion,
+      kind: "objective",
+      required: sec.count,
+      filled: picked.length,
+      questions: picked,
+    });
+    if (picked.length < sec.count) {
+      notes.push(
+        `قسم «${sec.label}» ناقص ${sec.count - picked.length} سؤال: البنك فيه ${picked.length} سؤال موسوم ${sec.tag} في الفصول المختارة، والمواصفة بتطلب ${sec.count}.`
+      );
+    }
+  }
+
+  const ordered = paperSections.filter((sec) => sec.kind === "objective").flatMap((sec) => sec.questions);
+  const marksFilled = paperSections.reduce(
+    (n, sec) => n + (sec.kind === "objective" ? sec.filled * sec.marksPerQuestion : 0),
+    0
+  );
+  return {
+    questions: ordered,
+    sections: paperSections,
+    marksTotal: displayTotalMarks(spec),
+    marksFilled,
+    rows: [],
+    target: spec.mcqCount,
+    available: ordered.length,
+    notes,
+    counts,
+    hardQuota: 0,
+  };
+}
+
+/**
+ * هل الأقسام الموسومة في المواصفة كفاية إنها تملا الورقة كلها من بنك المهارات؟
+ * لو أي مهارة ناقصة بشكل كبير، بنرجع للسحب النسبي القديم عشان الورقة متطلعش ناقصة.
+ */
+function taggedCanFill(subjectId: ExamSubjectId, chapterIds: string[], spec: (typeof PAPER_SPECS)[ExamSubjectId]): boolean {
+  const chapters = chaptersFor(subjectId).filter((c) => chapterIds.includes(c.id));
+  const tagPool: Record<string, QuizQuestion[]> = {};
+  for (const c of chapters) {
+    for (const sec of c.sections) {
+      for (const q of sec.pool) {
+        if (q.paperEligible === false) continue;
+        const tag = (q.bookHeading ?? "").trim();
+        if (!tag) continue;
+        (tagPool[tag] ??= []).push(q);
+      }
+    }
+  }
+  for (const tag of Object.keys(tagPool)) tagPool[tag] = dedupByStem(tagPool[tag]);
+  const needed = (spec.sections ?? []).filter((s) => s.kind === "objective").reduce((n, s) => n + s.count, 0);
+  const filled = (spec.sections ?? [])
+    .filter((s) => s.kind === "objective")
+    .reduce((n, s) => n + Math.min(s.count, (tagPool[s.tag ?? ""] ?? []).length), 0);
+  return filled >= Math.min(needed, spec.mcqCount);
+}
+
+/**
+ * سحب ورقة شاملة. لو مواصفة المادة فيها أقسام موسومة بمهارات (الإنجليزي)،
+ * والسحب بيتحسب قسم بقسم؛ غير كده السلوك القديم زي ما هو لكل المواد التانية.
+ */
+export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: string): DrawResult {
+  const spec = PAPER_SPECS[subjectId];
+  const tagged = (spec.sections ?? []).some((s) => s.tag);
+  if (tagged && taggedCanFill(subjectId, chapterIds, spec)) {
+    const chapters = chaptersFor(subjectId).filter((c) => chapterIds.includes(c.id));
+    const sections = chapters.flatMap((c) =>
+      c.sections.map((s) => ({
+        chapterId: c.id,
+        chapterTitle: c.title,
+        sectionId: s.id,
+        sectionTitle: s.title,
+        page: s.page,
+        pool: dedupByStem(s.pool),
+      }))
+    );
+    return drawTagged(subjectId, chapterIds, seed, spec, sections);
+  }
+  return drawProportional(subjectId, chapterIds, seed);
 }

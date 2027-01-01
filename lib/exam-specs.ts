@@ -62,6 +62,12 @@ export type PaperSectionSpec = {
   count: number;
   marksPerQuestion: number;
   kind: "objective" | "essay";
+  /**
+   * وسم المهارة اللي القسم ده بيتسحب منها (bookHeading في أسئلة الإنجليزي).
+   * لما الأقسام تكون موسومة، السحب بيبقى قسم بقسم: كل قسم بياخد نصيبه من
+   * بنك المهارة بتاعته بدل ما الورقة تتوزع بالنسب على الكل.
+   */
+  tag?: string;
 };
 
 /**
@@ -176,9 +182,15 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     // مش «سؤال وزارة» — النص اللي بيتعرض في اختيار الفصول بيتغير معاه.
     questionLabel: "سؤال",
     specSource: "https://www.youm7.com/story/2026/6/27/عدد-الأسئلة-وتوزيع-درجات-مواد-المجموع-بالثانوية-العامة-استعدادا-لأمتحان/7462563",
+    // الورقة بتتبني قسم بقسم على شكل ورقة الوزارة: ٩ مفردات + ٢ قواعد + ١٦ قراءة
+    // (بدرجة لكل سؤال = ٢٧)، ثم ٨ تركيب + ٤ ترجمة (بدرجتين = ١٢) ⇒ ٣٩ سؤالًا و٥١ درجة،
+    // وبعدهم مقالي القصة (٢×٢) والتعبير (١×٥) = ٩ درجات.
     sections: [
-      { key: "s1", label: "Section 1 — objective (1 mark)", count: 27, marksPerQuestion: 1, kind: "objective" },
-      { key: "s2", label: "Section 2 — objective (2 marks)", count: 12, marksPerQuestion: 2, kind: "objective" },
+      { key: "vocab", label: "Vocabulary — المفردات (درجة لكل سؤال)", count: 9, marksPerQuestion: 1, kind: "objective", tag: "vocabulary" },
+      { key: "grammar", label: "Grammar — القواعد (درجة لكل سؤال)", count: 2, marksPerQuestion: 1, kind: "objective", tag: "grammar" },
+      { key: "reading", label: "Reading — القطع والقراءة (درجة لكل سؤال)", count: 16, marksPerQuestion: 1, kind: "objective", tag: "reading" },
+      { key: "rewriting", label: "Rewriting — التركيب اللغوي (درجتان لكل سؤال)", count: 8, marksPerQuestion: 2, kind: "objective", tag: "rewriting" },
+      { key: "translation", label: "Translation — الترجمة (درجتان لكل سؤال)", count: 4, marksPerQuestion: 2, kind: "objective", tag: "translation" },
       { key: "s3", label: "Section 3 — essay (2 marks)", count: 2, marksPerQuestion: 2, kind: "essay" },
       { key: "s4", label: "Section 4 — essay (5 marks)", count: 1, marksPerQuestion: 5, kind: "essay" },
     ],

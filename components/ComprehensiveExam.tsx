@@ -306,9 +306,15 @@ export default function ComprehensiveExam({
           ))}
         </tbody>
       </table>
-      <p className="text-[11px] text-[var(--text-dim)] mt-2">
-        الأسئلة اللي بدرجتين هي أصعب أسئلة الورقة، وبتتحط في القسم الثاني زي ما المواصفة بتطلب.
-      </p>
+      {(spec.sections ?? []).some((sec) => sec.tag) ? (
+        <p className="text-[11px] text-[var(--text-dim)] mt-2">
+          الورقة بتتبني قسم بقسم على شكل ورقة الوزارة: كل قسم بيتسحب من بنك مهارته (مفردات، قواعد، قراءة، تركيب، ترجمة)، بأعداد ودرجات المواصفة.
+        </p>
+      ) : (
+        <p className="text-[11px] text-[var(--text-dim)] mt-2">
+          الأسئلة اللي بدرجتين هي أصعب أسئلة الورقة، وبتتحط في القسم الثاني زي ما المواصفة بتطلب.
+        </p>
+      )}
       {spec.sectionsNote ? <p className="text-[11px] text-[var(--text-dim)] mt-1">{spec.sectionsNote}</p> : null}
     </div>
   ) : null;
