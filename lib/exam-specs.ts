@@ -328,15 +328,41 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
   // ولا أي وحدة بعينها زي باقي المواد (طلب محمد، ١ يناير ٢٠٢٧).
   if (subjectId === "english") {
     const out: Chapter[] = [];
+    // وسم القسم اللي جاي مع بنك الأوراق (bookHeading): كل مهارة تبقى قسم لوحدها
+    // في اختيار الفصول، والسحب بيتوزع عليها — دي أرضية السحب قسم بقسم.
+    const TAG_LABEL: Record<string, string> = {
+      vocabulary: "المفردات (Vocabulary)",
+      grammar: "القواعد (Grammar)",
+      reading: "القطع والقراءة (Reading)",
+      rewriting: "التركيب اللغوي (Rewriting)",
+      translation: "الترجمة (Translation)",
+      novel: "القصة (Novel)",
+      writing: "التعبير (Writing)",
+    };
+    const TAG_ORDER = ["vocabulary", "grammar", "reading", "rewriting", "translation", "novel", "writing"];
     const add = (l: Lesson, group: string, title?: string) => {
       const pool = l.quiz.filter((q) => q.paperEligible !== false);
       if (!pool.length) return;
       const clean = (title ?? l.title).trim();
+      const tags = [...new Set(pool.map((q) => (q.bookHeading ?? "").trim()).filter(Boolean))];
+      const sections: Chapter["sections"] =
+        tags.length > 1
+          ? TAG_ORDER.filter((t) => tags.includes(t)).map((t) => ({
+              id: `${l.id}-${t}`,
+              title: TAG_LABEL[t] ?? t,
+              page: "",
+              pool: pool.filter((q) => (q.bookHeading ?? "").trim() === t),
+            }))
+          : [{ id: l.id, title: clean.replace(/^Unit \d+:\s*/, ""), page: "", pool }];
+      // أي سؤال بوسم مش في القائمة المعروفة يفضل داخل الورقة في قسم «أسئلة تانية»
+      const covered = new Set(sections.flatMap((s) => s.pool));
+      const rest = pool.filter((q) => !covered.has(q));
+      if (rest.length) sections.push({ id: `${l.id}-other`, title: "أسئلة تانية", page: "", pool: rest });
       out.push({
         id: l.id,
         title: clean,
         group,
-        sections: [{ id: l.id, title: clean.replace(/^Unit \d+:\s*/, ""), page: "", pool }],
+        sections,
         total: l.quiz.length,
         eligible: pool.length,
         sourceNote: l.sourceNote,

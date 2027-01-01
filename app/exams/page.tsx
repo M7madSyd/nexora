@@ -116,6 +116,12 @@ const PAPER_GROUPS: PaperGroup[] = [
         href: "/exams/english/comprehensive?chapters=eng-model-2026-2",
         note: "نموذج الوزارة التاني: ٣٦ سؤال اختيار من متعدد (النموذج الأول فيه ٣٨). المقالي التلاتة من النموذج الأول.",
       }),
+      // امتحان الدور الأول ٢٠٢٦ الحقيقي — الدفعة ١ من بنك الأوراق
+      drawRow("english", "إنجليزي — امتحان الدور الأول ٢٠٢٦ (ورقة حقيقية)", {
+        chapterIds: ["eng-2026-first"],
+        href: "/exams/english/comprehensive?chapters=eng-2026-first",
+        note: "٣٩ سؤال اختيار من متعدد + مقاليين على الرواية (التعبير لسه مش متاح نصه).",
+      }),
     ].filter((r): r is PaperRow => Boolean(r)),
   },
   {

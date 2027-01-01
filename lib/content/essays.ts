@@ -107,6 +107,38 @@ export const essayPool: Record<string, QuizQuestion[]> = {
         ],
       }
     ),
+    // مقالي امتحان الدور الأول ٢٠٢٦ (الدفعة ١). سؤال ٤٢ (التعبير) ناقص النص
+    // في ملف الدفعة، فمش مضاف لحد ما يتوفر نصه المطبوع.
+    mkEnEssay(
+      "eng-2026-first-essay-q40",
+      "s3",
+      "٤٠ (٢٠٢٦)",
+      2,
+      "Why did Faria share the secret of the treasure with Edmond and how did the treasure change Edmond's life?",
+      {
+        modelAnswer:
+          "Faria shared the secret with Edmond because they spent years together in the Château d'If and the old priest came to love him like a son: Edmond nursed him during his illness and stayed with him, Faria had no family left to inherit it, and he trusted Edmond completely. The treasure changed Edmond's life completely: it gave him his freedom and a new identity, it gave him knowledge, power and a place in society, and above all it gave him the means to reward the people who had been good to him, like old Morrel, and to take his revenge on the men who had destroyed his life.",
+        rubric: [
+          { label: "سبب مشاركة فاريا السر (الحب والثقة ومفيش وريث)", max: 1 },
+          { label: "إزاي الكنز غيّر حياة إدموند (الحرية/الهوية/القوة/العدل)", max: 1 },
+        ],
+      }
+    ),
+    mkEnEssay(
+      "eng-2026-first-essay-q41",
+      "s3",
+      "٤١ (٢٠٢٦)",
+      2,
+      "Dantès achieved his goals by wearing different masks. Mention two masks and how they helped him.",
+      {
+        modelAnswer:
+          "The first mask is Abbé Busoni, the Italian priest: Edmond used it to visit Caderousse and the other people from his past, to forgive Caderousse and to get information without anyone knowing who he really was. The second mask is the Count of Monte Cristo, the rich mysterious nobleman: it opened the doors of Parisian society for him and gave him the power and the distance he needed to destroy Fernand, Danglars and Villefort one by one. He also used the mask of the unknown sailor to save old Morrel from ruin without taking any credit, which shows that behind every mask he was still the same kind man.",
+        rubric: [
+          { label: "القناع الأول ووظيفته في القصة", max: 1 },
+          { label: "القناع التاني ووظيفته في القصة", max: 1 },
+        ],
+      }
+    ),
   ],
   physics: [
     mk("phys-model1-essay-q45", "فيزياء", "١", "٤٥", "/qbank/essays/phys_model1_q45.png", 2, "مولد تيار متردد يتكون من ملف مستطيل طوله 26 cm وعرضه 21 cm وعدد لفاته 200 لفة، يدور بتردد 1800 دورة في الدقيقة في مجال مغناطيسي منتظم كثافة فيضه 0.06 T. احسب القوة الدافعة الكهربية المستحثة اللحظية المتولدة بعد مرور ثلث الزمن الدوري من وضع الصفر.",

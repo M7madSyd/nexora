@@ -1,9 +1,10 @@
 import type { Lesson } from "./types";
+import { EN_PAST_PAPERS_B1 } from "./en-past-papers-batch1";
 
 // مولّد آليًا من en_verified_papers.json — أسئلة نموذجَي الوزارة الاسترشادي ٢٠٢٦ (إنجليزي).
 // كل إجابة اتحلّت واتطابقت مع القطعة/القاعدة. المصدر: ملفّا الوزارة على elearnningcontent.
 
-export const EN_VERIFIED_PAPERS: Lesson[] = [
+const EN_VERIFIED_PAPERS_RAW: Lesson[] = [
   {
     id: "eng-model-2026-1",
     title: "النموذج الاسترشادي الوزاري ٢٠٢٦ — إنجليزي (نموذج ١) — ٣٨ سؤالًا موثقًا",
@@ -1088,4 +1089,26 @@ export const EN_VERIFIED_PAPERS: Lesson[] = [
       },
     ],
   },
+];
+
+/**
+ * بنك أوراق الإنجليزي = النموذجان + الدفعة ١ (امتحان الدور الأول ٢٠٢٦).
+ *
+ * الدفعة الجديدة جاية بنفس معرّفات النموذجين ونفس نص الأسئلة، فمش بنكررها:
+ * بناخد نسخة الدفعة (إجابات متحقق منها + وسم القسم في bookHeading) وبنحافظ
+ * على شرح السؤال القديم لما الجديد بيجي بشرح فاضي.
+ */
+function mergePaper(base: Lesson): Lesson {
+  const incoming = EN_PAST_PAPERS_B1.find((l) => l.id === base.id);
+  if (!incoming) return base;
+  const quiz = incoming.quiz.map((q) => {
+    const old = base.quiz.find((o) => o.id === q.id);
+    return old && !(q.explanation ?? "").trim() ? { ...q, explanation: old.explanation } : q;
+  });
+  return { ...incoming, review: incoming.review.length ? incoming.review : base.review, quiz };
+}
+
+export const EN_VERIFIED_PAPERS: Lesson[] = [
+  ...EN_VERIFIED_PAPERS_RAW.map(mergePaper),
+  ...EN_PAST_PAPERS_B1.filter((l) => !EN_VERIFIED_PAPERS_RAW.some((b) => b.id === l.id)),
 ];
