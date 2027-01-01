@@ -92,6 +92,18 @@ export default async function ComprehensivePage({
         <p className="text-[11px] text-[var(--text-dim)] mb-4">
           «موثق» يعني سؤال من ورقة وزارة حقيقية وإجابته مؤكدة من المصدر — مش سؤال مكتوب على المنصة.
         </p>
+        {/* الإنجليزي: جنب الورقتين الوزاريتين، تدريب مركّز على الوحدات ١–٦ لوحده (مش ورقة وزارة) */}
+        {subject === "english" ? (
+          <Link href="/exams/english/u1-6" className="card p-4 flex items-center gap-3 mb-4">
+            <div className="flex-1 min-w-0">
+              <p className="font-black text-sm">تدريب مركّز على الوحدات ١–٦ (١٤ سؤالًا)</p>
+              <p className="text-xs text-[var(--text-dim)]">
+                قواعد ومفردات وقطعة قراءة على الوحدات ١–٦ بس — ورقة تدريب، مش ورقة وزارة
+              </p>
+            </div>
+            <span className="chip text-xs whitespace-nowrap">تدريب</span>
+          </Link>
+        ) : null}
         <form method="get" id="chapters-form" className="card p-5 space-y-3">
           {chapters.map((c) => (
             <label key={c.id} className="flex items-start gap-3 cursor-pointer">

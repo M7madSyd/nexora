@@ -84,6 +84,15 @@ export const mathPureBookLessons: Lesson[] = mathLessons.filter((l) => l.id.star
 
 const math: Subject = { ...mathBase, lessons: [mathPure2025, ...mathLessons].map((l) => (MATH_GROUPS[l.id] && !l.group ? { ...l, group: MATH_GROUPS[l.id] } : l)) };
 import { english, arabic, italian } from "./english";
+import { EN_U1_6_FOCUSED } from "./en-u1-6-focused";
+
+/**
+ * ورقة تدريب إنجليزي مركّزة على الوحدات ١–٦ (١٤ سؤال اختيار من متعدد).
+ * مش ورقة وزارة ومش امتحان شامل — بنك مستقل بيتحمّل مع الإنجليزي زي باقي
+ * البنوك (نماذج الوزارة العربية)، وبيظهر كاختيار لوحده في صفحة الامتحانات.
+ */
+export { EN_U1_6_FOCUSED };
+const englishWithPractice: Subject = { ...english, lessons: [...english.lessons, ...EN_U1_6_FOCUSED] };
 
 const ARABIC_GROUPS: [string, (id: string) => boolean][] = [
   ["📝 النصوص: نماذج الوزارة (استرشادي وسابق)", (id) => id.startsWith("ar-min-")],
@@ -188,7 +197,7 @@ const chemistry = {
     ...(l.id === "organic-alkanes-alkenes" ? [orgPolyAlkynes, orgCyclicBenzene, orgAlcohols, orgPhenols, orgAcids] : []),
   ]),
 };
-export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic({ ...arabic, lessons: [...arLessons.filter((l) => l.id !== "ar-m9"), ...AR_VERIFIED_PAPERS, ...AR_MODEL1_PAPERS, ...AR_MODEL2_PAPERS, ...arabic.lessons] }), groupBy(english, groupEnglish), groupBy(italian, groupItalian)];
+export const subjects: Subject[] = [math, groupBy(physicsBook, (id) => G_PHYS[id]), groupBy(chemistry, (id) => G_CHEM[id]), groupArabic({ ...arabic, lessons: [...arLessons.filter((l) => l.id !== "ar-m9"), ...AR_VERIFIED_PAPERS, ...AR_MODEL1_PAPERS, ...AR_MODEL2_PAPERS, ...arabic.lessons] }), groupBy(englishWithPractice, groupEnglish), groupBy(italian, groupItalian)];
 
 export function getSubject(id: string) {
   return subjects.find((s) => s.id === id);

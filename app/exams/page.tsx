@@ -93,9 +93,17 @@ const PAPER_GROUPS: PaperGroup[] = [
   {
     subjectId: "english",
     subjectLabel: "اللغة الإنجليزية",
-    papers: [byId("english-2026-model1") ? modelRow(byId("english-2026-model1")!) : null].filter(
-      (r): r is PaperRow => Boolean(r),
-    ),
+    papers: [
+      // تدريب محمد على الوحدات ١–٦ قبل امتحان ٤ يناير — ورقة تدريب مش ورقة وزارة
+      {
+        href: "/exams/english/u1-6",
+        title: "تدريب مركّز على الوحدات ١–٦ (١٤ سؤالًا)",
+        meta: "١٤ سؤال اختيار من متعدد • قواعد ومفردات وقطعة قراءة • تصحيح فوري وشرح بعد كل إجابة",
+        note: "ورقة تدريب على الوحدات ١–٦ بس — مش ورقة وزارة، ومفيش أي سؤال من الوحدات ٧–١٢",
+        tag: "تدريب",
+      },
+      byId("english-2026-model1") ? modelRow(byId("english-2026-model1")!) : null,
+    ].filter((r): r is PaperRow => Boolean(r)),
   },
   {
     subjectId: "italian",
