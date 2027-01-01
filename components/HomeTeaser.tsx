@@ -10,6 +10,42 @@ import Icon from "@/components/Icon";
 const SRC = "/videos/teaser-30s.mp4";
 const POSTER = "/videos/teaser-30s.jpg";
 
+function PlayIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5z" />
+    </svg>
+  );
+}
+
+function PauseIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="7" y="5" width="3.5" height="14" rx="1" />
+      <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+    </svg>
+  );
+}
+
+function SoundOnIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M18.5 6a9 9 0 0 1 0 12" />
+    </svg>
+  );
+}
+
+function SoundOffIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
+      <path d="m16 9 5 6M21 9l-5 6" />
+    </svg>
+  );
+}
+
 export default function HomeTeaser() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -72,40 +108,54 @@ export default function HomeTeaser() {
   }
 
   return (
-    <section className="card p-4 mb-6 flex flex-col md:flex-row md:items-center gap-4" aria-label="تيزر المنصة">
-      <div className="mx-auto md:mx-0 w-[180px] sm:w-[200px] md:w-[240px] shrink-0">
-        <div className="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover cursor-pointer"
-            poster={POSTER}
-            src={shouldLoad ? SRC : undefined}
-            playsInline
-            loop
-            muted={muted}
-            preload="none"
-            onClick={togglePlay}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            aria-label="فيديو تعريفي عن منصة هذاكر معاك"
-          />
+    <section className="card p-4 md:p-5 mb-6" aria-label="تيزر المنصة">
+      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 md:max-w-[720px] md:mx-auto">
+        <div className="mx-auto md:mx-0 w-[180px] sm:w-[200px] md:w-[240px] shrink-0">
+          <div className="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover cursor-pointer"
+              poster={POSTER}
+              src={shouldLoad ? SRC : undefined}
+              playsInline
+              loop
+              muted={muted}
+              preload="none"
+              onClick={togglePlay}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              aria-label="فيديو تعريفي عن منصة هذاكر معاك"
+            />
+          </div>
         </div>
-      </div>
 
-      <div className="flex-1 text-center md:text-right">
-        <h2 className="font-black text-lg mb-1 flex items-center justify-center md:justify-start gap-2">
-          <Icon name="play" size={20} /> المنصة في 30 ثانية
-        </h2>
-        <p className="text-xs text-[var(--text-dim)] mb-3 leading-relaxed">
-          جولة سريعة في المنصة: الدروس، الامتحانات بأسلوب الوزارة، المعامل التفاعلية، والحكايات الصوتية.
-        </p>
-        <div className="flex items-center justify-center md:justify-start gap-2">
-          <button type="button" onClick={togglePlay} className="btn btn-primary" aria-label={playing ? "إيقاف الفيديو" : "تشغيل الفيديو"}>
-            {playing ? "إيقاف" : "تشغيل"}
-          </button>
-          <button type="button" onClick={toggleSound} className="btn btn-ghost" aria-label={muted ? "تشغيل الصوت" : "كتم الصوت"}>
-            {muted ? "🔊 الصوت" : "🔇 كتم"}
-          </button>
+        <div className="flex-1 text-center md:text-right">
+          <h2 className="font-black text-lg mb-1 flex items-center justify-center md:justify-start gap-2">
+            <Icon name="play" size={20} /> المنصة في 30 ثانية
+          </h2>
+          <p className="text-sm text-[var(--text-dim)] mb-3 leading-relaxed">
+            جولة سريعة في المنصة: الدروس، الامتحانات بأسلوب الوزارة، المعامل التفاعلية، والحكايات الصوتية.
+          </p>
+          <div className="flex items-center justify-center md:justify-start gap-2">
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="btn btn-primary inline-flex items-center gap-2"
+              aria-label={playing ? "إيقاف الفيديو" : "تشغيل الفيديو"}
+            >
+              {playing ? <PauseIcon /> : <PlayIcon />}
+              {playing ? "إيقاف" : "تشغيل"}
+            </button>
+            <button
+              type="button"
+              onClick={toggleSound}
+              className="btn btn-ghost inline-flex items-center gap-2"
+              aria-label={muted ? "تشغيل الصوت" : "كتم الصوت"}
+            >
+              {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+              {muted ? "الصوت" : "كتم"}
+            </button>
+          </div>
         </div>
       </div>
     </section>
