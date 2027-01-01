@@ -328,6 +328,9 @@ function drawTagged(
   const counts = { سهل: 0, متوسط: 0, صعب: 0 };
   const used = new Set<string>();
   const paperSections: PaperSection[] = [];
+  // ورقة «وحدات بس» = كل الفصول المختارة وحدات كتاب أو قصة (مفيش ورقة وزارة)
+  const unitsOnly = chapterIds.length > 0 && chapterIds.every((id) => /^book-unit|^monte-cristo/.test(id));
+  const shortSections: { label: string; missing: number; marks: number }[] = [];
 
   for (const sec of spec.sections ?? []) {
     if (sec.kind === "essay") {
@@ -371,8 +374,74 @@ function drawTagged(
       questions: picked,
     });
     if (picked.length < sec.count) {
+      shortSections.push({ label: sec.label, missing: sec.count - picked.length, marks: sec.marksPerQuestion });
+      if (!unitsOnly) {
+        notes.push(
+          `قسم «${sec.label}» ناقص ${sec.count - picked.length} سؤال: البنك فيه ${picked.length} سؤال موسوم ${sec.tag} في الفصول المختارة، والمواصفة بتطلب ${sec.count}.`
+        );
+      }
+    }
+  }
+
+  // ورقة الوحدات بس: مفيش تركيب لغوي ولا ترجمة في كتاب الوحدات، والقراءة قليلة.
+  // بدل ما الورقة تطلع ناقصة، بنحوّل نصيب الأقسام الناقصة لأسئلة من نفس الوحدات
+  // في قسم تعويض واضح الاسم — بنفس درجة القسم الناقص — عشان الورقة تفضل ٣٩ سؤال
+  // و٥١ درجة. مفيش سحب من بره الوحدات، ومفيش دمج في قسم مش بتاعه.
+  const objectiveMarks = (spec.sections ?? [])
+    .filter((sec) => sec.kind === "objective")
+    .reduce((n, sec) => n + sec.count * sec.marksPerQuestion, 0);
+  if (unitsOnly && shortSections.length) {
+    const oneMarkMissing = shortSections.filter((x) => x.marks === 1).reduce((n, x) => n + x.missing, 0);
+    const twoMarkMissing = shortSections.filter((x) => x.marks === 2).reduce((n, x) => n + x.missing, 0);
+    const spare = Object.values(tagPool)
+      .flat()
+      .filter((q) => !used.has(q.id));
+    const spareShuffled = shuffle(dedupByStem(spare), rand);
+    let cursor = 0;
+    const take = (n: number) => {
+      const picked = spareShuffled.slice(cursor, cursor + n);
+      cursor += picked.length;
+      picked.forEach((q) => {
+        used.add(q.id);
+        counts[q.difficulty ?? "متوسط"] += 1;
+      });
+      return picked;
+    };
+    const added: string[] = [];
+    if (oneMarkMissing > 0) {
+      const qs = take(oneMarkMissing);
+      if (qs.length) {
+        paperSections.push({
+          key: "topup-1",
+          label: "تعويض نقص الأقسام — درجة لكل سؤال (من نفس الوحدات)",
+          marksPerQuestion: 1,
+          kind: "objective",
+          required: oneMarkMissing,
+          filled: qs.length,
+          questions: qs,
+        });
+        added.push(`${qs.length} سؤالًا بدرجة`);
+      }
+    }
+    if (twoMarkMissing > 0) {
+      const qs = take(twoMarkMissing);
+      if (qs.length) {
+        paperSections.push({
+          key: "topup-2",
+          label: "تعويض نقص الأقسام — درجتان لكل سؤال (من نفس الوحدات)",
+          marksPerQuestion: 2,
+          kind: "objective",
+          required: twoMarkMissing,
+          filled: qs.length,
+          questions: qs,
+        });
+        added.push(`${qs.length} سؤالًا بدرجتين`);
+      }
+    }
+    if (added.length) {
+      const shortList = shortSections.map((x) => `${x.label.replace(/\s*\(.*\)$/, "")} (ناقص ${x.missing})`).join("، ");
       notes.push(
-        `قسم «${sec.label}» ناقص ${sec.count - picked.length} سؤال: البنك فيه ${picked.length} سؤال موسوم ${sec.tag} في الفصول المختارة، والمواصفة بتطلب ${sec.count}.`
+        `الوحدات المختارة مفيهاش أسئلة في: ${shortList}. عشان الورقة تفضل ${spec.mcqCount} سؤال اختيار و${objectiveMarks} درجة، اتحوّل نصيب الأقسام الناقصة لأسئلة من نفس الوحدات في قسم «تعويض نقص الأقسام»: ${added.join(" و")} — من غير أي سؤال من بره الوحدات المختارة.`
       );
     }
   }
