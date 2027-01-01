@@ -136,6 +136,25 @@ export const essayPool: Record<string, QuizQuestion[]> = {
       }
     ),
     mkEnEssay(
+      "eng-2026-first-essay-q42",
+      "s4",
+      "eng-2026-first",
+      "امتحان الدور الأول ٢٠٢٦",
+      "٤٢",
+      5,
+      "Write a paragraph of six (6) lines on the following topic: \"Actions speak louder than words\"",
+      {
+        modelAnswer:
+          "People usually judge us by what we do, not by what we say, because words are cheap and easy while actions cost time and effort. A friend who promises to help and then disappears teaches us nothing, but a friend who quietly arrives when we need him proves his loyalty without a single promise. In my own life, I trust the people who keep their word in small daily things — coming on time, finishing what they started, apologising when they are wrong — more than the ones who only speak beautifully. The same is true of schools and countries: an institution that says it cares about people but never fixes what is broken shows the opposite. Words can explain a plan, but only actions can prove it. That is why I try to promise less and do more, and why I judge myself by what I finished today, not by what I intended to do.",
+        rubric: [
+          { label: "معالجة الموضوع: الفرق بين الكلام والفعل بأمثلة", max: 2 },
+          { label: "ستة أسطر مترابطة، كل سطر بفكرة", max: 1 },
+          { label: "روابط وأدوات ربط منظمة", max: 1 },
+          { label: "سلامة اللغة والإملاء وتركيب الجملة", max: 1 },
+        ],
+      }
+    ),
+    mkEnEssay(
       "eng-2026-first-essay-q41",
       "s3",
       "eng-2026-first",
