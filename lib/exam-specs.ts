@@ -4,6 +4,8 @@ import { MATH_VERIFIED_PAPERS } from "./content/math-verified-papers";
 import { EN_VERIFIED_PAPERS } from "./content/en-verified-papers";
 import { IT_VERIFIED_PAPERS } from "./content/it-verified-papers";
 import { AR_VERIFIED_PAPERS } from "./content/ar-verified-papers";
+import { AR_MODEL1_PAPERS } from "./content/ar-model1-verified-papers";
+import { AR_MODEL2_PAPERS } from "./content/ar-model2-verified-papers";
 import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
@@ -285,26 +287,36 @@ export function isTrainingPaper(subjectId: ExamSubjectId): boolean {
   return chaptersFor(subjectId).some((c) => c.sections.some((s) => s.pool.some((q) => q.ministry === false)));
 }
 
+/** اسم الورقة في اختيار الفصول: الجزء الأول من عنوان الدرس قبل «— لغة عربية». */
+function arabicPaperTitle(l: Lesson): string {
+  return l.title.split("—")[0].trim() || l.title;
+}
+
 /** فصول الكتاب اللي عندها أسئلة وزارة حقيقية في البنك، مقسّمة على أقسام الكتاب. */
 export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
-  // العربي: الورقة الموثقة (نموذج ٩) بتتقسم على أقسام الورقة نفسها من bookHeading
-  // (قراءة/نصوص/أدب/بلاغة/نحو/تعبير)، مش ببادئة معرّفات الدروس.
+  // العربي: كل ورقة وزارة استرشادية فصل لوحده، وجواه أقسام الورقة نفسها من
+  // bookHeading (قراءة/نصوص/أدب/بلاغة/نحو/تعبير). كده الطالب يختار ورقة كاملة
+  // بـ٤٥ سؤالها، أو يختار أكتر من ورقة فتتسحب الورقة من التلاتة مع بعض.
   if (subjectId === "arabic") {
     const order = ["قراءة", "نصوص", "أدب", "بلاغة", "نحو", "تعبير"];
     const out: Chapter[] = [];
-    for (const lesson of AR_VERIFIED_PAPERS) {
+    for (const lesson of [...AR_VERIFIED_PAPERS, ...AR_MODEL1_PAPERS, ...AR_MODEL2_PAPERS]) {
+      const sections: Chapter["sections"] = [];
       for (const heading of order) {
         const pool = lesson.quiz.filter((q) => (q.bookHeading ?? "") === heading && q.paperEligible !== false);
         if (!pool.length) continue;
-        out.push({
-          id: `ar-verified-${heading}`,
-          title: heading,
-          group: lesson.title,
-          sections: [{ id: `${lesson.id}-${heading}`, title: `${lesson.title} — ${heading}`, page: "", pool }],
-          total: pool.length,
-          eligible: pool.length,
-        });
+        sections.push({ id: `${lesson.id}-${heading}`, title: heading, page: "", pool });
       }
+      if (!sections.length) continue;
+      out.push({
+        id: lesson.id,
+        title: arabicPaperTitle(lesson),
+        group: lesson.group ?? "",
+        sections,
+        total: sections.reduce((n, s) => n + s.pool.length, 0),
+        eligible: sections.reduce((n, s) => n + s.pool.filter((q) => q.paperEligible !== false).length, 0),
+        sourceNote: lesson.sourceNote,
+      });
     }
     return out;
   }
