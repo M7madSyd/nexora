@@ -6,7 +6,7 @@ import { IT_VERIFIED_PAPERS } from "./content/it-verified-papers";
 import { AR_VERIFIED_PAPERS } from "./content/ar-verified-papers";
 import { AR_MODEL1_PAPERS } from "./content/ar-model1-verified-papers";
 import { AR_MODEL2_PAPERS } from "./content/ar-model2-verified-papers";
-import { mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
+import { getSubject, mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
 import type { Lesson, QuizQuestion } from "./content/types";
 
 /**
@@ -170,8 +170,11 @@ export const PAPER_SPECS: Record<ExamSubjectId, PaperSpec> = {
     marksSplit: { mcq: 51, essay: 9 },
     difficulty: null,
     specNote:
-      "المواصفة: ٤٢ سؤالًا (٣٩ اختيار من متعدد + ٣ أسئلة مقالية)، ٦٠ درجة (٥١ للاختيار و٩ للمقالي). المصدر: نفس تغطية مواصفات الوزارة بتاريخ ٢٧ يونيو ٢٠٢٦. الورقة بتتعرض بأقسامها بالترتيب الرسمي، والأقسام المقالية مكتوبة على الورقة إنها مش متاحة لحد ما أسئلتها توصل.",
+      "المواصفة: ٤٢ سؤالًا (٣٩ اختيار من متعدد + ٣ أسئلة مقالية)، ٦٠ درجة (٥١ للاختيار و٩ للمقالي). المصدر: نفس تغطية مواصفات الوزارة بتاريخ ٢٧ يونيو ٢٠٢٦. الورقة بتتعرض بأقسامها بالترتيب الرسمي، والأقسام المقالية مكتوبة على الورقة إنها مش متاحة لحد ما أسئلتها توصل. فصول الوحدات أسئلتها من كتاب الوزارة (تدريب على الوحدة)، وفصول النماذج أسئلة وزارة حقيقية.",
     difficultyNote: "توزيع الصعوبة للغة الإنجليزية مش منشور في المصدر المتاح، فمفيش نسبة مستهدفة هنا.",
+    // فصول الإنجليزي بقت وحدات الكتاب + القصة + النموذجين الوزاريين، فسؤال الوحدة
+    // مش «سؤال وزارة» — النص اللي بيتعرض في اختيار الفصول بيتغير معاه.
+    questionLabel: "سؤال",
     specSource: "https://www.youm7.com/story/2026/6/27/عدد-الأسئلة-وتوزيع-درجات-مواد-المجموع-بالثانوية-العامة-استعدادا-لأمتحان/7462563",
     sections: [
       { key: "s1", label: "Section 1 — objective (1 mark)", count: 27, marksPerQuestion: 1, kind: "objective" },
@@ -318,6 +321,31 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
         sourceNote: lesson.sourceNote,
       });
     }
+    return out;
+  }
+  // الإنجليزي: فصول الورقة = وحدات الكتاب (١–١٢) + القصة + النموذجين الوزاريين.
+  // قبل كده كان المتاح ورقتين الوزارة بس، فمكانش ينفع الطالب يختار «الوحدات ١–٦»
+  // ولا أي وحدة بعينها زي باقي المواد (طلب محمد، ١ يناير ٢٠٢٧).
+  if (subjectId === "english") {
+    const out: Chapter[] = [];
+    const add = (l: Lesson, group: string, title?: string) => {
+      const pool = l.quiz.filter((q) => q.paperEligible !== false);
+      if (!pool.length) return;
+      const clean = (title ?? l.title).trim();
+      out.push({
+        id: l.id,
+        title: clean,
+        group,
+        sections: [{ id: l.id, title: clean.replace(/^Unit \d+:\s*/, ""), page: "", pool }],
+        total: l.quiz.length,
+        eligible: pool.length,
+        sourceNote: l.sourceNote,
+      });
+    };
+    const lessons = getSubject("english")?.lessons ?? [];
+    for (const l of lessons) if (/^book-unit\d+$/.test(l.id)) add(l, "📘 وحدات الكتاب (Units 1-12)");
+    for (const l of lessons) if (/^monte-cristo-/.test(l.id)) add(l, "📖 القصة: Count of Monte Cristo");
+    for (const l of EN_VERIFIED_PAPERS) add(l, "🧪 نماذج الوزارة الاسترشادية ٢٠٢٦");
     return out;
   }
   const prefix =

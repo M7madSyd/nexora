@@ -238,10 +238,16 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
   }
 
   const paperSections: PaperSection[] = specSections.map((sec) => {
+    // المقالي: لو أسئلة المادة معلّمة بمفتاح القسم (essaySectionKey) بيتسحب من قسمها هي بس،
+    // عشان سؤال التعبير ميتكررش ولا يقع في القسم الغلط. المواد اللي مش معلّمة
+    // (فيزياء/كيمياء/رياضة) بتفضل على نفس السحب القديم من الپول كله.
+    const essayAll = essayPool[subjectId] ?? [];
+    const essayKeyed = essayAll.filter((q) => q.essaySectionKey === sec.key);
+    const essaySource = essayKeyed.length ? essayKeyed : essayAll;
     const qs =
       sec.kind === "objective"
         ? shuffle(bucket[sec.key] ?? [], rand)
-        : shuffle(essayPool[subjectId] ?? [], rand).slice(0, sec.count);
+        : shuffle(essaySource, rand).slice(0, sec.count);
     return {
       key: sec.key,
       label: sec.label,

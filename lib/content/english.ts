@@ -2787,7 +2787,7 @@ const englishAll: Subject = {
 
 export const english: Subject = {
   ...englishAll,
-  description: "كتاب الوزارة: Units 1-6 + القصة — الترم الأول 2026/2027",
+  description: "كتاب الوزارة: Units 1–12 + القصة + نماذج الوزارة — ٢٠٢٦/٢٠٢٧",
   lessons: [
     ...bookTerm1Units,
     ...bookTerm2Units,

@@ -30,7 +30,84 @@ const mk = (
   paperEligible: false,
 });
 
+/**
+ * سؤال مقالي إنجليزي من النموذج الوزاري. مفيش صورة للسؤال (النص مطبوع)،
+ * والإجابة النموذجية مكتوبة على المنصة لأن الوزارة مش بتطبع إجابة للمقالي.
+ */
+const mkEnEssay = (
+  id: string,
+  sectionKey: string,
+  qno: string,
+  marks: number,
+  prompt: string,
+  graded: { modelAnswer: string; rubric: { label: string; max: number }[] }
+): QuizQuestion => ({
+  id,
+  question: prompt,
+  essayText: prompt,
+  modelAnswer: graded.modelAnswer,
+  rubric: graded.rubric,
+  options: [],
+  correctIndex: -1,
+  explanation: "",
+  figures: [],
+  source: `وزارة التربية والتعليم — إنجليزي، النموذج الاسترشادي ٢٠٢٦ (نموذج ١)، سؤال ${qno} (${marks} درجات)`,
+  note: "إجابة نموذجية مكتوبة على المنصة (الوزارة مش بتطبع إجابة للمقالي). بيتصحح بالذكاء الاصطناعي على البنود، والدرجة النهائية عند المستر.",
+  ministry: true,
+  paperEligible: false,
+  essaySectionKey: sectionKey,
+});
+
 export const essayPool: Record<string, QuizQuestion[]> = {
+  english: [
+    mkEnEssay(
+      "eng-model1-essay-q40",
+      "s3",
+      "٤٠",
+      2,
+      "Compare Edmond's hope with Fernand's jealousy. How do these two emotions lead to conflict? Give two points.",
+      {
+        modelAnswer:
+          "Edmond's hope is what keeps him alive: even inside the Château d'If he believes he will be free and see Mercédès again, and that hope is the reason he works with Faria, learns everything the old man teaches him and plans the escape. Fernand's jealousy goes the other way: he is jealous of Edmond's happiness with Mercédès, so he writes the letter that sends Edmond to prison and then marries Mercédès himself. The conflict starts when the two emotions meet: Edmond's hope brings him back free and rich, and Fernand's jealousy has already destroyed his life, so Edmond returns to take his revenge on Fernand.",
+        rubric: [
+          { label: "وصف أمل إدموند بدليل من القصة (السجن، فرار، عودة)", max: 1 },
+          { label: "وصف غيرة فرناند وإزاي خلقت الصراع (الوشاية والخيانة)", max: 1 },
+        ],
+      }
+    ),
+    mkEnEssay(
+      "eng-model1-essay-q41",
+      "s3",
+      "٤١",
+      2,
+      "How do you think the promise of great wealth can motivate someone to survive hardships? Give two reasons.",
+      {
+        modelAnswer:
+          "First, the promise of a treasure gives the prisoner a clear goal to live for: Edmond stops waiting for death and starts planning his escape with Faria because he knows the treasure of Monte Cristo is waiting for him. Second, wealth promises power and justice: Edmond believes that money will let him reward the people who were good to him, like old Morrel, and punish the people who destroyed him, so he endures the hardship because he is sure it is not the end of his story. Wealth by itself does not make anyone better — Danglars and Caderousse are ruined by it — but for Edmond the promise of it turns his suffering into a plan.",
+        rubric: [
+          { label: "سبب أول واضح ومترابط (هدف يخليه يستحمل)", max: 1 },
+          { label: "سبب تاني واضح ومترابط (قوة/عدل/أمل في المستقبل)", max: 1 },
+        ],
+      }
+    ),
+    mkEnEssay(
+      "eng-model1-essay-q42",
+      "s4",
+      "٤٢",
+      5,
+      "Write a six-line body paragraph about the factors that motivate you to overcome challenges in your life.",
+      {
+        modelAnswer:
+          "My family is the first factor that pushes me to face difficulties, because I know that my success will make their life easier and that they believe in me. A clear goal also keeps me going: when I know exactly what I want to reach, a hard day looks small compared with the result. Faith and self-confidence help me as well, since they remind me that I have already survived worse days. In addition, the support of a good friend or a teacher gives me the courage to ask for help instead of giving up. Finally, the memory of a past success proves to me that difficulty is temporary and that effort is never wasted. All these factors work together to turn a challenge from a reason to stop into a reason to continue.",
+        rubric: [
+          { label: "معالجة الموضوع: عوامل حقيقية ومترابطة مع حياة الطالب", max: 2 },
+          { label: "ستة أسطر مترابطة، كل سطر بفكرة", max: 1 },
+          { label: "روابط وأدوات ربط منظمة (also, in addition, finally)", max: 1 },
+          { label: "سلامة اللغة والإملاء وتركيب الجملة", max: 1 },
+        ],
+      }
+    ),
+  ],
   physics: [
     mk("phys-model1-essay-q45", "فيزياء", "١", "٤٥", "/qbank/essays/phys_model1_q45.png", 2, "مولد تيار متردد يتكون من ملف مستطيل طوله 26 cm وعرضه 21 cm وعدد لفاته 200 لفة، يدور بتردد 1800 دورة في الدقيقة في مجال مغناطيسي منتظم كثافة فيضه 0.06 T. احسب القوة الدافعة الكهربية المستحثة اللحظية المتولدة بعد مرور ثلث الزمن الدوري من وضع الصفر.",
     {

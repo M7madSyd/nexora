@@ -34,10 +34,14 @@ function modelRow(p: (typeof modelPapers)[number]): PaperRow {
   };
 }
 
-function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
+function drawRow(
+  subjectId: ExamSubjectId,
+  title: string,
+  opts?: { chapterIds?: string[]; href?: string; note?: string },
+): PaperRow {
   const spec = PAPER_SPECS[subjectId];
   // الأرقام المعروضة هي اللي الطالب بيشوفها فعلًا من البنك، مش أرقام المواصفة.
-  const chapters = chaptersFor(subjectId).map((c) => c.id);
+  const chapters = opts?.chapterIds ?? chaptersFor(subjectId).map((c) => c.id);
   const draw = drawPaper(subjectId, chapters, "exams-index");
   const items = draw.sections.reduce((n, sec) => n + sec.questions.length, 0);
   const autoItems = draw.sections.reduce((n, sec) => n + sec.questions.filter((it) => it.correctIndex >= 0).length, 0);
@@ -47,15 +51,16 @@ function drawRow(subjectId: ExamSubjectId, title: string): PaperRow {
   );
   const specQs = spec.sections ? spec.sections.reduce((n, sec) => n + sec.count, 0) : spec.mcqCount + spec.essayCount;
   return {
-    href: `/exams/${subjectId}/comprehensive`,
+    href: opts?.href ?? `/exams/${subjectId}/comprehensive`,
     title,
     meta: `${items} سؤال • ${displayTotalMarks(spec)} درجة${
       essayMarksCounted(spec) ? "" : ` (المقالي ${essayMarksOf(spec)} مش محسوبة)`
     } • الآلي ${autoItems} سؤال (${autoMarks} درجة)`,
     note:
-      items < specQs
+      opts?.note ??
+      (items < specQs
         ? `على المواصفة ${specQs} سؤالًا • ${displayTotalMarks(spec)} درجة — الناقص مطبوع على الورقة نفسها`
-        : undefined,
+        : undefined),
     tag: "سحب",
   };
 }
@@ -102,7 +107,15 @@ const PAPER_GROUPS: PaperGroup[] = [
         note: "ورقة تدريب على الوحدات ١–٦ بس — مش ورقة وزارة، ومفيش أي سؤال من الوحدات ٧–١٢",
         tag: "تدريب",
       },
+      // الورقة اللي بتتسحب فعليًا من فصول الإنجليزي (الوحدات ١–١٢ + القصة + النموذجين)
+      drawRow("english", "الإنجليزي — امتحان شامل على مواصفة ٢٠٢٦"),
       byId("english-2026-model1") ? modelRow(byId("english-2026-model1")!) : null,
+      // النموذج التاني مكانش مذكور في «أوراق كل مادة» مع إنه موجود في اختيار فصول الشامل.
+      drawRow("english", "إنجليزي — النموذج الوزاري الإرشادي ٢٠٢٦ (نموذج ٢)", {
+        chapterIds: ["eng-model-2026-2"],
+        href: "/exams/english/comprehensive?chapters=eng-model-2026-2",
+        note: "نموذج الوزارة التاني: ٣٦ سؤال اختيار من متعدد (النموذج الأول فيه ٣٨). المقالي التلاتة من النموذج الأول.",
+      }),
     ].filter((r): r is PaperRow => Boolean(r)),
   },
   {

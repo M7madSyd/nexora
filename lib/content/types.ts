@@ -51,6 +51,12 @@ export type QuizQuestion = {
   optionMarkers?: string[];
   /** نوع الورقة اللي السؤال ده بيتبني فيها: ورقة على مواصفة الوزارة، ولا تدريب اختيار من متعدد */
   paperKind?: "ministry" | "practice_mcq";
+  /**
+   * للسؤال المقالي: مفتاح القسم اللي بيتسحب فيه (زي "s3" أو "s4").
+   * بيستخدم لما الورقة فيها أكتر من قسم مقالي بدرجات مختلفة، عشان سؤال التعبير
+   * ميجيش في قسم المقالي القصير بالعكس. لو مش موجود، السحب القديم زي ما هو.
+   */
+  essaySectionKey?: string;
 };
 
 export type ReviewSection = { heading: string; points: string[] };

@@ -513,6 +513,11 @@ export default function ComprehensiveExam({
                 )}
                 <p className="text-[var(--good)]">✓ الصح: <Inline text={optionLabel(m, m.correctIndex)} /></p>
                 <AnswerKeyBlock q={m} />
+                {m.explanation ? (
+                  <p className="mt-1 text-[var(--text-dim)] whitespace-pre-line" style={{ unicodeBidi: "plaintext" }}>
+                    <Inline text={m.explanation} />
+                  </p>
+                ) : null}
                 <SourceLine q={m} />
               </div>
             );
