@@ -384,64 +384,45 @@ function drawTagged(
   }
 
   // ورقة الوحدات بس: مفيش تركيب لغوي ولا ترجمة في كتاب الوحدات، والقراءة قليلة.
-  // بدل ما الورقة تطلع ناقصة، بنحوّل نصيب الأقسام الناقصة لأسئلة من نفس الوحدات
-  // في قسم تعويض واضح الاسم — بنفس درجة القسم الناقص — عشان الورقة تفضل ٣٩ سؤال
-  // و٥١ درجة. مفيش سحب من بره الوحدات، ومفيش دمج في قسم مش بتاعه.
+  // القاعدة (محمد، ١ يناير): الامتحان الشامل لازم يطلع ورقة كاملة — فالقسم الناقص
+  // بيتكمّل من بنك الإنجليزي كله (أوراق الوزارة)، بنفس اسم القسم ونسبته، والورقة
+  // بتقول بوضوح أنهي أقسام اتكمّلت من بره الوحدات. مفيش خلط صامت.
   const objectiveMarks = (spec.sections ?? [])
     .filter((sec) => sec.kind === "objective")
     .reduce((n, sec) => n + sec.count * sec.marksPerQuestion, 0);
+  const completedFromPapers: { label: string; added: number }[] = [];
   if (unitsOnly && shortSections.length) {
-    const oneMarkMissing = shortSections.filter((x) => x.marks === 1).reduce((n, x) => n + x.missing, 0);
-    const twoMarkMissing = shortSections.filter((x) => x.marks === 2).reduce((n, x) => n + x.missing, 0);
-    const spare = Object.values(tagPool)
-      .flat()
-      .filter((q) => !used.has(q.id));
-    const spareShuffled = shuffle(dedupByStem(spare), rand);
-    let cursor = 0;
-    const take = (n: number) => {
-      const picked = spareShuffled.slice(cursor, cursor + n);
-      cursor += picked.length;
-      picked.forEach((q) => {
+    const globalTagPool: Record<string, QuizQuestion[]> = {};
+    for (const c of chaptersFor(subjectId)) {
+      for (const sec of c.sections) {
+        for (const q of sec.pool) {
+          if (q.paperEligible === false) continue;
+          const tag = (q.bookHeading ?? "").trim();
+          if (!tag) continue;
+          (globalTagPool[tag] ??= []).push(q);
+        }
+      }
+    }
+    for (const tag of Object.keys(globalTagPool)) globalTagPool[tag] = dedupByStem(globalTagPool[tag]);
+    for (const sec of spec.sections ?? []) {
+      if (sec.kind !== "objective" || !sec.tag) continue;
+      const paperSection = paperSections.find((x) => x.key === sec.key);
+      if (!paperSection || paperSection.filled >= sec.count) continue;
+      const gap = sec.count - paperSection.filled;
+      const extra = shuffle((globalTagPool[sec.tag] ?? []).filter((q) => !used.has(q.id)), rand).slice(0, gap);
+      extra.forEach((q) => {
         used.add(q.id);
         counts[q.difficulty ?? "متوسط"] += 1;
       });
-      return picked;
-    };
-    const added: string[] = [];
-    if (oneMarkMissing > 0) {
-      const qs = take(oneMarkMissing);
-      if (qs.length) {
-        paperSections.push({
-          key: "topup-1",
-          label: "تعويض نقص الأقسام — درجة لكل سؤال (من نفس الوحدات)",
-          marksPerQuestion: 1,
-          kind: "objective",
-          required: oneMarkMissing,
-          filled: qs.length,
-          questions: qs,
-        });
-        added.push(`${qs.length} سؤالًا بدرجة`);
-      }
+      paperSection.questions = [...paperSection.questions, ...extra];
+      paperSection.filled = paperSection.questions.length;
+      if (extra.length) completedFromPapers.push({ label: sec.label.replace(/\s*\(.*\)$/, ""), added: extra.length });
     }
-    if (twoMarkMissing > 0) {
-      const qs = take(twoMarkMissing);
-      if (qs.length) {
-        paperSections.push({
-          key: "topup-2",
-          label: "تعويض نقص الأقسام — درجتان لكل سؤال (من نفس الوحدات)",
-          marksPerQuestion: 2,
-          kind: "objective",
-          required: twoMarkMissing,
-          filled: qs.length,
-          questions: qs,
-        });
-        added.push(`${qs.length} سؤالًا بدرجتين`);
-      }
-    }
-    if (added.length) {
-      const shortList = shortSections.map((x) => `${x.label.replace(/\s*\(.*\)$/, "")} (ناقص ${x.missing})`).join("، ");
+    if (completedFromPapers.length) {
       notes.push(
-        `الوحدات المختارة مفيهاش أسئلة في: ${shortList}. عشان الورقة تفضل ${spec.mcqCount} سؤال اختيار و${objectiveMarks} درجة، اتحوّل نصيب الأقسام الناقصة لأسئلة من نفس الوحدات في قسم «تعويض نقص الأقسام»: ${added.join(" و")} — من غير أي سؤال من بره الوحدات المختارة.`
+        `أقسام اتكمّلت من بنك أوراق الوزارة (مش من الوحدات المختارة): ${completedFromPapers
+          .map((x) => `${x.label} (+${x.added})`)
+          .join("، ")}. الوحدات المختارة مفيهاش أسئلة كفاية في الأقسام دي، فاتكمّلت من أوراق الوزارة عشان الورقة تطلع ${spec.mcqCount} سؤال اختيار و${objectiveMarks} درجة.`
       );
     }
   }
