@@ -108,8 +108,8 @@ export default function HomeTeaser() {
   }
 
   return (
-    <section className="card p-4 md:p-5 mb-6" aria-label="تيزر المنصة">
-      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 md:max-w-[720px] md:mx-auto">
+    <section className="card p-4 md:p-5 mb-6 md:max-w-[720px] md:mx-auto" aria-label="تيزر المنصة">
+      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
         <div className="mx-auto md:mx-0 w-[180px] sm:w-[200px] md:w-[240px] shrink-0">
           <div className="relative rounded-xl overflow-hidden bg-black aspect-[9/16]">
             <video
