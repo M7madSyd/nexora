@@ -37,6 +37,7 @@ const mk = (
 const mkEnEssay = (
   id: string,
   sectionKey: string,
+  paperId: string,
   paper: string,
   qno: string,
   marks: number,
@@ -57,6 +58,7 @@ const mkEnEssay = (
   ministry: true,
   paperEligible: false,
   essaySectionKey: sectionKey,
+  essayPaperId: paperId,
 });
 
 export const essayPool: Record<string, QuizQuestion[]> = {
@@ -64,6 +66,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q40",
       "s3",
+      "eng-model-2026-1",
       "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤٠",
       2,
@@ -80,6 +83,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q41",
       "s3",
+      "eng-model-2026-1",
       "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤١",
       2,
@@ -96,6 +100,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q42",
       "s4",
+      "eng-model-2026-1",
       "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤٢",
       5,
@@ -116,6 +121,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-2026-first-essay-q40",
       "s3",
+      "eng-2026-first",
       "امتحان الدور الأول ٢٠٢٦",
       "٤٠",
       2,
@@ -132,6 +138,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-2026-first-essay-q41",
       "s3",
+      "eng-2026-first",
       "امتحان الدور الأول ٢٠٢٦",
       "٤١",
       2,

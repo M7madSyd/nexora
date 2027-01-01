@@ -242,8 +242,10 @@ export function drawPaper(subjectId: ExamSubjectId, chapterIds: string[], seed: 
     // عشان سؤال التعبير ميتكررش ولا يقع في القسم الغلط. المواد اللي مش معلّمة
     // (فيزياء/كيمياء/رياضة) بتفضل على نفس السحب القديم من الپول كله.
     const essayAll = essayPool[subjectId] ?? [];
-    const essayKeyed = essayAll.filter((q) => q.essaySectionKey === sec.key);
-    const essaySource = essayKeyed.length ? essayKeyed : essayAll;
+    const bySection = essayAll.filter((q) => q.essaySectionKey === sec.key);
+    // لو الطالب اختار ورقة معيّنة، مقاليها هي اللي بيتسحب الأول
+    const inSelected = bySection.filter((q) => !q.essayPaperId || chapterIds.includes(q.essayPaperId));
+    const essaySource = inSelected.length ? inSelected : bySection.length ? bySection : essayAll;
     const qs =
       sec.kind === "objective"
         ? shuffle(bucket[sec.key] ?? [], rand)

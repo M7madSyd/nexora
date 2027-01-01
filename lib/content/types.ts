@@ -57,6 +57,12 @@ export type QuizQuestion = {
    * ميجيش في قسم المقالي القصير بالعكس. لو مش موجود، السحب القديم زي ما هو.
    */
   essaySectionKey?: string;
+  /**
+   * معرّف الورقة اللي السؤال المقالي بتاعها (زي "eng-2026-first"). لو الطالب
+   * اختار ورقة معيّنة، المقالي بيتسحب من نفس الورقة الأول، وبعدين يرجع لباقي
+   * البنك لو الورقة دي مفيهاش سؤال في القسم ده.
+   */
+  essayPaperId?: string;
 };
 
 export type ReviewSection = { heading: string; points: string[] };
