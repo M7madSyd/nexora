@@ -414,11 +414,10 @@ function taggedCanFill(subjectId: ExamSubjectId, chapterIds: string[], spec: (ty
     }
   }
   for (const tag of Object.keys(tagPool)) tagPool[tag] = dedupByStem(tagPool[tag]);
-  const needed = (spec.sections ?? []).filter((s) => s.kind === "objective").reduce((n, s) => n + s.count, 0);
-  const filled = (spec.sections ?? [])
-    .filter((s) => s.kind === "objective")
-    .reduce((n, s) => n + Math.min(s.count, (tagPool[s.tag ?? ""] ?? []).length), 0);
-  return filled >= Math.min(needed, spec.mcqCount);
+  // بنسحب قسم بقسم لو الفصول المختارة فيها أسئلة موسومة كفاية (نص الورقة على الأقل).
+  // لو الوسوم قليلة (زي القصة لوحدها) بنرجع للسحب النسبي.
+  const tagged = Object.values(tagPool).reduce((n, arr) => n + arr.length, 0);
+  return tagged >= Math.ceil(spec.mcqCount / 2);
 }
 
 /**

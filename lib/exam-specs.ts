@@ -7,6 +7,7 @@ import { AR_VERIFIED_PAPERS } from "./content/ar-verified-papers";
 import { AR_MODEL1_PAPERS } from "./content/ar-model1-verified-papers";
 import { AR_MODEL2_PAPERS } from "./content/ar-model2-verified-papers";
 import { getSubject, mathAppliedLessons, mathPureBookLessons, MATH_GROUPS } from "./content";
+import { EN_UNIT_SKILL } from "./content/en-unit-skill-tags";
 import type { Lesson, QuizQuestion } from "./content/types";
 
 /**
@@ -352,8 +353,15 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
       writing: "التعبير (Writing)",
     };
     const TAG_ORDER = ["vocabulary", "grammar", "reading", "rewriting", "translation", "novel", "writing"];
+    // أسئلة وحدات الكتاب مش موسومة جوه البنك، والوسم جاي في خريطة منفصلة بالـid.
+    // بنضيف الوسم وقت بناء الفصول (نسخة جديدة من السؤال، مش تعديل للبنك).
+    const withSkill = (q: QuizQuestion): QuizQuestion => {
+      if ((q.bookHeading ?? "").trim()) return q;
+      const skill = EN_UNIT_SKILL[q.id];
+      return skill ? { ...q, bookHeading: skill } : q;
+    };
     const add = (l: Lesson, group: string, title?: string) => {
-      const pool = l.quiz.filter((q) => q.paperEligible !== false);
+      const pool = l.quiz.map(withSkill).filter((q) => q.paperEligible !== false);
       if (!pool.length) return;
       const clean = (title ?? l.title).trim();
       const tags = [...new Set(pool.map((q) => (q.bookHeading ?? "").trim()).filter(Boolean))];
