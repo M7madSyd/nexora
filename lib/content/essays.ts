@@ -37,6 +37,7 @@ const mk = (
 const mkEnEssay = (
   id: string,
   sectionKey: string,
+  paper: string,
   qno: string,
   marks: number,
   prompt: string,
@@ -51,7 +52,7 @@ const mkEnEssay = (
   correctIndex: -1,
   explanation: "",
   figures: [],
-  source: `وزارة التربية والتعليم — إنجليزي، النموذج الاسترشادي ٢٠٢٦ (نموذج ١)، سؤال ${qno} (${marks} درجات)`,
+  source: `وزارة التربية والتعليم — إنجليزي، ${paper}، سؤال ${qno} (${marks} درجات)`,
   note: "إجابة نموذجية مكتوبة على المنصة (الوزارة مش بتطبع إجابة للمقالي). بيتصحح بالذكاء الاصطناعي على البنود، والدرجة النهائية عند المستر.",
   ministry: true,
   paperEligible: false,
@@ -63,6 +64,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q40",
       "s3",
+      "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤٠",
       2,
       "Compare Edmond's hope with Fernand's jealousy. How do these two emotions lead to conflict? Give two points.",
@@ -78,6 +80,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q41",
       "s3",
+      "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤١",
       2,
       "How do you think the promise of great wealth can motivate someone to survive hardships? Give two reasons.",
@@ -93,6 +96,7 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-model1-essay-q42",
       "s4",
+      "النموذج الاسترشادي ٢٠٢٦ (نموذج ١)",
       "٤٢",
       5,
       "Write a six-line body paragraph about the factors that motivate you to overcome challenges in your life.",
@@ -112,7 +116,8 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-2026-first-essay-q40",
       "s3",
-      "٤٠ (٢٠٢٦)",
+      "امتحان الدور الأول ٢٠٢٦",
+      "٤٠",
       2,
       "Why did Faria share the secret of the treasure with Edmond and how did the treasure change Edmond's life?",
       {
@@ -127,7 +132,8 @@ export const essayPool: Record<string, QuizQuestion[]> = {
     mkEnEssay(
       "eng-2026-first-essay-q41",
       "s3",
-      "٤١ (٢٠٢٦)",
+      "امتحان الدور الأول ٢٠٢٦",
+      "٤١",
       2,
       "Dantès achieved his goals by wearing different masks. Mention two masks and how they helped him.",
       {
