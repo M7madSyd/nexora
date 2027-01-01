@@ -2,6 +2,7 @@ import Link from "@/components/HardLink";
 import Icon, { SUBJECT_ICONS } from "@/components/Icon";
 import HomeProgress from "@/components/HomeProgress";
 import TutorEntry from "@/components/TutorEntry";
+import HomeTeaser from "@/components/HomeTeaser";
 import { subjects, totalQuestions } from "@/lib/content";
 
 export default function Home() {
@@ -28,6 +29,8 @@ export default function Home() {
       </form>
 
       <HomeProgress subjects={lightSubjects} />
+
+      <HomeTeaser />
 
       <h2 className="font-black text-lg mb-3 flex items-center gap-2"><Icon name="subjects" size={20} /> المواد الدراسية</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
