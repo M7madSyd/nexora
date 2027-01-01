@@ -292,7 +292,7 @@ export default function ComprehensiveExam({
                   <span className="block text-[10px]">
                     {sec.filled === 0
                       ? "مش متاح لحد الآن — القسم ده مش داخل في الدرجة"
-                      : "معروض للتدريب — مش بيتصحح آليًا ومش داخل في الدرجة"}
+                      : "بيتصحح تلقائيًا بالذكاء الاصطناعي بعد التسليم — وفيه زرار «تظلم»"}
                   </span>
                 ) : null}
               </td>
