@@ -67,7 +67,7 @@ export default function HomeTeaser() {
           io.disconnect();
         }
       },
-      { rootMargin: "400px 0px" }
+      { rootMargin: "100px 0px", threshold: 0.25 }
     );
     io.observe(el);
     return () => io.disconnect();
