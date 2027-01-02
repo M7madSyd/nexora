@@ -400,8 +400,8 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     for (const l of lessons) if (/^monte-cristo-/.test(l.id)) add(l, "📖 القصة: Count of Monte Cristo");
     for (const l of EN_VERIFIED_PAPERS) {
       // ورقة وزارة فيها أسئلة قراءة من غير قطعها = ورقة ناقصة. مش بنعرضها في الاختيار
-      // لحد ما نصوص قطعها تتوصل (الدور الأول ٢٠٢٦ دلوقتي كده)، بدل ما الطالب يفتح
-      // ورقة ٢٣ سؤال ويحسبها ٣٩.
+      // لحد ما نصوص قطعها تتوصل، بدل ما الطالب يفتح ورقة ناقصة ويحسبها ٣٩.
+      // (الدور الأول ٢٠٢٦ كان كده، وقطعته اتوصلت من ورقة الامتحان في ٢ يناير.)
       const readingQs = l.quiz.filter((q) => (q.bookHeading ?? "").trim() === "reading");
       const servableReading = readingQs.filter((q) => !!q.passage);
       if (readingQs.length && !servableReading.length) continue;

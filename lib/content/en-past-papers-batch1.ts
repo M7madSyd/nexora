@@ -5,6 +5,22 @@ import type { Lesson } from "./types";
 // كل سؤال معاه شرح قصير: ليه الإجابة صح وليه الخيار المغري مش صح.
 // bookHeading = وسم القسم (vocabulary / grammar / reading / rewriting / translation / novel / writing).
 
+// قطعتا القراءة في امتحان الدور الأول ٢٠٢٦ — منسوختين من ورقة الامتحان نفسها
+// (PDF الامتحان، ص١–٣) بفواصل الفقرات زي ما هي مطبوعة، لأن أسئلة زي «الفقرة الأولى»
+// و«الفقرة الثانية» مش بتنفع من غير الفواصل. الأسئلة اللي بتسأل عليهم: q12–q19
+// (قطعة العصفور) وq20–q27 (قطعة العوالم المجهولة).
+const PASSAGE_2026_SPARROW =
+  "The old olive tree at the end of our lane was a testament to the generosity of strangers. Its twisted roots pushed through the dry, cracked soil like the fingers of a tired giant, and for years, I’d pass it without a second glance. Then came the summer, the stream dried up. The birds, usually a riot of song in the early morning, fell silent. I found a small sparrow, beak open and eyes clouded, lying in the dust beneath the tree’s thin shade.\n\n" +
+  "It felt like a small, foolish gesture. I filled the chipped lid of a terracotta pot with cool water and set it at the base of the roots. Then, I added a handful of breadcrumbs. The next day, the water was gone. So, I did it again and again.\n\n" +
+  "A week later, the sparrow was back, fluttering nervously from a low-hanging branch. It dipped its beak into the lid, took a quick drink, and vanished. I smiled, a tiny victory in a dry, silent world.\n\n" +
+  "That was the spring of the sparrow, the summer of the doves. By autumn, my small offering had become a daily ritual, and the old olive tree had become an oasis. A family of doves bustled softly in its upper branches. A pair of squirrels quarreled over the scattered seeds.\n\n" +
+  "But the true fruit came the following spring. One morning, a soft bump landed by my foot—a small, ripe olive. I looked up. The tree, which had been barren for as long as I could remember, was heavy with a new crop, a gift for the tiny, faithful flock gathered in its branches. A simple, consistent kindness had not only nourished the weary but had revived the tree itself.";
+
+const PASSAGE_2026_UNKNOWN_WORLDS =
+  "Unknown worlds begin where our familiar knowledge ends. They may be distant planets cloaked in storms, deep oceans where light disappears, or hidden corners within our own cities and minds. What makes such places “unknown” is not only their remoteness but the limits of our perspective. We move through life guided by maps drawn from habit, and when their edges blur, curiosity must become our compass. In these uncertain spaces, ordinary rules shift: gravity may feel strange, time may stretch or shrink, and even languages—human or animal—whisper with secrets we do not yet understand. The first step toward understanding is always careful observation: listening before speaking, watching before acting, measuring before concluding. Gradually, patterns begin to form, like stars arranging themselves into constellations in the patient night sky.\n\n" +
+  "Yet unknown worlds are never empty. They hold their own histories, inhabitants, and fragile balances that existed long before we arrived. Exploration, therefore, is not only a technical venture but a moral one. We depend on tools—submersibles, telescopes, sensors, and models—but we must also bring humility. Entering a new realm means risking misunderstanding, or worse, harming what we barely comprehend. Responsible explorers ask important questions: Who already lives here? What changes when we intervene? How can we ensure we leave it better than we found it?\n\n" +
+  "In the end, discovery often begins with surprise but grows into connection. A new species can illuminate an old mystery; a neglected neighborhood can revive a forgotten story; a fresh idea can inspire innovations that serve many. Unknown worlds expand our imagination not by proving humanity’s control over everything, but by reminding us how much there is still to learn. When we accept uncertainty, we open ourselves to wonder—and when wonder guides us, the unknown becomes not a place of fear, but of belonging and understanding.";
+
 export const EN_PAST_PAPERS_B1: Lesson[] = [
   {
     id: "eng-model-2026-1",
@@ -1171,7 +1187,8 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q12",
-        question: "$65",
+        passage: PASSAGE_2026_SPARROW,
+        question: "The suitable title of the passage is “.............”.",
         options: ["The dying dove", "The fruit of kindness", "Birds’ morning rituals", "From fertile to barren"],
         correctIndex: 1,
         explanation: "العنوان الأنسب «The fruit of kindness» لأنه بيجمع الفكرة (اللطف اللي رجع بالثمر). «From fertile to barren» بيوصف حالة الشجرة قبل التحول مش الفكرة العامة.",
@@ -1184,6 +1201,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q13",
+        passage: PASSAGE_2026_SPARROW,
         question: "After finding the sparrow, the narrator ............. .",
         options: ["searched for the sparrow’s family to reunite them", "moved the sparrow into the shade of the olive tree", "filled a pot lid with water and added breadcrumbs", "began a daily ritual of watering the tree’s roots"],
         correctIndex: 2,
@@ -1197,6 +1215,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q14",
+        passage: PASSAGE_2026_SPARROW,
         question: "The sentence that summarizes the first paragraph is ............. .",
         options: ["the narrator explains how the tree became an oasis for doves and squirrels who gathered there during autumn", "the old olive tree at the end of the lane finally became heavy with ripe fruit one spring morning", "the narrator found a dying sparrow flying over an old tree and decided to begin feeding it every single day", "the narrator describes an old, barren olive tree in a dry landscape where a stream dried up and a sparrow was found dying"],
         correctIndex: 3,
@@ -1210,6 +1229,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q15",
+        passage: PASSAGE_2026_SPARROW,
         question: "The narrator’s daily ritual throughout the passage shows that it ............. .",
         options: ["became a consistent routine that reflected the narrator’s sense of care and responsibility", "was a planned effort to restore the dying olive tree to its former fruitful state", "rotated among family members and neighbors to attract wildlife animals", "was performed only during the summer and stopped once the stream began flowing again"],
         correctIndex: 0,
@@ -1223,6 +1243,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q16",
+        passage: PASSAGE_2026_SPARROW,
         question: "According to the passage, when the narrator first saw the sparrow, he / she felt ............. .",
         options: ["annoyed that a dead bird was near the tree", "a sense of pity and a quiet impulse to help", "motivated to help it by planting a tree", "hopeless to save the dying bird and the dried tree"],
         correctIndex: 1,
@@ -1236,6 +1257,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q17",
+        passage: PASSAGE_2026_SPARROW,
         question: "If it weren’t for the narrator’s first action towards the sparrow, the ............. .",
         options: ["olive tree would produce fruit much earlier in the spring season", "olive tree might remain barren and the other animals might not come", "stream would dry up much faster during that summer", "stream nearly disappeared during that hot summer"],
         correctIndex: 1,
@@ -1249,6 +1271,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q18",
+        passage: PASSAGE_2026_SPARROW,
         question: "The narrator’s argument that kindness revived the tree is supported when ............. .",
         options: ["olives appeared on branches after seasons of daily care", "drought ended with unexpected heavy rainfall that spring", "birds sang louder songs in the early morning light", "neighbors joined to help animals find water sources daily"],
         correctIndex: 0,
@@ -1262,6 +1285,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q19",
+        passage: PASSAGE_2026_SPARROW,
         question: "The narrator’s feelings evolve from indifference to hope, shown when they move from passing the tree “without a second glance” to ............. .",
         options: ["deciding to cut down the barren olive tree", "worrying about the cost of more food each day", "complaining about the noise of little birds", "smiling at a tiny victory in a dry, silent world"],
         correctIndex: 3,
@@ -1275,7 +1299,8 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q20",
-        question: "$6d",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
+        question: "The suitable title for the passage is “.............”.",
         options: ["Travelling through time and space", "Understanding the limits of human knowledge", "Exploring unknown worlds responsibly", "Learning to control the unknown"],
         correctIndex: 2,
         explanation: "العنوان الأنسب «Exploring unknown worlds responsibly» لأنه بيغطي الفكرة (الاستكشاف بمسؤولية). «Understanding the limits of human knowledge» جزئية من المقال.",
@@ -1288,6 +1313,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q21",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "According to the passage, the first step in exploring an unknown world is careful .............",
         options: ["invention", "observation", "traveling and documenting", "speaking and interfering"],
         correctIndex: 1,
@@ -1301,6 +1327,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q22",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "The sentence that summarizes the second paragraph is ............. .",
         options: ["exploration must be guided by humility and responsibility, as unknown worlds already have delicate systems that we must protect", "the unknown realm challenges familiar rules, requiring careful observation to uncover its hidden patterns", "discovery is the act of connecting old ideas with new findings to expand our imagination", "humanity uses advanced tools to master unexplored regions of the universe"],
         correctIndex: 0,
@@ -1314,6 +1341,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q23",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "According to the passage, exploration requires both technology and ............. .",
         options: ["ambition", "competition", "financial power", "moral awareness"],
         correctIndex: 3,
@@ -1327,6 +1355,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q24",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "The writer implies that careless exploration could ............. .",
         options: ["promote global cooperation", "speed up innovation", "damage fragile ecosystems and cultures", "encourage more investment in science"],
         correctIndex: 2,
@@ -1340,6 +1369,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q25",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "If explorers follow the writer’s advice, future exploration will likely ............. .",
         options: ["rely only on machines", "respect and preserve life and balance", "ignore ethical questions", "focus mainly on discovery speed"],
         correctIndex: 1,
@@ -1353,6 +1383,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q26",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "Unknown worlds should be explored carefully because they ............. .",
         options: ["contain complex and fragile systems", "are easy to understand", "exist only in imagination", "lack any real danger"],
         correctIndex: 0,
@@ -1366,6 +1397,7 @@ export const EN_PAST_PAPERS_B1: Lesson[] = [
       },
       {
         id: "eng-2026-first-q27",
+        passage: PASSAGE_2026_UNKNOWN_WORLDS,
         question: "The writer’s attitude towards exploration can be described as ............. .",
         options: ["indifferent and detached", "reckless and impatient", "fearful and uncertain", "thoughtful and respectful"],
         correctIndex: 3,
