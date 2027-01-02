@@ -360,8 +360,15 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
       const skill = EN_UNIT_SKILL[q.id];
       return skill ? { ...q, bookHeading: skill } : q;
     };
+    // سؤال القراءة من غير نص مينفعش يدخل ورقة امتحان: الطالب مش هيبقى قدامه حاجة يقراها.
+    // الأسئلة دي بتفضل في كويز الدرس، وبتتشال من أي سحب في الشامل لحد ما يتوصل نصها.
+    const answerableInPaper = (q: QuizQuestion) => {
+      if (q.paperEligible === false) return false;
+      const tag = (q.bookHeading ?? "").trim();
+      return tag !== "reading" || !!q.passage;
+    };
     const add = (l: Lesson, group: string, title?: string) => {
-      const pool = l.quiz.map(withSkill).filter((q) => q.paperEligible !== false);
+      const pool = l.quiz.map(withSkill).filter(answerableInPaper);
       if (!pool.length) return;
       const clean = (title ?? l.title).trim();
       const tags = [...new Set(pool.map((q) => (q.bookHeading ?? "").trim()).filter(Boolean))];
@@ -391,7 +398,15 @@ export function chaptersFor(subjectId: ExamSubjectId): Chapter[] {
     const lessons = getSubject("english")?.lessons ?? [];
     for (const l of lessons) if (/^book-unit\d+$/.test(l.id)) add(l, "📘 وحدات الكتاب (Units 1-12)");
     for (const l of lessons) if (/^monte-cristo-/.test(l.id)) add(l, "📖 القصة: Count of Monte Cristo");
-    for (const l of EN_VERIFIED_PAPERS) add(l, "🧪 نماذج الوزارة الاسترشادية ٢٠٢٦");
+    for (const l of EN_VERIFIED_PAPERS) {
+      // ورقة وزارة فيها أسئلة قراءة من غير قطعها = ورقة ناقصة. مش بنعرضها في الاختيار
+      // لحد ما نصوص قطعها تتوصل (الدور الأول ٢٠٢٦ دلوقتي كده)، بدل ما الطالب يفتح
+      // ورقة ٢٣ سؤال ويحسبها ٣٩.
+      const readingQs = l.quiz.filter((q) => (q.bookHeading ?? "").trim() === "reading");
+      const servableReading = readingQs.filter((q) => !!q.passage);
+      if (readingQs.length && !servableReading.length) continue;
+      add(l, "🧪 نماذج الوزارة الاسترشادية ٢٠٢٦");
+    }
     return out;
   }
   const prefix =

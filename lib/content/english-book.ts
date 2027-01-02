@@ -5,6 +5,36 @@ import type { Lesson, QuizQuestion } from "./types";
 
 const mk = (id: string, question: string, options: string[], correctIndex: number, explanation: string): QuizQuestion => ({ id, question, options, correctIndex, explanation });
 
+// نفس mk بس مع نص القراءة اللي السؤال بيتسأل عليه. أي سؤال موسوم «reading»
+// لازم يبقى معاه نصه، وإلا بيتسحب في ورقة الامتحان من غير حاجة يقراها الطالب.
+const mkp = (
+  id: string,
+  passage: string,
+  question: string,
+  options: string[],
+  correctIndex: number,
+  explanation: string,
+  bookPage: string,
+): QuizQuestion => ({ id, passage, question, options, correctIndex, explanation, bookPage });
+
+// نصوص القراءة من كتاب الوزارة نفسه (Student's Book, Sec 3, Term 1) — الفقرات اللي
+// أسئلة القراءة بتسأل عليها بالنص، مش نص مكتوب من عندنا.
+const PASSAGE_U3_SEA_LEVEL =
+  "Scientific data indicate that global sea level in 2016 was approximately 82 mm higher than the 1983 average. Projections suggest a potential rise of 0.2 to 2 meters by 2100. This trend is accompanied by a documented increase in the frequency of coastal flooding in numerous regions compared to mid-20th-century levels.\n\n" +
+  "The phenomenon is primarily driven by two connected mechanisms: (1) The accelerated melting of glaciers and ice sheets due to rising global temperatures, which has become the dominant contributor to sea level rise over the past decade. (2) Thermal expansion of seawater as ocean temperatures increase.";
+
+const PASSAGE_U4_SHARKS =
+  "Sharks have an unbelievable sense of smell and can detect a single drop of blood from miles away. Despite their reputation, most sharks are not dangerous to humans. In fact, many species are endangered because of overfishing and pollution.";
+
+const PASSAGE_U5_2045 =
+  "We are now in the year 2045, the world had changed in ways no one expected. Technology had advanced so far that it could do almost everything people once did. Yet in a quiet corner of Cairo, a small café remained a place of warmth and humanity. Every Friday afternoon, children gathered around an elderly woman named Amina, who told stories in a way no machine could match.\n\n" +
+  "One rainy afternoon, Dr. Sami, a leading engineer, visited the café. His newest creation had just won a prize for storytelling, but many readers still said something was missing. Curious, he asked Amina, “Let my system analyze your storytelling. I want to understand what makes yours so special.”\n\n" +
+  "Amina agreed. She told a story about a lonely moon and a brave firefly. The system collected everything — metaphors, plot twists, emotions — but it couldn’t capture the gasps, smiles, and wide eyes of the children. When she finished, Dr. Sami stared at his results. “We can copy the words,” he said softly, “but we can’t restore the passion.”";
+
+const PASSAGE_U6_SOCIAL =
+  "Have you ever wondered why spending time with friends feels so good? Scientists have discovered that socializing isn't just fun – it's actually essential for our mental and physical well-being.\n\n" +
+  "When we hang out with friends, our brains release chemicals that make us feel happy and relaxed. Regular social interaction helps reduce stress, boost our immune system, and even helps us live longer. People who maintain strong friendships tend to be more confident and better at handling life challenges.";
+
 export const bookUnit1: Lesson = {
   id: "book-unit1",
   title: "Unit 1: Inside the World of Care",
@@ -181,8 +211,8 @@ export const bookUnit3: Lesson = {
     mk("bu3-q10", "Building the bridge was a .......... project that took five years to finish.", ["large-scale", "potential", "pessimistic", "scorching"], 0, "large-scale = على نطاق واسع. الجملة من تمرين الكتاب."),
     mk("bu3-q11", "The young athlete has the .......... to become a world champion.", ["potential", "phenomenon", "migration", "expansion"], 0, "potential = إمكانية/قدرة كامنة."),
     mk("bu3-q12", "The red light on the machine .......... that it is not working properly.", ["indicates", "accompanies", "expands", "migrates"], 0, "indicates = يدل على. فاعل مفرد ⇒ s في المضارع."),
-    mk("bu3-q13", "According to the article, global sea level in 2016 was about .......... higher than the 1983 average.", ["82 mm", "2 metres", "275 mm", "0.2 mm"], 0, "نص الكتاب: approximately 82 mm higher than the 1983 average. (0.2 إلى 2 متر هو التوقع لعام 2100)."),
-    mk("bu3-q14", "According to the article, the two connected mechanisms behind sea level rise are ..........", ["melting of glaciers and ice sheets, and thermal expansion of seawater", "wind and rainfall only", "dams and fishing", "thermal expansion only"], 0, "ذكر النص آليتين: (1) accelerated melting of glaciers and ice sheets (2) thermal expansion of seawater."),
+    mkp("bu3-q13", PASSAGE_U3_SEA_LEVEL, "According to the article, global sea level in 2016 was about .......... higher than the 1983 average.", ["82 mm", "2 metres", "275 mm", "0.2 mm"], 0, "نص الكتاب: approximately 82 mm higher than the 1983 average. (0.2 إلى 2 متر هو التوقع لعام 2100).", "٤٤"),
+    mkp("bu3-q14", PASSAGE_U3_SEA_LEVEL, "According to the article, the two connected mechanisms behind sea level rise are ..........", ["melting of glaciers and ice sheets, and thermal expansion of seawater", "wind and rainfall only", "dams and fishing", "thermal expansion only"], 0, "ذكر النص آليتين: (1) accelerated melting of glaciers and ice sheets (2) thermal expansion of seawater.", "٤٤"),
     mk("bu3-q15", "She .......... be at home; her lights are off.", ["can't", "must", "should have", "might have"], 0, "الأنوار مطفأة ⇒ شبه متأكدين أنها ليست في البيت ⇒ can't + base verb (95–100% it's NOT true)."),
     mk("bu3-q16", "It's very cold outside, but the windows are open. He .......... forgotten to close them.", ["must have", "can't have", "shouldn't", "should"], 0, "أدلة قوية على حدوث الشيء في الماضي ⇒ must have + p.p. (we are nearly certain it happened)."),
     mk("bu3-q17", "He .......... be at home now because his car is not in the driveway.", ["can't", "must", "should", "has to have"], 0, "السيارة غير موجودة ⇒ can't be (متأكدين أنه غير موجود). ( must be لو كانت موجودة)."),
@@ -245,7 +275,7 @@ export const bookUnit4: Lesson = {
     mk("bu4-q16", "Writing a research paper is a .......... task that takes a lot of time and effort.", ["time-consuming", "long-lasting", "well-behaved", "brand-new"], 0, "time-consuming = يستغرق وقتًا طويلًا (noun + present participle)."),
     mk("bu4-q17", "Mohamed Salah is a well-known footballer. Which sentence is correct when the compound adjective comes AFTER the noun?", ["Mohamed Salah is well known.", "Mohamed Salah is a well known.", "Mohamed Salah is well-knowns.", "Mohamed Salah well-known is."], 0, "القاعدة في الكتاب: الشرطة (hyphen) تُستخدم قبل الاسم فقط، وبعد الاسم أو مع linking verb تُحذف عادةً."),
     mk("bu4-q18", "Coral reefs are often called 'the rainforests of the sea' because ..........", ["they support thousands of marine species", "they grow in forests", "they are green", "they are on land"], 0, "حسب النص: they support thousands of marine species and are often referred to as the 'rainforests of the sea'."),
-    mk("bu4-q19", "According to the reading passage, many shark species are endangered because of ..........", ["overfishing and pollution", "dolphins", "bleaching only", "lack of sunlight"], 0, "نص الكتاب: many species are endangered because of overfishing and pollution."),
+    mkp("bu4-q19", PASSAGE_U4_SHARKS, "According to the reading passage, many shark species are endangered because of ..........", ["overfishing and pollution", "dolphins", "bleaching only", "lack of sunlight"], 0, "نص الكتاب: many species are endangered because of overfishing and pollution.", "٦٣"),
     mk("bu4-q20", "If we turn a blind eye to the damage, we might find ourselves in deep water — 'in deep water' here means ..........", ["in a difficult situation (literally and figuratively)", "swimming happily", "very rich", "in a safe place"], 0, "الكاتب لعب بالمعنى الحرفي والمجازي: literally and figuratively. in deep water = في موقف صعب."),
   ],
 };
@@ -304,7 +334,7 @@ export const bookUnit5: Lesson = {
     mk("bu5-q17", "Find the mistake: 'We will have the gardener to water the plants tomorrow.' The correct form is ..........", ["We will have the gardener water the plants tomorrow.", "We will have the gardener watered the plants tomorrow.", "We will had the gardener water the plants tomorrow.", "We will have the gardener waters the plants tomorrow."], 0, "بعد have + person نستخدم infinitive بدون to ⇒ water. (to تُستخدم مع get)."),
     mk("bu5-q18", "Rewrite using the causative: 'A mechanic fixed my car.'", ["I had my car fixed.", "I fixed my car.", "I had my car fix.", "I have fixed my car by a mechanic."], 0, "المثال نفسه في كتاب الوزارة: I had my car fixed."),
     mk("bu5-q19", "'My mother .......... Sama tidy her room.' (her mother forces her)", ["makes", "lets", "allows", "gets to"], 0, "make = يجبر على فعل شيء (بدون to). let/allow = إذن وسماح."),
-    mk("bu5-q20", "In the story set in the year 2045, Dr. Sami said: 'We can copy the words, but we can't ..........'", ["restore the passion", "write more stories", "pay Amina", "win the prize"], 0, "نص الكتاب: 'We can copy the words,' he said softly, 'but we can't restore the passion.'"),
+    mkp("bu5-q20", PASSAGE_U5_2045, "In the story set in the year 2045, Dr. Sami said: “We can copy the words, but we can’t ..........”", ["restore the passion", "write more stories", "pay Amina", "win the prize"], 0, "نص الكتاب: “We can copy the words,” he said softly, “but we can’t restore the passion.”", "٧٧"),
   ],
 };
 
@@ -363,7 +393,7 @@ export const bookUnit6: Lesson = {
     mk("bu6-q17", "“Will you come to the party?”, she asked. → She asked ..........", ["if I would come to the party", "will I come to the party", "if I will come to the party", "that I would come?"], 0, "will → would، والسؤال Yes/No يحتاج if. هذا نفس مثال الكتاب."),
     mk("bu6-q18", "Find the mistake: 'She asked do I want to go shopping.' The correct form is ..........", ["She asked if I wanted to go shopping.", "She asked did I want to go shopping.", "She asked if do I want to go shopping.", "She asked that I want to go shopping."], 0, "نلغي inversion، ونستخدم if، ونرجع الزمن: if I wanted."),
     mk("bu6-q19", "Find the mistake: 'He asked me where did I want to eat.' The correct form is ..........", ["He asked me where I wanted to eat.", "He asked me where do I want to eat.", "He asked me where I want to eat did.", "He asked me if where I wanted to eat."], 0, "Reported questions: no inversion ⇒ where I wanted to eat (بدون did)."),
-    mk("bu6-q20", "According to the passage, regular social interaction helps to ..........", ["reduce stress, boost our immune system and help us live longer", "make us forget our friends", "replace sleep", "prevent all illnesses"], 0, "نص الكتاب: Regular social interaction helps reduce stress, boost our immune system, and even helps us live longer."),
+    mkp("bu6-q20", PASSAGE_U6_SOCIAL, "According to the passage, regular social interaction helps to ..........", ["reduce stress, boost our immune system and help us live longer", "make us forget our friends", "replace sleep", "prevent all illnesses"], 0, "نص الكتاب: Regular social interaction helps reduce stress, boost our immune system, and even helps us live longer.", "٩٠"),
   ],
 };
 

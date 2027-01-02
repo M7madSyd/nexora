@@ -50,7 +50,7 @@ export const EN_UNIT_SKILL: Record<string, EnSkill> = {
   "bu3-q3": "vocabulary",
   "bu3-q4": "vocabulary",
   "bu3-q5": "vocabulary",
-  "bu3-q6": "reading",
+  "bu3-q6": "vocabulary",
   "bu3-q7": "vocabulary",
   "bu3-q8": "vocabulary",
   "bu3-q9": "vocabulary",

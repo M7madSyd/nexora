@@ -4,6 +4,47 @@ import type { Lesson, QuizQuestion } from "./types";
 
 const mk = (id: string, question: string, options: string[], correctIndex: number, explanation: string): QuizQuestion => ({ id, question, options, correctIndex, explanation });
 
+// نفس mk بس مع نص القراءة اللي السؤال بيتسأل عليه (زي english-book.ts).
+const mkp = (
+  id: string,
+  passage: string,
+  question: string,
+  options: string[],
+  correctIndex: number,
+  explanation: string,
+  bookPage: string,
+): QuizQuestion => ({ id, passage, question, options, correctIndex, explanation, bookPage });
+
+// نصوص القراءة من كتاب الوزارة (Term 2) — الفقرات اللي الأسئلة بتسأل عليها.
+const PASSAGE_U7_AIRPORT =
+  "Hazem Samir had been looking forward to his vacation in Barcelona for months. However, his trip began with what seemed like a complete disaster at Orly Airport in Paris.\n\n" +
+  "It was 6:00 a.m, and the airport was already bustling with activity. Hazem arrived feeling confident – he had checked in online and printed his boarding pass the night before.\n\n" +
+  "As he waited in line at a coffee shop, Hazem struck up a conversation with another traveler, Jack, who was heading to Madrid. “Flying can be stressful,” he said with a smile, “but I’ve learned that it’s better to go with the flow rather than fight against the unexpected situations.”\n\n" +
+  "Jack’s advice proved valuable when they announced a two-hour delay for Hazem’s flight due to air traffic control issues. Instead of getting frustrated, Hazem used the time productively.";
+
+const PASSAGE_U7_TOKYO =
+  "Last winter, I traveled abroad for the first time. I had always dreamed of visiting Japan, and finally, the moment came.\n\n" +
+  "When I arrived in Tokyo, I realized how different everything was. I had never seen such a busy airport before.\n\n" +
+  "As I was walking through the streets of Tokyo, I noticed how clean and organized everything was. People had been moving quickly but politely, and even in the rush, no one pushed or shouted. I had read about this before, but experiencing it in person was completely different.";
+
+const PASSAGE_U9_EVENT_HORIZON =
+  "Imagine a place where time slows down, where light itself cannot escape. This is what happens at the edge of a black hole, a boundary called the “event horizon.” To cross it is like stepping into another world, one that no human has ever visited and perhaps never will.";
+
+const PASSAGE_U9_TYPES =
+  "Astronomers have discovered that there are different types of black holes. Stellar black holes, formed from collapsed stars, are the most common. However, there are also supermassive black holes that can be millions or billions of times heavier than our sun. These giants sit at the center of most galaxies, including our own Milky Way.\n\n" +
+  "One of the most amazing things about black holes is that they can actually bend space and time around them. Einstein predicted this effect over 100 years ago, and modern technology has finally allowed us to observe it directly. In 2019, scientists captured the first photograph of a black hole’s shadow, proving many theories about these incredible objects.";
+
+const PASSAGE_U10_HOSPITALITY =
+  "Hospitality and kindness are values that are appreciated around the world, but the way they are expressed can be quite different. These differences are often linked to a country’s history, social customs, and even climate.\n\n" +
+  "In many individualistic countries, like the United States, hospitality is often planned on a specific event, such as a dinner party. Kindness is often a one-on-one act shown to friends and family.\n\n" +
+  "In contrast, in collectivist societies, such as those in parts of Africa, hospitality is a way of life. It’s a spontaneous, generous gesture that is extended to everyone, including strangers.";
+
+const PASSAGE_U12_UNIVERSITY =
+  "Choosing a university is one of the most important decisions that secondary students will ever make. It can influence their careers, friendships, and even the kind of lifestyle they will have in the future.\n\n" +
+  "The first step is to think carefully about the subject they want to study. Choosing a subject that matches personal interests and strengths is essential, because studying something you dislike will make university life difficult.\n\n" +
+  "Another important factor is location. Some students prefer to stay close to their families, while others want to experience living in a new city or even a new country. Studying abroad can give students valuable skills, such as independence and cultural awareness, but it also requires courage and financial planning.\n\n" +
+  "In conclusion, there is no single “best” university for everyone. The right choice depends on personal interests, the university’s strengths, location, and the advice of trusted people.";
+
 export const bookUnit7: Lesson = {
   id: "book-unit7",
   title: "Unit 7: At the Airport",
@@ -43,18 +84,18 @@ export const bookUnit7: Lesson = {
     mk("bu7-q6", "The weather changed our picnic plans, but we decided to ..........", ["go with the flow", "be in hot water", "update them", "sink"], 0, "go with the flow = accept situations as they happen without trying to control them."),
     mk("bu7-q7", "Hazem felt his heart sink when the security officer told him to throw away the perfume. 'Someone's heart sinks' means ..........", ["they feel disappointed or worried about something", "they feel very happy", "they become tired", "they fall asleep"], 0, "من قائمة التعبيرات: someone's heart sinks = feel disappointed or worried about something."),
     mk("bu7-q8", "'Update someone on something' means ..........", ["to provide someone with the latest news or information", "to change someone's job", "to forget something", "to check in online"], 0, "من قائمة التعبيرات في الكتاب: Update someone on something = To provide someone with the latest news or information."),
-    mk("bu7-q9", "In the story 'A Traveler's Airport Journey', Hazem arrived at the airport at ..........", ["6:00 a.m.", "4:00 a.m.", "8:00 a.m.", "10:00 a.m."], 0, "النص: It was 6:00 a.m, and the airport was already bustling with activity."),
+    mkp("bu7-q9", PASSAGE_U7_AIRPORT, "In the story 'A Traveler's Airport Journey', Hazem arrived at the airport at ..........", ["6:00 a.m.", "4:00 a.m.", "8:00 a.m.", "10:00 a.m."], 0, "النص: It was 6:00 a.m, and the airport was already bustling with activity.", "١٤"),
     mk("bu7-q10", "What caused Hazem's problem at the security checkpoint?", ["He had a bottle of perfume in his carry-on bag.", "He forgot his passport.", "He was late.", "He didn't have a boarding pass."], 0, "النص: he had packed his favorite bottle of perfume in his carry-on bag, forgetting the liquid restrictions."),
     mk("bu7-q11", "How long was the delay of Hazem's flight?", ["Two hours", "One hour", "Three hours", "Four hours"], 0, "النص: they announced a two-hour delay for Hazem's flight due to air traffic control issues."),
-    mk("bu7-q12", "Which statement is TRUE about Hazem and Jack?", ["Hazem talked to Jack, who was heading to Madrid.", "Jack was traveling to Barcelona with Hazem.", "Jack was a security officer.", "Hazem met Jack at the check-in counter."], 0, "النص: Hazem struck up a conversation with another traveler, Jack, who was heading to Madrid. وجهة Hazem برشلونة، فالثانية خطأ."),
-    mk("bu7-q13", "According to Jack, it is better to ..........", ["go with the flow rather than fight against unexpected situations", "arrive after the gate closes", "avoid flying", "complain to the staff"], 0, "نصيحة Jack في النص: it's better to go with the flow rather than fight against the unexpected situations."),
+    mkp("bu7-q12", PASSAGE_U7_AIRPORT, "Which statement is TRUE about Hazem and Jack?", ["Hazem talked to Jack, who was heading to Madrid.", "Jack was traveling to Barcelona with Hazem.", "Jack was a security officer.", "Hazem met Jack at the check-in counter."], 0, "النص: Hazem struck up a conversation with another traveler, Jack, who was heading to Madrid. وجهة Hazem برشلونة، فالثانية خطأ.", "١٥"),
+    mkp("bu7-q13", PASSAGE_U7_AIRPORT, "According to Jack, it is better to ..........", ["go with the flow rather than fight against unexpected situations", "arrive after the gate closes", "avoid flying", "complain to the staff"], 0, "نصيحة Jack في النص: it's better to go with the flow rather than fight against the unexpected situations.", "١٥"),
     mk("bu7-q14", "Choose the correct form: The traveler realized that there .......... a problem with his flight.", ["had been", "were", "is", "has been"], 0, "realized في الماضي، والمشكلة حدثت قبله ⇒ Past Perfect: had been. (تمرين الكتاب)"),
     mk("bu7-q15", "Choose the correct form: After the traveler .......... his passport over, the attendant checked the system.", ["had handed", "has handed", "hand", "had been handed"], 0, "فعلان في الماضي: الأول (handed) قبل الثاني (checked) ⇒ had + p.p. وhad been handed مبني للمجهول لا يناسب (the traveler هو من سلّم)."),
     mk("bu7-q16", "They .......... video games for three hours when their mom called them for dinner.", ["had been playing", "played", "had played", "have been playing"], 0, "المدة (for three hours) حتى لحظة ماضية ⇒ Past Perfect Continuous: had been + -ing. (تمرين الكتاب)"),
     mk("bu7-q17", "She was exhausted because she .......... for an hour.", ["had been running", "has run", "was ran", "runs"], 0, "مثال الكتاب: She was exhausted because she had been running for an hour. التركيز على المدة ⇒ had been + -ing."),
     mk("bu7-q18", "Find the mistake: 'We had been finished our homework before our friends came over.'", ["had been finished → had finished", "before → after", "came → come", "homework → homeworks"], 0, "Past Perfect = had + p.p. (had finished). had been finished ليست صيغة صحيحة هنا. (تمرين Find and correct في الكتاب)"),
-    mk("bu7-q19", "In the Tokyo passage, the writer traveled abroad for the first time to ..........", ["Japan", "China", "South Korea", "Thailand"], 0, "النص: I had always dreamed of visiting Japan ... When I arrived in Tokyo."),
-    mk("bu7-q20", "The writer noticed that the streets of Tokyo were ..........", ["clean and organized", "noisy and crowded with shouting", "dirty but friendly", "empty and dark"], 0, "النص: I noticed how clean and organized everything was. (الإجابة في الكتاب: cleanliness and organization)"),
+    mkp("bu7-q19", PASSAGE_U7_TOKYO, "In the Tokyo passage, the writer traveled abroad for the first time to ..........", ["Japan", "China", "South Korea", "Thailand"], 0, "النص: I had always dreamed of visiting Japan ... When I arrived in Tokyo.", "٢١"),
+    mkp("bu7-q20", PASSAGE_U7_TOKYO, "The writer noticed that the streets of Tokyo were ..........", ["clean and organized", "noisy and crowded with shouting", "dirty but friendly", "empty and dark"], 0, "النص: I noticed how clean and organized everything was. (الإجابة في الكتاب: cleanliness and organization)", "٢١"),
   ],
 };
 
@@ -158,9 +199,12 @@ export const bookUnit9: Lesson = {
     mk("bu9-q3", "'Something that is difficult to explain or understand' is a ..........", ["mystery", "opportunity", "boundary", "dimension"], 0, "من تمرين الكتاب: mystery = something that is difficult to explain or understand."),
     mk("bu9-q4", "The word 'invisible' means ..........", ["something that cannot be seen", "a secret or hidden door", "the line where the earth and sky seem to meet", "a strong desire to learn"], 0, "من تمرين الكتاب (Lesson 2): invisible = something that cannot be seen."),
     mk("bu9-q5", "'Horizon' is ..........", ["the line where the earth or the sky seem to meet", "a secret or hidden door", "something that cannot be seen", "the edge of a galaxy"], 0, "من تمرين الكتاب: horizon = the line where the earth or the sky seem to meet."),
-    mk("bu9-q6", "The 'event horizon' is described in the passage as ..........", ["the edge of a black hole", "the beginning of time", "a new galaxy", "a type of star"], 0, "إجابة الكتاب: the event horizon = the edge of a black hole (a point of no return)."),
-    mk("bu9-q7", "Which statement about black holes is a MYTH, according to the 'Myth or Fact?' dialogue?", ["Black holes swallow everything in space.", "Black holes only pull in things that get very close.", "If the Sun became a black hole, Earth would stay in orbit.", "The event horizon is the edge of a black hole."], 0, "الحوار في الكتاب: Student B says 'That's a myth! They only pull in things that get very close.'"),
-    mk("bu9-q8", "According to the broadcast, black holes are important because ..........", ["they keep galaxies together", "they destroy all light", "they create new planets", "they replace stars"], 0, "إجابة تمرين الاستماع في الكتاب: They keep galaxies together."),
+    mkp("bu9-q6", PASSAGE_U9_EVENT_HORIZON, "The 'event horizon' is described in the passage as ..........", ["the edge of a black hole", "the beginning of time", "a new galaxy", "a type of star"], 0, "إجابة الكتاب: the event horizon = the edge of a black hole (a point of no return).", "٣٨"),
+    // سؤال استماع (حوار «Myth or Fact?») مش سؤال قراءة: مفيش نص مكتوب في كتاب الطالب،
+    // فمش بيدخل ورقة امتحان (الورقة مفيهاش صوت). بيفضل في كويز الدرس.
+    { ...mk("bu9-q7", "Which statement about black holes is a MYTH, according to the 'Myth or Fact?' dialogue?", ["Black holes swallow everything in space.", "Black holes only pull in things that get very close.", "If the Sun became a black hole, Earth would stay in orbit.", "The event horizon is the edge of a black hole."], 0, "الحوار في الكتاب: Student B says 'That's a myth! They only pull in things that get very close.'"), paperEligible: false },
+    // سؤال استماع (بث إذاعي) — نفس السبب: مفيش نص مكتوب، فمش بيدخل ورقة امتحان.
+    { ...mk("bu9-q8", "According to the broadcast, black holes are important because ..........", ["they keep galaxies together", "they destroy all light", "they create new planets", "they replace stars"], 0, "إجابة تمرين الاستماع في الكتاب: They keep galaxies together."), paperEligible: false },
     mk("bu9-q9", "Scientists refuse .......... without evidence.", ["to guess", "guessed", "to guessing", "guess"], 0, "refuse من أفعال الـ infinitive ⇒ to guess. (تمرين الكتاب)"),
     mk("bu9-q10", "Many people enjoy .......... black holes as portals.", ["imagining", "to imagine", "to imagining", "imagine"], 0, "enjoy من أفعال الـ gerund ⇒ imagining. (تمرين الكتاب)"),
     mk("bu9-q11", "Astronomers hope .......... new discoveries soon.", ["to reveal", "revealing", "to revealing", "reveal"], 0, "hope + to + base verb ⇒ to reveal. (تمرين الكتاب)"),
@@ -169,9 +213,9 @@ export const bookUnit9: Lesson = {
     mk("bu9-q14", "I can't imagine .......... on another planet.", ["living", "to live", "to living", "live"], 0, "imagine + gerund ⇒ living. (تمرين الكتاب)"),
     mk("bu9-q15", "'He stopped to observe the stars.' means he ..........", ["paused in order to observe the stars", "quit observing the stars", "forgot the stars", "tried to observe the stars"], 0, "قاعدة الكتاب: stop + to + verb = pause in order to do something. أما stop + -ing فتعني ترك النشاط."),
     mk("bu9-q16", "Most black holes are created when ..........", ["massive stars at least 20 times heavier than our sun reach the end of their lives", "two galaxies meet", "planets cool down", "a comet hits a star"], 0, "النص: Most black holes are created when massive stars, at least 20 times heavier than our sun, reach the end of their lives."),
-    mk("bu9-q17", "Which is true about supermassive black holes?", ["They are typically found at the center of galaxies.", "They are formed from the collapse of a single star.", "They are the most common type.", "They are smaller than stellar black holes."], 0, "إجابة الكتاب: They are typically found at the center of galaxies (النص: sit at the center of most galaxies)."),
+    mkp("bu9-q17", PASSAGE_U9_TYPES, "Which is true about supermassive black holes?", ["They are typically found at the center of galaxies.", "They are formed from the collapse of a single star.", "They are the most common type.", "They are smaller than stellar black holes."], 0, "إجابة الكتاب: They are typically found at the center of galaxies (النص: sit at the center of most galaxies).", "٤٤"),
     mk("bu9-q18", "What is the 'singularity' of a black hole?", ["The point where a star's mass is compressed into an extremely small point", "A region where stars are formed", "A black hole with a mass greater than our sun", "The boundary that light cannot cross"], 0, "إجابة الكتاب والنص: all the star's mass is compressed into an extremely small point called a singularity. الحد الذي لا يخرج منه الضوء هو event horizon."),
-    mk("bu9-q19", "What happened in 2019, according to the text?", ["Scientists captured the first photograph of a black hole's shadow.", "The first black hole was discovered.", "Einstein predicted black holes.", "A black hole was created in a laboratory."], 0, "النص: In 2019, scientists captured the first photograph of a black hole's shadow, proving many theories."),
+    mkp("bu9-q19", PASSAGE_U9_TYPES, "What happened in 2019, according to the text?", ["Scientists captured the first photograph of a black hole's shadow.", "The first black hole was discovered.", "Einstein predicted black holes.", "A black hole was created in a laboratory."], 0, "النص: In 2019, scientists captured the first photograph of a black hole's shadow, proving many theories.", "٤٥"),
     mk("bu9-q20", "Our Solar System is part of a large spiral .......... of stars and planets, called the Milky Way.", ["galaxy", "singularity", "gravity", "event horizon"], 0, "galaxy = huge system of stars, gas, and dust held together by gravity. (تمرين الكتاب)"),
   ],
 };
@@ -225,9 +269,9 @@ export const bookUnit10: Lesson = {
     mk("bu10-q14", "Find the mistake: 'The man which helped me was very kind.'", ["which → who", "helped → help", "very → much", "kind → kindly"], 0, "man شخص ⇒ who (أو that). which للأشياء. (تمرين Find and correct في الكتاب)"),
     mk("bu10-q15", "Find the mistake: 'The woman whose her house we stayed in was like a mother to us.'", ["whose her → whose", "stayed → stay", "was → were", "like → as"], 0, "whose يغني عن her (ضمير الملكية مكرر). (تمرين الكتاب)"),
     mk("bu10-q16", "Which sentence uses a non-defining relative clause correctly?", ["My brother, who studies hard, always gets high marks.", "My brother, that studies hard, always gets high marks.", "My brother who studies hard, always gets high marks.", "My brother, whom studies hard, always gets high marks."], 0, "النوع non-defining بفاصلتين ولا نستخدم فيه that (مثال الكتاب: My brother, who studies hard, always gets high marks)."),
-    mk("bu10-q17", "According to the passage 'Welcoming Strangers', hospitality in individualistic societies is ..........", ["often planned for a specific event", "a spontaneous way of life", "never shown to friends", "only for strangers"], 0, "النص: In many individualistic countries ... hospitality is often planned on a specific event, such as a dinner party. بينما في collectivist societies هي way of life."),
+    mkp("bu10-q17", PASSAGE_U10_HOSPITALITY, "According to the passage 'Welcoming Strangers', hospitality in individualistic societies is ..........", ["often planned for a specific event", "a spontaneous way of life", "never shown to friends", "only for strangers"], 0, "النص: In many individualistic countries ... hospitality is often planned on a specific event, such as a dinner party. بينما في collectivist societies هي way of life.", "٦٤"),
     mk("bu10-q18", "In Morocco, refusing a host's offer of .......... is seen as rude.", ["mint tea", "coffee", "juice", "bread"], 0, "النص: In Morocco, for instance, refusing a host's offer of mint tea is seen as rude."),
-    mk("bu10-q19", "According to the passage, the differences in how hospitality is expressed are linked to ..........", ["a country's history, social customs, and climate", "language only", "food habits only", "government rules"], 0, "النص: These differences are often linked to a country's history, social customs, and even climate."),
+    mkp("bu10-q19", PASSAGE_U10_HOSPITALITY, "According to the passage, the differences in how hospitality is expressed are linked to ..........", ["a country's history, social customs, and climate", "language only", "food habits only", "government rules"], 0, "النص: These differences are often linked to a country's history, social customs, and even climate.", "٦٤"),
   ],
 };
 
@@ -332,9 +376,9 @@ export const bookUnit12: Lesson = {
     mk("bu12-q6", "Mariam was .......... when she heard strange noises outside her window at midnight.", ["terrified", "inspiring", "clothing", "rehearsal"], 0, "terrified = very scared. (تمرين الكتاب)"),
     mk("bu12-q7", "The actors met every evening for .......... before the big performance.", ["rehearsal", "apprenticeship", "clothing", "applicants"], 0, "rehearsal = practice before the final performance. (تمرين الكتاب)"),
     mk("bu12-q8", "The teacher's speech about hard work and success was truly .......... to the students.", ["inspiring", "terrified", "clothing", "applicants"], 0, "inspiring = motivating and encouraging. (تمرين الكتاب)"),
-    mk("bu12-q9", "According to the text, what should students consider FIRST when choosing a university?", ["the subject they want to study", "the location", "the ranking only", "their friends' choice"], 0, "النص: The first step is to think carefully about the subject they want to study."),
-    mk("bu12-q10", "According to the text, studying abroad can give students skills such as ..........", ["independence and cultural awareness", "only language skills", "cooking and driving", "nothing important"], 0, "النص: Studying abroad can give students valuable skills, such as independence and cultural awareness."),
-    mk("bu12-q11", "The text says that, regarding the 'best' university,", ["there is no single best university for everyone", "one university is best for all students", "rankings give the final answer", "the oldest university is best"], 0, "النص: In conclusion, there is no single 'best' university for everyone."),
+    mkp("bu12-q9", PASSAGE_U12_UNIVERSITY, "According to the text, what should students consider FIRST when choosing a university?", ["the subject they want to study", "the location", "the ranking only", "their friends' choice"], 0, "النص: The first step is to think carefully about the subject they want to study.", "٨١"),
+    mkp("bu12-q10", PASSAGE_U12_UNIVERSITY, "According to the text, studying abroad can give students skills such as ..........", ["independence and cultural awareness", "only language skills", "cooking and driving", "nothing important"], 0, "النص: Studying abroad can give students valuable skills, such as independence and cultural awareness.", "٨١"),
+    mkp("bu12-q11", PASSAGE_U12_UNIVERSITY, "The text says that, regarding the 'best' university,", ["there is no single best university for everyone", "one university is best for all students", "rankings give the final answer", "the oldest university is best"], 0, "النص: In conclusion, there is no single 'best' university for everyone.", "٨٢"),
     mk("bu12-q12", "She's a doctor, ..........?", ["isn't she", "is she", "doesn't she", "wasn't she"], 0, "جملة موجبة بـ is ⇒ tag سالب بنفس المساعد: isn't she. (تمرين الكتاب)"),
     mk("bu12-q13", "You don't like coffee, ..........?", ["do you", "don't you", "aren't you", "did you"], 0, "جملة منفية ⇒ tag موجب بنفس المساعد (do): do you. (تمرين الكتاب)"),
     mk("bu12-q14", "They will come to the party, ..........?", ["won't they", "will they", "don't they", "didn't they"], 0, "جملة موجبة بـ will ⇒ tag سالب: won't they. (تمرين الكتاب)"),
